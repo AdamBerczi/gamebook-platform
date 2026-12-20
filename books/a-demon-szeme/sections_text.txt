@@ -1563,9 +1563,9 @@ Ha sikerült legyőznöd a kőevőt, lapozz a 248-ra!
 Ha veszítettél, lapozz a 73-ra!
 
 === 128 ===
-Hirtelen fény ölel körül és egy rejtett erő magához ránt. Amikor ismét körbenézel, egészen máshol találod magad. Egy hatalmas teremben állsz, amely egyidejűleg szolgálhatott dolgozószoba­ként, halo­helyként, laboratóriumként, könyvtárként és még ki tudja, miként az itt lakónak.
+Hirtelen fény ölel körül és egy rejtett erő magához ránt. Amikor ismét körbenézel, egészen máshol találod magad. Egy hatalmas teremben állsz, amely egyidejűleg szolgálhatott dolgozószobaként, halohelyként, laboratóriumként, könyvtárként és még ki tudja, miként az itt lakónak.
 
-Most azonban senki nem él itt. A hátad mögött lévő, mennyezetig nyúlózkodó fényoszlopon nem fogott az idő; a belsejében mintha apró csillagok százai táncol­nának. Egy teleportáló kaput találtál.
+Most azonban senki nem él itt. A hátad mögött lévő, mennyezetig nyúlózkodó fényoszlopon nem fogott az idő; a belsejében mintha apró csillagok százai táncolnának. Egy teleportáló kaput találtál.
 
 Ha kutatni kezdesz idefenn, lapozz a 177-re!
 
@@ -1934,7 +1934,7 @@ Ha inkább nem háborgatod a halottat, lapozz a 224-re!
 
 Idelent vagy, s most csak ez számít. Nekilátsz felderíteni a környéket. A folyó és a sziklafal között elég hely van mindenhol, hogy elférj, így nem kell belégyalogolnod a sebes hullámokba.
 
-Váratlanul egy ezüstös testű, iszalagokतól és nyálkás növényektől mocskos teremtmény gázol ki előtted a partra. Egy végtelenül hosszú pillanatig mozdulatlan mered rád, majd neked ront.
+Váratlanul egy ezüstös testű, iszalagoktól és nyálkás növényektől mocskos teremtmény gázol ki előtted a partra. Egy végtelenül hosszú pillanatig mozdulatlan mered rád, majd neked ront.
 
 Vízi rém: életerő 19, támadási képesség 13, védettségi szint 16. A rém 1-6 életerőpont veszteséget okoz.
 
@@ -1944,7 +1944,7 @@ Ha veszítettél, lapozz a 175-re!
 === 157 ===
 Idelent vagy, s most csak ez számít. Nekilátsz felderíteni a környéket. A folyó és a sziklafal között elég hely van mindenhol, hogy elférj, így nem kell belégyalogolnod a sebes hullámokba.
 
-Váratlanul egy ezüstös testű, iszalagokतól és nyálkás növényektől mocskos teremtmény gázol ki előtted a partra. Egy végtelenül hosszú pillanatig mozdulatlan mered rád, majd neked ront.
+Váratlanul egy ezüstös testű, iszalagoktól és nyálkás növényektől mocskos teremtmény gázol ki előtted a partra. Egy végtelenül hosszú pillanatig mozdulatlan mered rád, majd neked ront.
 
 Vízi rém: életerő 19, támadási képesség 13, védettségi szint 16. A rém 1-6 életerőpont veszteséget okoz.
 

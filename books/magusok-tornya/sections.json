@@ -221,7 +221,7 @@
     },
     "13": {
       "id": 13,
-      "text": "Rákérdezel, hogy ő mire gondolt. Világcsavargó hosszan fürkész, majd így szól:\n– Maga olyan varázslótele, ugye? Meghökkent a szavak hallgatán, majd mentegetőzni kezdesz.\n– Csak tanonc vagyok.\nHa van valamilyen varásztárgya, szívesen fogadnám az információért cserébe – mondja nem törődve a közbeszólásoddal.\nTöprensz egy darabig, majd...\n\nHa nem vagy hajlandó megválni egyike varásztárgyaidtól sem, lapozz a 213-ra!\nHa átadod az egyiket, lapozz a 98-ra!\n\n[THIS IS FIGURE: A detailed sketch of a bat with spread wings]",
+      "text": "Rákérdezel, hogy ő mire gondolt. Világcsavargó hosszan fürkész, majd így szól:\n– Maga olyan varázslótele, ugye? Meghökkent a szavak hallgatán, majd mentegetőzni kezdesz.\n– Csak tanonc vagyok.\nHa van valamilyen varásztárgya, szívesen fogadnám az információért cserébe – mondja nem törődve a közbeszólásoddal.\nTöprensz egy darabig, majd...\n\nHa nem vagy hajlandó megválni egyike varásztárgyaidtól sem, lapozz a 213-ra!\nHa átadod az egyiket, lapozz a 98-ra!",
       "choices": [
         {
           "text": "Ha nem vagy hajlandó megválni egyike varásztárgyaidtól sem,",
@@ -253,7 +253,7 @@
     },
     "15": {
       "id": 15,
-      "text": "A levelet rajta az üvegkulccsal nagyon óvatosan tartva elindulsz vissza a kikövezett úton, más út nem lévén. Ahogy közeledsz az elágazáshoz, a kulcs színe egyre jobban sötétedbe válik. Talán a Mágusok Tornyának közelségét jelzi, véled boldogan.\nÁm a következő pillanatban a levél elszakad, és a kulcs leesik a földre, hiába kapsz utána. A földön pedig az üvegkulcs darabokra törik. Sokáig nézed a kezedben tartott elszakadt levelet, és nem érted, hogy mi történt. Vagyis, ha végül arra a megállapításra jutsz, valószínűleg a mágia szólt bele az életedbe. De nem úgy, ahogy Te szeretted volna. Elbuktál, nem tudtad megszerezni a tudáshoz vezetõ kulcsot. Kalandod véget ért!",
+      "text": "A levelet rajta az üvegkulccsal nagyon óvatosan tartva elindulsz vissza a kikövezett úton, más út nem lévén. Ahogy közeledsz az elágazáshoz, a kulcs színe egyre jobban sötétedbe válik. Talán a Mágusok Tornyának közelségét jelzi, véled boldogan.\nÁm a következő pillanatban a levél elszakad, és a kulcs leesik a földre, hiába kapsz utána. A földön pedig az üvegkulcs darabokra törik. Sokáig nézed a kezedben tartott elszakadt levelet, és nem érted, hogy mi történt. Vagyis, ha végül arra a megállapításra jutsz, valószínűleg a mágia szólt bele az életedbe. De nem úgy, ahogy Te szeretted volna. Elbuktál, nem tudtad megszerezni a tudáshoz vezető kulcsot. Kalandod véget ért!",
       "choices": [],
       "enemies": [],
       "is_ending": true,
@@ -416,7 +416,7 @@
     },
     "26": {
       "id": 26,
-      "text": "– Néhány varázstárgyra lenne szükségem – felelem, mert nem akarod elárul­ni a valós célodat.\n– Aztán mifélébre? – tudakolja a varázslő.\n– Olyan dolgokra, ami segítené az átkelésememet egy tengeren, amelyen nem lehet átjutni közönséges csó­nakkal.\n\nAz öreg hosszan fürkészi az arcodat, de te rezzenéstelenül állod. Nyilván sejti, hová akarsz eljutni, de végül még sem jegyzi meg.\n\n– Rendben van – mondja helyette –, ha valami hasznösat fel tud ajánlani cserébe, akkor segítek. Töprensz egy darabig, majd...\n\nHa felajánlod az amulettet, lapozz a 246-ra!\nHa pénzt, lapozz a 33-ra!",
+      "text": "– Néhány varázstárgyra lenne szükségem – felelem, mert nem akarod elárulni a valós célodat.\n– Aztán mifélébre? – tudakolja a varázslő.\n– Olyan dolgokra, ami segítené az átkelésememet egy tengeren, amelyen nem lehet átjutni közönséges csónakkal.\n\nAz öreg hosszan fürkészi az arcodat, de te rezzenéstelenül állod. Nyilván sejti, hová akarsz eljutni, de végül még sem jegyzi meg.\n\n– Rendben van – mondja helyette –, ha valami hasznösat fel tud ajánlani cserébe, akkor segítek. Töprensz egy darabig, majd...\n\nHa felajánlod az amulettet, lapozz a 246-ra!\nHa pénzt, lapozz a 33-ra!",
       "choices": [
         {
           "text": "Ha felajánlod az amulettet,",
@@ -747,7 +747,7 @@
     },
     "44": {
       "id": 44,
-      "text": "Semmi kedved ostoba erőfitogatásába kezdeni, ráadásul abban sem vagy biztos, hogy lenne a túlélétre eselyed. Inkább a kívárás mellett döntesz, és meglapsz az oszlopok mellett.\nMennyi ideig vársz?\n\nHa maximum fél órát, lapozz a 117-re!\nHa maximum egy órát, lapozz a 260-ra!\nHa mindenképp kivárод a harc végét, lapozz a 70-re!",
+      "text": "Semmi kedved ostoba erőfitogatásába kezdeni, ráadásul abban sem vagy biztos, hogy lenne a túlélétre eselyed. Inkább a kívárás mellett döntesz, és meglapsz az oszlopok mellett.\nMennyi ideig vársz?\n\nHa maximum fél órát, lapozz a 117-re!\nHa maximum egy órát, lapozz a 260-ra!\nHa mindenképp kivárod a harc végét, lapozz a 70-re!",
       "choices": [
         {
           "text": "Ha maximum fél órát,",
@@ -758,7 +758,7 @@
           "target": 260
         },
         {
-          "text": "Ha mindenképp kivárод a harc végét,",
+          "text": "Ha mindenképp kivárod a harc végét,",
           "target": 70
         }
       ],
@@ -806,7 +806,7 @@
     },
     "48": {
       "id": 48,
-      "text": "Nem értéd, miként lehet, hogy a fickó egyik pillanatról a másikra szinte kijózanodott. Am ezen már nem töprenghetsz sokáig. Átvágott torokkal zuhansz a padlóra. Kalandod véget ért!\n\n[Image of a warrior figure with sword and shield]",
+      "text": "Nem értéd, miként lehet, hogy a fickó egyik pillanatról a másikra szinte kijózanodott. Am ezen már nem töprenghetsz sokáig. Átvágott torokkal zuhansz a padlóra. Kalandod véget ért!",
       "choices": [],
       "enemies": [],
       "is_ending": true,
@@ -1090,7 +1090,7 @@
     },
     "65": {
       "id": 65,
-      "text": "Túl késõn fedezett fel az ellenfeledet. Ebből a kiaz-\ndelemből szinte lehetetlen, hogy te kerülj ki győzedesen.\nA halál hamar utolért. Kalandod véget ért!",
+      "text": "Túl későn fedezett fel az ellenfeledet. Ebből a kiaz-\ndelemből szinte lehetetlen, hogy te kerülj ki győzedesen.\nA halál hamar utolért. Kalandod véget ért!",
       "choices": [],
       "enemies": [],
       "is_ending": true,
@@ -1628,7 +1628,7 @@
     },
     "94": {
       "id": 94,
-      "text": "Egyre nehezebben haladsz a sziklás talajon. Egy lekopott, keskeny sávot próbálsz követni, ami hajdan az út lehetett. Az évtizedek során vagy századok során azonnal az út már eltűnt, néhol igen nagy sziklatömbök járják el a haladást. Nem tágítasz a kitűzött irányról folyamatosan északnak tartasz.\n\nKissé már fáradtan bandukølsz, amikor előtted egy hatalmas szikla zária el az utadat. Szabályszerűen be-ékelődött a két sziklasor közé.\n\nHa megpróbálsz átmászni rajta, lapozz a 252-re!\nHa a jobb oldali sziklasornál keresel egy hágót, lapozz a 184-re!\nHa a bal oldalinál, lapozz a 136-ra!",
+      "text": "Egyre nehezebben haladsz a sziklás talajon. Egy lekopott, keskeny sávot próbálsz követni, ami hajdan az út lehetett. Az évtizedek során vagy századok során azonnal az út már eltűnt, néhol igen nagy sziklatömbök járják el a haladást. Nem tágítasz a kitűzött irányról folyamatosan északnak tartasz.\n\nKissé már fáradtan bandukölsz, amikor előtted egy hatalmas szikla zária el az utadat. Szabályszerűen be-ékelődött a két sziklasor közé.\n\nHa megpróbálsz átmászni rajta, lapozz a 252-re!\nHa a jobb oldali sziklasornál keresel egy hágót, lapozz a 184-re!\nHa a bal oldalinál, lapozz a 136-ra!",
       "choices": [
         {
           "text": "Ha megpróbálsz átmászni rajta,",
@@ -1707,7 +1707,7 @@
     },
     "98": {
       "id": 98,
-      "text": "Van egy varázs­gyűrű a birtokomban, felajánlom az információért cserébe – mondod, majd kikeresed az érszényedből a gyűrűt, és átadod Világcsavargónak.\nAz öreg sokáig nézi, forgatja a gyűrűt, majd bele­elé­ge­detten bólint.\n– Rendben van – mondja. – Több irányból is el lehet jutni a Kék-tenger partjaíig, onnan pedig Brailldont­szigetére. A legrövidebb úton így juthsz el, ha a várost elhagyva észak felé tart a Kösicka-hegységben keresztül. Ez azonban a legveszélyesebb, és nem biztos, hogy időben is rövidebb. Ha viszont előbb északnyugat felé tér el, átkel a Kék-erdőn, majd aztán fordul északnak, akkor is eljut a tengerhez. Onnan pedig a szigetre úgy juthsz el, ha városi közlekedési szközött vesz igénybe. Ugyanis semilyen közönséges csónakkal nem képes átkelni a Kék-tengeren... – Az öreg elgondolkodik egy pillanatra, majd folytatja: – Él a városban egy varázsló; ha gondolja, keresse fel! Sok hasznos holmija van.\nMegköszönöd az információt, majd miután megtudod, merre találod a varázsló, elköszzönsz Világcsavargótól.\n\nHa egyenesen a varázsló keresed fel, lapozz a 271-re!\nHa egy olyan üzletet keresel, ahol megveheted a szerinted szükséges holmikat, lapozz a 67-re!",
+      "text": "Van egy varázsgyűrű a birtokomban, felajánlom az információért cserébe – mondod, majd kikeresed az érszényedből a gyűrűt, és átadod Világcsavargónak.\nAz öreg sokáig nézi, forgatja a gyűrűt, majd beleelégedetten bólint.\n– Rendben van – mondja. – Több irányból is el lehet jutni a Kék-tenger partjaíig, onnan pedig Brailldontszigetére. A legrövidebb úton így juthsz el, ha a várost elhagyva észak felé tart a Kösicka-hegységben keresztül. Ez azonban a legveszélyesebb, és nem biztos, hogy időben is rövidebb. Ha viszont előbb északnyugat felé tér el, átkel a Kék-erdőn, majd aztán fordul északnak, akkor is eljut a tengerhez. Onnan pedig a szigetre úgy juthsz el, ha városi közlekedési szközött vesz igénybe. Ugyanis semilyen közönséges csónakkal nem képes átkelni a Kék-tengeren... – Az öreg elgondolkodik egy pillanatra, majd folytatja: – Él a városban egy varázsló; ha gondolja, keresse fel! Sok hasznos holmija van.\nMegköszönöd az információt, majd miután megtudod, merre találod a varázsló, elköszzönsz Világcsavargótól.\n\nHa egyenesen a varázsló keresed fel, lapozz a 271-re!\nHa egy olyan üzletet keresel, ahol megveheted a szerinted szükséges holmikat, lapozz a 67-re!",
       "choices": [
         {
           "text": "Ha egyenesen a varázsló keresed fel,",
@@ -1725,7 +1725,7 @@
     },
     "99": {
       "id": 99,
-      "text": "Az útálló holtan fekszik előtted. Oldalra húzod egy bokor rejtekében, de további nem foglalkozol vele.\nÉppen folytatnád az utadat, amikor a távolban egy szekeret pillantasz meg. Úgy távolodik, hogy hiába kiabálsz.\n\nNem lévén más, gyalog folytatod az utadat. Úgy látszik, az ork magányosan kóborolt erre, mivel a továbbiak­ban sokáig nem zavarja meg az utadat semmi. Se egy szekér, se más támadó.\n\nLassan kezd esteledni, és te egyre jobban érzed a mérföldeket a lábadban. Hiába no, a varázsló­nál nem szoktál hozzá a hosszú távu gyalogláshoz.\n\nHa olyan helyet keresel, ahol kipihenheted magad, lapozz a 12-re!\nHa tovább még, lapozz a 197-re!",
+      "text": "Az útálló holtan fekszik előtted. Oldalra húzod egy bokor rejtekében, de további nem foglalkozol vele.\nÉppen folytatnád az utadat, amikor a távolban egy szekeret pillantasz meg. Úgy távolodik, hogy hiába kiabálsz.\n\nNem lévén más, gyalog folytatod az utadat. Úgy látszik, az ork magányosan kóborolt erre, mivel a továbbiakban sokáig nem zavarja meg az utadat semmi. Se egy szekér, se más támadó.\n\nLassan kezd esteledni, és te egyre jobban érzed a mérföldeket a lábadban. Hiába no, a varázslónál nem szoktál hozzá a hosszú távu gyalogláshoz.\n\nHa olyan helyet keresel, ahol kipihenheted magad, lapozz a 12-re!\nHa tovább még, lapozz a 197-re!",
       "choices": [
         {
           "text": "Ha olyan helyet keresel, ahol kipihenheted magad,",
@@ -2500,7 +2500,7 @@
     },
     "145": {
       "id": 145,
-      "text": "Balra fordítod a kulcsot. Az ajtó kitárul, s egy hatalmas, fekete börű ocsmányság lép elé az épületből. Egy sötét vhárdaur. Félelmetes ellenfél. Úgy tűnik, aki be akar lépni a Mágusok Tornyába, még egy utolsó próbán kell átmennie. Vagy nem csak egyén?\n\nSötét vhárdaur: életerő 23, támadási képesség 25, védettségi szint 15. A lény 2-7 életerőpont vesztességét okoz a harapásával.\n\nHa legyőzted a lényt, lapozz a 17-re!\nHa veszítettél, lapozz a 245-re!\n\n[ILLUSTRATION: A small drawing of a boat in reeds]",
+      "text": "Balra fordítod a kulcsot. Az ajtó kitárul, s egy hatalmas, fekete börű ocsmányság lép elé az épületből. Egy sötét vhárdaur. Félelmetes ellenfél. Úgy tűnik, aki be akar lépni a Mágusok Tornyába, még egy utolsó próbán kell átmennie. Vagy nem csak egyén?\n\nSötét vhárdaur: életerő 23, támadási képesség 25, védettségi szint 15. A lény 2-7 életerőpont vesztességét okoz a harapásával.\n\nHa legyőzted a lényt, lapozz a 17-re!\nHa veszítettél, lapozz a 245-re!",
       "choices": [
         {
           "text": "Ha legyőzted a lényt,",
@@ -2545,7 +2545,7 @@
     },
     "147": {
       "id": 147,
-      "text": "Mielőtt nekivágnál a sziklaszorosnak, gyorsan eszel valamennyt, és pihensz egy kicsit. (Ennek köszönhetően, ha vannak sebeid, 3 életerőpontod visszagyógyul.)\n\nLapozz a 113-ra!\n\n[ILLUSTRATION: A portrait of a woman with long hair holding a sword above her head]",
+      "text": "Mielőtt nekivágnál a sziklaszorosnak, gyorsan eszel valamennyt, és pihensz egy kicsit. (Ennek köszönhetően, ha vannak sebeid, 3 életerőpontod visszagyógyul.)\n\nLapozz a 113-ra!",
       "choices": [
         {
           "text": null,
@@ -2710,10 +2710,10 @@
     },
     "156": {
       "id": 156,
-      "text": "A lepcső meredek, s ráadásul valami különös mágiának köszönhetően percekig tart, mire feljutsz a következő szintre. Hatalmas oszlopok vesznek körül, s néhány lépésre töled két alak pillantasz meg, akik az oszlopok mögött meglappannak egy, a szikláből feltörő démont figyelnek.\n\nA fickók orgyilkosoknak vagy orgyilkos-papoknak tűnnek, tar fejüket tetoválásos díszítik. Fogalmad sincs, mit keresnek itt, mint ahogy a démon is komoly meglehetőst okoz.\n\nS ami a legrosszabb az egészben, a következő szintre vezetõ lépcsőhöz a démon és a kék köpenyesek között kell elhaladnod.\n\nHa meglappulsz, és kivárod, amíg elôdl a küzdelem, lapozz a 44-re!\nHa beszállsz a küzdelembe, és segíteni akarsz valamelyik félnek, lapozz a 270-re!\nHa megpróbálkozol eljutni a másik lépcsőig, lapozz a 191-re!",
+      "text": "A lepcső meredek, s ráadásul valami különös mágiának köszönhetően percekig tart, mire feljutsz a következő szintre. Hatalmas oszlopok vesznek körül, s néhány lépésre töled két alak pillantasz meg, akik az oszlopok mögött meglappannak egy, a szikláből feltörő démont figyelnek.\n\nA fickók orgyilkosoknak vagy orgyilkos-papoknak tűnnek, tar fejüket tetoválásos díszítik. Fogalmad sincs, mit keresnek itt, mint ahogy a démon is komoly meglehetőst okoz.\n\nS ami a legrosszabb az egészben, a következő szintre vezető lépcsőhöz a démon és a kék köpenyesek között kell elhaladnod.\n\nHa meglappulsz, és kivárod, amíg elődl a küzdelem, lapozz a 44-re!\nHa beszállsz a küzdelembe, és segíteni akarsz valamelyik félnek, lapozz a 270-re!\nHa megpróbálkozol eljutni a másik lépcsőig, lapozz a 191-re!",
       "choices": [
         {
-          "text": "Ha meglappulsz, és kivárod, amíg elôdl a küzdelem,",
+          "text": "Ha meglappulsz, és kivárod, amíg elődl a küzdelem,",
           "target": 44
         },
         {
@@ -2732,7 +2732,7 @@
     },
     "157": {
       "id": 157,
-      "text": "Nem adod fel, továbbmenvе egy másik kocsmába tértek be, talán ott több szerencséd lesz. Megtudtájzott, kissé illuminált állapotban.\n\nHa továbbmentek, lapozz a 209-re!\nHa holnapra halasztjátok, lapozz a 8-ra!",
+      "text": "Nem adod fel, továbbmenve egy másik kocsmába tértek be, talán ott több szerencséd lesz. Megtudtájzott, kissé illuminált állapotban.\n\nHa továbbmentek, lapozz a 209-re!\nHa holnapra halasztjátok, lapozz a 8-ra!",
       "choices": [
         {
           "text": "Ha továbbmentek,",
@@ -2750,14 +2750,14 @@
     },
     "158": {
       "id": 158,
-      "text": "A varázslõ útmutatása szerint belefújsz a tengeri kagylóba, és az öreg szavainak megfelelõen hamarosan megjelenik a levegõben egy szárnyás gyík. Éppen azon gondolkodsz, hogyan tudnád a lénnyel a szándékodat, amikor a gyík felêd szaguld.\n\nHa nem teszel semmilyen gyanús mozdulafot, hanem megvárod, hogy mit akar a gyík, lapozz a 203-ra!\nHa támadástõl tartász, és elõrántod a fegyveredet, lapozz a 96-ra!",
+      "text": "A varázslő útmutatása szerint belefújsz a tengeri kagylóba, és az öreg szavainak megfelelően hamarosan megjelenik a levegőben egy szárnyás gyík. Éppen azon gondolkodsz, hogyan tudnád a lénnyel a szándékodat, amikor a gyík feléd szaguld.\n\nHa nem teszel semmilyen gyanús mozdulafot, hanem megvárod, hogy mit akar a gyík, lapozz a 203-ra!\nHa támadástől tartász, és előrántod a fegyveredet, lapozz a 96-ra!",
       "choices": [
         {
           "text": "Ha nem teszel semmilyen gyanús mozdulafot, hanem megvárod, hogy mit akar a gyík,",
           "target": 203
         },
         {
-          "text": "Ha támadástõl tartász, és elõrántod a fegyveredet,",
+          "text": "Ha támadástől tartász, és előrántod a fegyveredet,",
           "target": 96
         }
       ],
@@ -2768,7 +2768,7 @@
     },
     "159": {
       "id": 159,
-      "text": "Mivel nem akarod a puszta kézzel megérinteni az üvegkulcsot, odaugrasz az egyik lándzsalevélhez, és megpróbálod letépni. Elõre nem sikerül.\n\nHa a kardoddal vágsz egyet, lapozz a 272-re!\nHa még egyszer nekireszelkedsz, és megpróbálod kihúzni, vagy letépni, lapozz a 63-ra!",
+      "text": "Mivel nem akarod a puszta kézzel megérinteni az üvegkulcsot, odaugrasz az egyik lándzsalevélhez, és megpróbálod letépni. Előre nem sikerül.\n\nHa a kardoddal vágsz egyet, lapozz a 272-re!\nHa még egyszer nekireszelkedsz, és megpróbálod kihúzni, vagy letépni, lapozz a 63-ra!",
       "choices": [
         {
           "text": "Ha a kardoddal vágsz egyet,",
@@ -2977,7 +2977,7 @@
     },
     "173": {
       "id": 173,
-      "text": "Mielőtt nekivágysz a hosszú távnak, előkereset a zsebedből a gyorsító italt, amit még egykori mesterед Bairbas varázslatból hoztál el, és felhajtod. A szer megsokszorozza a sebességedet, s növeli az erődet is egy kicsit. Belegázolsz a vízbe, és úszni kezdesz. Sebesen szeled a habokat.\n\nAnnyira eltávolodtál a parttól, hogy már nem látod, amikor visszanézél. Folytatnád az úszást, ám ekkor lökést érzel a bal oldaladnál. Egy tengeri getnorral nézel farkasszememet. Jobban mondva föl tucat szemét, amelyek az előlény lapos fején sorakoznak. A szája, hatalmas fogakkal, a cápához hasonló. Hosszú, vékony teste van. Meg kell küzdened vele!\n\nTengeri getnor: életerő 33, támadási képesség 22, védettségi szint 23. A szörny 4 életerőpont vesztésével okoz minden harapásával.\n\nHa legyőzted a getnort, lapozz a 21-re!\nHa vesztettel, lapozz a 255-re!",
+      "text": "Mielőtt nekivágysz a hosszú távnak, előkereset a zsebedből a gyorsító italt, amit még egykori mestered Bairbas varázslatból hoztál el, és felhajtod. A szer megsokszorozza a sebességedet, s növeli az erődet is egy kicsit. Belegázolsz a vízbe, és úszni kezdesz. Sebesen szeled a habokat.\n\nAnnyira eltávolodtál a parttól, hogy már nem látod, amikor visszanézél. Folytatnád az úszást, ám ekkor lökést érzel a bal oldaladnál. Egy tengeri getnorral nézel farkasszememet. Jobban mondva föl tucat szemét, amelyek az előlény lapos fején sorakoznak. A szája, hatalmas fogakkal, a cápához hasonló. Hosszú, vékony teste van. Meg kell küzdened vele!\n\nTengeri getnor: életerő 33, támadási képesség 22, védettségi szint 23. A szörny 4 életerőpont vesztésével okoz minden harapásával.\n\nHa legyőzted a getnort, lapozz a 21-re!\nHa vesztettel, lapozz a 255-re!",
       "choices": [
         {
           "text": "Ha legyőzted a getnort,",
@@ -3599,10 +3599,10 @@
     },
     "208": {
       "id": 208,
-      "text": "Úgy érzed, sokkal hasznosabb dolgokat szerezhecsz\nbe az öregtöl, ha elárulod a valós célodat, miszerint a\nBrailldont-szigetén növő lylithesvirága érdekelne.\n- Szóval az üvegkulcsra van szükséged - amelyre ju-\ngusok Tornyába jelent bebocsátást — jegyz meg rá-\nzáslo. Félve bólintasz, mire az öreg folytatta: - Aztán\nmennyit hajlandó áldozni, hogy segitsek?\n\nHa felajánlod az amulettет, lapozz a 131-re!\nHa pénzt adsz, lapozz a 97-re!",
+      "text": "Úgy érzed, sokkal hasznosabb dolgokat szerezhecsz\nbe az öregtöl, ha elárulod a valós célodat, miszerint a\nBrailldont-szigetén növő lylithesvirága érdekelne.\n- Szóval az üvegkulcsra van szükséged - amelyre ju-\ngusok Tornyába jelent bebocsátást — jegyz meg rá-\nzáslo. Félve bólintasz, mire az öreg folytatta: - Aztán\nmennyit hajlandó áldozni, hogy segitsek?\n\nHa felajánlod az amulettet, lapozz a 131-re!\nHa pénzt adsz, lapozz a 97-re!",
       "choices": [
         {
-          "text": "Ha felajánlod az amulettет,",
+          "text": "Ha felajánlod az amulettet,",
           "target": 131
         },
         {
@@ -3667,7 +3667,7 @@
     },
     "212": {
       "id": 212,
-      "text": "A hajnal első sugarainak cirógatasára ébredsz. Alig nyitod ki a szemedet, amikor valami nagy folt eltakarja előled a napot. Felfedezve az армykölöt, a rémülettől félrenyelszc. Bairbas varázslő áll előttod személyesen, és tekintetéből semmi jót nem olvashol ki.\n\n– Hát hö bújtál, te pandro! – fakad ki a gazádid, mielőtt te bármit is mondhatnál. – Megloптál, ezért meghalsz. – Azzal a kezét előre nyújtja, és egy gömb villámot bocsát felléd. Testedet lángok falják fel.\n\nKalandod véget ért!",
+      "text": "A hajnal első sugarainak cirógatasára ébredsz. Alig nyitod ki a szemedet, amikor valami nagy folt eltakarja előled a napot. Felfedezve az apmykölöt, a rémülettől félrenyelszc. Bairbas varázslő áll előttod személyesen, és tekintetéből semmi jót nem olvashol ki.\n\n– Hát hö bújtál, te pandro! – fakad ki a gazádid, mielőtt te bármit is mondhatnál. – Megloptál, ezért meghalsz. – Azzal a kezét előre nyújtja, és egy gömb villámot bocsát felléd. Testedet lángok falják fel.\n\nKalandod véget ért!",
       "choices": [],
       "enemies": [],
       "is_ending": true,
@@ -3745,7 +3745,7 @@
     },
     "217": {
       "id": 217,
-      "text": "Kihúzod a kardodat a hüvelyéből, és egy gyors csapással elnyi­szánt­od a levelet a föld felére. Hirtelen éles sikítás hangzik fel, mely egyre fokozódik. A virág reagál a levele elszakasztására.\n\nEgy idő után már nem bírod elviselni a sikítást, kénytelen vagy mindkét kezedet befogni a füledet, így elengedted a levelet rajta az üvegkulcsot. A hajlékony, felegyveres levél vissza repíti a kulcsot, s amikor az földet ér, apró szilánokra törik.\n\nElbuktál, nem tudsz bejutni a Mágusok Tornyába, hiába tetted meg a nagy utat. Kalandod véget ért!",
+      "text": "Kihúzod a kardodat a hüvelyéből, és egy gyors csapással elnyiszántod a levelet a föld felére. Hirtelen éles sikítás hangzik fel, mely egyre fokozódik. A virág reagál a levele elszakasztására.\n\nEgy idő után már nem bírod elviselni a sikítást, kénytelen vagy mindkét kezedet befogni a füledet, így elengedted a levelet rajta az üvegkulcsot. A hajlékony, felegyveres levél vissza repíti a kulcsot, s amikor az földet ér, apró szilánokra törik.\n\nElbuktál, nem tudsz bejutni a Mágusok Tornyába, hiába tetted meg a nagy utat. Kalandod véget ért!",
       "choices": [],
       "enemies": [],
       "is_ending": true,
@@ -3937,7 +3937,7 @@
     },
     "228": {
       "id": 228,
-      "text": "– Hatalmas gazdagság vár ott mindenkire, óriási vagyonokkal térnek vissza onnan a kalandorok – felelet magabiztosan.\nNa, ezt a bolondot is jól felültették! – gondolta magában a kereskedő, és talán még legyint is. Am többet nem kérdezősködik, sőt az út további részén nem is szól hozzád. Te csak őrülsz a fejleményeknek, és lassan el is szundiká­lsz.\nCarnalis kapuiánál a kereskedő feleébreszt, és miután kifizzettétek a kapupénzt (2 arany), elbúcsúzol töle, és elindulsz az ismeretlen városban.\n\nHa egy fogadót keresel, hogy kialudd magad, lapozz a 92-re!\nHa előbb kocsmát, lapozz a 296-ra!\nHa az utcán kóborolsz, lapozz a 43-ra!",
+      "text": "– Hatalmas gazdagság vár ott mindenkire, óriási vagyonokkal térnek vissza onnan a kalandorok – felelet magabiztosan.\nNa, ezt a bolondot is jól felültették! – gondolta magában a kereskedő, és talán még legyint is. Am többet nem kérdezősködik, sőt az út további részén nem is szól hozzád. Te csak őrülsz a fejleményeknek, és lassan el is szundikálsz.\nCarnalis kapuiánál a kereskedő feleébreszt, és miután kifizzettétek a kapupénzt (2 arany), elbúcsúzol töle, és elindulsz az ismeretlen városban.\n\nHa egy fogadót keresel, hogy kialudd magad, lapozz a 92-re!\nHa előbb kocsmát, lapozz a 296-ra!\nHa az utcán kóborolsz, lapozz a 43-ra!",
       "choices": [
         {
           "text": "Ha egy fogadót keresel, hogy kialudd magad,",
@@ -3977,7 +3977,7 @@
     },
     "230": {
       "id": 230,
-      "text": "Hosszú ideig töprengsz a születcsában, vajon valóban az, aminek látszik. Végül mégis amellett döntesz, hogy vége az útnak, így visszafordulsz.\n\nA változás azonnal előfordul. Egyedesen továbbmegy, vagy visszza az első elgaziság?\n\nHa egyedesen haladsz, lapozz a 40-re!\nHa balra fordulva visszatérsz az első elgaziáshoz, lapozz a 138-ra!\n\n[ILLUSTRATION: A detailed engraving of a medieval knight on horseback holding a banner and sword]",
+      "text": "Hosszú ideig töprengsz a születcsában, vajon valóban az, aminek látszik. Végül mégis amellett döntesz, hogy vége az útnak, így visszafordulsz.\n\nA változás azonnal előfordul. Egyedesen továbbmegy, vagy visszza az első elgaziság?\n\nHa egyedesen haladsz, lapozz a 40-re!\nHa balra fordulva visszatérsz az első elgaziáshoz, lapozz a 138-ra!",
       "choices": [
         {
           "text": "Ha egyedesen haladsz,",
@@ -3995,7 +3995,7 @@
     },
     "231": {
       "id": 231,
-      "text": "Még néhány métert futva tesztel meg, majd amikor úgy gondolod, most már biztonságosabban vagy a település lakóitól, fáradtan rogyva leülsz egy bokor töve­ben.\n\nAnnyira kimerített a futás, hogy nemsokára elnyom a fáradtság. Amikor felébred, még a kívánalmaid jócskán eltelt a nap. Elleledik.\n\nHa olyan helyet keresel, ahol meghúzódva megvárod a hajnalt, lapozz a 129-re!\nHa továbbmegy, lapozz a 206-ra!",
+      "text": "Még néhány métert futva tesztel meg, majd amikor úgy gondolod, most már biztonságosabban vagy a település lakóitól, fáradtan rogyva leülsz egy bokor töveben.\n\nAnnyira kimerített a futás, hogy nemsokára elnyom a fáradtság. Amikor felébred, még a kívánalmaid jócskán eltelt a nap. Elleledik.\n\nHa olyan helyet keresel, ahol meghúzódva megvárod a hajnalt, lapozz a 129-re!\nHa továbbmegy, lapozz a 206-ra!",
       "choices": [
         {
           "text": "Ha olyan helyet keresel, ahol meghúzódva megvárod a hajnalt,",
@@ -4164,7 +4164,7 @@
     },
     "241": {
       "id": 241,
-      "text": "Ha már itt vagy a térképtárban, megpróbálod magad megkeresni a térképen. Végignézed a polcát szisztematikusan keresve. Annyira belemeríilsz a kutatásba, hogy nem veszed észre, a kis emberke visszatért. Ám nem egyedül, négy darabont kíséretében. A négy, ällig felfegyverzett fickó könnyedén elbanik veled, megbosszulva a társaik halálát. Kalandod véget ért!",
+      "text": "Ha már itt vagy a térképtárban, megpróbálod magad megkeresni a térképen. Végignézed a polcát szisztematikusan keresve. Annyira belemeríilsz a kutatásba, hogy nem veszed észre, a kis emberke visszatért. Ám nem egyedül, négy darabont kíséretében. A négy, állig felfegyverzett fickó könnyedén elbanik veled, megbosszulva a társaik halálát. Kalandod véget ért!",
       "choices": [],
       "enemies": [],
       "is_ending": true,
@@ -4394,7 +4394,7 @@
     },
     "254": {
       "id": 254,
-      "text": "A fáradtságodnak tudod be, amit az előbb láttál, és nem foglalkozol vele, hanem folytatod utadat. Még hat lépés választ el az előbb mozgó fénytől, mely nyomában a tomb valóban megmozdul, hátrafordul.\n\nRádöbbensz, hogy hibát követtél el, hiszen egy szikláóriással kerültél össze, akikről köztudomott, hogy nem szívlelnek más előlényeket.\n\nSzikláóriás: életerő 45, támadási képesség 28, védettségi szint 25. A szikláóriás 2-12 eletérőpont veszteségét okoz.\n\nHa legyőzted az óriást, lapozz a 9-re!\nHa vesztettél, lapozz a 65-re!\n\n[ILLUSTRATION: A sketch of a stone giant wielding large clubs]",
+      "text": "A fáradtságodnak tudod be, amit az előbb láttál, és nem foglalkozol vele, hanem folytatod utadat. Még hat lépés választ el az előbb mozgó fénytől, mely nyomában a tomb valóban megmozdul, hátrafordul.\n\nRádöbbensz, hogy hibát követtél el, hiszen egy szikláóriással kerültél össze, akikről köztudomott, hogy nem szívlelnek más előlényeket.\n\nSzikláóriás: életerő 45, támadási képesség 28, védettségi szint 25. A szikláóriás 2-12 eletérőpont veszteségét okoz.\n\nHa legyőzted az óriást, lapozz a 9-re!\nHa vesztettél, lapozz a 65-re!",
       "choices": [
         {
           "text": "Ha legyőzted az óriást,",
@@ -4429,7 +4429,7 @@
     },
     "256": {
       "id": 256,
-      "text": "- Carnalisban még szeretnék tudni valamit – felelet lassan. – Egy hely után érdeklődnek, és bizom benne, hogy valaki útba tud igazgatni.\n\n- Aztán miféle hely után? – tudakolja a kereskedő. –\nHátha én segíthetnék neked – teszi hozzá.\n\n- Brailldont-szigetét keresem – bököd ki rövid hallgatás után.\n\nA kereskedő ráncolja a homlokát, látsik rajta, hogy erősen gondolkodik.\n\n– Hát, barátom, én nem ismerek még ehhez hasonló nevű helyet sem – mondja, majd hirtelen felvillan a szeme. – De van egy ismerősöm, aki talán tudja, hogy merre keresd ezt a szigetet. Ha beérünk a városba, után lepakoltam, elviszlek hozzá. Előtte persze, vendégellek, amiért megmentettél a portékámat az útonállótól.\n\nNagyon megörülsz mindkét ajánlatnak.\n\nLapozz a 77-re!\n\n[ILLUSTRATION: A decorative star-like symbol]",
+      "text": "- Carnalisban még szeretnék tudni valamit – felelet lassan. – Egy hely után érdeklődnek, és bizom benne, hogy valaki útba tud igazgatni.\n\n- Aztán miféle hely után? – tudakolja a kereskedő. –\nHátha én segíthetnék neked – teszi hozzá.\n\n- Brailldont-szigetét keresem – bököd ki rövid hallgatás után.\n\nA kereskedő ráncolja a homlokát, látsik rajta, hogy erősen gondolkodik.\n\n– Hát, barátom, én nem ismerek még ehhez hasonló nevű helyet sem – mondja, majd hirtelen felvillan a szeme. – De van egy ismerősöm, aki talán tudja, hogy merre keresd ezt a szigetet. Ha beérünk a városba, után lepakoltam, elviszlek hozzá. Előtte persze, vendégellek, amiért megmentettél a portékámat az útonállótól.\n\nNagyon megörülsz mindkét ajánlatnak.\n\nLapozz a 77-re!",
       "choices": [
         {
           "text": null,
@@ -4578,7 +4578,7 @@
     },
     "264": {
       "id": 264,
-      "text": "Mihelyt kinyílik a virág annyira, hogy hozzáférj az üvegkulcshoz, azon nyomban odakapsz, és puszta kézzel elragadod a kulcsot. Azaz csak megragadnád, ugyanis amikor hozzáérsz a kulcshoz, az kifolyik a kézedbõl. Szabályszenten vízcseppekké válik, és kicsúrog a markodból.\n\nNem voltál elég óvatos, és nem tudtad, hogy Fylithes világában rejtőző üvegkulcs előlépények érintésére elolvad. Képtelen voltál megszerezni a kulcsot. Elbuktál.\n\nKalandod véget ért!",
+      "text": "Mihelyt kinyílik a virág annyira, hogy hozzáférj az üvegkulcshoz, azon nyomban odakapsz, és puszta kézzel elragadod a kulcsot. Azaz csak megragadnád, ugyanis amikor hozzáérsz a kulcshoz, az kifolyik a kézedből. Szabályszenten vízcseppekké válik, és kicsúrog a markodból.\n\nNem voltál elég óvatos, és nem tudtad, hogy Fylithes világában rejtőző üvegkulcs előlépények érintésére elolvad. Képtelen voltál megszerezni a kulcsot. Elbuktál.\n\nKalandod véget ért!",
       "choices": [],
       "enemies": [],
       "is_ending": true,
@@ -5138,7 +5138,7 @@
     },
     "297": {
       "id": 297,
-      "text": "Hosszan nézed az amulettet, vajon mire lehet képes. Felsorolsz néhány, egykor mestereddel hallott varázszszót, bizván benne, hogy az egyik aktiválja a varázslatot.\n\nEgyszer csak a Kék-tenger sötét fenkén találod magad. Levegő híján ez a halálod jelenti. Az utolsó gondolatfoszlányod az, hogy valószínűleg össze­kevertet a varázszszavakat, és ez a vesztedet okozta.\n\nKalandod véget ért!",
+      "text": "Hosszan nézed az amulettet, vajon mire lehet képes. Felsorolsz néhány, egykor mestereddel hallott varázszszót, bizván benne, hogy az egyik aktiválja a varázslatot.\n\nEgyszer csak a Kék-tenger sötét fenkén találod magad. Levegő híján ez a halálod jelenti. Az utolsó gondolatfoszlányod az, hogy valószínűleg összekevertet a varázszszavakat, és ez a vesztedet okozta.\n\nKalandod véget ért!",
       "choices": [],
       "enemies": [],
       "is_ending": true,

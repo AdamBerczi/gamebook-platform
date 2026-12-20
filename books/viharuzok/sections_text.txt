@@ -1,7 +1,17 @@
 === 000 ELŐZMÉNYEK ===
-Agrannisba több alkalommal is kénytelen vagy megpihenni, mert az utat egyvágtában lehetetlen megtenni. Nem csupán a hátasod nem bírná, te magad is alighanem ott pusztulnál. Lehetőség szerint kerülöd a fogadókat, mert drágák és a tulajdonosok az esetek többségében kapcsolatban állnak a helyi rablóbandával; értékes információkat adnak az átutazókról, majd részesednek a zsákmányból.
+A legendás Délvidék ezernyi veszélyt rejt magában. Kalandok, kincsek, szörnyetegek és titkok várják a bátor kalandozókat. Ám a Délvidék nem csak erről hires. Létezik ott egy rejtélyes szervezet, melyet mindenki csak Viharűzők név alatt emleget. Harcosok, legendás erővel biró mágusok alkotják, s csak akkor fogadnak maguk közé új tagot, ha valamelyikük eltávozik az előlk sorából.
 
-A szabad ég alatt amúgy is jobban érzed magad. A vadon számodra egyet jelent az otthonnal.
+Már a Kiválasztottak közé is dicséség betekutni, pedig ők még nem tartoznak a Viharűzők közé. Csupán megkapják a lehetőséget a bizonyitásra. A próbát kevesen élik túl, s mindössze egyetlen Kiválasztott került be a szervezetbe.
+
+A lehetőség ezúttal neked is megadatott. A kérdés csupán az: képes vagy élni vele, vagy elbuksz, mint oly sokan már az elmúlt évszázadok során. Tucatnyinál is több részből áll a próbatétel, melyek egyenként is halálossak. Minden egyes rossz döntés magában hordozza a bukás lehetőségét.
+
+Néhány bölcs azt is rebesgeti, hogy a próbatétel nem csupán halálos kihívásokat tartalmaz, hanem olyan részeket is, ahol az ész többet ér a legcsodálatosabb, mágiával felruházott kardpengénél is.
+
+Ám az információk mindig bizonytalanok.
+
+Első lépésként Agrannisba indulsz, a Délvidék egyik legnagyobb kereskedő városába, ahol meg kell találnod Karvalyt, a Viharűzők kapcsolattartóját. Nem tudod, férfit vagy nőt kell keresned, öreget vagy fiatalt, információd csupán arra szorítkezik, hogy a bal tenyerében egy tetováit Karvaly látható.
+
+Az idő szorít, ezért nem sajnálod a pénzt a legjobb lóra, hiszen Agrannisig hosszú az út. Tudod, életedben nem adatik még egyszer ilyen lehetőség a számódra.
 
 === 001 ===
 Agrannisig több alkalommal is kénytelen vagy megpihenni, mert az utat egyvágtában lehetetlen megetenni. Nem csupán a hátasod nem bírná, te magad is alighanem ott pusztulnál. Lehetőség szerint kerülöd a fogadókat, mert drágák és a tulajdonosok az esetek többségében kapcsolatban állnak a helyi rablóbandával; értékes információkat adnak az átutazókról, majd részesednek a zsákmányból.
@@ -10,11 +20,11 @@ A szabad ég alatt amúgy is jobban érzed magad. A vadon számodra egyet jelent
 
 Már csupán féf napnyi lovaglás választ el a kereskedővárostól, amikor egy mezőn áthaladva érdekes jelenetre figyelsz fel. A tisztás közepén egy csuklyás kigyóágaskodik egy lassan hátráló unikornis előtt.
 
-Ha megszakítod az Agrannisba vezetõ utadat, s közelebб mész, lapozz a 141-re!
+Ha megszakítod az Agrannisba vezető utadat, s közelebb mész, lapozz a 141-re!
 Ha nem foglalkozol az állatokkal, lapozz a 222-re!
 
 === 002 ===
-Ügycsen harcolsz, s már kis hiján sikerül felül kerekedned, amikor a testedbe került méreg úrrá lesz rajtad. Hamarosan elvesztad az eszméletét. Jobb így nekeď. Kalandod véget ért.
+Ügycsen harcolsz, s már kis hiján sikerül felül kerekedned, amikor a testedbe került méreg úrrá lesz rajtad. Hamarosan elvesztad az eszméletét. Jobb így neked. Kalandod véget ért.
 I can see this is a page from what appears to be a gamebook or illustrated story, showing a pencil sketch of a unicorn in a forest or wooded setting with some vegetation in the foreground. However, I cannot clearly make out any legible text on this page to transcribe accurately. The image quality and contrast make any text that may be present too faint or unclear for me to read with confidence.
 
 If you could provide a clearer image or confirm there is text on this page, I'd be happy to help transcribe it according to your specifications.
@@ -207,7 +217,7 @@ Ha balra megy, lapozz a 232-re!
 Ha jobbra, lapozz a 140-re!
 
 === 025 ===
-Jó másfél órát szánasz a kutatásra, azonban valahányszor úgy érzed, találtál valamit, hamarosan kiderül, hogy tévedtél. A sziklafal nyomaszlóan magasodik felед, úgy túnik, ebben az irányban hiába is próbálkoznál továb. Visszatérsz a sziklaszoros­hoz.
+Jó másfél órát szánasz a kutatásra, azonban valahányszor úgy érzed, találtál valamit, hamarosan kiderül, hogy tévedtél. A sziklafal nyomaszlóan magasodik feled, úgy túnik, ebben az irányban hiába is próbálkoznál továb. Visszatérsz a sziklaszoroshoz.
 
 Ha nekivágysz a sziklaszorosnak, lapozz a 178-ra!
 Ha jobb kéz irányába indulsz, lapozz a 262-re!
@@ -215,7 +225,7 @@ Ha jobb kéz irányába indulsz, lapozz a 262-re!
 === 026 ===
 A megoldás azonnal beugrik: a sas. Hiszen csak ö lehet a madarak királya. Amikor kimondod a választ, a fickó bólint, majd a hegyek irányába mutat.
 
-- A Sasok Népe mindvégig örizni fogja utadat, or­szágán bántatlanul haladhastz át. A szerencse kisérjen utadon, vándor!
+- A Sasok Népe mindvégig örizni fogja utadat, országán bántatlanul haladhastz át. A szerencse kisérjen utadon, vándor!
 
 Folytatod utadat. A vidék békés, s bár néha olyan érzésed támad, figyelnek, egyetlen lélek sem mutatkozik meg előtted. Háborítalan jutsz el a hegyekig — mintha a mérföldek is gyorsabban fogynának —, ahol egy csodálatos völgy közepén Agrannis található. Ebből az irányból még sohasem közeledetted meg a kereskedővárost, s csupán akkor jössz rá, miért nem, amikor még egy utolsó pillantást akarsz vetni a vidékre, azonban érkeztél.
 
@@ -243,25 +253,25 @@ Ha a Sárkányölőbe térsz be, lapozz a 235-re!
 Ha a Hősök Csarnokába, lapozz a 175-re!
 
 === 030 ===
-Minthogy az asszony aligha fog megmozdulni, a berendezésekre fordítod figyelmед. Hamarosan egy érdekes ládikára figyelсz fel, melynek tetején egy ágasodó sárkány látszik.
+Minthogy az asszony aligha fog megmozdulni, a berendezésekre fordítod figyelmed. Hamarosan egy érdekes ládikára figyelcz fel, melynek tetején egy ágasodó sárkány látszik.
 
 Ha kinyitod a ládikát, lapozz a 241-re!
 Ha tovább nézelődsz, lapozz a 84-re!
 
 === 031 ===
-Minden ügyességedet összeszedve megkísérled leakasztani a félszerzet överől a kulcsot. Dobj hatoldalu kockával! Ha a dobás nem egyеs, akkor sikerrel jártál, ha kеttes, hármas vagy négyes, akkor nem sikerült, de újra próbálkozhatsz (azaz dobj ismét). Ha a dobás öt vagy hat, a félszerzet felébреdt.
+Minden ügyességedet összeszedve megkísérled leakasztani a félszerzet överől a kulcsot. Dobj hatoldalu kockával! Ha a dobás nem egyes, akkor sikerrel jártál, ha kettes, hármas vagy négyes, akkor nem sikerült, de újra próbálkozhatsz (azaz dobj ismét). Ha a dobás öt vagy hat, a félszerzet felébpedt.
 
 Ha megszerezted a kulcsot, lapozz a 106-ra!
-Ha felébresztettеd a félszerzetet, lapozz a 60-ra!
+Ha felébresztetted a félszerzetet, lapozz a 60-ra!
 
 === 032 ===
-A sötétség annyira sűrű, hogy az orrodig sem látsz. Mintha egy ablaktalan, bezárt szobában lennél, ahol ráadásul teljes csend vesz körül. Ilyen sötétet csak mágiával lehet létrеhozni, gondolod, amikor... Tegyél szerencséprόbát!
+A sötétség annyira sűrű, hogy az orrodig sem látsz. Mintha egy ablaktalan, bezárt szobában lennél, ahol ráadásul teljes csend vesz körül. Ilyen sötétet csak mágiával lehet létrehozni, gondolod, amikor... Tegyél szerencsépróbát!
 
 Ha sikerült, lapozz a 123-ra!
 Ha nem sikerült, lapozz a 248-ra!
 
 === 033 ===
-Az ital íze gyömbérre emlékerztet, és azonnal tudod, nem tévedtél a hatásást illetően. A sebeid elkészesztő sebességgel kezdenek begyógyulni (20 életerőpontot gyógyulsz, de nem lépheted át a maximumot). Kipi-henttė és ismét erősse válsz.
+Az ital íze gyömbérre emlékerztet, és azonnal tudod, nem tévedtél a hatásást illetően. A sebeid elkészesztő sebességgel kezdenek begyógyulni (20 életerőpontot gyógyulsz, de nem lépheted át a maximumot). Kipi-hentte és ismét erősse válsz.
 
 Ha megkóstolod a másik italt, lapozz a 104-re!
 Ha használod a furulyát, lapozz a 47-re!
@@ -348,13 +358,13 @@ Az orgyilkos ügyesen kihasználja apró hibáidat, s szúrásaival kellemetlen 
 Amikor megfújod a furulyát, egy éjfekete, szokatlannul nagy patkány búvik elő a legtávolabbi szobából alól. Félelem nélkül közeledsik hozzád, majd megül a lábaid előtt, és rád néz. Tekintetében értelem honol.
 — Miben lehetek a szolgálatodra? — kérdezi vékony hangon. — Figyelmeztetlek, csupán egyét kérhetsz!
 
-Ha azt kéred, mutassa meg a kiját­ratot, lapozz a 273-ra!
+Ha azt kéred, mutassa meg a kijátratot, lapozz a 273-ra!
 Ha a helyiségben található legértékesebb tárgyat, lapozz a 204-re!
 Ha valami erős gyógyitalt, lapozz a 87-re!
 Ha olyasvalamit, ami visszaadná mágikus erödet, lapozz a 146-ra!
 
 === 048 ===
-A pallő keskeny, és elég instabil. Óvatosan haladsz, ám amikor az út felénél jársz, hangos recsenés hallat­szik, s a pallő megbillen alattad. Tegyél szerencsepróbát!
+A pallő keskeny, és elég instabil. Óvatosan haladsz, ám amikor az út felénél jársz, hangos recsenés hallatszik, s a pallő megbillen alattad. Tegyél szerencsepróbát!
 
 Ha sikerült, lapozz a 110-re!
 Ha nem sikerült, lapozz a 247-re!
@@ -421,7 +431,7 @@ Ha sikerült megölnöd a férfit, lapozz a 17-re!
 Ha veszítettél, lapozz a 243-ra!
 
 === 058 ===
-Készen állsz az újabb összccsapásra. A lábaid előtt heverő démonok pedig további növelik az önbizalmadat. Arra azonban te sem számítasz, ami történik. A sziklák mögül ugyanis egy egész sereg démon bukkan elő, lehetnek vagy ötvenen. Ennyi ellenféllel szemben még neked sincs esélyeď. Meghordulsz, hogy menekulj, ám a Kapu már bezárult, s a következő pillanatban a démonok már ott vannak. Karmok és agyarak tépnek a testedbe, és... Kalandod véget ért.
+Készen állsz az újabb összccsapásra. A lábaid előtt heverő démonok pedig további növelik az önbizalmadat. Arra azonban te sem számítasz, ami történik. A sziklák mögül ugyanis egy egész sereg démon bukkan elő, lehetnek vagy ötvenen. Ennyi ellenféllel szemben még neked sincs esélyed. Meghordulsz, hogy menekulj, ám a Kapu már bezárult, s a következő pillanatban a démonok már ott vannak. Karmok és agyarak tépnek a testedbe, és... Kalandod véget ért.
 
 === 059 ===
 Udvariasan köszönsz neki, immaáron te is a lovad
@@ -440,8 +450,6 @@ Szeme éles, nincs hibája, ő a madarak királya.
 
 Ha tudod a választ, lapozz előre a Rejtvények és rejtjelkulcsok című részhez, és add össze a választ betűjének értékét. Ez a szám határozza meg, hova kell a folytatáshoz lapoznod.
 Ha nem tudod a választ, lapozz a 209-re!
-
-[THIS IS FIGURE: A black and white sketch/illustration of two unicorns walking or trotting together]
 
 === 060 ===
 Túl ügyetlen vagy, nem kenyered a tolvajlás. A fickó összerezzen, majd olyan hirtelen til fel, hogy kis híján összekooccan a fejetek. Beletelik néhány másodpercbe, amíg rájon, ki ő és hol van, majd téged is felfedez. Tekintetébe rémület költözik, ám ekkor a töre után nyúl.
@@ -463,14 +471,14 @@ Ha az alsóba, lapozz a 187-re!
 Ha dörömböléseel próbálkozol, lapozz a 283-ra!
 
 === 062 ===
-Csak egy jó mérföldddel arrébb mersz hátra nézni. A szörnyet nem látod, nyilván lemaradt, így végre kifújhatod magad. Még szerencse, hogy jöttек a kentaurok, különben egyenesen a bestia százába sétáltam volna gondolod magadban. Pihensz egy keveset, aztán megint elindulsz, s család hamar ott találod magad a kerésznál.
+Csak egy jó mérföldddel arrébb mersz hátra nézni. A szörnyet nem látod, nyilván lemaradt, így végre kifújhatod magad. Még szerencse, hogy jöttek a kentaurok, különben egyenesen a bestia százába sétáltam volna gondolod magadban. Pihensz egy keveset, aztán megint elindulsz, s család hamar ott találod magad a kerésznál.
 
 Ha keletre haladsz tovább, lapozz a 280-ra!
 Ha nyugatra, lapozz a 97-re!
 Ha északra, lapozz a 224-re!
 
 === 063 ===
-Az ital íze gyömbérre emlékezetet, és azonnal tudod, nem tévedtél a hatásánt illetően. A sebeid elképesztő sebességgel kezdenek begyógyulni (20 életerőpontot gyógyulsz, de nem léphetеd át a maximumot). Kipihentéd és ismét erőssé válsz.
+Az ital íze gyömbérre emlékezetet, és azonnal tudod, nem tévedtél a hatásánt illetően. A sebeid elképesztő sebességgel kezdenek begyógyulni (20 életerőpontot gyógyulsz, de nem lépheted át a maximumot). Kipihentéd és ismét erőssé válsz.
 
 Lapozz a 288-ra!
 
@@ -480,8 +488,6 @@ Ellenfeled holtan hever a lábaid előtt, lova megbokrosodva elvágtat. A lánds
 
 Ha engedelmeskedsz, lapozz a 289-re!
 Ha nem foglalkozol a figyelmeztetéssel, lapozz a 7-re!
-
-[ILLUSTRATION: A sketch of what appears to be an ornate coffin or chest with decorative details]
 
 === 065 ===
 Egy pillanatig sem gondolkodsz: a sárkány közelebb áll lényedhez, mint az országlán. S bár most vesztésre állsz, nem akarod, hogy ez a csodálatos teremtmény alul maradjon bármiféle küzdelemben. Amikor az oroszlán meglát, harciasan felmordul. (Minden második körben vonj le 4 pontot az oroszlán életerējéből – ennyit sebez rajta a sárkány!)
@@ -498,7 +504,7 @@ Ha visszamész a kincseskamrába, lapozz a 79-re!
 Ha felfelé indulsz a csigalépcson, lapozz a 43-ra!
 
 === 067 ===
-A wyvern felragad a levegőbe, miközben az egyik mancsa felhásítja a lovad hátát. Szerencsétlen pára szörnyű kinok között pusztul el. Megpróbálsz harcolni, miközben a wyvern egyre magasabbra emelkedik veled, azonban nehezen boldogulsz a vastag pikkelyekkel: csupán kisebb sebeket ejtsz a szörnyeteg testén. Aztán a wyvern egyszerűen elenged, majd kényelmes vitorlázik lefelé, hogy elfogyssza, ami pépé zúzódott testedbõl marad. Kalandod véget ért.
+A wyvern felragad a levegőbe, miközben az egyik mancsa felhásítja a lovad hátát. Szerencsétlen pára szörnyű kinok között pusztul el. Megpróbálsz harcolni, miközben a wyvern egyre magasabbra emelkedik veled, azonban nehezen boldogulsz a vastag pikkelyekkel: csupán kisebb sebeket ejtsz a szörnyeteg testén. Aztán a wyvern egyszerűen elenged, majd kényelmes vitorlázik lefelé, hogy elfogyssza, ami pépé zúzódott testedből marad. Kalandod véget ért.
 
 === 068 ===
 A folyosó egyenesen fut, majd jobbra elkanyarodik. Aztán ismét egyenesen haladhastz egy darabig, amikor egy oldalág csatlakozik a járatba. Így innen egyenesen folytathatod az utadat, vagy balra.
@@ -574,8 +580,6 @@ Mihelyt megvan, megmar,
 Mikor megmart, meghal.
 
 Ha tudod a választ, lapozz elöre a Rejtvények és rejt-jelkulcsok című részhez, és add össze a választ betűjinek értékét. Ezt a számot sorozd meg kettövel, s akkor megtudod, hova kell a folytatáshoz lapoztnod. Ha nem tudod a választ, lapozz a 233-ra!
-
-[THIS IS FIGURE: A black and white sketch/illustration of a bear standing on ground with some small objects around it]
 I can see this is a black and white illustration from what appears to be a gamebook or fantasy novel, showing a muscular warrior or barbarian character standing in front of an ornate tower or structure with decorative panels. However, I don't see any readable text on this page to transcribe. The image quality and angle make any text that might be present illegible in this scan.
 
 If there is text on this page that you'd like transcribed, could you provide a clearer or higher-resolution image, or let me know if the text appears on a different part of the page?
@@ -586,7 +590,7 @@ A kincseskamrát átvizsgálod, ám semmit nem veszel el a helyéről. Jó fél�
 Lapozz a 113-ra!
 
 === 080 ===
-A lovadat vezetva elindulsz a törmegben. Tekinteted nem az arcokat kutatja, hanem a szembejövők tenyerét. Nem figyelszarra, milyen idős az illetô, férfi vagy nő, s mely faj képviselője: egy jellegzetes tetovalást keresel, mely egy Karvalyt ábrázol. A szerencse azonban ezúttal elkerült, egy teljes órát sétálsz a városban, ám nem találkozol olyannal, akinek a tenyerébe egy Karvaly lenne tetovalva.
+A lovadat vezetva elindulsz a törmegben. Tekinteted nem az arcokat kutatja, hanem a szembejövők tenyerét. Nem figyelszarra, milyen idős az illető, férfi vagy nő, s mely faj képviselője: egy jellegzetes tetovalást keresel, mely egy Karvalyt ábrázol. A szerencse azonban ezúttal elkerült, egy teljes órát sétálsz a városban, ám nem találkozol olyannal, akinek a tenyerébe egy Karvaly lenne tetovalva.
 
 Ha a piacra indulsz, lapozz a 190-re!
 Ha valamelyek fogadóban próbálkozol, lapozz a 10-re!
@@ -741,22 +745,20 @@ de nem fizetsz érte
 soha egy fillért se.
 
 Ha tudod a választ, lapozz előre a Rejtvények és rejt jelkulcsok című részhez, és add össze a választ betűjinek értékét. Ezt a számot szorrozd meg kettővel, s akkor megtudod, hova kell a folytatáshoz lapoznod. Ha nem tudod a választ, lapozz a 179-re!
-
-[Small illustration of a rat or mouse with some objects]
 I can see this is a page from what appears to be a gamebook or illustrated text, but the image shows primarily a black and white illustration of a figure wading through water between trees, with reeds in the foreground. There is no visible text on this page to transcribe - it appears to be purely illustrative content.
 
 If there is text on this page that I'm unable to read clearly due to image quality or resolution, please let me know and I can attempt to provide a transcription with that caveat noted.
 
 === 098 ===
-Keresel magadnak egy magasabb sziklát, hogy legalább a hátad védve legyen, ha esetleg éjjel rád törne valaki. Raksz egy kis tüzet, elfogy­asztod szerény vacsorádat, majd álomba szenderülsz. Senki nem háborg­at, reggelre törkéletesen kipihened magad (4 életerőpontod visszatért, ha volt sebed).
+Keresel magadnak egy magasabb sziklát, hogy legalább a hátad védve legyen, ha esetleg éjjel rád törne valaki. Raksz egy kis tüzet, elfogyasztod szerény vacsorádat, majd álomba szenderülsz. Senki nem háborgat, reggelre törkéletesen kipihened magad (4 életerőpontod visszatért, ha volt sebed).
 
-Másnap reggel étkezés után folytatod utadat. Csak­nem egész délután gyalogolsz megállás nélkül, amikor egy különös építményt pillantasz meg. Tulajdonképpen egy kastélyt látsz, melyhez egy semmiben lebegő út visz. Az út innenső végében egy vén fickó kuporog, látszik rajta, hogy napok óta nem evett egy falatot sem.
+Másnap reggel étkezés után folytatod utadat. Csaknem egész délután gyalogolsz megállás nélkül, amikor egy különös építményt pillantasz meg. Tulajdonképpen egy kastélyt látsz, melyhez egy semmiben lebegő út visz. Az út innenső végében egy vén fickó kuporog, látszik rajta, hogy napok óta nem evett egy falatot sem.
 
 Ha vetsz neki valami ételt, lapozz az 5-re!
 Ha elindulsz a kastély felé, lapozz a 293-ra!
 
 === 099 ===
-Nekikészülsz a varázstatnak. Szembeállsz az asz­szonnyal, majd felídézed magadban a Semlegesítés mágikus igéit, aztán...
+Nekikészülsz a varázstatnak. Szembeállsz az aszszonnyal, majd felídézed magadban a Semlegesítés mágikus igéit, aztán...
 
 Ha van elég varázsereőd a Semlegesítés elmondására, lapozz a 220-ra!
 Ha nincs, lapozz a 142-re!
@@ -795,7 +797,7 @@ Nem akarsz harcolni. Az unikornis nem ok nélkül örzi ennyire a kristályt, í
 
 Már éppen indulsz vissza a lovadhoz, amikor az egyszerű halk, ám érthető hangon megszólal:
 
-- A kristály halált hozott volna rád... Ám lemondásodtal kiérdemelted, hogy a segítségedre legyeк. Hamarosan egy furcsa helyhez érsz. Lépj bele bátran, majd utána az elágazásnál választd a bal oldali utat, s ha a világ forogni kezd veled s megváltozik, utána egyenesen haladj előre!
+- A kristály halált hozott volna rád... Ám lemondásodtal kiérdemelted, hogy a segítségedre legyek. Hamarosan egy furcsa helyhez érsz. Lépj bele bátran, majd utána az elágazásnál választd a bal oldali utat, s ha a világ forogni kezd veled s megváltozik, utána egyenesen haladj előre!
 
 Megköszönöd az értékes tanácsot, majd felpattansz lovadra, hogy folytasd utadat Agrannis felé.
 
@@ -838,8 +840,6 @@ Másodjára már nincs semmi gond, baj nélkül átérsz. Amikor végre szilárd
 Ha megpróbálod betörni, lapozz a 227-re!
 Ha van nálad valamilyen kulcs, lapozz a 40-re!
 
-[ILLUSTRATION: A detailed drawing of a dagger or knife]
-
 === 112 ===
 Némi erőlködés árán rájössz, hogy a karmos ujjak elfordíthatók, mégpedig lefelé. Nem habozol ezt megcselekedn. Olyan hang hallatszik, mint amikor apró kavicsok ropognak, aztán csend lesz. Amikor felnézel, a Kapuban már nem látod azt az ezüstös pókhálót, a szervezet hideg és élettelen. Sikerült! Elégedetten fellélsz, és már indulnál a továbbvezető út keresésére, amikor halk csilingelés hallatszik, és egy áttetsző női alak jelenik meg mellettted a levegőben lebegve – Nem fogom elfelejteni, mit tettél, bajnok! – sutogja, és egy könnyed mozdullattal egy műves kidolgozott börszijat hajít a lábadhoz. – Fogadd ezt az apróságot hálám leléül!
 
@@ -850,17 +850,17 @@ Visszatérsz oda, ahonnan idejöttél.
 Lapozz a 75-re!
 
 === 113 ===
-A csigalépcsõ meglehetõsen meredek, s ahogy haladsz lefelé, egyre hidegebb van. Mintha egy jégverembe szállnál alá. Már látod az utolsó lépcsõfokot, amikor halk kattanást hallasz. Tegyél szerencseprõbát!
+A csigalépcső meglehetősen meredek, s ahogy haladsz lefelé, egyre hidegebb van. Mintha egy jégverembe szállnál alá. Már látod az utolsó lépcsőfokot, amikor halk kattanást hallasz. Tegyél szerencseprőbát!
 
 Ha sikerült, lapozz a 225-re!
 Ha nem sikerült, lapozz a 11-re!
 
 === 114 ===
-A szõrnyetegnek félelmetes a külseje, ám nem okoz problémát a legyõzése. Igaz, elég sokáig kell harcol-nod, mire megnyuvad, azonban nem kerülheti el a sorsát. Fáradtan engeded le fegyveredi, amikor végre nem mozdul többet.
+A szőrnyetegnek félelmetes a külseje, ám nem okoz problémát a legyőzése. Igaz, elég sokáig kell harcol-nod, mire megnyuvad, azonban nem kerülheti el a sorsát. Fáradtan engeded le fegyveredi, amikor végre nem mozdul többet.
 
-Mikõzben a hatalmas monstrumot nézed, a kentaurok is felbukkannak az egyik domb mögül. Kíváncsi népség, gondolod magadban, bizonyára végignézték az összecsapást.
+Mikőzben a hatalmas monstrumot nézed, a kentaurok is felbukkannak az egyik domb mögül. Kíváncsi népség, gondolod magadban, bizonyára végignézték az összecsapást.
 
-- Igazi hõs vagy! - lelkendezik az egyik.
+- Igazi hős vagy! - lelkendezik az egyik.
 - A Bajnokok Bajnoka! - tödit a másik.
 - Varont, a halászt keresem - jut eszedbe. - Nem tudjátok veletlenül, merre találom?
 - A keresztútnál indul nyugatra, s akkor megtalálod - mondják a kentaurok, majd günyös dalt énekelvé körbetáncolják a szörnveteget.
@@ -870,7 +870,7 @@ Visszatérsz a keresztúthoz, és nyugatra indulsz.
 Lapozz a 97-re!
 
 === 115 ===
-Az út egyenesen fut, majd balra kanyarodik, és csakhamar egy oldalághoz jutsz, melynek túlsó végén egy pókhálót pillantasz meg. Valószínűleg azt, ahonnan elindultál. Dühösen megfordulsz, és újra neki­vagsz. Nem foghat ki rajtad egy nyavalyás labirintus.
+Az út egyenesen fut, majd balra kanyarodik, és csakhamar egy oldalághoz jutsz, melynek túlsó végén egy pókhálót pillantasz meg. Valószínűleg azt, ahonnan elindultál. Dühösen megfordulsz, és újra nekivagsz. Nem foghat ki rajtad egy nyavalyás labirintus.
 
 Ha balra indulsz, lapozz a 24-re!
 Ha jobbra, lapozz a 257-re!
@@ -884,7 +884,7 @@ Ha átlépsz a Kapun, lapozz a 203-ra!
 Ha megpróbálod működésképtelenne tenni a szerzezetet, lapozz a 272-re!
 
 === 117 ===
-Néhány gyors, váratlan ellentámadással sikerül meglepned a rémet, s halálos sebet ejteni rajta. Miután végét ér a csata, leengeded a fegyvered, s körbenézél. Most, hogy az illúzió szertefoszlott, a valóság kiábrándító. A falak melletti szeméthalomban patkányok matatnak, s úgy tűnik, csupán visszafelé, a csigalépcsõ irányába juthatsz ki innen.
+Néhány gyors, váratlan ellentámadással sikerül meglepned a rémet, s halálos sebet ejteni rajta. Miután végét ér a csata, leengeded a fegyvered, s körbenézél. Most, hogy az illúzió szertefoszlott, a valóság kiábrándító. A falak melletti szeméthalomban patkányok matatnak, s úgy tűnik, csupán visszafelé, a csigalépcső irányába juthatsz ki innen.
 
 Ha átkutatod a helyiséget, lapozz a 14-re!
 Ha kijáratot keresel, lapozz a 288-ra!
@@ -899,7 +899,7 @@ Ha sikerült, lapozz a 122-re!
 Ha nem sikerült, lapozz a 196-ra!
 
 === 120 ===
-Nem bízol a pallóban, s a vízi rémektől sem tartasz. Belcereszkedsz a vízbe, s nyugodt tempóban úszni kezdesz a túlsó part felé. Hamarosan egy hatalmas test úszik el melletted, majd egy iszonyú pofa emelkedik ki a vízfelszín alól, és felед csap. Egy yhotl.
+Nem bízol a pallóban, s a vízi rémektől sem tartasz. Belcereszkedsz a vízbe, s nyugodt tempóban úszni kezdesz a túlsó part felé. Hamarosan egy hatalmas test úszik el melletted, majd egy iszonyú pofa emelkedik ki a vízfelszín alól, és feled csap. Egy yhotl.
 
 Yhotl: életerő 26, támadási képesség 18, védettsegi szint 11. A yhotl 1-6 életérőpont veszteségét okoz a harapásával. (Amíg vizben vagy, a támadási képesség és a védettsegi szinted egyaránt 5-5 ponttal csökken, és az általad okozott veszteségből le kell vonnod 2 pontot!)
 
@@ -911,7 +911,7 @@ Magad sem hitted volna, hogy egy ilyen neves harcost sikerül legyőznöd, ám a
 
 – Dicsőséges küzdelem volt – mondja csendesen. –
 
-„Túl az erő és a hatalom próbáján, megmérettetsz, hogy mélltó vagy-e." Emlékszél? Nos, elnyerted a győzet, s beléphetsz a Csarnokba... Fogd ezt a kulcsot, és haladi további északkelet felé. Tudni fogod, holереsd a Csarnokot!
+„Túl az erő és a hatalom próbáján, megmérettetsz, hogy mélltó vagy-e." Emlékszél? Nos, elnyerted a győzet, s beléphetsz a Csarnokba... Fogd ezt a kulcsot, és haladi további északkelet felé. Tudni fogod, holepesd a Csarnokot!
 
 Aztán lassan elhalványul az alakja, te pedig tovább folytatod az utadat északkelet felé, miközben szived boldog, amiért ezen a próbán is sikerült túljutnod. Az apró csontkulcs a mellkasodban lóg egy darab madzagra felköttve.
 
@@ -925,10 +925,8 @@ hamar küzd, nehezen békül.
 Vagyon neki sarkantyúja,
 az első riadót ő húzja.
 
-Ha tudod a választ, lapozz előre a Rejtvények és rejt­jelkulcsok című részhez, és add össze a választ betűi­nek értékét. Ez a szám határozza meg, hova kell a folytatáshoz lapoznod.
+Ha tudod a választ, lapozz előre a Rejtvények és rejtjelkulcsok című részhez, és add össze a választ betűinek értékét. Ez a szám határozza meg, hova kell a folytatáshoz lapoznod.
 Ha nem tudod a választ, lapozz a 255-re!
-
-[THIS IS FIGURE: A black and white illustration of a winged dragon-like creature standing upright, with horns, wings, and a tail]
 
 === 123 ===
 ...az utolsó pillanatban észreveszed, hogy a lábad már az üres levegőt tapossa. Sikerül megőrizned az egyensúlyodat, s szinte moccanni is alig mersz. Aztán óvatosan kitapogatod a lábaddal az előtted lévő terület, s rádöbbensz, hogy azonbanbelegyalogoltál valami szakadékba, melyet a sötétséggel lepleztek. Visszaszáhátrálsz arra a pontra, ahonnan elindultál.
@@ -970,7 +968,7 @@ Ha sikerült, lapozz a 36-ra!
 Ha nem sikerült, lapozz 219-re!
 
 === 129 ===
-Néhány gyors, váratlan ellentámadással sikerült meglepned a rémet, s halálos sebet ejteni rajta. Miután véget ér a csata, leengeded a fegyvered, s körbenézel. Most, hogy az illúzió szertefoszlott, a valóság kiábrándító. A falak melletti szeméthalomban patkányok matatnak, s így tűnik, csupán visszafelé, a csigalépcsõ irányába juthatsz ki innen.
+Néhány gyors, váratlan ellentámadással sikerült meglepned a rémet, s halálos sebet ejteni rajta. Miután véget ér a csata, leengeded a fegyvered, s körbenézel. Most, hogy az illúzió szertefoszlott, a valóság kiábrándító. A falak melletti szeméthalomban patkányok matatnak, s így tűnik, csupán visszafelé, a csigalépcső irányába juthatsz ki innen.
 
 Ha átkutatod a helyiséget, lapozz a 14-re!
 Ha kijáratot keresél, lapozz a 288-ra!
@@ -1034,7 +1032,7 @@ Ha előbb elmész a lovadért, lapozz a 286-ra!
 Ha megpróbálod megszólítani, lapozz a 92-re!
 
 === 138 ===
-A forróság felkelti a figyelmedet, s óvatosan arrafélé indulsz. Nem sokkal később megállsz egy fal előtt, mely szinte süt a túloldalt tomboló hőségtől. A falon hirtelen repedések futnak szét, ám hiába próbálsz menek­külni, egyszerűen nincs idöd. Izzó fém folyik át a réseken, aztán hirtelen megindul az áradat, s elborit.
+A forróság felkelti a figyelmedet, s óvatosan arrafélé indulsz. Nem sokkal később megállsz egy fal előtt, mely szinte süt a túloldalt tomboló hőségtől. A falon hirtelen repedések futnak szét, ám hiába próbálsz menekkülni, egyszerűen nincs idöd. Izzó fém folyik át a réseken, aztán hirtelen megindul az áradat, s elborit.
 
 Kalandod véget ért.
 
@@ -1111,7 +1109,7 @@ If you could provide a higher resolution image or clarify where specific text ap
 === 148 ===
 Még erősebben markolod a fegyverededet, miközben folytatod az utad. A fáklyafénybe hamarosan egy asszonyarcú féreg siklik be, diadalmas mosolya félelmét csepegtet a szívedbe. Egy lillieth.
 
-Lillieth: életerő 12, támadási képesség 20, védettségi szint 12, varázserő 22. A szörnyet 1-3 életerőpont veszteségét okoz, ám a veszteség maradandóan levonódik az életerődbõl, s semmilyen módon nem gyógyítható vissza. A szörny kizárólag védekezésre használja varázserejét!
+Lillieth: életerő 12, támadási képesség 20, védettségi szint 12, varázserő 22. A szörnyet 1-3 életerőpont veszteségét okoz, ám a veszteség maradandóan levonódik az életerődből, s semmilyen módon nem gyógyítható vissza. A szörny kizárólag védekezésre használja varázserejét!
 
 Ha sikerült megölnöd a szörnyet, lapozz a 76-ra!
 Ha veszítettél az összecsapásban, lapozz a 216-ra!
@@ -1168,7 +1166,7 @@ Ha jobbra, lapozz a 287-re!
 Nem hitted volna, hogy egy unikornis ennyire veszélyes ellenfél. Gyors, rádásul a szarva hegyes a leghegyesebb lándzsánál. Szinte minden támadás után újabb és újabb vérző sebek fakadnak a testeden, s kicsorduló véreddel együtt erőd is elfogy. Aztán az utolsó támadásnál már nincs erőd félrelépni, s az unikornis a szarvára tűz. Kalandod végét ért.
 
 === 158 ===
-Nehéz küzdelem volt, annyi szent. Teljesen leizzadsz, mire sikerül megölnöd a póköt, s utána a háló­ból való szabadulás is nem kevés fáradságot igényel. Amikor végre kimásznod, gyorsan körbenézel. A falakon fáklyák világítanak, a háló mellett elosonya pedig egy elágzó folyosóra lesz.
+Nehéz küzdelem volt, annyi szent. Teljesen leizzadsz, mire sikerül megölnöd a póköt, s utána a hálóból való szabadulás is nem kevés fáradságot igényel. Amikor végre kimásznod, gyorsan körbenézel. A falakon fáklyák világítanak, a háló mellett elosonya pedig egy elágzó folyosóra lesz.
 
 Ha balra indulsz, lapozz a 24-re!
 Ha jobbra, lapozz a 257-re!
@@ -1220,7 +1218,7 @@ Aztán lassan elhalványul az alakja, te pedig továb folytatod az utadat ézsak
 Lapozz a 172-re!
 
 === 164 ===
-– Egy olyan személyt keresek, akinek a tenyerében egy madarat ábrázoló tetováláš látható – mondod az egyik kereskedőnek, aki elég megbízhatónak tűnik. Szavaid nyomatékosításául három aranyat vetsz neki.
+– Egy olyan személyt keresek, akinek a tenyerében egy madarat ábrázoló tetoválás látható – mondod az egyik kereskedőnek, aki elég megbízhatónak tűnik. Szavaid nyomatékosításául három aranyat vetsz neki.
 A fickó felemeli a fejét.
 – Ha a városban információkra van szükséged, fordulj a koldusokhoz – feleli mosolyogva, de az aranyakat nem adja vissza.
 
@@ -1249,7 +1247,7 @@ Ha megnézed, mit őrzött a kigyó, lapozz a 19-re!
 === 168 ===
 Gyengéden megharzod a félszerzet vállát. A fickó összerezzen, majd olyan hirtelen úl fel, hogy kis híján összekooccan a fejetek. Beletelik néhány másodpercbe, amíg rájön, ki ő és hol van, majd téged is felfedez. Tekintetébe rémület költözik, ám keze a töre után nyúl.
 
-– Nem akarlak bánt­ani – mondod, majd hozzáteszed: – Mindössze a kulcsodat akarom elkérni.
+– Nem akarlak bántani – mondod, majd hozzáteszed: – Mindössze a kulcsodat akarom elkérni.
 
 A félszerzet hamiskásan elmosolyodik.
 
@@ -1305,7 +1303,7 @@ Egyszer egész, máskor csak fél.
 Nincsen tüze, mégis lámpás,
 a vándornak szinte áldás.
 
-Ha tudod a választ, lapozz előre a Rejtvények és rejt­jelkulcsok című részhez, és add össze a válasz betűinek értékét. Ez a számhatározza meg, hova kell a folytatáshoz lapoznod.
+Ha tudod a választ, lapozz előre a Rejtvények és rejtjelkulcsok című részhez, és add össze a válasz betűinek értékét. Ez a számhatározza meg, hova kell a folytatáshoz lapoznod.
 Ha nem tudod a választ, lapozz a 218-ra!
 
 === 175 ===
@@ -1315,10 +1313,10 @@ Ha a Veres Kardba térsz be, lapozz a 29-re!
 Ha a Sárkányölőbe, lapozz a 235-re!
 
 === 176 ===
-A szörny kihaszn­álja a meglepödésed­et, s mindiárt az elején súlyos sebet ejt rajtad. Rádásul tapasztalt harcos, s most, hogy varázsseród egy részét az illúziója semlegesítésére pazaroltad, kiszolgáltatotta vál­sz. Teljesen a falhoz szorit, aztán lecsap, s nincs mene­kvés. Kalandod végét ért.
+A szörny kihasználja a meglepödésedet, s mindiárt az elején súlyos sebet ejt rajtad. Rádásul tapasztalt harcos, s most, hogy varázsseród egy részét az illúziója semlegesítésére pazaroltad, kiszolgáltatotta válsz. Teljesen a falhoz szorit, aztán lecsap, s nincs menekvés. Kalandod végét ért.
 
 === 177 ===
-Félrerugdosod a szörnyeteg maradványait, és folytatod a járat felfedezéseit. Nem sokkal később egy odúra bukkansz, melyben a csontok között néhány féme­sen csillogó tárgyat is észrevesztel. A fáklyát egy falrepedésbe erősited, majd nekilátsz összegyűjteni, amit használhatónak találsz. A következő tárgyakat szeded össze: egy sisak (védettségi szint +3), egy pallos (2-12 életerópont veszteségét okoz az ellenfélnek), egy általmazó gyűrű (+4 a védettsegi szinthéz) és egy erönövelö csüklöpánt (+5 a támadási képességhez).
+Félrerugdosod a szörnyeteg maradványait, és folytatod a járat felfedezéseit. Nem sokkal később egy odúra bukkansz, melyben a csontok között néhány fémesen csillogó tárgyat is észrevesztel. A fáklyát egy falrepedésbe erősited, majd nekilátsz összegyűjteni, amit használhatónak találsz. A következő tárgyakat szeded össze: egy sisak (védettségi szint +3), egy pallos (2-12 életerópont veszteségét okoz az ellenfélnek), egy általmazó gyűrű (+4 a védettsegi szinthéz) és egy erönövelö csüklöpánt (+5 a támadási képességhez).
 
 Ha valamelyik tárgyra szükségéd van, írd fel a Kalandlapodra, és módosítsd a föértékeidet a leírtaknak megfelelöen.
 
@@ -1386,7 +1384,7 @@ Ha szétnézel ideient, lapozz a 230-ra!
 Ha megpróbálod megtálálni ideient a félszerzetet, lapozz a 276-ra!
 
 === 186 ===
-A beburkolt valamit kihúzva és kibontva csakhаmar kiderül, hogy egy csodálatosan megmunkált pajzs található benne, melyet az alkarodra erősíthetsz. Nyilván tolvajok rejitették el ide. A domborműves címer sem mit nem mond a számódra. (A pajzs 5 ponttal növeli a védeltsségi szintedet, amíg viseled.)
+A beburkolt valamit kihúzva és kibontva csakhamar kiderül, hogy egy csodálatosan megmunkált pajzs található benne, melyet az alkarodra erősíthetsz. Nyilván tolvajok rejitették el ide. A domborműves címer sem mit nem mond a számódra. (A pajzs 5 ponttal növeli a védeltsségi szintedet, amíg viseled.)
 
 Visszamész az útra.
 
@@ -1420,9 +1418,9 @@ Ha megpróbálod elvenni a kristályt, lapozz az 50-re!
 Ha nagylelkűen lemondasz róla, lapozz a 105-re!
 
 === 190 ===
-A piacon nyüzsgő a tömeg, ide hiába is próbálnál bejutni a lovaddal. Eppen ezért néhány érme ellenében rábízod egy meghízhatónak tűnő kereskedőre az állat­ — sokat mondóan megmutatva a fegyvereredet is, ha esetleg ostobaságokon törnė a fejét —, majd beleveted magad a tömeqbe.
+A piacon nyüzsgő a tömeg, ide hiába is próbálnál bejutni a lovaddal. Eppen ezért néhány érme ellenében rábízod egy meghízhatónak tűnő kereskedőre az állat — sokat mondóan megmutatva a fegyvereredet is, ha esetleg ostobaságokon törne a fejét —, majd beleveted magad a tömeqbe.
 
-Ha kérdezősköd­ni kezdesz Karvalyról, lapozz a 39-re!
+Ha kérdezősködni kezdesz Karvalyról, lapozz a 39-re!
 Ha vásárolni akarsz, lapozz a 275-re!
 Ha csak úgy sétálgatsz, lapozz a 137-re!
 
@@ -1433,7 +1431,7 @@ Ha a csontkulccsal próbálkozol, lapozz a 27-re!
 Ha egy vaskulcscsal, lapozz a 208-ra!
 
 === 192 ===
-Az idegen nem csupán a fegyverhez, hanem a mágiához is remekül ért. Ugyanesen váltogatva a két támadási formát, sikerül téged komolyan megsebezni­e, majd egy mindent eldöntö roham után holtan zuhansz a földre. Kalandod végét ért.
+Az idegen nem csupán a fegyverhez, hanem a mágiához is remekül ért. Ugyanesen váltogatva a két támadási formát, sikerül téged komolyan megsebeznie, majd egy mindent eldöntö roham után holtan zuhansz a földre. Kalandod végét ért.
 
 === 193 ===
 A sikaltozás mintha erősödne. A sziklás terepen elég lassan haladszé előre, mert minduntalan kerülőre kényszerülsz, hacsak nem akarod a bokádat törni. Két hatalmas kiemelkedés között egy sötét lyukat pillan-tasz meg a földön, s amennyire meg tudod állapítani, innen jön a sikaltzs.
@@ -1453,7 +1451,7 @@ Ha tudod a választ, lapozz előre a Rejtvények és rejt-jelkulesok című rés
 Ha nem tudod a választ, lapozz a 218-ra!
 
 === 195 ===
-Amikor befejezödik a küzdelem, lihegve a falhoz támaszkodsz. Ellenfeled soha többé nem fog kötékedni a fogadóba betörökkel. Ez alkalomal alulmaradt a küzdelemben. Néhány legény megragadia a halottat, és a fal mellé húzza – majd jön a sírásó, és gondjaiba veszi –, miközben a tömeg szétozszik. Egyedül maradsx az utcán. Azaz majdnem egyedül. Egy sötét ruhás fick6 lép mellé<d>, és a tenyerét fordítja felé<d>.
+Amikor befejezödik a küzdelem, lihegve a falhoz támaszkodsz. Ellenfeled soha többé nem fog kötékedni a fogadóba betörökkel. Ez alkalomal alulmaradt a küzdelemben. Néhány legény megragadia a halottat, és a fal mellé húzza – majd jön a sírásó, és gondjaiba veszi –, miközben a tömeg szétozszik. Egyedül maradsx az utcán. Azaz majdnem egyedül. Egy sötét ruhás fick6 lép melléd, és a tenyerét fordítja feléd.
 
 A tetovalás! A fáradságod azonnal elmúlik.
 – Nem kellett volna elfogadnod a kihívást! – mondia a Karvaly. – Ennek ellenére szépen kiuzdöttél, ezért kapsz még egy lehetöséget. Ha választolni tudsz a kérdésemre, további engedlek, ha nem... nos, akkor ne is álmodj arról, hogy bekerülsz a Viharúzök közé! Halld hát a rejtvényt!
@@ -1461,7 +1459,7 @@ A tetovalás! A fáradságod azonnal elmúlik.
 Mihelyt megvan, megmar,
 Mikor megmart, meghal.
 
-Ha tudod a választ, lapozz elöre a Rejtvények és rejtjelkulesok c<ímú> részhez, és add össze a válasz betűinek értékét. Ezt a számot szorzd meg kettövel, s akkor megtudod, hova kell a folytatáshoz lapoznod.
+Ha tudod a választ, lapozz elöre a Rejtvények és rejtjelkulesok címú részhez, és add össze a válasz betűinek értékét. Ezt a számot szorzd meg kettövel, s akkor megtudod, hova kell a folytatáshoz lapoznod.
 Ha nem tudod a választ, lapozz a 233-ra!
 
 === 196 ===
@@ -1476,17 +1474,17 @@ Ha tudod a választ, lapozz előre a Rejtvények és rejt-jelkulcsok című rés
 Ha nem tudod a választ, lapozz a 255-re!
 
 === 197 ===
-Miután végesztél a trollal, nincs akadálya, hogy birtok­odba vedd a barlangot. Szerencségre éppen eleget hallottál már a trollok hihetetlen regenerálódó képes­ségéről, ezért biztos, ami biztos alapon feltrancsírozod, és elegeted a darabjait.
+Miután végesztél a trollal, nincs akadálya, hogy birtokodba vedd a barlangot. Szerencségre éppen eleget hallottál már a trollok hihetetlen regenerálódó képességéről, ezért biztos, ami biztos alapon feltrancsírozod, és elegeted a darabjait.
 
-Az éjszaka viszonylag kellermesen telik, bár a búz miatt nem tudod igazán kipihenni magad. Másnap reggel étkezés után folytatod utadat. Csak­nem egész délelőtt gyalogolsz megállás nélkül, amikor egy különös építményt pillantasz meg. Tulajdonképpen egy kastélyt látsz, melyhez egy semmiiben lebegő út visz. Az út innen­sö végében egy vén fickó kuporog, látsz­ik rajta, hogy napok óta nem evett egy falatot sem.
+Az éjszaka viszonylag kellermesen telik, bár a búz miatt nem tudod igazán kipihenni magad. Másnap reggel étkezés után folytatod utadat. Csaknem egész délelőtt gyalogolsz megállás nélkül, amikor egy különös építményt pillantasz meg. Tulajdonképpen egy kastélyt látsz, melyhez egy semmiiben lebegő út visz. Az út innensö végében egy vén fickó kuporog, látszik rajta, hogy napok óta nem evett egy falatot sem.
 
 Ha vetsz neki valami ételt, lapozz az 5-re!
 Ha elindulsz a kastély felé, lapozz a 293-ra!
 
 === 198 ===
-Egy kigyó nem jelent számodra akadályt, hiszen nem véletlenül került a Kiválasztottak közé. Ha már utad legelején elbuknál, alighanem günyverssel emlékezznek meg rólad a bárdok. Egy gyors támadás, s a következő másodpercben már nem kell a kigyótól tartanod. A két állat holtan hever a lábaidnál. Egyikük irányú sem érzel szánal­mat. Gyors léptekkel megerülöd a kigyót, hogy megnézd, mit őrzött ennyire.
+Egy kigyó nem jelent számodra akadályt, hiszen nem véletlenül került a Kiválasztottak közé. Ha már utad legelején elbuknál, alighanem günyverssel emlékezznek meg rólad a bárdok. Egy gyors támadás, s a következő másodpercben már nem kell a kigyótól tartanod. A két állat holtan hever a lábaidnál. Egyikük irányú sem érzel szánalmat. Gyors léptekkel megerülöd a kigyót, hogy megnézd, mit őrzött ennyire.
 
-Egy galambtojás nagyságú kristályt látsz a földön heverni. Felszínéről ezernyi irányba csapódik szét a napfény, sziporközóvá téve a kristályt. Miután magad­hoz vetted az értékesnek tűnő kincset, tovább indulsz Agrannis irányába.
+Egy galambtojás nagyságú kristályt látsz a földön heverni. Felszínéről ezernyi irányba csapódik szét a napfény, sziporközóvá téve a kristályt. Miután magadhoz vetted az értékesnek tűnő kincset, tovább indulsz Agrannis irányába.
 
 Lapozz a 222-re!
 
@@ -1521,7 +1519,7 @@ Ha van nálad még kulcs, lapozz a 9-re!
 Ha nincs, lapozz a 74-re!
 
 === 203 ===
-Átlépsz a Kapun, a lovadat kötőféken vezetva. A következő pillanatban elsza­hadul körülötted a pokol: négy szörnyűséges teremtmény csap le rád. Első döbbenedben védekeznl is képtelen vagy (veszítesz 14 életerőpontot), még szerencse, hogy a lények nem elég hatékonyak.
+Átlépsz a Kapun, a lovadat kötőféken vezetva. A következő pillanatban elszahadul körülötted a pokol: négy szörnyűséges teremtmény csap le rád. Első döbbenedben védekeznl is képtelen vagy (veszítesz 14 életerőpontot), még szerencse, hogy a lények nem elég hatékonyak.
 
 Kisebb Démonok: életerő 28 (26, 31, 29 a másik három életereje), támadási képessége 22, védettségi szint 25. A démonok külön-külön 2-12 életerőpontot veszteséget okoznak. Ne feledd, ők valamenyien támadhatnak rád egy körben, te azonban csupán egyikükre támadhaszt vissza!
 
@@ -1545,7 +1543,7 @@ Ha a sárkányt segíted, lapozz a 65-re!
 Minden erödet és ügyességedet összeszedve felra-
 gadsz egy nagy követ, és azzal kezded püföelni az ösi
 szerkezetét. A Kapu tartóoszlopain nem sokkal később hatalmas repedések jelennek meg, mikozben a kaput
-kitöltö härtya színe mélybiborba váit. Aztán egy ha-
+kitöltö hártya színe mélybiborba váit. Aztán egy ha-
 talmas robbanás könnyú tollpiheként felkapja a tested,
 és a sziklafálhoz csak. Mikozben haldokolsz, még lá-
 tod, hogy a Kapu helyén támadt dimenziörésén át dé-
@@ -1590,7 +1588,7 @@ Ha sikerült megölnöd az ördémot, lapozz a 261-re!
 Ha veszítettél az összecspásában, lapozz a 49-re!
 
 === 212 ===
-Egészen közel merészkedsz a századékhoz, ám hiába vizsgálatod, nem låtsz semmilyen módot az átjutásra. Raadásul a mélyből felfelé tekergőzó csápok (vagy indák?) egyére magasabbra jutnak. Mégis, ösztöneid azt súgják, erre vezeté tovább az út.
+Egészen közel merészkedsz a századékhoz, ám hiába vizsgálatod, nem látsz semmilyen módot az átjutásra. Raadásul a mélyből felfelé tekergőzó csápok (vagy indák?) egyére magasabbra jutnak. Mégis, ösztöneid azt súgják, erre vezeté tovább az út.
 
 Ha az osztöneidre hallgatva elindulsz, lapozz a 132-re!
 Ha a sötétséget választod, lapozz a 32-re!
@@ -1613,13 +1611,13 @@ A hatalmas szörny holtan fekvszik előtted. Kicsit hasonlít a kakasra, s eltö
 
 Annyit tudsz csupán, hogy valahol a kastélyban vagy, de fogalmad sincs, hol. Reméled, hogy ez a Kiválasztottak próbájának utolsó szakasza, mert lassan kezdesz belefáradni a folytonos harcokba, az állandó életteszélybe. Mégis, bizol benne, hogy elnyered a jutalmad, s bekerülsz a Viharűzök közé.
 
-Valahonnan a közelbõl mintha könnyü szellõ legyezgetné az arcodat, miközben a hátad mögül mintha egyre növekvõ forrósságot éreznél.
+Valahonnan a közelből mintha könnyü szellő legyezgetné az arcodat, miközben a hátad mögül mintha egyre növekvő forrósságot éreznél.
 
-Ha a szellõ felé indulsz, lapozz a 295-re!
+Ha a szellő felé indulsz, lapozz a 295-re!
 Ha a forróság felé, lapozz a 215-re!
 
 === 216 ===
-A szörnýeteg a föld alatt legyõzhetetlen ellenfél. Mágikus támadásaidat sorra háritja, testét pedig képtelen vagy komolýabban megsebezni. Lassan hátrálni kénýszerülsz, miközben a bestia folyamatosan támad. Aztán hirtelen előrelendül, s a következõ pillanatban a földön fekszél, s mindent elborit a sötétség. Kalandod véget ért.
+A szörnyeteg a föld alatt legyőzhetetlen ellenfél. Mágikus támadásaidat sorra háritja, testét pedig képtelen vagy komolyabban megsebezni. Lassan hátrálni kényszerülsz, miközben a bestia folyamatosan támad. Aztán hirtelen előrelendül, s a következő pillanatban a földön fekszél, s mindent elborit a sötétség. Kalandod véget ért.
 
 === 217 ===
 Elönt a düh. Megfordulsz, és szinte kitéped az ajtót a helyéről, ahogy berontasz a fogadóba. A kötekedő fickó bizonyára számított rá, mert vigvorog.
@@ -1679,7 +1677,7 @@ The image appears to be a page from a gamebook or illustrated text, but the text
 Unfortunately, I cannot reliably transcribe the text portions as they are not legible enough in this image quality.
 
 === 225 ===
-Felugrasz, éppen csak elkerülve egy, a falból kiröppenő tüskét. Csapádba futottál, de szerencsésen elkerülted. Innen­től kezdve még óvatosabb vagy, ám szerencsére nem vár több meglepetés. A csigalépcsőn egy katakombába jutottál. A folyosó egyenes, a falak mellett hordók állnak. Valahonnan a közelből tompa hortyogás hallatszik.
+Felugrasz, éppen csak elkerülve egy, a falból kiröppenő tüskét. Csapádba futottál, de szerencsésen elkerülted. Innentől kezdve még óvatosabb vagy, ám szerencsére nem vár több meglepetés. A csigalépcsőn egy katakombába jutottál. A folyosó egyenes, a falak mellett hordók állnak. Valahonnan a közelből tompa hortyogás hallatszik.
 
 Ha megkeresed, ki hortyog, lapozz az 51-re!
 Ha feltérképezed a katakombát, lapozz a 126-ra!
@@ -1689,7 +1687,7 @@ A hajnal már az utakon talál. Bár nem értéd, miért kellett a lovadtól meg
 
 Sietsz, hiszen ha feljön a nap, akkor jóval lassabban haladszmaiad a nagy melegben. Igyekszel hát kihaszná lni minden percet. Nem ismered túlságosan a vidéket, ezért nem túnik könnyű feladatnak a halász megtalálása. Még is, biztos vagy benne, hogy nem fogsz kudarcot vallani. Nem engedheted meg magadnak.
 
-A távolban, túl a szántófölde­ken mintha a fák között víztükör csillogna. Jó nyolc mérföldre lehet már Agranmistól.
+A távolban, túl a szántóföldeken mintha a fák között víztükör csillogna. Jó nyolc mérföldre lehet már Agranmistól.
 
 Ha letérsz az útról, s a víz felé indulsz, lapozz a 69-re!
 Ha továbbhasadz, lapozz a 154-re!
@@ -1717,7 +1715,7 @@ Ha sikerült megölnöd a démonokat, lapozz a 151-re!
 Ha veszitettél az összecsapásban, lapozz a 173-ra!
 
 === 230 ===
-A katakombáról hamarosan kidertül, hogy csupán egy hosszú folyosóból áll, melyből borospincék nyílnak jobbra és balra. Mindent végignézél, ám csupán az utolsó elágazásban találsz emlitésre méltót: a fal mellett egy jókora lądika pihen.
+A katakombáról hamarosan kidertül, hogy csupán egy hosszú folyosóból áll, melyből borospincék nyílnak jobbra és balra. Mindent végignézél, ám csupán az utolsó elágazásban találsz emlitésre méltót: a fal mellett egy jókora ládika pihen.
 
 Ha megnézed, mi van benne, lapozz a 211-re!
 Ha visszamész a csigalépcsőhöz, lapozz a 66-ra!
@@ -1787,7 +1785,7 @@ Ha megpróbálod betörni, lapozz a 4-re!
 Ha van nálad valamilyen kulcs, lapozz a 96-ra!
 
 === 238 ===
-Agrannis igazi nagyvåros. Hatalmas piacai fontos kereskedelmi központtá tették az elmúlt században alatt. A környezö vidékröl földművesek hordják ide áruját, hogy a kereskedelmi útvonalakon keresztül akár a birodalom túlsó részébe is eljussanak. A város persze vonzza a szerencsevadászokat is, még mindenféle más népséget. Ennek köszönhetöen az utcákon hömpölyög a tömeg, s a fogadók szinte mindig telt házzal üzemelnek. Persze a kereskedöknek sincs oka panaszra.
+Agrannis igazi nagyváros. Hatalmas piacai fontos kereskedelmi központtá tették az elmúlt században alatt. A környezö vidékröl földművesek hordják ide áruját, hogy a kereskedelmi útvonalakon keresztül akár a birodalom túlsó részébe is eljussanak. A város persze vonzza a szerencsevadászokat is, még mindenféle más népséget. Ennek köszönhetöen az utcákon hömpölyög a tömeg, s a fogadók szinte mindig telt házzal üzemelnek. Persze a kereskedöknek sincs oka panaszra.
 
 Amikor belépszk a városba, az elsö gondolatod az: ekkora tömegben hogyan fogom megtalálni Karvalyt? Hiába kerültél a Királasztottak közé, ha már az elején kudarcot vallasz. Hiszen Karvalytól kell megtudnod a következö próba helyszínét.
 
@@ -1833,7 +1831,7 @@ Ha sikerült megölnöd az idegent, lapozz a 64-re!
 Ha vesztettél az összecspásban, lapozz a 192-re!
 
 === 243 ===
-Brúdah gyors vágásokkal támad, s olyan cselekkel kápráztat el, melyekkel még sohasem találkoztál. Néha teret enged neked, s szinte kiszolgáltatja testét fegyveered számára. Àm amikor egy ilyen lehetőséggel meg próbálsz élni, elegánsan ellép előled, majd lecsap. Gyorsan és kíméletlen!. Kalandod véget ért.
+Brúdah gyors vágásokkal támad, s olyan cselekkel kápráztat el, melyekkel még sohasem találkoztál. Néha teret enged neked, s szinte kiszolgáltatja testét fegyveered számára. Ám amikor egy ilyen lehetőséggel meg próbálsz élni, elegánsan ellép előled, majd lecsap. Gyorsan és kíméletlen!. Kalandod véget ért.
 I can see this is a black and white illustration showing a figure on horseback viewed through what appears to be a cave or tunnel opening, with a snowy landscape and evergreen trees visible in the distance. However, I don't see any visible text to transcribe on this page. The image appears to be primarily an illustration or artwork without accompanying text content that would require transcription.
 
 If there is text present that I'm unable to read clearly due to image quality, please let me know and I can make another attempt.
@@ -1916,7 +1914,7 @@ Ha sikerült megölnöd a kigyót, lapozz a 198-ra!
 Ha veszítettél az összecsapásban, lapozz a 118-ra!
 
 === 252 ===
-Egyenesen haladsz egy darabig, majd a folyosó bal­ra kanyarodik, és kisvártatva egy elágazásba futsz. In­nen balra, egyenesen és jobbra folytathatod az utadat.
+Egyenesen haladsz egy darabig, majd a folyosó balra kanyarodik, és kisvártatva egy elágazásba futsz. Innen balra, egyenesen és jobbra folytathatod az utadat.
 
 Ha balra megy, lapozz a 21-re!
 Ha egyenesen, lapozz a 169-re!
@@ -1985,15 +1983,15 @@ Ha megpróbálsz a barlangig feljutni, lapozz a 128-ra!
 Ha visszamész a sziklaszoroshozl lapozz a 13-ra!
 
 === 263 ===
-Némi keresztélés után találsz egy alkalmasnak tűnő barlangot. Elég nagy, s odabentrôl búz szivárog kifelé. Fintorgya léposz be., s már éppen nekilátnál a lepakolásnak, amikor egy oldaljáratból egy jókora troll bukkan fel. Egy pillanatra döbbenten mered rád, majd a kezében tartott nyerş medvecombot elhajítva ordítva rád veti magát.
+Némi keresztélés után találsz egy alkalmasnak tűnő barlangot. Elég nagy, s odabentről búz szivárog kifelé. Fintorgya léposz be., s már éppen nekilátnál a lepakolásnak, amikor egy oldaljáratból egy jókora troll bukkan fel. Egy pillanatra döbbenten mered rád, majd a kezében tartott nyers medvecombot elhajítva ordítva rád veti magát.
 
-Troll: életerô 30, támadási képesség 19, védettségi szint 13. A troll 4-9 életerôpont veszteségét okoz.
+Troll: életerő 30, támadási képesség 19, védettségi szint 13. A troll 4-9 életerőpont veszteségét okoz.
 
 Ha sikerült megölnöd a trollt, lapozz a 197-re!
 Ha veszítettél az összecsapásban, lapozz a 165-re!
 
 === 264 ===
-A szörny kihasználja a meglepôdésedet, s mindjárt az elején súlyos sebet ejt rajtad. Rádásul tapasztalt harcos, s most, hogy varázseród egy részét az illúziója semlegesítésére pazaroltad, kiszolgáltatottá válsz. Teljesen a falhoz szorít, aztán lecsap, s nincs menekvés. Kalandod véget ért.
+A szörny kihasználja a meglepődésedet, s mindjárt az elején súlyos sebet ejt rajtad. Rádásul tapasztalt harcos, s most, hogy varázseród egy részét az illúziója semlegesítésére pazaroltad, kiszolgáltatottá válsz. Teljesen a falhoz szorít, aztán lecsap, s nincs menekvés. Kalandod véget ért.
 
 === 265 ===
 Az út könnyen járhatónak tűnik, ám meglehetősen kanyargós. Szerencsére elég széles ahhoz, hogy ne kelljen kantárszáron vezetned a lovadat, így gyors tempóval tudsz haladni. Hátasod hirtelen felveti a fejét, és idegesen felnyerit. Az állat ösztönei olyan veszélyre figyelmeztetnek, amely a te figyelmemedet elkerülte. A magasból egy wyvern csap le rád.
@@ -2013,16 +2011,16 @@ I can see this appears to be a page from a gamebook or illustrated text, but the
 If there is text present on this page, it may be too small, too blurry, or obscured by the halftone printing pattern to read accurately. Could you provide a higher resolution or clearer image if text transcription is needed?
 
 === 267 ===
-A sárkány még sebestilten is túl veszélyes ellenfél. Igaz, az oroszlán csapásai és harapásai nyomán egész teste vérben úszik, ám arra még marad ereje, hogy el­borítson lángokkal, s miközben te a tűzzel küszködsz, egy karmos mancs fellépi a gyomrodat. Kalandod véget ért.
+A sárkány még sebestilten is túl veszélyes ellenfél. Igaz, az oroszlán csapásai és harapásai nyomán egész teste vérben úszik, ám arra még marad ereje, hogy elborítson lángokkal, s miközben te a tűzzel küszködsz, egy karmos mancs fellépi a gyomrodat. Kalandod véget ért.
 
 === 268 ===
 Hamarosan ismét ott állsz az elágazás előtt, ám ezúttal bal kéz felé folytatod az utadat. A sziklák nyomán magasodnak felad, csupán néha pillantod meg a tiszta égboltot. Aztán egyik pillanatról a másikra a világ megváltozik körülötted. A sziklafal forogni kezdd körülötted — vagy te magad forogsz? —, s amikor ismét megállapodsx, egészen máshol találod magad.
 
-A lábaid előtt egy családék tátong, mélyét el­kép­zelni sem tudod — ráadásul mintha sötét, indaszerű kinövések emelkednének lassan felfelé irányodban. Töléd jobbra egy lankásabb emelkedő tetején egy ősi kaput látsz, melynek belsejében mintha csillogó pókhálós feszülne. Bal kéz felöl teljes sötétség vár, ahonnan még neszek sem ékeznek felléd, melyek segítségédre lehetne­nek, hogy kitaláld: mi van arra.
+A lábaid előtt egy családék tátong, mélyét elképzelni sem tudod — ráadásul mintha sötét, indaszerű kinövések emelkednének lassan felfelé irányodban. Töléd jobbra egy lankásabb emelkedő tetején egy ősi kaput látsz, melynek belsejében mintha csillogó pókhálós feszülne. Bal kéz felöl teljes sötétség vár, ahonnan még neszek sem ékeznek felléd, melyek segítségédre lehetnenek, hogy kitaláld: mi van arra.
 
 Ha belépsx a sötétségbe, lapozz a 32-re!
 Ha az ősi kapu felé indulsz, lapozz a 145-re!
-Ha a családék szélénél keresel valami továb­bjutási le­hetőséget, lapozz a 212-re!
+Ha a családék szélénél keresel valami továbbjutási lehetőséget, lapozz a 212-re!
 
 === 269 ===
 Már a közepén jársz a szakadéknak, amikor elvéted a fogást, s a kezed lecsúszik a kötélről. Egy másodperre fejjel lefelé logsz – a dárdák ijesztően közelinek tűnnek –, ám a lábaddal tartod magad, s sikerül visszakapaszkodnod. Tegyél szerencsepróbát!
@@ -2065,8 +2063,6 @@ A sértés neked szól, nyomban tisztában vagy vele. Felemelkedsz hát, s megmu
 Ha elfogadod a felhívást, lapozz a 183-ra!
 Ha nemet mondasz, lapozz a 41-re!
 
-[Below this is an illustration showing a figure leaning against a tree on the left side, with two other figures visible in the distance on the right]
-
 === 275 ===
 A piacon az alábbi tárgyakat tudod megvenni (a
 mellettük feltüntetett áréit):
@@ -2082,7 +2078,7 @@ Ha vásárolsz, akkor az összezget vond le a rendelkezésre álló aranyakból,
 Lapozz a 214-re!
 
 === 276 ===
-Mindent átnézel a félszerzet után kutatva. A katakombáról hamarosan kiderül, hogy csupán egy hosszú folyosóból áll, melyből borospincék nyílnak jobbra és balra. Az utolsó elágazásban a fal mellett egy jókora lá­dika pihen.
+Mindent átnézel a félszerzet után kutatva. A katakombáról hamarosan kiderül, hogy csupán egy hosszú folyosóból áll, melyből borospincék nyílnak jobbra és balra. Az utolsó elágazásban a fal mellett egy jókora ládika pihen.
 
 Ha megnézed, mi van benne, lapozz a 211-re!
 Ha befejezed a félszerzet utáni kutatást, és visszamész
@@ -2196,19 +2192,19 @@ Ha az alsóba, lapozz a 187-re!
 Ha dörömbölésselprpróbálkozol, lapozz a 283-ra!
 
 === 294 ===
-Nem rettensz meg a figyelmeztetõ jelek láttán. A villámok talán csupán azt jelzik, hogy a Kapu mûködõképes, Játadban-keltedben már hallottál olyan mágikus szerkezetekrõl, melyek képesek a vándort egyetlen szempillantás alatt eljuttatni egyik helyról a másikra. Ha szerencsed van, ez is a kapu is erre szolgál. Ha pedig tévedtél... nos, mindig kedvelted a kihívásokat.
+Nem rettensz meg a figyelmeztető jelek láttán. A villámok talán csupán azt jelzik, hogy a Kapu működőképes, Játadban-keltedben már hallottál olyan mágikus szerkezetekről, melyek képesek a vándort egyetlen szempillantás alatt eljuttatni egyik helyról a másikra. Ha szerencsed van, ez is a kapu is erre szolgál. Ha pedig tévedtél... nos, mindig kedvelted a kihívásokat.
 
 Ha átlépsz a Kapun, lapozz a 229-re!
 Ha megvizsgálod, lapozz a 116-ra!
 
 === 295 ===
-Követed a kellemes légáramlatot, és nem sokkal késõbb egy mestersèges szakádékhoz érsz, melyen csupán egy vékony kötél vezetat. A szakádék aljában acéldárdák meredznek. A túloldalon egy ajtót látsz.
+Követed a kellemes légáramlatot, és nem sokkal később egy mestersèges szakádékhoz érsz, melyen csupán egy vékony kötél vezetat. A szakádék aljában acéldárdák meredznek. A túloldalon egy ajtót látsz.
 
 Ha megpróbálsz átkelni a szakádékon, lapozz a 166-ra!
-Ha visszamész, megnézni, mi okozza a forrósàgot, lapozz a 223-ra!
+Ha visszamész, megnézni, mi okozza a forróságot, lapozz a 223-ra!
 
 === 296 ===
-Ilyen erõs ellenfelekkel eddig ritkán harcołtak, s sohsem voltak túlerõben. Talán szemtõl-szembe esélylyed vennéd fel a küzdelmet valamelyik démonnal, így négyes azonban túlságosan nagy falatnak bizonyulnak a számodra. Kalandod véget ért.
+Ilyen erős ellenfelekkel eddig ritkán harcołtak, s sohsem voltak túlerőben. Talán szemtől-szembe esélylyed vennéd fel a küzdelmet valamelyik démonnal, így négyes azonban túlságosan nagy falatnak bizonyulnak a számodra. Kalandod véget ért.
 
 === 297 ===
 Balsajtelem vesz erőt rajtad, jobbnak látod, ha visszafordulsz. Sietős léptekkel kikapaszkodsz a járatból, miközben a hátad mögött egyre gyorsuló surrogást hallasz. Tegyél szerencsepróbát!

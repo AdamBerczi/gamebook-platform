@@ -117,8 +117,6 @@ Töprensz egy darabig, majd...
 Ha nem vagy hajlandó megválni egyike varásztárgyaidtól sem, lapozz a 213-ra!
 Ha átadod az egyiket, lapozz a 98-ra!
 
-[THIS IS FIGURE: A detailed sketch of a bat with spread wings]
-
 === 014 ===
 Gyorsan felhajtottad a gyorsító italkát, amit szintén az egykori gazdádtól hoztál. A szer segítségével képes vagy negyszeresíteni a tempodat, s ezáltal reméled, eljutsz a szigetre, amíg kitart a burok.
 A gyorsító ital egy perc múlva hatni kezd, s te rendkívül gyorsan haladhastz. Ennek köszönhetően nem sokat tudsz kivenni a vízi világból, de ez egy cseppet sem zavar, hiszen nem búvárkodni jöttél.
@@ -127,7 +125,7 @@ Lapozz a 91-re!
 
 === 015 ===
 A levelet rajta az üvegkulccsal nagyon óvatosan tartva elindulsz vissza a kikövezett úton, más út nem lévén. Ahogy közeledsz az elágazáshoz, a kulcs színe egyre jobban sötétedbe válik. Talán a Mágusok Tornyának közelségét jelzi, véled boldogan.
-Ám a következő pillanatban a levél elszakad, és a kulcs leesik a földre, hiába kapsz utána. A földön pedig az üvegkulcs darabokra törik. Sokáig nézed a kezedben tartott elszakadt levelet, és nem érted, hogy mi történt. Vagyis, ha végül arra a megállapításra jutsz, valószínűleg a mágia szólt bele az életedbe. De nem úgy, ahogy Te szeretted volna. Elbuktál, nem tudtad megszerezni a tudáshoz vezetõ kulcsot. Kalandod véget ért!
+Ám a következő pillanatban a levél elszakad, és a kulcs leesik a földre, hiába kapsz utána. A földön pedig az üvegkulcs darabokra törik. Sokáig nézed a kezedben tartott elszakadt levelet, és nem érted, hogy mi történt. Vagyis, ha végül arra a megállapításra jutsz, valószínűleg a mágia szólt bele az életedbe. De nem úgy, ahogy Te szeretted volna. Elbuktál, nem tudtad megszerezni a tudáshoz vezető kulcsot. Kalandod véget ért!
 
 === 016 ===
 Úgy döntesz, rákérdezel, vajon tudja-e merre van a Brailldont-sziget. Úgy véled, ennyit nyugodtan eláruolhatsz.
@@ -204,9 +202,9 @@ Ha közelebbről is szemügyre veszed e tüneményes növényeket, lapozz a 185-
 Ha nem állsz meg, hanem tovább haladsz, lapozz a 109-re!
 
 === 026 ===
-– Néhány varázstárgyra lenne szükségem – felelem, mert nem akarod elárul­ni a valós célodat.
+– Néhány varázstárgyra lenne szükségem – felelem, mert nem akarod elárulni a valós célodat.
 – Aztán mifélébre? – tudakolja a varázslő.
-– Olyan dolgokra, ami segítené az átkelésememet egy tengeren, amelyen nem lehet átjutni közönséges csó­nakkal.
+– Olyan dolgokra, ami segítené az átkelésememet egy tengeren, amelyen nem lehet átjutni közönséges csónakkal.
 
 Az öreg hosszan fürkészi az arcodat, de te rezzenéstelenül állod. Nyilván sejti, hová akarsz eljutni, de végül még sem jegyzi meg.
 
@@ -333,7 +331,7 @@ Mennyi ideig vársz?
 
 Ha maximum fél órát, lapozz a 117-re!
 Ha maximum egy órát, lapozz a 260-ra!
-Ha mindenképp kivárод a harc végét, lapozz a 70-re!
+Ha mindenképp kivárod a harc végét, lapozz a 70-re!
 
 === 045 ===
 Mivel régen élsz már Bairbas varázsló rezidenciáján, jól ismered a környéket, és tudod, hogy alig település, Rutod, ahol szerezhetnél lovát.
@@ -354,8 +352,6 @@ Lapozz a 161-re!
 
 === 048 ===
 Nem értéd, miként lehet, hogy a fickó egyik pillanatról a másikra szinte kijózanodott. Am ezen már nem töprenghetsz sokáig. Átvágott torokkal zuhansz a padlóra. Kalandod véget ért!
-
-[Image of a warrior figure with sword and shield]
 
 === 049 ===
 Jobbnak látod, ha nem háborgatod a manót, sem a farkasokat. Minden fölösleges összecspás csak hátráltat az utadon. Csendesen eltávolodasz tőlük, am csak akkor mersz felszóhajtani, amikor már legalább negyad mérföld választ el benneteket egymástól. Ezt megúsztad!
@@ -473,7 +469,7 @@ Ha továbi folytatjátok a keresést, lapozz a 157-re!
 Ha holnapra halasztjátok, lapozz a 8-ra!
 
 === 065 ===
-Túl késõn fedezett fel az ellenfeledet. Ebből a kiaz-
+Túl későn fedezett fel az ellenfeledet. Ebből a kiaz-
 delemből szinte lehetetlen, hogy te kerülj ki győzedesen.
 A halál hamar utolért. Kalandod véget ért!
 
@@ -729,7 +725,7 @@ Lapozz a 161-re!
 === 094 ===
 Egyre nehezebben haladsz a sziklás talajon. Egy lekopott, keskeny sávot próbálsz követni, ami hajdan az út lehetett. Az évtizedek során vagy századok során azonnal az út már eltűnt, néhol igen nagy sziklatömbök járják el a haladást. Nem tágítasz a kitűzött irányról folyamatosan északnak tartasz.
 
-Kissé már fáradtan bandukølsz, amikor előtted egy hatalmas szikla zária el az utadat. Szabályszerűen be-ékelődött a két sziklasor közé.
+Kissé már fáradtan bandukölsz, amikor előtted egy hatalmas szikla zária el az utadat. Szabályszerűen be-ékelődött a két sziklasor közé.
 
 Ha megpróbálsz átmászni rajta, lapozz a 252-re!
 Ha a jobb oldali sziklasornál keresel egy hágót, lapozz a 184-re!
@@ -756,9 +752,9 @@ Ha nem adod oda, és távozol, lapozz a 42-re!
 Ha rátámadsz az öreg varázslóra, lapozz a 143-ra!
 
 === 098 ===
-Van egy varázs­gyűrű a birtokomban, felajánlom az információért cserébe – mondod, majd kikeresed az érszényedből a gyűrűt, és átadod Világcsavargónak.
-Az öreg sokáig nézi, forgatja a gyűrűt, majd bele­elé­ge­detten bólint.
-– Rendben van – mondja. – Több irányból is el lehet jutni a Kék-tenger partjaíig, onnan pedig Brailldont­szigetére. A legrövidebb úton így juthsz el, ha a várost elhagyva észak felé tart a Kösicka-hegységben keresztül. Ez azonban a legveszélyesebb, és nem biztos, hogy időben is rövidebb. Ha viszont előbb északnyugat felé tér el, átkel a Kék-erdőn, majd aztán fordul északnak, akkor is eljut a tengerhez. Onnan pedig a szigetre úgy juthsz el, ha városi közlekedési szközött vesz igénybe. Ugyanis semilyen közönséges csónakkal nem képes átkelni a Kék-tengeren... – Az öreg elgondolkodik egy pillanatra, majd folytatja: – Él a városban egy varázsló; ha gondolja, keresse fel! Sok hasznos holmija van.
+Van egy varázsgyűrű a birtokomban, felajánlom az információért cserébe – mondod, majd kikeresed az érszényedből a gyűrűt, és átadod Világcsavargónak.
+Az öreg sokáig nézi, forgatja a gyűrűt, majd beleelégedetten bólint.
+– Rendben van – mondja. – Több irányból is el lehet jutni a Kék-tenger partjaíig, onnan pedig Brailldontszigetére. A legrövidebb úton így juthsz el, ha a várost elhagyva észak felé tart a Kösicka-hegységben keresztül. Ez azonban a legveszélyesebb, és nem biztos, hogy időben is rövidebb. Ha viszont előbb északnyugat felé tér el, átkel a Kék-erdőn, majd aztán fordul északnak, akkor is eljut a tengerhez. Onnan pedig a szigetre úgy juthsz el, ha városi közlekedési szközött vesz igénybe. Ugyanis semilyen közönséges csónakkal nem képes átkelni a Kék-tengeren... – Az öreg elgondolkodik egy pillanatra, majd folytatja: – Él a városban egy varázsló; ha gondolja, keresse fel! Sok hasznos holmija van.
 Megköszönöd az információt, majd miután megtudod, merre találod a varázsló, elköszzönsz Világcsavargótól.
 
 Ha egyenesen a varázsló keresed fel, lapozz a 271-re!
@@ -768,9 +764,9 @@ Ha egy olyan üzletet keresel, ahol megveheted a szerinted szükséges holmikat,
 Az útálló holtan fekszik előtted. Oldalra húzod egy bokor rejtekében, de további nem foglalkozol vele.
 Éppen folytatnád az utadat, amikor a távolban egy szekeret pillantasz meg. Úgy távolodik, hogy hiába kiabálsz.
 
-Nem lévén más, gyalog folytatod az utadat. Úgy látszik, az ork magányosan kóborolt erre, mivel a továbbiak­ban sokáig nem zavarja meg az utadat semmi. Se egy szekér, se más támadó.
+Nem lévén más, gyalog folytatod az utadat. Úgy látszik, az ork magányosan kóborolt erre, mivel a továbbiakban sokáig nem zavarja meg az utadat semmi. Se egy szekér, se más támadó.
 
-Lassan kezd esteledni, és te egyre jobban érzed a mérföldeket a lábadban. Hiába no, a varázsló­nál nem szoktál hozzá a hosszú távu gyalogláshoz.
+Lassan kezd esteledni, és te egyre jobban érzed a mérföldeket a lábadban. Hiába no, a varázslónál nem szoktál hozzá a hosszú távu gyalogláshoz.
 
 Ha olyan helyet keresel, ahol kipihenheted magad, lapozz a 12-re!
 Ha tovább még, lapozz a 197-re!
@@ -1096,8 +1092,6 @@ Sötét vhárdaur: életerő 23, támadási képesség 25, védettségi szint 15
 Ha legyőzted a lényt, lapozz a 17-re!
 Ha veszítettél, lapozz a 245-re!
 
-[ILLUSTRATION: A small drawing of a boat in reeds]
-
 === 146 ===
 Rövid ideig töprengz, majd 30 aranyat teszel az asztalra. Világcsavargó rá néz, majd beszélni kezd:
 - Ha a város elhagyva észak felé tart, eljut a Kék-tenger partjáig, onnan pedig Brailldont-szigetére. Ez az út rövidebb, de nagyon veszélyes. Am van egy másik út is, az előbb északnyugat felé tér el, ekkor a Kék-erdőn, majd aztán fordul északnak. A tengeren csak nem közönséges csónakkal képes átkelni - fejezi be a világjárta ember, s látszik, nincs több mondanivalója.
@@ -1111,8 +1105,6 @@ Ha előbb kipihened magad a nagy út előtt, lapozz a 238-ra!
 Mielőtt nekivágnál a sziklaszorosnak, gyorsan eszel valamennyt, és pihensz egy kicsit. (Ennek köszönhetően, ha vannak sebeid, 3 életerőpontod visszagyógyul.)
 
 Lapozz a 113-ra!
-
-[ILLUSTRATION: A portrait of a woman with long hair holding a sword above her head]
 
 === 148 ===
 - Ugyan hová szeretne eljutni? - kérdezi kíváncsian, majd hozzáteszi: - Úgy tudom, Bairbas varázslő nem tartózkodik a rezidenciájában. Neki nem kellett a, akkor pedig... - Nem beszél be a mondatot, de a tekintetéből tükrözödik, mire gondol.
@@ -1178,26 +1170,26 @@ A lepcső meredek, s ráadásul valami különös mágiának köszönhetően per
 
 A fickók orgyilkosoknak vagy orgyilkos-papoknak tűnnek, tar fejüket tetoválásos díszítik. Fogalmad sincs, mit keresnek itt, mint ahogy a démon is komoly meglehetőst okoz.
 
-S ami a legrosszabb az egészben, a következő szintre vezetõ lépcsőhöz a démon és a kék köpenyesek között kell elhaladnod.
+S ami a legrosszabb az egészben, a következő szintre vezető lépcsőhöz a démon és a kék köpenyesek között kell elhaladnod.
 
-Ha meglappulsz, és kivárod, amíg elôdl a küzdelem, lapozz a 44-re!
+Ha meglappulsz, és kivárod, amíg elődl a küzdelem, lapozz a 44-re!
 Ha beszállsz a küzdelembe, és segíteni akarsz valamelyik félnek, lapozz a 270-re!
 Ha megpróbálkozol eljutni a másik lépcsőig, lapozz a 191-re!
 
 === 157 ===
-Nem adod fel, továbbmenvе egy másik kocsmába tértek be, talán ott több szerencséd lesz. Megtudtájzott, kissé illuminált állapotban.
+Nem adod fel, továbbmenve egy másik kocsmába tértek be, talán ott több szerencséd lesz. Megtudtájzott, kissé illuminált állapotban.
 
 Ha továbbmentek, lapozz a 209-re!
 Ha holnapra halasztjátok, lapozz a 8-ra!
 
 === 158 ===
-A varázslõ útmutatása szerint belefújsz a tengeri kagylóba, és az öreg szavainak megfelelõen hamarosan megjelenik a levegõben egy szárnyás gyík. Éppen azon gondolkodsz, hogyan tudnád a lénnyel a szándékodat, amikor a gyík felêd szaguld.
+A varázslő útmutatása szerint belefújsz a tengeri kagylóba, és az öreg szavainak megfelelően hamarosan megjelenik a levegőben egy szárnyás gyík. Éppen azon gondolkodsz, hogyan tudnád a lénnyel a szándékodat, amikor a gyík feléd szaguld.
 
 Ha nem teszel semmilyen gyanús mozdulafot, hanem megvárod, hogy mit akar a gyík, lapozz a 203-ra!
-Ha támadástõl tartász, és elõrántod a fegyveredet, lapozz a 96-ra!
+Ha támadástől tartász, és előrántod a fegyveredet, lapozz a 96-ra!
 
 === 159 ===
-Mivel nem akarod a puszta kézzel megérinteni az üvegkulcsot, odaugrasz az egyik lándzsalevélhez, és megpróbálod letépni. Elõre nem sikerül.
+Mivel nem akarod a puszta kézzel megérinteni az üvegkulcsot, odaugrasz az egyik lándzsalevélhez, és megpróbálod letépni. Előre nem sikerül.
 
 Ha a kardoddal vágsz egyet, lapozz a 272-re!
 Ha még egyszer nekireszelkedsz, és megpróbálod kihúzni, vagy letépni, lapozz a 63-ra!
@@ -1291,7 +1283,7 @@ A lény a tojásokkal van elfoglalva, ezért te nagyon óvatosan folytathatod ut
 Lapozz a 66-ra!
 
 === 173 ===
-Mielőtt nekivágysz a hosszú távnak, előkereset a zsebedből a gyorsító italt, amit még egykori mesterед Bairbas varázslatból hoztál el, és felhajtod. A szer megsokszorozza a sebességedet, s növeli az erődet is egy kicsit. Belegázolsz a vízbe, és úszni kezdesz. Sebesen szeled a habokat.
+Mielőtt nekivágysz a hosszú távnak, előkereset a zsebedből a gyorsító italt, amit még egykori mestered Bairbas varázslatból hoztál el, és felhajtod. A szer megsokszorozza a sebességedet, s növeli az erődet is egy kicsit. Belegázolsz a vízbe, és úszni kezdesz. Sebesen szeled a habokat.
 
 Annyira eltávolodtál a parttól, hogy már nem látod, amikor visszanézél. Folytatnád az úszást, ám ekkor lökést érzel a bal oldaladnál. Egy tengeri getnorral nézel farkasszememet. Jobban mondva föl tucat szemét, amelyek az előlény lapos fején sorakoznak. A szája, hatalmas fogakkal, a cápához hasonló. Hosszú, vékony teste van. Meg kell küzdened vele!
 
@@ -1573,7 +1565,7 @@ gusok Tornyába jelent bebocsátást — jegyz meg rá-
 záslo. Félve bólintasz, mire az öreg folytatta: - Aztán
 mennyit hajlandó áldozni, hogy segitsek?
 
-Ha felajánlod az amulettет, lapozz a 131-re!
+Ha felajánlod az amulettet, lapozz a 131-re!
 Ha pénzt adsz, lapozz a 97-re!
 
 === 209 ===
@@ -1615,9 +1607,9 @@ Ha visszafordulsz, hogy a város határában előbb, la-
 pozz a 119-re!
 
 === 212 ===
-A hajnal első sugarainak cirógatasára ébredsz. Alig nyitod ki a szemedet, amikor valami nagy folt eltakarja előled a napot. Felfedezve az армykölöt, a rémülettől félrenyelszc. Bairbas varázslő áll előttod személyesen, és tekintetéből semmi jót nem olvashol ki.
+A hajnal első sugarainak cirógatasára ébredsz. Alig nyitod ki a szemedet, amikor valami nagy folt eltakarja előled a napot. Felfedezve az apmykölöt, a rémülettől félrenyelszc. Bairbas varázslő áll előttod személyesen, és tekintetéből semmi jót nem olvashol ki.
 
-– Hát hö bújtál, te pandro! – fakad ki a gazádid, mielőtt te bármit is mondhatnál. – Megloптál, ezért meghalsz. – Azzal a kezét előre nyújtja, és egy gömb villámot bocsát felléd. Testedet lángok falják fel.
+– Hát hö bújtál, te pandro! – fakad ki a gazádid, mielőtt te bármit is mondhatnál. – Megloptál, ezért meghalsz. – Azzal a kezét előre nyújtja, és egy gömb villámot bocsát felléd. Testedet lángok falják fel.
 
 Kalandod véget ért!
 
@@ -1660,7 +1652,7 @@ Ha egy olyan üzletet keresel, ahol megveheted az út során szerinted szükség
 Ha előbb kipihened magad a nagy út előtt, lapozz a 238-ra!
 
 === 217 ===
-Kihúzod a kardodat a hüvelyéből, és egy gyors csapással elnyi­szánt­od a levelet a föld felére. Hirtelen éles sikítás hangzik fel, mely egyre fokozódik. A virág reagál a levele elszakasztására.
+Kihúzod a kardodat a hüvelyéből, és egy gyors csapással elnyiszántod a levelet a föld felére. Hirtelen éles sikítás hangzik fel, mely egyre fokozódik. A virág reagál a levele elszakasztására.
 
 Egy idő után már nem bírod elviselni a sikítást, kénytelen vagy mindkét kezedet befogni a füledet, így elengedted a levelet rajta az üvegkulcsot. A hajlékony, felegyveres levél vissza repíti a kulcsot, s amikor az földet ér, apró szilánokra törik.
 
@@ -1763,7 +1755,7 @@ Kalandod véget ért!
 
 === 228 ===
 – Hatalmas gazdagság vár ott mindenkire, óriási vagyonokkal térnek vissza onnan a kalandorok – felelet magabiztosan.
-Na, ezt a bolondot is jól felültették! – gondolta magában a kereskedő, és talán még legyint is. Am többet nem kérdezősködik, sőt az út további részén nem is szól hozzád. Te csak őrülsz a fejleményeknek, és lassan el is szundiká­lsz.
+Na, ezt a bolondot is jól felültették! – gondolta magában a kereskedő, és talán még legyint is. Am többet nem kérdezősködik, sőt az út további részén nem is szól hozzád. Te csak őrülsz a fejleményeknek, és lassan el is szundikálsz.
 Carnalis kapuiánál a kereskedő feleébreszt, és miután kifizzettétek a kapupénzt (2 arany), elbúcsúzol töle, és elindulsz az ismeretlen városban.
 
 Ha egy fogadót keresel, hogy kialudd magad, lapozz a 92-re!
@@ -1788,10 +1780,8 @@ A változás azonnal előfordul. Egyedesen továbbmegy, vagy visszza az első el
 Ha egyedesen haladsz, lapozz a 40-re!
 Ha balra fordulva visszatérsz az első elgaziáshoz, lapozz a 138-ra!
 
-[ILLUSTRATION: A detailed engraving of a medieval knight on horseback holding a banner and sword]
-
 === 231 ===
-Még néhány métert futva tesztel meg, majd amikor úgy gondolod, most már biztonságosabban vagy a település lakóitól, fáradtan rogyva leülsz egy bokor töve­ben.
+Még néhány métert futva tesztel meg, majd amikor úgy gondolod, most már biztonságosabban vagy a település lakóitól, fáradtan rogyva leülsz egy bokor töveben.
 
 Annyira kimerített a futás, hogy nemsokára elnyom a fáradtság. Amikor felébred, még a kívánalmaid jócskán eltelt a nap. Elleledik.
 
@@ -1856,7 +1846,7 @@ Ha lóval érkeztél idáig, lapozz a 10-re!
 Ha gyalog, lapozz a 147-re!
 
 === 241 ===
-Ha már itt vagy a térképtárban, megpróbálod magad megkeresni a térképen. Végignézed a polcát szisztematikusan keresve. Annyira belemeríilsz a kutatásba, hogy nem veszed észre, a kis emberke visszatért. Ám nem egyedül, négy darabont kíséretében. A négy, ällig felfegyverzett fickó könnyedén elbanik veled, megbosszulva a társaik halálát. Kalandod véget ért!
+Ha már itt vagy a térképtárban, megpróbálod magad megkeresni a térképen. Végignézed a polcát szisztematikusan keresve. Annyira belemeríilsz a kutatásba, hogy nem veszed észre, a kis emberke visszatért. Ám nem egyedül, négy darabont kíséretében. A négy, állig felfegyverzett fickó könnyedén elbanik veled, megbosszulva a társaik halálát. Kalandod véget ért!
 
 === 242 ===
 A kezed kezd kisebesedni a sok mászástól, és a lábadat is átágyan érzed. Ám megállásra gondolni sem mersz; szeretnél minél előbb átjutni ezen a Kősziklahegységen.
@@ -1965,8 +1955,6 @@ Szikláóriás: életerő 45, támadási képesség 28, védettségi szint 25. A
 Ha legyőzted az óriást, lapozz a 9-re!
 Ha vesztettél, lapozz a 65-re!
 
-[ILLUSTRATION: A sketch of a stone giant wielding large clubs]
-
 === 255 ===
 A tengeri getnor a hosszú testével körülöltél, és te hiába vagdalkozol a kardoddal, a lény összeroppad.
 
@@ -1987,8 +1975,6 @@ A kereskedő ráncolja a homlokát, látsik rajta, hogy erősen gondolkodik.
 Nagyon megörülsz mindkét ajánlatnak.
 
 Lapozz a 77-re!
-
-[ILLUSTRATION: A decorative star-like symbol]
 
 === 257 ===
 Nem vesztegeted az idődet arra, hogy a lovat biztonságos helyre vidd, inkább elengeded a kantárszarát, és nagyot csapsz a ló hátuljára. Az ijedten ugrik egyét, és elszalad a város felé, mintha tudná, merre van biztonságban. Ezután gyalogosan folytatod az utad a Kő-szikla-hegységben.
@@ -2050,7 +2036,7 @@ Ha a városházára mész, lapozz a 102-re!
 Ha jártál már kocsmában, és oda visszatérnél, lapozz a 90-re!
 
 === 264 ===
-Mihelyt kinyílik a virág annyira, hogy hozzáférj az üvegkulcshoz, azon nyomban odakapsz, és puszta kézzel elragadod a kulcsot. Azaz csak megragadnád, ugyanis amikor hozzáérsz a kulcshoz, az kifolyik a kézedbõl. Szabályszenten vízcseppekké válik, és kicsúrog a markodból.
+Mihelyt kinyílik a virág annyira, hogy hozzáférj az üvegkulcshoz, azon nyomban odakapsz, és puszta kézzel elragadod a kulcsot. Azaz csak megragadnád, ugyanis amikor hozzáérsz a kulcshoz, az kifolyik a kézedből. Szabályszenten vízcseppekké válik, és kicsúrog a markodból.
 
 Nem voltál elég óvatos, és nem tudtad, hogy Fylithes világában rejtőző üvegkulcs előlépények érintésére elolvad. Képtelen voltál megszerezni a kulcsot. Elbuktál.
 
@@ -2347,7 +2333,7 @@ Ha nem, lapozz a 137-re!
 === 297 ===
 Hosszan nézed az amulettet, vajon mire lehet képes. Felsorolsz néhány, egykor mestereddel hallott varázszszót, bizván benne, hogy az egyik aktiválja a varázslatot.
 
-Egyszer csak a Kék-tenger sötét fenkén találod magad. Levegő híján ez a halálod jelenti. Az utolsó gondolatfoszlányod az, hogy valószínűleg össze­kevertet a varázszszavakat, és ez a vesztedet okozta.
+Egyszer csak a Kék-tenger sötét fenkén találod magad. Levegő híján ez a halálod jelenti. Az utolsó gondolatfoszlányod az, hogy valószínűleg összekevertet a varázszszavakat, és ez a vesztedet okozta.
 
 Kalandod véget ért!
 
