@@ -39,6 +39,15 @@ Designed for personal use and as a learning project. Built step by step — ask 
 - 95/300 sections have structured events (07_extract_events.py); sec 275 has SHOP event
 - 32/49 combat sections have parsed enemy stat blocks
 
+**A Fekete Lovag** (vol. 47) — Alex R. Wermin, 2002
+- 300 numbered sections, all 300 reachable; every printed "lapozz a N" has a matching choice (checked by script)
+- Read straight from the scan (spreads rendered at ~1560px wide), transcribed to `sections_text.txt`-style text, then `10_apply_rescan.py` + `11_curate_a_fekete_lovag.py` (hand-curated events, dice checks, item rules)
+- Same 5 stats but **extra bonus dice** (stats roll 6d6+10 / 4d6+6 / 4d6+6 / 1d6+6 / 6d6+6) and a chainmail (+6 VS, destroyed in sec 160); races Barbár, Oggun, Ork (VE halved), Tündér (+ Ember baseline)
+- Spell system with its own 11 attack / 12 defense spells (Tűzlehelet, Villámcsapás, Erősítés/Gyengítés, Empátia Pajzs…)
+- Book mechanics needing engine support: `no_magic` foes, `mirror_player` (sec 285 Black Knight copies the player's stats), `player_combat_penalty` (secs 22, 216), `damage_reduction` items (Karpánt), choice `requires` with quantity (3 Éjfekete kő in sec 135) and `requires_absent`
+- Known open point: the book only lets the player pick up **two** Éjfekete kő (secs 126, 148) but sec 135 asks for three — see PR notes; the third stone was not found in the scans
+- Simplifications: ogre #2's opening magic, Zybal-bogár extra attack on max damage, and the Rondellan tail (−2 TK/VS every 2nd round, simulated as −1 TK per hit) are not simulated exactly
+
 ---
 
 ## Project Structure
