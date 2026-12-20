@@ -739,7 +739,12 @@ function applyEvents(sectionData, timing) {
         else consumeItemQuantity(entry.name, entry.quantity ?? 1);
       }
     } else if (ev.kind === 'GOLD_CHANGE' && (ev.timing || 'on_enter') === timing) {
-      if (ev.amount < 0) deductGold(-ev.amount);
+      if (ev.fraction) {
+        // e.g. fraction: 0.5 → lose half of the current gold (rounded down)
+        const gold = state.character.inventory.find(i => i.name === 'Aranypénz');
+        const loss = Math.floor((gold?.qty || 0) * ev.fraction);
+        if (loss > 0) deductGold(loss);
+      } else if (ev.amount < 0) deductGold(-ev.amount);
       else {
         const gold = state.character.inventory.find(i => i.name === 'Aranypénz');
         if (gold) gold.qty += ev.amount;
@@ -1150,12 +1155,18 @@ function renderDiceCheckBlock(container, data) {
 
   block.querySelector('#btn-dice-check').addEventListener('click', () => {
     const result  = rollDamage(check.formula || '1d6');
-    const passed  = result >= (check.threshold ?? 4);
+    // parity: 'even' or 'odd' passes on that parity; otherwise a threshold check
+    const passed  = check.parity
+      ? (result % 2 === 0) === (check.parity === 'even')
+      : result >= (check.threshold ?? 4);
+    const vsLabel = check.parity
+      ? (check.parity === 'even' ? 'páros?' : 'páratlan?')
+      : `≥ ${check.threshold ?? 4}`;
     const resultEl = block.querySelector('#dice-check-result');
     resultEl.classList.remove('hidden');
     resultEl.innerHTML = `
       <span class="roll-dice">${result}</span>
-      <span class="roll-vs">≥ ${check.threshold ?? 4}</span>
+      <span class="roll-vs">${vsLabel}</span>
       <span class="roll-outcome ${passed ? 'success' : 'failure'}">${passed ? 'Sikeres!' : 'Sikertelen'}</span>
     `;
     block.querySelector('#btn-dice-check').disabled = true;
