@@ -45,7 +45,7 @@ _spec.loader.exec_module(_parse03)
 extract_enemies = _parse03.extract_enemies
 
 HEADER_RE = re.compile(r"^(\d{1,3})\.$")
-CHOICE_RE = re.compile(r"^(Ha\s.*?|)\s*[Ll]apozz\s+az?\s+(\d{1,3})-r[ae]!(\s*\(.*\))?$")
+CHOICE_RE = re.compile(r"^(Ha\s.*?|)\s*[Ll]apozz\s+(?:vissza\s+)?az?\s+(\d{1,3})-r[ae]!(\s*\(.*\))?$")
 PUZZLE_MARK = "Rejtvények és rejtjelkulcsok"
 PUZZLE_FAIL_RE = re.compile(r"^Ha nem tudod a választ")
 
@@ -96,11 +96,24 @@ def build_section(sid: int, text: str, old: dict) -> dict:
         if fail:
             sec["puzzle_fail_target"] = fail[0]
         choices = []
+    elif old.get("has_puzzle"):
+        # Riddle worded without the marker: keep the old puzzle setup.
+        sec["has_puzzle"] = True
+        if "puzzle_fail_target" in old:
+            sec["puzzle_fail_target"] = old["puzzle_fail_target"]
+        choices = []
 
     sec["choices"] = choices
     sec["enemies"] = extract_enemies(text)
+    # A multi-foe block ("életerő 28 (26, 31, 29 a másik három...)") parses as one
+    # enemy; keep a hand-split list from the old data when it starts the same way.
+    old_en = old.get("enemies") or []
+    if len(old_en) > len(sec["enemies"]) >= 1 and \
+            old_en[0].get("eletero") == sec["enemies"][0].get("eletero"):
+        sec["enemies"] = old_en
     sec["is_ending"] = (not choices and not sec.get("has_puzzle")
-                        and ("kalandod véget ért" in lower or old.get("is_ending", False)))
+                        and ("véget ért" in lower or "gratulálunk" in lower
+                             or old.get("is_ending", False)))
     sec["has_combat"] = bool(sec["enemies"])
     sec["has_luck_test"] = "szerencsepróbát" in lower and len(choices) == 2
 
