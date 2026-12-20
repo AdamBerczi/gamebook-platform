@@ -1161,7 +1161,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "sas"
     },
     "60": {
       "id": 60,
@@ -1529,7 +1530,8 @@
       "has_combat": false,
       "has_luck_test": false,
       "events": [],
-      "puzzle_multiplier": 2
+      "puzzle_multiplier": 2,
+      "puzzle_answer": "szikra"
     },
     "79": {
       "id": 79,
@@ -1883,7 +1885,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "hold"
     },
     "95": {
       "id": 95,
@@ -1938,7 +1941,8 @@
       "has_combat": false,
       "has_luck_test": false,
       "events": [],
-      "puzzle_multiplier": 2
+      "puzzle_multiplier": 2,
+      "puzzle_answer": "levegő"
     },
     "98": {
       "id": 98,
@@ -2451,7 +2455,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "kakas"
     },
     "123": {
       "id": 123,
@@ -2692,7 +2697,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "felhő"
     },
     "137": {
       "id": 137,
@@ -3334,7 +3340,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "hold"
     },
     "170": {
       "id": 170,
@@ -3417,7 +3424,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "hold"
     },
     "175": {
       "id": 175,
@@ -3810,7 +3818,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "hold"
     },
     "195": {
       "id": 195,
@@ -3823,7 +3832,8 @@
       "has_combat": false,
       "has_luck_test": false,
       "events": [],
-      "puzzle_multiplier": 2
+      "puzzle_multiplier": 2,
+      "puzzle_answer": "szikra"
     },
     "196": {
       "id": 196,
@@ -3843,7 +3853,8 @@
           "amount": -8,
           "reason": "lezuhansz a létráról"
         }
-      ]
+      ],
+      "puzzle_answer": "kakas"
     },
     "197": {
       "id": 197,
@@ -4810,7 +4821,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "hold"
     },
     "240": {
       "id": 240,
@@ -4970,7 +4982,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "felhő"
     },
     "247": {
       "id": 247,

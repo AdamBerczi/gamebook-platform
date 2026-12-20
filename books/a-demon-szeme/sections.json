@@ -358,7 +358,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "tükör"
     },
     "24": {
       "id": 24,
@@ -1293,7 +1294,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "szél"
     },
     "86": {
       "id": 86,
@@ -2250,7 +2252,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "pók"
     },
     "137": {
       "id": 137,
@@ -3829,7 +3832,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "parázs"
     },
     "218": {
       "id": 218,
@@ -4041,7 +4045,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "fa"
     },
     "232": {
       "id": 232,
@@ -4148,7 +4153,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "köd"
     },
     "239": {
       "id": 239,
@@ -4456,7 +4462,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "folyó"
     },
     "259": {
       "id": 259,
@@ -4967,7 +4974,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "árnyék"
     },
     "289": {
       "id": 289,
@@ -5339,7 +5347,8 @@
           "permanent": true,
           "reason": "a varázstárgy elszívta az erődet"
         }
-      ]
+      ],
+      "puzzle_answer": "folyó"
     },
     "22": {
       "id": 22,
@@ -6192,7 +6201,8 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "puzzle_answer": "folyó"
     },
     "267": {
       "id": 267,

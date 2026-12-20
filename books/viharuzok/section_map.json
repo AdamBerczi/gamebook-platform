@@ -3,749 +3,17 @@
   "generated": "2026-12-20",
   "summary": {
     "total_sections": 300,
-    "reachable": 119,
-    "unreachable": 181,
+    "reachable": 300,
+    "unreachable": 0,
     "unexpected_dead_ends": 0,
     "combat_missing_stats": 0,
-    "sections_with_issues": 181
+    "sections_with_issues": 0
   },
   "issue_index": {
-    "unreachable": [
-      2,
-      4,
-      5,
-      8,
-      9,
-      11,
-      12,
-      14,
-      15,
-      17,
-      18,
-      20,
-      21,
-      23,
-      24,
-      26,
-      27,
-      28,
-      30,
-      31,
-      33,
-      35,
-      37,
-      38,
-      40,
-      41,
-      43,
-      44,
-      47,
-      48,
-      49,
-      51,
-      52,
-      53,
-      55,
-      57,
-      60,
-      61,
-      63,
-      65,
-      66,
-      68,
-      71,
-      72,
-      74,
-      76,
-      77,
-      79,
-      82,
-      84,
-      85,
-      87,
-      89,
-      91,
-      93,
-      94,
-      96,
-      98,
-      99,
-      101,
-      102,
-      104,
-      106,
-      107,
-      109,
-      110,
-      111,
-      113,
-      115,
-      117,
-      119,
-      120,
-      121,
-      122,
-      124,
-      126,
-      127,
-      129,
-      131,
-      133,
-      134,
-      136,
-      138,
-      139,
-      140,
-      142,
-      144,
-      146,
-      148,
-      149,
-      152,
-      153,
-      155,
-      156,
-      158,
-      160,
-      162,
-      163,
-      165,
-      166,
-      168,
-      169,
-      171,
-      172,
-      174,
-      176,
-      177,
-      180,
-      182,
-      183,
-      185,
-      187,
-      188,
-      191,
-      193,
-      194,
-      196,
-      197,
-      199,
-      200,
-      201,
-      202,
-      204,
-      205,
-      207,
-      208,
-      210,
-      211,
-      213,
-      215,
-      216,
-      218,
-      220,
-      221,
-      223,
-      225,
-      227,
-      228,
-      230,
-      232,
-      234,
-      236,
-      237,
-      239,
-      241,
-      243,
-      244,
-      246,
-      247,
-      249,
-      250,
-      252,
-      253,
-      255,
-      257,
-      259,
-      261,
-      263,
-      264,
-      266,
-      267,
-      269,
-      270,
-      271,
-      273,
-      274,
-      276,
-      277,
-      279,
-      281,
-      283,
-      284,
-      287,
-      288,
-      290,
-      292,
-      293,
-      295,
-      297,
-      298,
-      300
-    ],
+    "unreachable": [],
     "unexpected_dead_ends": [],
     "combat_missing_enemy_stats": [],
-    "all_sections_with_issues": {
-      "2": [
-        "unreachable"
-      ],
-      "4": [
-        "unreachable"
-      ],
-      "5": [
-        "unreachable"
-      ],
-      "8": [
-        "unreachable"
-      ],
-      "9": [
-        "unreachable"
-      ],
-      "11": [
-        "unreachable"
-      ],
-      "12": [
-        "unreachable"
-      ],
-      "14": [
-        "unreachable"
-      ],
-      "15": [
-        "unreachable"
-      ],
-      "17": [
-        "unreachable"
-      ],
-      "18": [
-        "unreachable"
-      ],
-      "20": [
-        "unreachable"
-      ],
-      "21": [
-        "unreachable"
-      ],
-      "23": [
-        "unreachable"
-      ],
-      "24": [
-        "unreachable"
-      ],
-      "26": [
-        "unreachable",
-        "no_incoming_edges"
-      ],
-      "27": [
-        "unreachable"
-      ],
-      "28": [
-        "unreachable"
-      ],
-      "30": [
-        "unreachable"
-      ],
-      "31": [
-        "unreachable"
-      ],
-      "33": [
-        "unreachable"
-      ],
-      "35": [
-        "unreachable"
-      ],
-      "37": [
-        "unreachable"
-      ],
-      "38": [
-        "unreachable"
-      ],
-      "40": [
-        "unreachable"
-      ],
-      "41": [
-        "unreachable"
-      ],
-      "43": [
-        "unreachable"
-      ],
-      "44": [
-        "unreachable"
-      ],
-      "47": [
-        "unreachable"
-      ],
-      "48": [
-        "unreachable"
-      ],
-      "49": [
-        "unreachable"
-      ],
-      "51": [
-        "unreachable"
-      ],
-      "52": [
-        "unreachable",
-        "no_incoming_edges"
-      ],
-      "53": [
-        "unreachable"
-      ],
-      "55": [
-        "unreachable"
-      ],
-      "57": [
-        "unreachable"
-      ],
-      "60": [
-        "unreachable"
-      ],
-      "61": [
-        "unreachable"
-      ],
-      "63": [
-        "unreachable"
-      ],
-      "65": [
-        "unreachable"
-      ],
-      "66": [
-        "unreachable"
-      ],
-      "68": [
-        "unreachable"
-      ],
-      "71": [
-        "unreachable"
-      ],
-      "72": [
-        "unreachable",
-        "no_incoming_edges"
-      ],
-      "74": [
-        "unreachable"
-      ],
-      "76": [
-        "unreachable"
-      ],
-      "77": [
-        "unreachable"
-      ],
-      "79": [
-        "unreachable"
-      ],
-      "82": [
-        "unreachable"
-      ],
-      "84": [
-        "unreachable"
-      ],
-      "85": [
-        "unreachable"
-      ],
-      "87": [
-        "unreachable"
-      ],
-      "89": [
-        "unreachable"
-      ],
-      "91": [
-        "unreachable"
-      ],
-      "93": [
-        "unreachable"
-      ],
-      "94": [
-        "unreachable"
-      ],
-      "96": [
-        "unreachable"
-      ],
-      "98": [
-        "unreachable"
-      ],
-      "99": [
-        "unreachable"
-      ],
-      "101": [
-        "unreachable"
-      ],
-      "102": [
-        "unreachable"
-      ],
-      "104": [
-        "unreachable"
-      ],
-      "106": [
-        "unreachable"
-      ],
-      "107": [
-        "unreachable"
-      ],
-      "109": [
-        "unreachable",
-        "no_incoming_edges"
-      ],
-      "110": [
-        "unreachable"
-      ],
-      "111": [
-        "unreachable"
-      ],
-      "113": [
-        "unreachable"
-      ],
-      "115": [
-        "unreachable"
-      ],
-      "117": [
-        "unreachable"
-      ],
-      "119": [
-        "unreachable"
-      ],
-      "120": [
-        "unreachable"
-      ],
-      "121": [
-        "unreachable"
-      ],
-      "122": [
-        "unreachable"
-      ],
-      "124": [
-        "unreachable"
-      ],
-      "126": [
-        "unreachable"
-      ],
-      "127": [
-        "unreachable"
-      ],
-      "129": [
-        "unreachable"
-      ],
-      "131": [
-        "unreachable"
-      ],
-      "133": [
-        "unreachable"
-      ],
-      "134": [
-        "unreachable"
-      ],
-      "136": [
-        "unreachable"
-      ],
-      "138": [
-        "unreachable"
-      ],
-      "139": [
-        "unreachable"
-      ],
-      "140": [
-        "unreachable"
-      ],
-      "142": [
-        "unreachable"
-      ],
-      "144": [
-        "unreachable"
-      ],
-      "146": [
-        "unreachable"
-      ],
-      "148": [
-        "unreachable"
-      ],
-      "149": [
-        "unreachable"
-      ],
-      "152": [
-        "unreachable"
-      ],
-      "153": [
-        "unreachable"
-      ],
-      "155": [
-        "unreachable"
-      ],
-      "156": [
-        "unreachable"
-      ],
-      "158": [
-        "unreachable"
-      ],
-      "160": [
-        "unreachable"
-      ],
-      "162": [
-        "unreachable"
-      ],
-      "163": [
-        "unreachable"
-      ],
-      "165": [
-        "unreachable"
-      ],
-      "166": [
-        "unreachable"
-      ],
-      "168": [
-        "unreachable"
-      ],
-      "169": [
-        "unreachable"
-      ],
-      "171": [
-        "unreachable"
-      ],
-      "172": [
-        "unreachable"
-      ],
-      "174": [
-        "unreachable"
-      ],
-      "176": [
-        "unreachable"
-      ],
-      "177": [
-        "unreachable"
-      ],
-      "180": [
-        "unreachable"
-      ],
-      "182": [
-        "unreachable"
-      ],
-      "183": [
-        "unreachable"
-      ],
-      "185": [
-        "unreachable"
-      ],
-      "187": [
-        "unreachable"
-      ],
-      "188": [
-        "unreachable"
-      ],
-      "191": [
-        "unreachable"
-      ],
-      "193": [
-        "unreachable"
-      ],
-      "194": [
-        "unreachable"
-      ],
-      "196": [
-        "unreachable"
-      ],
-      "197": [
-        "unreachable"
-      ],
-      "199": [
-        "unreachable"
-      ],
-      "200": [
-        "unreachable",
-        "no_incoming_edges"
-      ],
-      "201": [
-        "unreachable"
-      ],
-      "202": [
-        "unreachable"
-      ],
-      "204": [
-        "unreachable"
-      ],
-      "205": [
-        "unreachable"
-      ],
-      "207": [
-        "unreachable"
-      ],
-      "208": [
-        "unreachable"
-      ],
-      "210": [
-        "unreachable"
-      ],
-      "211": [
-        "unreachable"
-      ],
-      "213": [
-        "unreachable"
-      ],
-      "215": [
-        "unreachable"
-      ],
-      "216": [
-        "unreachable"
-      ],
-      "218": [
-        "unreachable"
-      ],
-      "220": [
-        "unreachable"
-      ],
-      "221": [
-        "unreachable"
-      ],
-      "223": [
-        "unreachable"
-      ],
-      "225": [
-        "unreachable"
-      ],
-      "227": [
-        "unreachable"
-      ],
-      "228": [
-        "unreachable"
-      ],
-      "230": [
-        "unreachable"
-      ],
-      "232": [
-        "unreachable"
-      ],
-      "234": [
-        "unreachable"
-      ],
-      "236": [
-        "unreachable",
-        "no_incoming_edges"
-      ],
-      "237": [
-        "unreachable"
-      ],
-      "239": [
-        "unreachable"
-      ],
-      "241": [
-        "unreachable"
-      ],
-      "243": [
-        "unreachable"
-      ],
-      "244": [
-        "unreachable"
-      ],
-      "246": [
-        "unreachable"
-      ],
-      "247": [
-        "unreachable"
-      ],
-      "249": [
-        "unreachable"
-      ],
-      "250": [
-        "unreachable"
-      ],
-      "252": [
-        "unreachable"
-      ],
-      "253": [
-        "unreachable"
-      ],
-      "255": [
-        "unreachable"
-      ],
-      "257": [
-        "unreachable"
-      ],
-      "259": [
-        "unreachable"
-      ],
-      "261": [
-        "unreachable"
-      ],
-      "263": [
-        "unreachable"
-      ],
-      "264": [
-        "unreachable"
-      ],
-      "266": [
-        "unreachable"
-      ],
-      "267": [
-        "unreachable"
-      ],
-      "269": [
-        "unreachable"
-      ],
-      "270": [
-        "unreachable"
-      ],
-      "271": [
-        "unreachable"
-      ],
-      "273": [
-        "unreachable"
-      ],
-      "274": [
-        "unreachable"
-      ],
-      "276": [
-        "unreachable"
-      ],
-      "277": [
-        "unreachable"
-      ],
-      "279": [
-        "unreachable"
-      ],
-      "281": [
-        "unreachable"
-      ],
-      "283": [
-        "unreachable"
-      ],
-      "284": [
-        "unreachable"
-      ],
-      "287": [
-        "unreachable"
-      ],
-      "288": [
-        "unreachable"
-      ],
-      "290": [
-        "unreachable"
-      ],
-      "292": [
-        "unreachable"
-      ],
-      "293": [
-        "unreachable"
-      ],
-      "295": [
-        "unreachable"
-      ],
-      "297": [
-        "unreachable"
-      ],
-      "298": [
-        "unreachable"
-      ],
-      "300": [
-        "unreachable"
-      ]
-    }
+    "all_sections_with_issues": {}
   },
   "sections": {
     "1": {
@@ -764,14 +32,12 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         228
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "3": {
       "flags": [
@@ -790,7 +56,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         250,
         180
@@ -798,15 +64,13 @@
       "incoming": [
         237
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "5": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         61,
         107,
@@ -817,9 +81,7 @@
         98,
         197
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "6": {
       "flags": [
@@ -851,7 +113,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         274,
         205
@@ -867,24 +129,20 @@
         249,
         287
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "9": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         292
       ],
       "incoming": [
         202
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "10": {
       "flags": [
@@ -911,7 +169,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         51,
         126
@@ -919,15 +177,13 @@
       "incoming": [
         113
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "12": {
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         144,
         267
@@ -935,9 +191,7 @@
       "incoming": [
         205
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Sárkány",
@@ -963,7 +217,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         47,
         188,
@@ -973,15 +227,13 @@
         117,
         129
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "15": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         28,
         177
@@ -989,9 +241,7 @@
       "incoming": [
         85
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "16": {
       "flags": [
@@ -1011,29 +261,25 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         172
       ],
       "incoming": [
         57
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "18": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         234
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "19": {
       "flags": [
@@ -1053,7 +299,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         79,
         113
@@ -1061,15 +307,13 @@
       "incoming": [
         43
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "21": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         115,
         252
@@ -1078,9 +322,7 @@
         140,
         252
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "22": {
       "flags": [
@@ -1107,7 +349,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         91,
         199
@@ -1116,15 +358,13 @@
         60,
         168
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "24": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         232,
         140
@@ -1136,9 +376,7 @@
         213,
         244
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "25": {
       "flags": [
@@ -1158,21 +396,20 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         238
       ],
-      "incoming": [],
-      "issues": [
-        "unreachable",
-        "no_incoming_edges"
-      ]
+      "incoming": [
+        59
+      ],
+      "issues": []
     },
     "27": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         281,
         208
@@ -1184,15 +421,13 @@
         180,
         191
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "28": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         8,
         287
@@ -1201,9 +436,7 @@
         15,
         76
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "29": {
       "flags": [
@@ -1224,7 +457,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         241,
         84
@@ -1233,15 +466,13 @@
         142,
         292
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "31": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         106,
         60
@@ -1250,9 +481,7 @@
         37,
         298
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "32": {
       "flags": [
@@ -1275,7 +504,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         104,
         47,
@@ -1285,9 +514,7 @@
         104,
         188
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "34": {
       "flags": [
@@ -1304,7 +531,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         68,
         124,
@@ -1313,9 +540,7 @@
       "incoming": [
         257
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "36": {
       "flags": [
@@ -1335,7 +560,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         31,
         168
@@ -1344,22 +569,18 @@
         126,
         261
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "38": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         93
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "39": {
       "flags": [
@@ -1381,7 +602,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         27,
         281,
@@ -1390,15 +611,13 @@
       "incoming": [
         111
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "41": {
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         121,
         277
@@ -1406,9 +625,7 @@
       "incoming": [
         274
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Brúdah",
@@ -1434,7 +651,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         101,
         20
@@ -1443,15 +660,13 @@
         66,
         279
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "44": {
       "flags": [
         "luck_test"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         160,
         234
@@ -1459,9 +674,7 @@
       "incoming": [
         142
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "45": {
       "flags": [
@@ -1492,7 +705,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         273,
         204,
@@ -1504,15 +717,13 @@
         33,
         104
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "48": {
       "flags": [
         "luck_test"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         110,
         247
@@ -1520,22 +731,18 @@
       "incoming": [
         236
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "49": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         211
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "50": {
       "flags": [
@@ -1555,7 +762,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         298,
         126
@@ -1564,37 +771,33 @@
         11,
         225
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "52": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         295,
         138
       ],
-      "incoming": [],
-      "issues": [
-        "unreachable",
-        "no_incoming_edges"
-      ]
+      "incoming": [
+        122,
+        196
+      ],
+      "issues": []
     },
     "53": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         120
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "54": {
       "flags": [
@@ -1621,7 +824,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         182,
         288
@@ -1629,9 +832,7 @@
       "incoming": [
         87
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "56": {
       "flags": [
@@ -1658,7 +859,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         17,
         243
@@ -1666,9 +867,7 @@
       "incoming": [
         144
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Brúdah",
@@ -1705,7 +904,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         23,
         136
@@ -1713,15 +912,13 @@
       "incoming": [
         31
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "61": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         107,
         187,
@@ -1735,9 +932,7 @@
         283,
         293
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "62": {
       "flags": [
@@ -1758,16 +953,14 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         288
       ],
       "incoming": [
         284
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "64": {
       "flags": [
@@ -1788,7 +981,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         163,
         201
@@ -1796,9 +989,7 @@
       "incoming": [
         205
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Oroszlán",
@@ -1811,7 +1002,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         79,
         43
@@ -1825,9 +1016,7 @@
         261,
         276
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "67": {
       "flags": [
@@ -1844,7 +1033,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         131,
         213
@@ -1852,9 +1041,7 @@
       "incoming": [
         35
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "69": {
       "flags": [
@@ -1895,29 +1082,30 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         269
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "72": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         149,
         279
       ],
-      "incoming": [],
-      "issues": [
-        "unreachable",
-        "no_incoming_edges"
-      ]
+      "incoming": [
+        94,
+        169,
+        174,
+        194,
+        239
+      ],
+      "issues": []
     },
     "73": {
       "flags": [
@@ -1937,7 +1125,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         79,
         113
@@ -1945,9 +1133,7 @@
       "incoming": [
         202
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "75": {
       "flags": [
@@ -1971,7 +1157,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         28,
         177
@@ -1979,22 +1165,18 @@
       "incoming": [
         148
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "77": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         259
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "78": {
       "flags": [
@@ -2011,7 +1193,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         113
       ],
@@ -2020,9 +1202,7 @@
         66,
         74
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "80": {
       "flags": [
@@ -2058,7 +1238,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         131,
         213
@@ -2067,9 +1247,7 @@
         131,
         232
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "83": {
       "flags": [
@@ -2090,7 +1268,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         129,
         264
@@ -2098,9 +1276,7 @@
       "incoming": [
         30
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Békafejű rém",
@@ -2113,7 +1289,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         15,
         253
@@ -2121,9 +1297,7 @@
       "incoming": [
         297
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Lillieth",
@@ -2151,7 +1325,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         288,
         55
@@ -2159,9 +1333,7 @@
       "incoming": [
         47
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "88": {
       "flags": [
@@ -2180,7 +1352,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         24,
         257
@@ -2189,9 +1361,7 @@
         210,
         271
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "90": {
       "flags": [
@@ -2209,7 +1379,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         246,
         185
@@ -2217,9 +1387,7 @@
       "incoming": [
         23
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "92": {
       "flags": [
@@ -2241,7 +1409,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         158,
         38
@@ -2249,9 +1417,7 @@
       "incoming": [
         187
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Óriáspók",
@@ -2264,14 +1430,12 @@
       "flags": [
         "puzzle"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         257
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "95": {
       "flags": [
@@ -2291,7 +1455,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         27,
         281,
@@ -2300,9 +1464,7 @@
       "incoming": [
         237
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "97": {
       "flags": [
@@ -2323,7 +1485,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         5,
         293
@@ -2332,15 +1494,13 @@
         152,
         172
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "99": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         220,
         142
@@ -2348,9 +1508,7 @@
       "incoming": [
         292
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "100": {
       "flags": [
@@ -2370,7 +1528,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         155,
         202
@@ -2378,15 +1536,13 @@
       "incoming": [
         43
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "102": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         8,
         193,
@@ -2395,9 +1551,7 @@
       "incoming": [
         247
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "103": {
       "flags": [
@@ -2414,7 +1568,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         33,
         47,
@@ -2424,9 +1578,7 @@
         33,
         188
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "105": {
       "flags": [
@@ -2445,7 +1597,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         66,
         230
@@ -2453,15 +1605,13 @@
       "incoming": [
         31
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "107": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         61,
         187,
@@ -2475,9 +1625,7 @@
         283,
         293
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "108": {
       "flags": [
@@ -2496,22 +1644,22 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         66,
         230
       ],
-      "incoming": [],
-      "issues": [
-        "unreachable",
-        "no_incoming_edges"
-      ]
+      "incoming": [
+        136,
+        246
+      ],
+      "issues": []
     },
     "110": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         8,
         193,
@@ -2520,15 +1668,13 @@
       "incoming": [
         48
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "111": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         227,
         40
@@ -2536,9 +1682,7 @@
       "incoming": [
         269
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "112": {
       "flags": [
@@ -2557,7 +1701,7 @@
       "flags": [
         "luck_test"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         225,
         11
@@ -2568,9 +1712,7 @@
         79,
         279
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "114": {
       "flags": [
@@ -2589,7 +1731,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         24,
         257
@@ -2598,9 +1740,7 @@
         21,
         124
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "116": {
       "flags": [
@@ -2620,7 +1760,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         14,
         288
@@ -2628,9 +1768,7 @@
       "incoming": [
         220
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "118": {
       "flags": [
@@ -2647,7 +1785,7 @@
       "flags": [
         "luck_test"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         122,
         196
@@ -2656,15 +1794,13 @@
         273,
         288
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "120": {
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         249,
         53
@@ -2672,9 +1808,7 @@
       "incoming": [
         236
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Yhotl",
@@ -2687,29 +1821,25 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         172
       ],
       "incoming": [
         41
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "122": {
       "flags": [
         "puzzle"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         119
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "123": {
       "flags": [
@@ -2728,7 +1858,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         115,
         252
@@ -2736,9 +1866,7 @@
       "incoming": [
         35
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "125": {
       "flags": [
@@ -2757,7 +1885,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         211,
         37
@@ -2767,22 +1895,18 @@
         51,
         225
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "127": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         247
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "128": {
       "flags": [
@@ -2802,7 +1926,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         14,
         288
@@ -2813,9 +1937,7 @@
         234,
         241
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "130": {
       "flags": [
@@ -2835,7 +1957,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         194,
         271,
@@ -2845,9 +1967,7 @@
         68,
         82
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "132": {
       "flags": [
@@ -2866,7 +1986,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         27,
         208
@@ -2874,15 +1994,13 @@
       "incoming": [
         281
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "134": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         8,
         287
@@ -2890,9 +2008,7 @@
       "incoming": [
         193
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "135": {
       "flags": [
@@ -2909,15 +2025,13 @@
       "flags": [
         "puzzle"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         60,
         168
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "137": {
       "flags": [
@@ -2939,20 +2053,18 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         52
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "139": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         8,
         193,
@@ -2961,15 +2073,13 @@
       "incoming": [
         270
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "140": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         21,
         169,
@@ -2978,9 +2088,7 @@
       "incoming": [
         24
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "141": {
       "flags": [
@@ -3001,7 +2109,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         44,
         30
@@ -3009,9 +2117,7 @@
       "incoming": [
         99
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "143": {
       "flags": [
@@ -3028,7 +2134,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         290,
         57
@@ -3036,9 +2142,7 @@
       "incoming": [
         12
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "145": {
       "flags": [
@@ -3061,7 +2165,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         288,
         284
@@ -3069,9 +2173,7 @@
       "incoming": [
         47
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "147": {
       "flags": [
@@ -3098,7 +2200,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         76,
         216
@@ -3106,9 +2208,7 @@
       "incoming": [
         266
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Lillieth",
@@ -3121,14 +2221,12 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         72
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "150": {
       "flags": [
@@ -3163,29 +2261,25 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         98
       ],
       "incoming": [
         221
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "153": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         255
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "154": {
       "flags": [
@@ -3208,22 +2302,20 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         292
       ],
       "incoming": [
         101
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "156": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         8,
         287
@@ -3231,9 +2323,7 @@
       "incoming": [
         297
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "157": {
       "flags": [
@@ -3250,7 +2340,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         24,
         257
@@ -3258,9 +2348,7 @@
       "incoming": [
         93
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "159": {
       "flags": [
@@ -3280,7 +2368,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         129,
         264
@@ -3288,9 +2376,7 @@
       "incoming": [
         44
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Békafejű rém",
@@ -3316,30 +2402,26 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         208,
         250
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "163": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         172
       ],
       "incoming": [
         65
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "164": {
       "flags": [
@@ -3360,20 +2442,18 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         263
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "166": {
       "flags": [
         "luck_test"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         237,
         269
@@ -3381,9 +2461,7 @@
       "incoming": [
         295
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "167": {
       "flags": [
@@ -3403,7 +2481,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         23,
         136
@@ -3412,23 +2490,19 @@
         37,
         298
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "169": {
       "flags": [
         "puzzle"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         140,
         252
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "170": {
       "flags": [
@@ -3447,7 +2521,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         61,
         107,
@@ -3458,15 +2532,13 @@
         136,
         246
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "172": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         98,
         221
@@ -3476,9 +2548,7 @@
         121,
         163
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "173": {
       "flags": [
@@ -3495,15 +2565,13 @@
       "flags": [
         "puzzle"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         210,
         271
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "175": {
       "flags": [
@@ -3524,20 +2592,18 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         220
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "177": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         8,
         287
@@ -3546,9 +2612,7 @@
         15,
         76
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "178": {
       "flags": [
@@ -3584,7 +2648,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         27,
         281,
@@ -3594,9 +2658,7 @@
         4,
         227
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "181": {
       "flags": [
@@ -3616,29 +2678,25 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         288
       ],
       "incoming": [
         55
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "183": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         274
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "184": {
       "flags": [
@@ -3658,7 +2716,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         66,
         230,
@@ -3667,9 +2725,7 @@
       "incoming": [
         91
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "186": {
       "flags": [
@@ -3688,7 +2744,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         93,
         228
@@ -3702,15 +2758,13 @@
         283,
         293
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "188": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         33,
         104
@@ -3719,9 +2773,7 @@
         14,
         204
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "189": {
       "flags": [
@@ -3757,7 +2809,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         27,
         208
@@ -3765,9 +2817,7 @@
       "incoming": [
         281
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "192": {
       "flags": [
@@ -3784,7 +2834,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         266,
         134
@@ -3795,23 +2845,19 @@
         139,
         249
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "194": {
       "flags": [
         "puzzle"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         131,
         232
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "195": {
       "flags": [
@@ -3828,20 +2874,18 @@
       "flags": [
         "puzzle"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         119
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "197": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         5,
         293
@@ -3849,9 +2893,7 @@
       "incoming": [
         263
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "198": {
       "flags": [
@@ -3870,7 +2912,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         66,
         230
@@ -3878,42 +2920,38 @@
       "incoming": [
         23
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "200": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         226
       ],
-      "incoming": [],
-      "issues": [
-        "unreachable",
-        "no_incoming_edges"
-      ]
+      "incoming": [
+        78,
+        195
+      ],
+      "issues": []
     },
     "201": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         65
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "202": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         9,
         74
@@ -3921,9 +2959,7 @@
       "incoming": [
         101
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "203": {
       "flags": [
@@ -3965,7 +3001,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         188,
         288
@@ -3973,15 +3009,13 @@
       "incoming": [
         47
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "205": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         12,
         65
@@ -3989,9 +3023,7 @@
       "incoming": [
         8
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "206": {
       "flags": [
@@ -4008,22 +3040,20 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         270
       ],
       "incoming": [
         270
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "208": {
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         259,
         162
@@ -4036,9 +3066,7 @@
         180,
         191
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Maszkos férfi",
@@ -4065,7 +3093,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         174,
         89
@@ -4074,15 +3102,13 @@
         140,
         252
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "211": {
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         261,
         49
@@ -4092,9 +3118,7 @@
         230,
         276
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Őrdémon",
@@ -4124,7 +3148,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         24,
         257
@@ -4133,9 +3157,7 @@
         68,
         82
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "214": {
       "flags": [
@@ -4155,7 +3177,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         295,
         223
@@ -4163,22 +3185,18 @@
       "incoming": [
         255
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "216": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         148
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "217": {
       "flags": [
@@ -4205,7 +3223,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         61,
         107,
@@ -4219,9 +3237,7 @@
         194,
         239
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "219": {
       "flags": [
@@ -4240,7 +3256,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         117,
         176
@@ -4248,9 +3264,7 @@
       "incoming": [
         99
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Békafejű rém",
@@ -4263,7 +3277,7 @@
       "flags": [
         "luck_test"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         263,
         152
@@ -4271,9 +3285,7 @@
       "incoming": [
         172
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "222": {
       "flags": [
@@ -4299,15 +3311,13 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         215,
         295
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "224": {
       "flags": [
@@ -4329,7 +3339,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         51,
         126
@@ -4337,9 +3347,7 @@
       "incoming": [
         113
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "226": {
       "flags": [
@@ -4361,7 +3369,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         250,
         180
@@ -4369,15 +3377,13 @@
       "incoming": [
         111
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "228": {
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         244,
         2
@@ -4385,9 +3391,7 @@
       "incoming": [
         187
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Óriáspók",
@@ -4436,7 +3440,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         211,
         66
@@ -4447,9 +3451,7 @@
         185,
         199
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "231": {
       "flags": [
@@ -4468,7 +3470,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         194,
         271,
@@ -4477,9 +3479,7 @@
       "incoming": [
         24
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "233": {
       "flags": [
@@ -4497,7 +3497,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         129,
         18
@@ -4505,9 +3505,7 @@
       "incoming": [
         44
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Békafejű rém",
@@ -4537,23 +3535,22 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         48,
         120,
         270
       ],
-      "incoming": [],
-      "issues": [
-        "unreachable",
-        "no_incoming_edges"
-      ]
+      "incoming": [
+        97
+      ],
+      "issues": []
     },
     "237": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         4,
         96
@@ -4561,9 +3558,7 @@
       "incoming": [
         166
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "238": {
       "flags": [
@@ -4585,14 +3580,12 @@
       "flags": [
         "puzzle"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         35
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "240": {
       "flags": [
@@ -4619,7 +3612,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         129,
         264
@@ -4627,9 +3620,7 @@
       "incoming": [
         30
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Békafejű rém",
@@ -4664,20 +3655,18 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         57
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "244": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         24,
         257
@@ -4685,9 +3674,7 @@
       "incoming": [
         228
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "245": {
       "flags": [
@@ -4708,20 +3695,18 @@
       "flags": [
         "puzzle"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         91
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "247": {
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         102,
         127
@@ -4729,9 +3714,7 @@
       "incoming": [
         48
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Yhotl",
@@ -4755,7 +3738,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         8,
         193,
@@ -4764,15 +3747,13 @@
       "incoming": [
         120
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "250": {
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         259,
         162
@@ -4781,9 +3762,7 @@
         4,
         227
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Maszkos férfi",
@@ -4817,7 +3796,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         21,
         169,
@@ -4827,22 +3806,18 @@
         21,
         124
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "253": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         85
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "254": {
       "flags": [
@@ -4863,7 +3838,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         215,
         153
@@ -4872,9 +3847,7 @@
         122,
         196
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Roc",
@@ -4908,7 +3881,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         94,
         35
@@ -4920,9 +3893,7 @@
         213,
         244
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "258": {
       "flags": [
@@ -4939,7 +3910,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         77,
         300
@@ -4948,9 +3919,7 @@
         208,
         250
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "260": {
       "flags": [
@@ -4974,7 +3943,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         37,
         66
@@ -4982,9 +3951,7 @@
       "incoming": [
         211
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "262": {
       "flags": [
@@ -5005,7 +3972,7 @@
       "flags": [
         "combat"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         197,
         165
@@ -5013,9 +3980,7 @@
       "incoming": [
         221
       ],
-      "issues": [
-        "unreachable"
-      ],
+      "issues": [],
       "enemies": [
         {
           "name": "Troll",
@@ -5028,16 +3993,14 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         84,
         160,
         241
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "265": {
       "flags": [
@@ -5064,7 +4027,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         297,
         148
@@ -5072,22 +4035,18 @@
       "incoming": [
         193
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "267": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         12
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "268": {
       "flags": [
@@ -5108,7 +4067,7 @@
       "flags": [
         "luck_test"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         111,
         71
@@ -5116,15 +4075,13 @@
       "incoming": [
         166
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "270": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         139,
         207
@@ -5133,15 +4090,13 @@
         207,
         236
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "271": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         174,
         89
@@ -5150,9 +4105,7 @@
         131,
         232
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "272": {
       "flags": [
@@ -5172,22 +4125,20 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         119
       ],
       "incoming": [
         47
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "274": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         183,
         41
@@ -5195,9 +4146,7 @@
       "incoming": [
         8
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "275": {
       "flags": [
@@ -5217,7 +4166,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         211,
         66
@@ -5225,22 +4174,18 @@
       "incoming": [
         185
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "277": {
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         41
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "278": {
       "flags": [
@@ -5267,7 +4212,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         43,
         113
@@ -5275,9 +4220,7 @@
       "incoming": [
         72
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "280": {
       "flags": [
@@ -5298,7 +4241,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         133,
         191
@@ -5309,9 +4252,7 @@
         96,
         180
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "282": {
       "flags": [
@@ -5333,7 +4274,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         61,
         107,
@@ -5347,15 +4288,13 @@
         218,
         293
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "284": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         63,
         288
@@ -5363,9 +4302,7 @@
       "incoming": [
         146
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "285": {
       "flags": [
@@ -5397,7 +4334,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         8
       ],
@@ -5411,15 +4348,13 @@
         177,
         249
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "288": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         119
       ],
@@ -5437,9 +4372,7 @@
         204,
         284
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "289": {
       "flags": [
@@ -5458,14 +4391,12 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         144
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "291": {
       "flags": [
@@ -5486,7 +4417,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         30,
         99
@@ -5495,15 +4426,13 @@
         9,
         155
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "293": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         61,
         107,
@@ -5514,9 +4443,7 @@
         98,
         197
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "294": {
       "flags": [
@@ -5536,7 +4463,7 @@
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         166,
         223
@@ -5545,9 +4472,7 @@
         52,
         215
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "296": {
       "flags": [
@@ -5564,7 +4489,7 @@
       "flags": [
         "luck_test"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         156,
         85
@@ -5572,15 +4497,13 @@
       "incoming": [
         266
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "298": {
       "flags": [
         "normal"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [
         31,
         168
@@ -5588,9 +4511,7 @@
       "incoming": [
         51
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     },
     "299": {
       "flags": [
@@ -5617,14 +4538,12 @@
       "flags": [
         "ending"
       ],
-      "reachable": false,
+      "reachable": true,
       "choices": [],
       "incoming": [
         259
       ],
-      "issues": [
-        "unreachable"
-      ]
+      "issues": []
     }
   }
 }
