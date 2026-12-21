@@ -1956,3 +1956,11 @@ body {
 }
 @keyframes die-land { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .die.rolling, .die:not(.rolling) { animation: none; } }
+
+/* ── Already-visited choices ────────────────────────────── */
+.choice-btn.choice-visited {
+  opacity: 0.72;
+  border-left: 3px solid #8a7a5a;
+  font-style: italic;
+}
+.choice-btn.choice-visited .choice-arrow { color: #b8a878; }

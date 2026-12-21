@@ -65,11 +65,13 @@
       <section class="d2-inv" role="dialog" aria-modal="true" aria-labelledby="d2-inv-title">
         <header class="d2-inv-head">
           <h2 id="d2-inv-title">Leltár</h2>
+          <button type="button" class="sidebar-action-btn" id="btn-visited-mode" aria-pressed="true">Látogatott utak</button>
           <button type="button" class="d2-close" id="d2-inv-close" aria-label="Bezárás">×</button>
         </header>
         <div class="d2-inv-body">
           <div class="d2-doll">
             <svg class="d2-doll-figure" viewBox="0 0 200 470" aria-hidden="true" focusable="false"><use href="#d2-knight" fill="url(#d2steel)" stroke="#000"/></svg>
+            <button type="button" class="d2-eq" data-slot="helmet"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
             <button type="button" class="d2-eq" data-slot="weapon"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
             <button type="button" class="d2-eq" data-slot="armor"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
             <button type="button" class="d2-eq" data-slot="shield"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
@@ -88,6 +90,11 @@
     if (list) $('d2-bag-grid').append(list);
     if (panel) $('d2-tip').append(panel);
 
+    updateVisitedModeButton();
+    $('btn-visited-mode').addEventListener('click', () => {
+      localStorage.setItem('hk_mark_visited', visitedModeOn() ? '0' : '1');
+      updateVisitedModeButton();
+    });
     $('d2-inv-close').addEventListener('click', closeInventory);
     invOverlay.addEventListener('click', e => { if (e.target === invOverlay) closeInventory(); });
     invOverlay.addEventListener('keydown', e => { if (e.key === 'Escape') closeInventory(); });
@@ -155,7 +162,7 @@
 
   function itemType(item) {
     const action = typeof getItemAction === 'function' ? getItemAction(item) : null;
-    if (['weapon', 'shield', 'armor'].includes(item.slot)) return item.slot;
+    if (['weapon', 'shield', 'armor', 'helmet'].includes(item.slot)) return item.slot;
     if (['potion', 'gyorsito'].includes(action?.type)) return 'potion';
     if (action?.type === 'food') return 'food';
     if (/arany|pénz/i.test(item.name)) return 'gold';
@@ -268,7 +275,7 @@
       const slot = b.dataset.slot;
       const idx = equippedIndex(slot);
       const item = idx >= 0 ? c.inventory[idx] : null;
-      const label = { weapon: 'Fegyver', armor: 'Páncél', shield: 'Pajzs' }[slot];
+      const label = { weapon: 'Fegyver', armor: 'Páncél', shield: 'Pajzs', helmet: 'Sisak' }[slot];
       const key = item ? item.name : '';
       if (b.dataset.key === key) return;
       b.dataset.key = key;

@@ -14,7 +14,7 @@ let state = {
     base: {}, current: {}, max: {},
     race: null,
     inventory: [],
-    equipped: { weapon: null, shield: null, armor: null },
+    equipped: { weapon: null, shield: null, armor: null, helmet: null },
   },
   history: [],
   combat: null,
@@ -343,7 +343,7 @@ function startGame() {
   state.character.max     = { ...modified };
   state.character.race      = state.selectedRace;
   state.character.inventory = [];   // filled on first visit to section 1
-  state.character.equipped  = { weapon: null, shield: null, armor: null };
+  state.character.equipped  = { weapon: null, shield: null, armor: null, helmet: null };
 
   state.currentSection = 1;
   state.history = [];
@@ -365,7 +365,7 @@ function buildStartingInventory() {
     unit:       item.unit      ?? null,
     note:       item.note      ?? item.effect ?? null,
     stat_bonus: item.stat_bonus ?? null,
-    slot:       item.slot      ?? null,
+    slot:       inferItemSlot(item.item, item.slot),
     damage:     item.damage    ?? null,
   }));
 }
@@ -468,6 +468,7 @@ function getItemTooltip(item) {
 const HUD_ITEM_PATHS = {
   weapon: 'm14 4 6-1-1 6-9 9-4-4zm-9 9 6 6m-4-1-3 3-1-1 3-3',
   shield: 'M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6zm0 4v9m-4-5h8',
+  helmet: 'M5 14a7 7 0 0 1 14 0v2H5zm0 2v3h4v-3m6 0v3h4v-3M12 7v4',
   armor: 'm8 4 4 3 4-3 5 4-3 5-2-1v8H8v-8l-2 1-3-5z',
   potion: 'M9 3h6m-5 0v6l-5 7a3 3 0 0 0 2 5h10a3 3 0 0 0 2-5l-5-7V3M7 15h10',
   food: 'M5 7c1-3 7-5 10-2l5 4c3 2 0 8-3 9l-8 2c-4 0-7-5-5-9zm4 1 3 3m1-5 3 3',
@@ -496,7 +497,7 @@ function renderInventory() {
   state.character.inventory.forEach((item, idx) => {
     const action = getItemAction(item);
     const isEquipped = item.slot && state.character.equipped?.[item.slot] === item.name;
-    const type = ['weapon', 'shield', 'armor'].includes(item.slot) ? item.slot
+    const type = ['weapon', 'shield', 'armor', 'helmet'].includes(item.slot) ? item.slot
       : ['potion', 'gyorsito'].includes(action?.type) ? 'potion'
       : action?.type === 'food' || action?.type === 'eat' ? 'food'
       : /arany|pénz/i.test(item.name) ? 'gold' : /kulcs/i.test(item.name) ? 'key' : 'item';
@@ -574,7 +575,7 @@ function toggleItemPanel(idx, item, action, button) {
 function renderItemPanel(panel, item, action, idx) {
   if (action.type === 'equip') {
     const isEquipped = state.character.equipped?.[action.slot] === item.name;
-    const slotLabel  = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél' }[action.slot] ?? action.slot;
+    const slotLabel  = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak' }[action.slot] ?? action.slot;
     const dmgLine    = item.damage ? `<div class="item-panel-label">Sebzés: ${item.damage}</div>` : '';
     const bonusLine  = item.stat_bonus
       ? `<div class="item-panel-label">${Object.entries(item.stat_bonus).map(([k,v]) => `+${v} ${k}`).join(', ')}</div>`
@@ -707,6 +708,12 @@ function unequipItem(slot) {
   renderStats();
 }
 
+// Hats and helmets have no explicit slot in older book data; recognise them by name.
+const HELMET_NAME_RE = /sisak|sapka|kalap(?!ács)|sisakrostély/i;
+function inferItemSlot(name, slot) {
+  return slot ?? (HELMET_NAME_RE.test(name || '') ? 'helmet' : null);
+}
+
 function addItemToInventory(itemDef) {
   const itemName = itemDef.item ?? itemDef.name; // ITEM_GAIN events use 'name', shop/gives_items use 'item'
   const existing = state.character.inventory.find(i => i.name === itemName);
@@ -719,7 +726,7 @@ function addItemToInventory(itemDef) {
       unit:       itemDef.unit      ?? null,
       note:       itemDef.note      ?? itemDef.effect ?? null,
       stat_bonus: itemDef.stat_bonus ?? null,
-      slot:       itemDef.slot      ?? null,
+      slot:       inferItemSlot(itemName, itemDef.slot),
       damage:     itemDef.damage    ?? null,
       damage_reduction: itemDef.damage_reduction ?? null,
       magic:      itemDef.magic ?? null,
@@ -1022,6 +1029,39 @@ function loadSectionIllustration(id) {
   img.src = `${bookMeta.images}/${id}.jpg`;
 }
 
+// ── VISITED-SECTION MARKING ──────────────────────────────────────────────────
+// Choices that lead to an already visited section get a tooltip and a dimmed
+// style (class .choice-visited). The mode can be switched off; it is remembered.
+function visitedModeOn() { return localStorage.getItem('hk_mark_visited') !== '0'; }
+
+function updateVisitedChoice(btn, on) {
+  btn.classList.toggle('choice-visited', on);
+  if (on) btn.title = btn.dataset.visitedTitle;
+  else btn.removeAttribute('title');
+  const marker = btn.querySelector('.visited-marker');
+  if (marker) marker.hidden = !on;
+}
+
+function markIfVisited(btn, target) {
+  const n = state.history.filter(x => Number(x) === Number(target)).length;
+  if (n === 0) return;
+  btn.dataset.visitedTitle = n > 1 ? 'Már jártál itt (' + n + '×)' : 'Már jártál itt';
+  const arrow = btn.querySelector('.choice-arrow');
+  if (arrow) {
+    const marker = document.createElement('span');
+    marker.className = 'visited-marker';
+    marker.textContent = '✓ ';
+    arrow.prepend(marker);
+  }
+  updateVisitedChoice(btn, visitedModeOn());
+}
+
+function updateVisitedModeButton() {
+  const on = visitedModeOn();
+  document.getElementById('btn-visited-mode')?.setAttribute('aria-pressed', String(on));
+  document.querySelectorAll('[data-visited-title]').forEach(btn => updateVisitedChoice(btn, on));
+}
+
 function renderChoices(container, choices) {
   choices.forEach(choice => {
     const btn   = document.createElement('button');
@@ -1054,6 +1094,7 @@ function renderChoices(container, choices) {
     } else {
       btn.innerHTML = `<span>${label}</span><span class="choice-arrow">→ ${choice.target}</span>`;
       btn.addEventListener('click', () => loadSection(choice.target));
+      markIfVisited(btn, choice.target);
     }
     container.appendChild(btn);
   });
@@ -1118,6 +1159,7 @@ function renderPuzzleBlock(container, data) {
       btn.className = 'choice-btn';
       btn.innerHTML = `<span>Lapozz a ${target}. szakaszra!</span><span class="choice-arrow">→ ${target}</span>`;
       btn.addEventListener('click', () => loadSection(target));
+      markIfVisited(btn, target);
       navDiv.appendChild(btn);
     }
 
@@ -1127,6 +1169,7 @@ function renderPuzzleBlock(container, data) {
       failBtn.className = 'choice-btn puzzle-fail-btn';
       failBtn.innerHTML = `<span>Ha nem tudod a választ</span><span class="choice-arrow">→ ${failTarget}</span>`;
       failBtn.addEventListener('click', () => loadSection(failTarget));
+      markIfVisited(failBtn, failTarget);
       navDiv.appendChild(failBtn);
     }
 
@@ -2622,6 +2665,25 @@ function saveGame(name) {
   putSaves(saves.slice(0, 10)); // max 10 saves
 }
 
+// Saves made before the helmet slot: a helmet picked up earlier already counts its bonus,
+// so just move it into the slot without applying the bonus a second time.
+function migrateHelmetSlot(character) {
+  if (!('helmet' in character.equipped)) character.equipped.helmet = null;
+  for (const it of character.inventory) {
+    if (it.slot || !HELMET_NAME_RE.test(it.name)) continue;
+    it.slot = 'helmet';
+    if (!character.equipped.helmet) character.equipped.helmet = it.name;
+    else revertItemStatBonusOn(character, it);
+  }
+}
+function revertItemStatBonusOn(character, item) {
+  // an unworn spare helmet should not keep granting its bonus
+  for (const [k, v] of Object.entries(item.stat_bonus || {})) {
+    if (character.current?.[k] != null) character.current[k] -= v;
+    if (character.max?.[k] != null) character.max[k] -= v;
+  }
+}
+
 function loadSave(slot) {
   if (!rules || !sections || slot.bookId !== bookMeta?.id || !sections.sections[String(slot.section)]) {
     alert('Ehhez a mentéshez először válaszd ki a megfelelő könyvet!');
@@ -2629,6 +2691,7 @@ function loadSave(slot) {
   }
   state.character     = JSON.parse(JSON.stringify(slot.character));
   if (!state.character.equipped) state.character.equipped = { weapon: null, shield: null, armor: null };
+  migrateHelmetSlot(state.character);
   state.history       = [...slot.history];
   state.currentSection = slot.section;
   state.combat        = null;
