@@ -43,6 +43,29 @@ for sid_str, s in secs.items():
         outgoing[sid].append(pft)
         incoming[pft].append(sid)
 
+# puzzle_answer is the known riddle solution; its letters summed with
+# rules.puzzle_key (times puzzle_multiplier) give the section the player lands on.
+try:
+    with open(f"books/{book_id}/rules.json", encoding="utf-8") as f:
+        _key = json.load(f).get("puzzle_key", {})
+except FileNotFoundError:
+    _key = {}
+for sid_str, s in secs.items():
+    ans = s.get("puzzle_answer")
+    if ans and _key:
+        t = sum(_key[ch.upper()] for ch in ans) * int(s.get("puzzle_multiplier", 1))
+        outgoing[int(sid_str)].append(t)
+        incoming[t].append(int(sid_str))
+
+# Return-style side sections (has_return, e.g. a cursed mask the player may try on at any
+# time) are entered by an in-text "lapozz a N-re" hint, not a choice. Count that as an edge.
+for sid_str, s in secs.items():
+    if s.get("has_return"):
+        for other_str, o in secs.items():
+            if re.search(rf"lapozz a {sid_str}-r[ae]", o.get("text", "")):
+                outgoing[int(other_str)].append(int(sid_str))
+                incoming[int(sid_str)].append(int(other_str))
+
 # ── BFS reachability from section 1 ─────────────────────────────────────────
 reachable = set()
 queue = deque([1])

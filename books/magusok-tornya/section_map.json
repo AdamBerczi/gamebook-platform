@@ -1,65 +1,24 @@
 {
   "book_id": "magusok-tornya",
-  "generated": "2026-06-15",
+  "generated": "2026-12-20",
   "summary": {
     "total_sections": 300,
     "reachable": 300,
     "unreachable": 0,
-    "unexpected_dead_ends": 2,
-    "combat_missing_stats": 8,
-    "sections_with_issues": 9
+    "unexpected_dead_ends": 0,
+    "combat_missing_stats": 0,
+    "sections_with_issues": 0
   },
   "issue_index": {
     "unreachable": [],
-    "unexpected_dead_ends": [
-      246,
-      300
-    ],
-    "combat_missing_enemy_stats": [
-      1,
-      63,
-      103,
-      114,
-      147,
-      267,
-      281,
-      300
-    ],
-    "all_sections_with_issues": {
-      "1": [
-        "combat_missing_enemy_stats"
-      ],
-      "63": [
-        "combat_missing_enemy_stats"
-      ],
-      "103": [
-        "combat_missing_enemy_stats"
-      ],
-      "114": [
-        "combat_missing_enemy_stats"
-      ],
-      "147": [
-        "combat_missing_enemy_stats"
-      ],
-      "246": [
-        "unexpected_dead_end"
-      ],
-      "267": [
-        "combat_missing_enemy_stats"
-      ],
-      "281": [
-        "combat_missing_enemy_stats"
-      ],
-      "300": [
-        "unexpected_dead_end",
-        "combat_missing_enemy_stats"
-      ]
-    }
+    "unexpected_dead_ends": [],
+    "combat_missing_enemy_stats": [],
+    "all_sections_with_issues": {}
   },
   "sections": {
     "1": {
       "flags": [
-        "combat"
+        "normal"
       ],
       "reachable": true,
       "choices": [
@@ -67,9 +26,7 @@
         45
       ],
       "incoming": [],
-      "issues": [
-        "combat_missing_enemy_stats"
-      ]
+      "issues": []
     },
     "2": {
       "flags": [
@@ -525,9 +482,9 @@
       "issues": [],
       "enemies": [
         {
-          "name": "Kordangyik",
+          "name": "Kordangyík",
           "hp": 18,
-          "damage": null
+          "damage": "1-3"
         }
       ]
     },
@@ -966,7 +923,6 @@
     },
     "63": {
       "flags": [
-        "combat",
         "ending"
       ],
       "reachable": true,
@@ -974,9 +930,7 @@
       "incoming": [
         159
       ],
-      "issues": [
-        "combat_missing_enemy_stats"
-      ]
+      "issues": []
     },
     "64": {
       "flags": [
@@ -1039,6 +993,7 @@
         216,
         233,
         238,
+        246,
         247,
         284,
         289
@@ -1296,12 +1251,12 @@
       "enemies": [
         {
           "name": "Városházi darabont",
-          "hp": 15,
+          "hp": 24,
           "damage": "3-8"
         },
         {
           "name": "Városházi darabont",
-          "hp": 15,
+          "hp": 24,
           "damage": "3-8"
         }
       ]
@@ -1562,7 +1517,6 @@
     },
     "103": {
       "flags": [
-        "combat",
         "luck_test"
       ],
       "reachable": true,
@@ -1573,9 +1527,7 @@
       "incoming": [
         196
       ],
-      "issues": [
-        "combat_missing_enemy_stats"
-      ]
+      "issues": []
     },
     "104": {
       "flags": [
@@ -1724,7 +1676,7 @@
     },
     "114": {
       "flags": [
-        "combat"
+        "normal"
       ],
       "reachable": true,
       "choices": [
@@ -1735,9 +1687,7 @@
         150,
         222
       ],
-      "issues": [
-        "combat_missing_enemy_stats"
-      ]
+      "issues": []
     },
     "115": {
       "flags": [
@@ -2176,7 +2126,7 @@
       "issues": [],
       "enemies": [
         {
-          "name": "Sötét vhárdaur",
+          "name": "Sötét vhaydaur",
           "hp": 23,
           "damage": "2-7"
         }
@@ -2198,7 +2148,7 @@
     },
     "147": {
       "flags": [
-        "combat"
+        "normal"
       ],
       "reachable": true,
       "choices": [
@@ -2212,9 +2162,7 @@
         249,
         277
       ],
-      "issues": [
-        "combat_missing_enemy_stats"
-      ]
+      "issues": []
     },
     "148": {
       "flags": [
@@ -3083,7 +3031,7 @@
       "issues": [],
       "enemies": [
         {
-          "name": "papok (mindkettőnek azonosak az értékei)",
+          "name": "Orgyilkos pap",
           "hp": 21,
           "damage": "1-6"
         }
@@ -3532,7 +3480,7 @@
         146,
         213,
         216,
-        247,
+        246,
         284
       ],
       "issues": []
@@ -3633,15 +3581,16 @@
         "normal"
       ],
       "reachable": true,
-      "choices": [],
+      "choices": [
+        67,
+        238
+      ],
       "incoming": [
         26,
         33,
         155
       ],
-      "issues": [
-        "unexpected_dead_end"
-      ]
+      "issues": []
     },
     "247": {
       "flags": [
@@ -3650,8 +3599,7 @@
       "reachable": true,
       "choices": [
         127,
-        67,
-        238
+        67
       ],
       "incoming": [
         39,
@@ -3699,7 +3647,7 @@
       "issues": [],
       "enemies": [
         {
-          "name": "Ork útosúthallo",
+          "name": "Ork útonálló",
           "hp": 17,
           "damage": "1-6"
         }
@@ -3765,9 +3713,9 @@
       "issues": [],
       "enemies": [
         {
-          "name": "Szikláóriás",
+          "name": "Sziklaóriás",
           "hp": 45,
-          "damage": null
+          "damage": "2-12"
         }
       ]
     },
@@ -3940,7 +3888,7 @@
     },
     "267": {
       "flags": [
-        "combat"
+        "normal"
       ],
       "reachable": true,
       "choices": [
@@ -3950,9 +3898,7 @@
       "incoming": [
         187
       ],
-      "issues": [
-        "combat_missing_enemy_stats"
-      ]
+      "issues": []
     },
     "268": {
       "flags": [
@@ -3972,7 +3918,7 @@
         {
           "name": "Tarajos aggeron",
           "hp": 21,
-          "damage": null
+          "damage": "1-6"
         }
       ]
     },
@@ -4169,8 +4115,13 @@
       "incoming": [
         188
       ],
-      "issues": [
-        "combat_missing_enemy_stats"
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Világcsavargó",
+          "hp": 26,
+          "damage": "2-7"
+        }
       ]
     },
     "282": {
@@ -4433,17 +4384,14 @@
     },
     "300": {
       "flags": [
-        "combat"
+        "ending"
       ],
       "reachable": true,
       "choices": [],
       "incoming": [
         191
       ],
-      "issues": [
-        "unexpected_dead_end",
-        "combat_missing_enemy_stats"
-      ]
+      "issues": []
     }
   }
 }
