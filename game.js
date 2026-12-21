@@ -624,6 +624,8 @@ function addItemToInventory(itemDef) {
       slot:       itemDef.slot      ?? null,
       damage:     itemDef.damage    ?? null,
       damage_reduction: itemDef.damage_reduction ?? null,
+      magic:      itemDef.magic ?? null,
+      damage_bonus: itemDef.damage_bonus ?? null,
     };
     state.character.inventory.push(newItem);
     if (newItem.slot) {
@@ -718,7 +720,12 @@ function applyEvents(sectionData, timing) {
   const player = state.character.current;
 
   for (const ev of events) {
-    if (ev.kind === 'STAT_CHANGE' && (ev.timing || 'on_enter') === timing) {
+    // unless_flag: skip the event when that flag is already set (e.g. the day was already counted)
+    if (ev.unless_flag && state.flags[ev.unless_flag]) continue;
+    if (ev.kind === 'DAY_PASS' && (ev.timing || 'on_enter') === timing) {
+      state.flags.days = (state.flags.days || 0) + 1;
+      showItemToast(`Eltelt egy nap (${state.flags.days}. nap telt el)`, false);
+    } else if (ev.kind === 'STAT_CHANGE' && (ev.timing || 'on_enter') === timing) {
       // Formula sign: no leading '-' means gain, leading '-' means loss
       let delta = ev.formula
         ? (ev.formula.startsWith('-') ? -rollDamage(ev.formula.slice(1)) : rollDamage(ev.formula))
@@ -833,6 +840,14 @@ function renderSection(data) {
   choicesEl.innerHTML = '';
   loadSectionIllustration(data.id);
 
+  if (!data.enemies?.length && !data.is_ending && state.character.current?.eletero <= 0) {
+    // Life points ran out outside combat: only a printed "if you died" branch (requires_hp: 'dead') may continue
+    const deadBranch = (data.choices || []).filter(c => c.requires_hp === 'dead');
+    if (deadBranch.length) renderChoices(choicesEl, deadBranch);
+    else renderEnding(choicesEl);
+    wrap.classList.add('visible');
+    return;
+  }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
   if (data.enemies?.length > 0) { renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_dice_check && data.choices.length >= 2) { renderDiceCheckBlock(choicesEl, data); wrap.classList.add('visible'); return; }
@@ -875,6 +890,14 @@ function renderChoices(container, choices) {
     // requires_absent: choice is only available while the player does NOT own these items
     const blocking = (choice.requires_absent ?? []).filter(n => state.character.inventory.some(i => i.name === n));
     if (blocking.length > 0) return;
+    // requires_hp: 'alive' / 'dead' — branches printed for "ha életben maradtál / ha nulla alá csökkent az életerőd"
+    const hpNow = state.character.current?.eletero ?? 1;
+    if (choice.requires_hp === 'alive' && hpNow <= 0) return;
+    if (choice.requires_hp === 'dead' && hpNow > 0) return;
+    // min_days / max_days: choices that depend on how many days have passed (poison clock)
+    const daysNow = state.flags?.days || 0;
+    if (choice.min_days !== undefined && daysNow < choice.min_days) return;
+    if (choice.max_days !== undefined && daysNow > choice.max_days) return;
     const locked  = missing.length > 0;
 
     btn.className = 'choice-btn' + (locked ? ' choice-locked' : '');
@@ -1164,38 +1187,84 @@ function renderChaseBlock(container, data) {
 
 function renderDiceCheckBlock(container, data) {
   const check = data.dice_check || {};
+  // go / fail: indexes of the choices used for success / failure (default 0 / 1).
+  // Other choices stay available as normal buttons (e.g. "do not even try").
+  const goIdx   = check.go ?? 0;
+  const failIdx = check.fail ?? 1;
+  const trials  = check.trials || 1;
   const block = document.createElement('div');
   block.className = 'system-block luck-block';
   block.innerHTML = `
     <div class="system-block-title">Kockadobás</div>
     ${check.description ? `<div class="system-block-desc">${check.description}</div>` : ''}
-    <button class="btn-roll" id="btn-dice-check">Dobás (${check.formula || '1d6'})</button>
+    <button class="btn-roll" id="btn-dice-check">Dobás (${check.formula || '1d6'}${trials > 1 ? ' × ' + trials : ''})</button>
     <div class="roll-result hidden" id="dice-check-result"></div>
   `;
   container.appendChild(block);
 
+  const isPass = result => {
+    // parity: 'even' or 'odd' passes on that parity; max: pass on result <= max; otherwise result >= threshold
+    if (check.parity) return (result % 2 === 0) === (check.parity === 'even');
+    if (check.max !== undefined) return result <= check.max;
+    return result >= (check.threshold ?? 4);
+  };
+  const vsLabel = check.parity
+    ? (check.parity === 'even' ? 'páros?' : 'páratlan?')
+    : (check.max !== undefined ? `≤ ${check.max}` : `≥ ${check.threshold ?? 4}`);
+  const goTo = idx => { const c = data.choices[idx]; if (c) loadSection(c.target); };
+  const hurt = () => {
+    if (!check.fail_damage) return;
+    state.character.current.eletero -= check.fail_damage;
+    renderStats();
+    showItemToast(`Életerő −${check.fail_damage}`, false);
+  };
+
   block.querySelector('#btn-dice-check').addEventListener('click', () => {
-    const result  = rollDamage(check.formula || '1d6');
-    // parity: 'even' or 'odd' passes on that parity; otherwise a threshold check
-    const passed  = check.parity
-      ? (result % 2 === 0) === (check.parity === 'even')
-      : result >= (check.threshold ?? 4);
-    const vsLabel = check.parity
-      ? (check.parity === 'even' ? 'páros?' : 'páratlan?')
-      : `≥ ${check.threshold ?? 4}`;
+    const btn = block.querySelector('#btn-dice-check');
     const resultEl = block.querySelector('#dice-check-result');
     resultEl.classList.remove('hidden');
+    btn.disabled = true;
+
+    if (trials > 1) {
+      // Several rolls, each failure costs life; the route is the same in the end
+      let html = '';
+      for (let i = 0; i < trials; i++) {
+        const r = rollDamage(check.formula || '1d6');
+        const ok = isPass(r);
+        if (!ok) hurt();
+        html += `<span class="roll-dice">${r}</span><span class="roll-outcome ${ok ? 'success' : 'failure'}">${ok ? 'Sikeres' : '−' + (check.fail_damage || 0) + ' ÉL'}</span> `;
+      }
+      resultEl.innerHTML = html;
+      setTimeout(() => {
+        if (state.character.current.eletero <= 0) { renderSection(data); return; }
+        goTo(goIdx);
+      }, 2200);
+      return;
+    }
+
+    const result = rollDamage(check.formula || '1d6');
+    const passed = isPass(result);
     resultEl.innerHTML = `
       <span class="roll-dice">${result}</span>
       <span class="roll-vs">${vsLabel}</span>
       <span class="roll-outcome ${passed ? 'success' : 'failure'}">${passed ? 'Sikeres!' : 'Sikertelen'}</span>
     `;
-    block.querySelector('#btn-dice-check').disabled = true;
-    setTimeout(() => {
-      const target = passed ? data.choices[0] : data.choices[1];
-      if (target) loadSection(target.target);
-    }, 1800);
+    if (!passed && check.retry) {
+      // Failed rolls cost life, but the roll may be repeated until it works or life runs out
+      hurt();
+      setTimeout(() => {
+        if (state.character.current.eletero <= 0) { goTo(failIdx); return; }
+        btn.disabled = false;
+        btn.textContent = 'Újra dobok';
+      }, 1200);
+      return;
+    }
+    setTimeout(() => goTo(passed ? goIdx : failIdx), 1800);
   });
+
+  // Choices that are not the success / failure route remain normal buttons
+  const extra = (data.choices || []).filter((c, i) => i !== goIdx && i !== failIdx);
+  if (extra.length) renderChoices(container, extra);
 }
 
 // ── COMBAT SYSTEM ─────────────────────────────────────────────────────────────
@@ -1213,6 +1282,9 @@ function renderCombatBlock(container, data) {
       if (rule.type === 'multi_attack')      obj._multiAttack = rule.count;
       if (rule.type === 'stat_drain')        obj._statDrain = { stat: rule.stat, amount: rule.amount };
       if (rule.type === 'permanent_damage')  obj._permanentDamage = true;
+      if (rule.type === 'only_magic')        obj._onlyMagic = true;           // hurt only by spells or a magic weapon
+      if (rule.type === 'yield_at_hp')       obj._yieldHp = rule.hp;          // gives up at or below this many HP
+      if (rule.type === 'enemy_magic')       { obj._mp = rule.mp; obj._fleeNoMp = !!rule.flee_when_empty; }
       if (rule.type === 'mirror_player') {
         // The foe has the player's current stats and fights with the same weapon
         const pc = state.character.current;
@@ -1235,6 +1307,7 @@ function renderCombatBlock(container, data) {
     speedPotion:         false,
     noFlee: specialRules.some(r => r.type === 'no_flee'),
     noMagic: specialRules.some(r => r.type === 'no_magic'),
+    enemyFirstRound: specialRules.some(r => r.type === 'enemy_first_round'),
     tempPenalties: {},
   };
 
@@ -1326,6 +1399,13 @@ function rollInitiative() {
   const enemyRoll  = d6();
   const names = livingEnemies().map(e => e.name).join(' & ');
   addCombatLog(`Kezdeményezés: te ${playerRoll}, ${names} ${enemyRoll}`);
+  if (state.combat.enemyFirstRound) {
+    // The book gives the foe the first strike in the opening round only
+    state.combat.enemyFirstRound = false;
+    addCombatLog(`${names} első csapása biztos (a könyv szerint az első körben az övé a kezdeményezés)!`);
+    showEnemyTurn();
+    return;
+  }
   if (state.flags?.cursedMask || playerRoll < enemyRoll) {
     if (state.flags?.cursedMask) addCombatLog('Az átkozott maszk miatt az ellenfeled kezd!');
     else addCombatLog(`${names} támad először!`);
@@ -1641,6 +1721,12 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
 
   if (power > enemy.vedettsegi_szint) {
     let dmg = calcDamage(getEquippedWeaponDamage());
+    // Items with damage_bonus (e.g. a bracer) add to every weapon hit
+    dmg += state.character.inventory.reduce((n, i) => n + (i.damage_bonus || 0), 0);
+    if (enemy._onlyMagic) {
+      const wpn = state.character.inventory.find(i => i.name === state.character.equipped?.weapon);
+      if (!wpn?.magic) { dmg = 0; addCombatLog(`${enemy.name} közönséges fegyverrel nem sebezhető!`); }
+    }
     // Per-enemy Kettős Csapás: only sword damage is doubled (not spells)
     if ((enemy.doubleDamageRounds || 0) > 0) {
       dmg *= 2;
@@ -1650,6 +1736,10 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
     }
     enemy.currentHp -= dmg;
     addCombatLog(`Találat! ${enemy.name} ${dmg} életerőt veszít. (marad: ${Math.max(0, enemy.currentHp)})`);
+    if (enemy._yieldHp !== undefined && enemy.currentHp > 0 && enemy.currentHp <= enemy._yieldHp) {
+      addCombatLog(`${enemy.name} már alig áll a lábán, és megadja magát!`);
+      enemy.currentHp = 0;
+    }
     // Regeneration: enemy heals after each hit it receives
     if ((enemy._regenerate || 0) > 0 && enemy.currentHp > 0) {
       enemy.currentHp = Math.min(enemy.eletero, enemy.currentHp + enemy._regenerate);
@@ -1720,6 +1810,36 @@ async function resolveAllEnemiesAttack() {
       updateEnemyStatusBadges(e.idx);
       addCombatLog(`${enemy.name} fuldokol — kihagyja a kört! (még ${enemy.skipTurns})`);
       continue;
+    }
+
+    // enemy_magic: a caster attacks with a random attack spell while it has spell points
+    if (enemy._mp !== undefined) {
+      if (enemy._mp > 0) {
+        let spell = null;
+        for (let tries = 0; tries < 4 && !spell; tries++) {
+          const castRoll = roll2d6();
+          const s = (rules.attack_spells || []).find(x => x.roll === castRoll);
+          const cost = s ? (s.cost === 'mind' ? (s.cost_min ?? enemy._mp) : s.cost) : 99;
+          if (s && cost <= enemy._mp) spell = { ...s, cost: s.cost === 'mind' ? enemy._mp : s.cost };
+        }
+        if (spell) {
+          enemy._mp -= spell.cost;
+          const dmg = parseInt(spell.damage) || 6; // special effects are simplified to a 6-point hit
+          player.eletero -= dmg;
+          addCombatLog(`${enemy.name} ${spell.name} varázslatot küld rád: −${dmg} ÉL (neki ${enemy._mp} VE marad).`);
+          renderStats(); updatePlayerHpBar();
+          if (player.eletero <= 0) { combatDeath(); return; }
+          continue;
+        }
+        enemy._mp = 0;
+      }
+      if (enemy._fleeNoMp) {
+        addCombatLog(`${enemy.name} varázspontjai elfogytak, menekülőre fogja.`);
+        enemy.currentHp = 0;
+        markEnemyDead(e.idx);
+        if (livingEnemies().length === 0) { combatVictory(); return; }
+        continue;
+      }
     }
 
     // multi_attack: enemy attacks N times per round
@@ -1880,7 +2000,7 @@ function combatDeath() {
   addCombatLog('Meghaltál. A kaland véget ért.');
   const actions = document.getElementById('combat-actions');
   // Some books print a short death passage for the defeat link ("Ha téged győztek le, lapozz a N-re!")
-  const defeat = (state.combat?.sectionData?.choices || []).find(c => /téged győztek le/i.test(c.text || ''));
+  const defeat = (state.combat?.sectionData?.choices || []).find(c => /téged győztek le|veszít/i.test(c.text || ''));
   actions.innerHTML = `
     <div class="choice-btn dead-end">Életerőd nullára csökkent. Kalandod véget ért.</div>
     ${defeat ? `<button class="btn-secondary" id="btn-defeat-section" style="margin-top:1rem">Olvasd el, mi történt → ${defeat.target}</button>` : ''}

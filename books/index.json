@@ -51,6 +51,19 @@
       "sections": "/books/a-fekete-lovag/sections.json",
       "rules": "/books/a-fekete-lovag/rules.json",
       "description": "Fekete Vértes kapitányként az Átokmezsgye mélyére kell hatolnod, hogy megtaláld egy renegát harcos sírját, a páncélját és a Fókuszkristályt. Csak Fekete Lovagként pusztíthatod el a kristályt."
+    },
+    {
+      "id": "megmergezve",
+      "title": "Megmérgezve",
+      "author": "David H. Levinhood",
+      "year": 1998,
+      "series": "Harcos Képzelet",
+      "volume": 26,
+      "cover": "/books/megmergezve/images/cover.jpg",
+      "images": "/books/megmergezve/images",
+      "sections": "/books/megmergezve/sections.json",
+      "rules": "/books/megmergezve/rules.json",
+      "description": "Egy borús reggelen rájössz, hogy valaki gyilkos mérget juttatott a testedbe. Három napod maradt, hogy megtaláld a gyógyítót, és megszerezd az ellenszer ritka alapanyagait, mielőtt a méreg végez veled."
     }
   ]
 }

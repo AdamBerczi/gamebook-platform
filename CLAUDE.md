@@ -48,6 +48,15 @@ Designed for personal use and as a learning project. Built step by step — ask 
 - Known open point: the book only lets the player pick up **two** Éjfekete kő (secs 126, 148) but sec 135 asks for three — see PR notes; the third stone was not found in the scans
 - Simplifications: ogre #2's opening magic, Zybal-bogár extra attack on max damage, and the Rondellan tail (−2 TK/VS every 2nd round, simulated as −1 TK per hit) are not simulated exactly
 
+**Megmérgezve** (vol. 26) — David H. Levinhood, 1998
+- 300 numbered sections; 297 reachable from section 1 (secs 48, 171, 206 are an orphan trio that nothing in the printed book links to — the twin of 106 / 25 / 188; left as printed)
+- Text of secs 1–261 comes from the PDF's embedded OCR (checked with a Hungarian spell-checker, ő/ű and hyphenation fixed); secs 262–300 were read straight from the scan. Source PDF is NOT in the repo.
+- Same 5 stats as Mágusok Tornya (4d6+10 / 2d6+6 / 2d6+6 / 1d6+6 / 4d6+6), races Barbár, Oggun, Ork, Tündér (+ Ember), spell tables identical to A Fekete Lovag
+- **Poison clock**: every night costs 12 HP and one day (`DAY_PASS` event, `state.flags.days`); after three days secs 175/196 route to the death sections (choice `min_days` / `max_days`)
+- Riddle sec 182 (chest word ZHATAR → 110); puzzle table identical to Viharűzők / A Fekete Lovag
+- Engine additions (all generic): choice `requires_hp: alive|dead` + automatic death when life runs out outside combat; `DAY_PASS`; event `unless_flag`; dice_check `max` / `trials` / `retry` / `fail_damage` / `go` / `fail`; combat rules `only_magic`, `yield_at_hp`, `enemy_magic` (caster foes with spell points), `enemy_first_round`; items `magic` and `damage_bonus`; combat defeat links ("Ha veszítettél …") now open the printed defeat section
+- Simplifications: foe spells always hit and special effects count as a 6-point hit (no defensive spells vs. foes); paid answers (5 / 10 / 25 aranyat per question) and the dice gambling games (secs 152, 289) are text only; the torch delay in sec 38 and the sec 200 bonus attack are not simulated; the loot in secs 141 / 252 is added in full ("ha valamit megtartasz")
+
 ---
 
 ## Project Structure
@@ -64,6 +73,7 @@ Designed for personal use and as a learning project. Built step by step — ask 
     07_extract_events.py      ← structured events extraction (Claude Haiku)
     patch_missing_sections.py ← manual patch of 6 OCR-absent sections
     diagnose_choices.py       ← read-only: diff in-text "lapozz a N" refs vs parsed choices; reachability
+    12_curate_megmergezve.py  ← hand-curated Megmérgezve events/dice/items (run after 10_apply_rescan.py)
     repair_choices.py         ← dry-run repair of dropped/mis-numbered links (NOT yet applied — see Session 12)
   /books
     index.json                ← multi-book manifest
