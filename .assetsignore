@@ -1,0 +1,10 @@
+.git
+.claude
+pipeline
+.gitignore
+.assetsignore
+wrangler.toml
+CLAUDE.md
+**/parse_config.json
+**/sections_text.txt
+**/*.pdf
