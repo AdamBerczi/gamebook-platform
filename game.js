@@ -986,6 +986,29 @@ function loadSectionIllustration(id) {
   img.src = `${bookMeta.images}/${id}.jpg`;
 }
 
+// ── VISITED-SECTION MARKING ──────────────────────────────────────────────────
+// Choices that lead to an already visited section get a tooltip and a dimmed
+// style (class .choice-visited). The mode can be switched off; it is remembered.
+function visitedModeOn() { return localStorage.getItem('hk_mark_visited') !== '0'; }
+
+function markIfVisited(btn, target) {
+  if (!visitedModeOn()) return;
+  const n = state.history.filter(x => x === Number(target)).length;
+  if (n === 0) return;
+  btn.classList.add('choice-visited');
+  btn.title = n > 1 ? `Már jártál itt (${n}×)` : 'Már jártál itt';
+  const arrow = btn.querySelector('.choice-arrow');
+  if (arrow) arrow.textContent = `✓ ${arrow.textContent}`;
+}
+
+function updateVisitedModeButton() {
+  const on = visitedModeOn();
+  const b = document.getElementById('btn-visited-mode');
+  if (b) b.setAttribute('aria-pressed', on);
+  const l = document.getElementById('visited-mode-label');
+  if (l) l.textContent = `Látogatott jelölése: ${on ? 'be' : 'ki'}`;
+}
+
 function renderChoices(container, choices) {
   choices.forEach(choice => {
     const btn   = document.createElement('button');
@@ -1018,6 +1041,7 @@ function renderChoices(container, choices) {
     } else {
       btn.innerHTML = `<span>${label}</span><span class="choice-arrow">→ ${choice.target}</span>`;
       btn.addEventListener('click', () => loadSection(choice.target));
+      markIfVisited(btn, choice.target);
     }
     container.appendChild(btn);
   });
@@ -1082,6 +1106,7 @@ function renderPuzzleBlock(container, data) {
       btn.className = 'choice-btn';
       btn.innerHTML = `<span>Lapozz a ${target}. szakaszra!</span><span class="choice-arrow">→ ${target}</span>`;
       btn.addEventListener('click', () => loadSection(target));
+      markIfVisited(btn, target);
       navDiv.appendChild(btn);
     }
 
@@ -1091,6 +1116,7 @@ function renderPuzzleBlock(container, data) {
       failBtn.className = 'choice-btn puzzle-fail-btn';
       failBtn.innerHTML = `<span>Ha nem tudod a választ</span><span class="choice-arrow">→ ${failTarget}</span>`;
       failBtn.addEventListener('click', () => loadSection(failTarget));
+      markIfVisited(failBtn, failTarget);
       navDiv.appendChild(failBtn);
     }
 
@@ -2434,6 +2460,13 @@ function initModals() {
 
   // Save/Load
   document.getElementById('btn-save-load').addEventListener('click', showSaveLoadModal);
+  updateVisitedModeButton();
+  document.getElementById('btn-visited-mode')?.addEventListener('click', () => {
+    localStorage.setItem('hk_mark_visited', visitedModeOn() ? '0' : '1');
+    updateVisitedModeButton();
+    const cur = sections?.sections?.[String(state.currentSection)];
+    if (cur && !state.combat) renderSection(cur);
+  });
   document.getElementById('btn-close-saveload').addEventListener('click', () => closeModal('saveload-modal'));
 
   // Close modals on overlay click
