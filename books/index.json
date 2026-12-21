@@ -38,6 +38,19 @@
       "sections": "/books/viharuzok/sections.json",
       "rules": "/books/viharuzok/rules.json",
       "description": "A viharok nyomában járva egy ősrégi titok nyomára bukkanasz. Kalandod során rejtélyes rejtvényeket kell megoldanod, amelyek megfejtése új utakat nyit meg előtted."
+    },
+    {
+      "id": "a-fekete-lovag",
+      "title": "A Fekete Lovag",
+      "author": "Alex R. Wermin",
+      "year": 2002,
+      "series": "Harcos Képzelet",
+      "volume": 47,
+      "cover": "/books/a-fekete-lovag/images/cover.jpg",
+      "images": "/books/a-fekete-lovag/images",
+      "sections": "/books/a-fekete-lovag/sections.json",
+      "rules": "/books/a-fekete-lovag/rules.json",
+      "description": "Fekete Vértes kapitányként az Átokmezsgye mélyére kell hatolnod, hogy megtaláld egy renegát harcos sírját, a páncélját és a Fókuszkristályt. Csak Fekete Lovagként pusztíthatod el a kristályt."
     }
   ]
 }

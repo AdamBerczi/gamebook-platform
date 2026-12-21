@@ -453,8 +453,9 @@ function renderInventory() {
 function getItemAction(item) {
   if (item.slot) return { type: 'equip', slot: item.slot };
   const note = item.note || '';
-  const healMatch = note.match(/(\d+)\s*életerőpontot?\s*gyógyít/i);
-  if (healMatch) return { type: 'potion', heal: parseInt(healMatch[1]), hint: 'iszik' };
+  const healMatch = note.match(/(\d+d6|\d+)\s*életerőpontot?\s*gyógyít/i);
+  if (healMatch) return { type: 'potion', heal: healMatch[1], hint: 'iszik' };
+  if (/maximális értékre állítja vissza/i.test(note)) return { type: 'potion', heal: 'max', hint: 'iszik' };
   const name = item.name.toLowerCase();
   if (name.includes('gyorsító')) return { type: 'gyorsito', hint: 'iszik' };
   if (name.includes('étel') || name.includes('élelem') || name.includes('kenyér') || name.includes('ennivaló'))
@@ -498,13 +499,16 @@ function renderItemPanel(panel, item, action, idx) {
     const max  = state.character.max.eletero;
     const full = cur >= max;
     panel.innerHTML = `
-      <div class="item-panel-label">+${action.heal} Életerő (max: ${max})</div>
+      <div class="item-panel-label">${action.heal === 'max' ? 'Életerő teljes visszaállítása' : '+' + action.heal + ' Életerő'} (max: ${max})</div>
       <button class="item-panel-btn" id="item-drink-${idx}" ${full ? 'disabled' : ''}>
         ${full ? 'Életerőd már teljes' : 'Megiszom'}
       </button>
     `;
     document.getElementById(`item-drink-${idx}`).addEventListener('click', () => {
-      state.character.current.eletero = Math.min(max, cur + action.heal);
+      const healAmount = action.heal === 'max' ? max
+        : /d/.test(String(action.heal)) ? rollDamage(String(action.heal))
+        : parseInt(action.heal);
+      state.character.current.eletero = Math.min(max, cur + healAmount);
       consumeItem(idx);
     });
   } else if (action.type === 'gyorsito') {
@@ -619,6 +623,7 @@ function addItemToInventory(itemDef) {
       stat_bonus: itemDef.stat_bonus ?? null,
       slot:       itemDef.slot      ?? null,
       damage:     itemDef.damage    ?? null,
+      damage_reduction: itemDef.damage_reduction ?? null,
     };
     state.character.inventory.push(newItem);
     if (newItem.slot) {
@@ -672,6 +677,7 @@ function consumeItemQuantity(name, qty) {
 
 function loadSection(id) {
   const data = sections.sections[String(id)];
+  revertCombatPenalties();
   state.combat = null;
   if (!data) { showSectionError(id); return; }
   state.currentSection = id;
@@ -714,11 +720,17 @@ function applyEvents(sectionData, timing) {
   for (const ev of events) {
     if (ev.kind === 'STAT_CHANGE' && (ev.timing || 'on_enter') === timing) {
       // Formula sign: no leading '-' means gain, leading '-' means loss
-      const delta = ev.formula
+      let delta = ev.formula
         ? (ev.formula.startsWith('-') ? -rollDamage(ev.formula.slice(1)) : rollDamage(ev.formula))
         : (ev.amount || 0);
+      // fraction: e.g. -0.5 loses half of the current value; mirror_stat loses the same amount of another stat
+      if (ev.fraction) delta = Math.trunc((player[ev.stat] || 0) * ev.fraction);
       if (delta === 0) continue;
+      if (ev.mirror_stat) player[ev.mirror_stat] = (player[ev.mirror_stat] || 0) + delta;
       player[ev.stat] = (player[ev.stat] || 0) + delta;
+      // Healing never goes above the maximum (permanent gains raise the maximum below)
+      if (delta > 0 && !ev.permanent && state.character.max[ev.stat] !== undefined)
+        player[ev.stat] = Math.min(player[ev.stat], state.character.max[ev.stat]);
       // Permanent flag: also raise base and max (e.g. ancient spell permanent HP boost)
       if (ev.permanent) {
         state.character.base[ev.stat] = (state.character.base[ev.stat] || 0) + delta;
@@ -852,8 +864,17 @@ function renderChoices(container, choices) {
   choices.forEach(choice => {
     const btn   = document.createElement('button');
     const label = choice.text || `Lapozz a ${choice.target}. szakaszra`;
+    // requires: item names, or { item, qty } when several copies are needed
     const reqs  = choice.requires ?? [];
-    const missing = reqs.filter(n => !state.character.inventory.some(i => i.name === n));
+    const missing = reqs.filter(r => {
+      const name = typeof r === 'string' ? r : r.item;
+      const need = typeof r === 'string' ? 1 : (r.qty ?? 1);
+      const have = state.character.inventory.find(i => i.name === name);
+      return !have || have.qty < need;
+    }).map(r => typeof r === 'string' ? r : (r.qty > 1 ? `${r.item} ×${r.qty}` : r.item));
+    // requires_absent: choice is only available while the player does NOT own these items
+    const blocking = (choice.requires_absent ?? []).filter(n => state.character.inventory.some(i => i.name === n));
+    if (blocking.length > 0) return;
     const locked  = missing.length > 0;
 
     btn.className = 'choice-btn' + (locked ? ' choice-locked' : '');
@@ -1192,6 +1213,16 @@ function renderCombatBlock(container, data) {
       if (rule.type === 'multi_attack')      obj._multiAttack = rule.count;
       if (rule.type === 'stat_drain')        obj._statDrain = { stat: rule.stat, amount: rule.amount };
       if (rule.type === 'permanent_damage')  obj._permanentDamage = true;
+      if (rule.type === 'mirror_player') {
+        // The foe has the player's current stats and fights with the same weapon
+        const pc = state.character.current;
+        obj.eletero = obj.currentHp = pc.eletero;
+        obj.tamadasi_kepesseg = pc.tamadasi_kepesseg;
+        obj.vedettsegi_szint  = pc.vedettsegi_szint;
+        const weaponName = state.character.equipped?.weapon;
+        const weapon = state.character.inventory.find(i => i.name === weaponName);
+        obj.damage = weapon?.damage ?? '1-6';
+      }
     }
     return obj;
   });
@@ -1203,7 +1234,21 @@ function renderCombatBlock(container, data) {
     strongArmAttacksLeft: 0,
     speedPotion:         false,
     noFlee: specialRules.some(r => r.type === 'no_flee'),
+    noMagic: specialRules.some(r => r.type === 'no_magic'),
+    tempPenalties: {},
   };
+
+  // player_combat_penalty: temporary stat penalties that last until the combat ends
+  for (const rule of specialRules) {
+    if (rule.type === 'player_combat_penalty') {
+      for (const [stat, amount] of Object.entries(rule.stats || {})) {
+        state.character.current[stat] = (state.character.current[stat] || 0) - amount;
+        state.combat.tempPenalties[stat] = (state.combat.tempPenalties[stat] || 0) + amount;
+      }
+      state.combat._preDamageLog = state.combat._preDamageLog || [];
+      state.combat._preDamageLog.push(`⚠ ${rule.reason || 'Hátrányos körülmények'}: ${Object.entries(rule.stats).map(([k, v]) => `${STAT_LABELS[k] || k} −${v}`).join(', ')} a harc idejére`);
+    }
+  }
 
   // Apply player_pre_damage before combat starts
   for (const rule of specialRules) {
@@ -1349,7 +1394,7 @@ function showEnemyTurn() {
 
 function canCastSpell() {
   const hasBook = state.character.inventory.some(i => i.name === 'Varázskőnyv');
-  return hasBook && state.character.current['varazserő'] > 0;
+  return hasBook && state.character.current['varazserő'] > 0 && !state.combat?.noMagic;
 }
 
 // Player picks which spell to cast (replaces the old random 2d6 roll)
@@ -1691,6 +1736,12 @@ async function resolveAllEnemiesAttack() {
 
       if (power > player.vedettsegi_szint) {
         let dmg = calcDamage(enemy.damage);
+        // Items with damage_reduction (e.g. Karpánt) absorb part of every hit
+        const absorb = state.character.inventory.reduce((n, i) => n + (i.damage_reduction || 0), 0);
+        if (absorb > 0 && dmg > 0) {
+          dmg = Math.max(0, dmg - absorb);
+          addCombatLog(`Karpánt: ${absorb} pont sebzés elnyelve.`);
+        }
         const hasAmulett = state.character.inventory.some(i => i.name === 'Amulett');
         if (hasAmulett && dmg > 0) {
           dmg = Math.max(0, dmg - 2);
@@ -1805,25 +1856,38 @@ function addCombatLog(msg) {
   log.scrollTop = log.scrollHeight;
 }
 
+// Temporary combat-only penalties (e.g. fighting on a tree) end with the fight, however it ends
+function revertCombatPenalties() {
+  for (const [stat, amount] of Object.entries(state.combat?.tempPenalties || {}))
+    state.character.current[stat] = (state.character.current[stat] || 0) + amount;
+  if (state.combat) state.combat.tempPenalties = {};
+}
+
 function combatVictory() {
   addCombatLog('Győzelem!');
+  // Temporary combat-only penalties (e.g. fighting on a tree) end with the fight
+  revertCombatPenalties();
+  renderStats();
   const actions = document.getElementById('combat-actions');
   actions.innerHTML = '';
   const data = state.combat.sectionData;
   const victoryChoices = data.choices.filter(c =>
-    !c.text || c.text.toLowerCase().includes('győz') ||
-    !c.text.toLowerCase().includes('veszít'));
+    !c.text || !/veszít|téged győztek le/i.test(c.text));
   renderChoices(actions, victoryChoices.length > 0 ? victoryChoices : data.choices);
 }
 
 function combatDeath() {
   addCombatLog('Meghaltál. A kaland véget ért.');
   const actions = document.getElementById('combat-actions');
+  // Some books print a short death passage for the defeat link ("Ha téged győztek le, lapozz a N-re!")
+  const defeat = (state.combat?.sectionData?.choices || []).find(c => /téged győztek le/i.test(c.text || ''));
   actions.innerHTML = `
     <div class="choice-btn dead-end">Életerőd nullára csökkent. Kalandod véget ért.</div>
-    <button class="btn-secondary" style="margin-top:1rem">Főmenü</button>
+    ${defeat ? `<button class="btn-secondary" id="btn-defeat-section" style="margin-top:1rem">Olvasd el, mi történt → ${defeat.target}</button>` : ''}
+    <button class="btn-secondary" id="btn-defeat-menu" style="margin-top:1rem">Főmenü</button>
   `;
-  actions.querySelector('.btn-secondary').addEventListener('click', () => showScreen('menu'));
+  if (defeat) actions.querySelector('#btn-defeat-section').addEventListener('click', () => loadSection(defeat.target));
+  actions.querySelector('#btn-defeat-menu').addEventListener('click', () => showScreen('menu'));
 }
 
 // ── SPELLBOOK MODAL ───────────────────────────────────────────────────────────

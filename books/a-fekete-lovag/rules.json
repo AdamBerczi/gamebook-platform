@@ -1,0 +1,424 @@
+{
+  "book_id": "a-fekete-lovag",
+  "stats": {
+    "eletero": {
+      "label": "Életerő",
+      "description": "Fizikai állapot. Ha nullára csökken, meghaltál.",
+      "roll": "6d6 + 10",
+      "min": 16,
+      "max": 46
+    },
+    "tamadasi_kepesseg": {
+      "label": "Támadási képesség",
+      "description": "Meghatározza, mennyire jól harcolsz.",
+      "roll": "4d6 + 6",
+      "min": 10,
+      "max": 30
+    },
+    "vedettsegi_szint": {
+      "label": "Védettségi szint",
+      "description": "Minél magasabb, annál nehezebb megsebesíteni. (A láncinged +6-ot ad hozzá.)",
+      "roll": "4d6 + 6",
+      "min": 10,
+      "max": 30
+    },
+    "szerencse": {
+      "label": "Szerencse",
+      "description": "Szerencsepróbánál használt. Csökken minden használat után. Alváskor NEM áll vissza.",
+      "roll": "1d6 + 6",
+      "min": 7,
+      "max": 12
+    },
+    "varazserő": {
+      "label": "Varázserő",
+      "description": "Varázslatok használatához szükséges pontok. Alvás után visszaáll az eredeti értékre.",
+      "roll": "6d6 + 6",
+      "min": 12,
+      "max": 42
+    }
+  },
+  "races": {
+    "ember": {
+      "label": "Ember",
+      "description": "Kiegyensúlyozott alaptulajdonságok, nincs különleges módosító.",
+      "modifiers": {}
+    },
+    "barbar": {
+      "label": "Barbár",
+      "description": "A vadföldek népe; erősek és szívósak.",
+      "modifiers": {
+        "eletero": 6,
+        "tamadasi_kepesseg": 2,
+        "vedettsegi_szint": 2,
+        "varazserő": -5
+      }
+    },
+    "oggun": {
+      "label": "Oggun",
+      "description": "Zöldbőrű lény, hihetetlenül ügyes és gyors.",
+      "modifiers": {
+        "vedettsegi_szint": 3,
+        "tamadasi_kepesseg": 2,
+        "eletero": -4
+      }
+    },
+    "ork": {
+      "label": "Ork",
+      "description": "Harcos humanoid. Varázserőd feleződik.",
+      "modifiers": {
+        "tamadasi_kepesseg": 4,
+        "vedettsegi_szint": 4,
+        "eletero": 4
+      },
+      "varazserő_halve": true
+    },
+    "tunder": {
+      "label": "Tündér",
+      "description": "Vékony testalkatú teremtmény, nagy mágiaerejű.",
+      "modifiers": {
+        "eletero": -2,
+        "tamadasi_kepesseg": -3,
+        "vedettsegi_szint": 3,
+        "varazserő": 6
+      }
+    }
+  },
+  "starting_equipment": [
+    {
+      "item": "Fáklya",
+      "quantity": 5
+    },
+    {
+      "item": "Étel és ital",
+      "quantity": 7,
+      "unit": "napi adag"
+    },
+    {
+      "item": "Gyógyital",
+      "quantity": 1,
+      "note": "12 életerőpontot gyógyít"
+    },
+    {
+      "item": "Elixír",
+      "quantity": 1,
+      "note": "Életerődet a maximális értékre állítja vissza"
+    },
+    {
+      "item": "Varázskőnyv",
+      "note": "Nélküle nem tudsz varázsolni"
+    },
+    {
+      "item": "Kard",
+      "note": "1-6 veszteséget okoz",
+      "slot": "weapon",
+      "damage": "1-6"
+    },
+    {
+      "item": "Láncing",
+      "note": "+6 védettségi szint",
+      "slot": "armor",
+      "stat_bonus": {
+        "vedettsegi_szint": 6
+      }
+    },
+    {
+      "item": "Aranypénz",
+      "quantity": 20
+    },
+    {
+      "item": "Ezüstpénz",
+      "quantity": 5,
+      "note": "1 arany = 10 ezüst"
+    }
+  ],
+  "combat": {
+    "initiative": "Mindkét fél dob 1d6. Aki nagyobbat dobott, az támad először. Döntetlen esetben újra kell dobni.",
+    "attack_roll": "2d6 + támadási képesség. Ha az eredmény nagyobb, mint az ellenfél védettségi szintje, a támadás sikeres.",
+    "unarmed_damage": "1 életerőpont",
+    "flee": {
+      "normal": "Az ellenfélnek jár még egy ingyenes támadás, amelyhez +10 jár a támadóerejéhez.",
+      "multiple_enemies": "Minden ellenfél, aki elérheti a karaktert, jogosult az utolsó csapásra."
+    }
+  },
+  "luck_test": {
+    "roll": "2d6",
+    "success": "Dobás <= aktuális szerencse érték",
+    "effect": "Minden használat után -1 szerencse, akár sikeres volt, akár nem.",
+    "recovery": "A szerencse alváskor NEM áll vissza automatikusan."
+  },
+  "damage_table": [
+    {
+      "range": "1-2",
+      "formula": "d6/3",
+      "note": "kerekítés matematikai szabályok szerint"
+    },
+    {
+      "range": "1-3",
+      "formula": "d6/2"
+    },
+    {
+      "range": "1-6",
+      "formula": "d6"
+    },
+    {
+      "range": "2-3",
+      "formula": "d6/3+1"
+    },
+    {
+      "range": "2-4",
+      "formula": "d6/2+1"
+    },
+    {
+      "range": "2-7",
+      "formula": "d6+1"
+    },
+    {
+      "range": "3-8",
+      "formula": "d6+2"
+    },
+    {
+      "range": "4-9",
+      "formula": "d6+3"
+    },
+    {
+      "range": "2-12",
+      "formula": "d6*2"
+    },
+    {
+      "range": "3-18",
+      "formula": "d6*3"
+    },
+    {
+      "range": "4-24",
+      "formula": "d6*4"
+    },
+    {
+      "range": "5-30",
+      "formula": "d6*5"
+    },
+    {
+      "range": "6-11",
+      "formula": "d6+5"
+    },
+    {
+      "range": "6-16",
+      "formula": "2d6+2"
+    },
+    {
+      "range": "7-22",
+      "formula": "3d6+4"
+    },
+    {
+      "range": "7-27",
+      "formula": "4d6+3"
+    }
+  ],
+  "attack_spells": [
+    {
+      "roll": 2,
+      "name": "Gyilkos Rém",
+      "cost": 8,
+      "damage": "12",
+      "description": "Egy hatalmas termetű szörnyeteg jelenik meg az ellenfeled előtt, és egy iszonyú csapással 12 életerőpont veszteséget okoz neki, majd eltűnik."
+    },
+    {
+      "roll": 3,
+      "name": "Varázsnyíl",
+      "cost": 4,
+      "damage": "6",
+      "description": "Egy mágikus nyílvessző csapódik az ellenfeledbe, 6 életerőpont veszteséget okozva neki."
+    },
+    {
+      "roll": 4,
+      "name": "Savgömb",
+      "cost": 8,
+      "damage": "speciális",
+      "description": "Az áldozat feje felett egy savgömb robban fel. Dobj neki hatoldalú kockával; ha a dobás hatos, azonnal elveszti meglévő életerőpontjai felét, ha egyes, akkor a fegyvere (ha van neki) innentől kezdve csupán fél veszteséget okoz."
+    },
+    {
+      "roll": 5,
+      "name": "Láthatatlan Harcos",
+      "cost": 12,
+      "damage": "speciális",
+      "description": "Egy láthatatlan harcost idéz meg, aki a megidézője oldalán harcolni kezd. Mindig elsőként támad, s automatikusan 5 életerőpont veszteséget okoz körönként. A láthatatlan harcos 5 kör múlva eltűnik."
+    },
+    {
+      "roll": 6,
+      "name": "Fagysugár",
+      "cost": 6,
+      "damage": "12",
+      "description": "Az áldozat testét hirtelen jégpáncél fedi be, és kellemetlen, hideg fájdalmat okoz."
+    },
+    {
+      "roll": 7,
+      "name": "Halálvarázs",
+      "cost": "mind",
+      "cost_min": 30,
+      "damage": "30",
+      "description": "Az áldozat teste rendkívüli gyorsasággal öregedni kezd, s ha az életerőpontjai mínuszba fordulnak, akkor teljesen porrá esik szét. Csontvázakra, zombikra, lidércekre és más, halálontúli lényekre nem hat! A varázsló az összes varázslatpontját felhasználja."
+    },
+    {
+      "roll": 8,
+      "name": "Fullasztás",
+      "cost": 8,
+      "damage": "speciális",
+      "description": "Akire rámondják, az hirtelen fuldokolni kezd; nem bír levegőt venni. Automatikusan elveszti a következő összecsapásoknál a kezdeményezést. A hatás két támadásig tart."
+    },
+    {
+      "roll": 9,
+      "name": "Tűzlehelet",
+      "cost": 9,
+      "damage": "speciális",
+      "description": "A varázsló 2 körön keresztül tüzet lehelhet a szájából, körönként fele annyi veszteséget okozva, ahány életerőpontja van. A tűzlehelet minden támadóra hat egyidejűleg."
+    },
+    {
+      "roll": 10,
+      "name": "Villámcsapás",
+      "cost": 7,
+      "damage": "15",
+      "description": "A varázsló kezéből villám vágódik az ellenfélbe, 15 életerőpont veszteséget okozva."
+    },
+    {
+      "roll": 11,
+      "name": "Erősítés/Gyengítés",
+      "cost": 5,
+      "damage": "speciális",
+      "description": "A varázsló az erősítést magára, a gyengítést ellenfelére mondhatja. Az erősítés eredményeként a támadóereje 4 ponttal nő, míg a gyengítés az ellenfél támadóerejét csökkenti 4 ponttal. A hatás öt támadáson keresztül hat."
+    },
+    {
+      "roll": 12,
+      "name": "Empátia Pajzs",
+      "cost": 6,
+      "damage": "speciális",
+      "description": "A varázsló által elszenvedett veszteség felét 3 körön keresztül a támadó fogja elszenvedni (a másik fele természetesen a varázslót sebzi)."
+    }
+  ],
+  "defense_spells": [
+    {
+      "roll": 2,
+      "name": "Elűzés",
+      "cost": 6,
+      "protects_against": "Gyilkos Rém",
+      "activation_roll": "1-4",
+      "description": "Elűzi a Gyilkos Rémet."
+    },
+    {
+      "roll": 3,
+      "name": "Krill Pajzsa",
+      "cost": 4,
+      "protects_against": "Varázsnyíl",
+      "activation_roll": "1-5",
+      "description": "Egy mágikus fémpajzs materializálódik a varázsló előtt, amely hárítja a Varázsnyílat."
+    },
+    {
+      "roll": 4,
+      "name": "Brun Hordója",
+      "cost": 7,
+      "protects_against": "Savgömb",
+      "activation_roll": "1-5",
+      "description": "Egy hatalmas hordó jelenik meg a varázsló feje felett, amely elnyeli a savgömböt."
+    },
+    {
+      "roll": 5,
+      "name": "Bűbáj",
+      "cost": 10,
+      "protects_against": "Láthatatlan Harcos",
+      "activation_roll": "1-5",
+      "description": "Elbűbájolja a láthatatlan harcost, aki ezek után a bűbáj használójának oldalán fog harcolni (5 körig mindig elsőként támad, 5 ÉP veszteséget okozva)."
+    },
+    {
+      "roll": 6,
+      "name": "Tűztükör",
+      "cost": 7,
+      "protects_against": "Fagysugár",
+      "activation_roll": "1-3",
+      "description": "Elnyeli a Fagysugarakat, vagy semlegesít mindenféle fagyot vagy jeget."
+    },
+    {
+      "roll": 7,
+      "name": "Élet Vize",
+      "cost": 18,
+      "protects_against": "Halálvarázs",
+      "activation_roll": "1-3",
+      "description": "Semlegesíti a Halálvarázst, és öt pontot visszagyógyít a varázslónak (a maximumot így sem lehet túllépni). Ha nem Halálvarázs ellen alkalmazzák, akkor 20 pontot gyógyít vissza (a maximumig)."
+    },
+    {
+      "roll": 8,
+      "name": "Nagy Tüdő",
+      "cost": 8,
+      "protects_against": "Fullasztás",
+      "activation_roll": "1-5",
+      "description": "Semlegesíti a Fullasztást, egy lélegzetvétel több percig is elegendő. Mérgező gázokkal teli levegőben nagyon hasznos lehet."
+    },
+    {
+      "roll": 9,
+      "name": "Jégfal",
+      "cost": 6,
+      "protects_against": "Tűzlehelet",
+      "activation_roll": "1-4",
+      "description": "A Tűzlehelet ellenszere, egy vastag jégfalat emel a védekező elé. Azonnal kiolt mindenféle tüzet."
+    },
+    {
+      "roll": 10,
+      "name": "Sérthetetlenség",
+      "cost": 8,
+      "protects_against": "Villámcsapás",
+      "activation_roll": "1-4",
+      "description": "Semlegesíti a Villámcsapást, de ha nem ebből a célból idézték meg, akkor 3 körön keresztül a varázsló csupán a felét fogja elszenvedni a rámért csapásokból származó veszteségnek."
+    },
+    {
+      "roll": 11,
+      "name": "Erősítés",
+      "cost": 5,
+      "protects_against": "Gyengítés",
+      "activation_roll": "1-5",
+      "description": "Semlegesíti a Gyengítés hatását."
+    },
+    {
+      "roll": 12,
+      "name": "Semlegesítés",
+      "cost": 12,
+      "protects_against": "Empátia Pajzs",
+      "activation_roll": "1-3",
+      "description": "Bármilyen varázslat hatását képes semlegesíteni, kivéve a Halálvarázst."
+    }
+  ],
+  "puzzle_key": {
+    "A": 10,
+    "Á": 22,
+    "B": 3,
+    "C": 18,
+    "D": 6,
+    "E": 31,
+    "É": 35,
+    "F": 16,
+    "G": 11,
+    "H": 26,
+    "I": 30,
+    "Í": 7,
+    "J": 5,
+    "K": 12,
+    "L": 23,
+    "M": 2,
+    "N": 32,
+    "O": 17,
+    "Ó": 19,
+    "Ö": 29,
+    "Ő": 13,
+    "P": 33,
+    "Q": 1,
+    "R": 25,
+    "S": 8,
+    "T": 24,
+    "U": 20,
+    "Ú": 28,
+    "Ü": 34,
+    "Ű": 14,
+    "V": 9,
+    "W": 27,
+    "X": 4,
+    "Y": 21,
+    "Z": 15
+  },
+  "prologue": "Előzmények\n\nKeriniát büszke, harcos nép lakja, akik a Káoszbirodalom katonaságának gerincét alkotják a Viharóriások mellett. Fekete Vértesnek lenni dicsőség, és aki egyszer magára ölthette a vörös-fekete egyenruhát, az soha többé nem kíván megválni tőle. Mondják, a Fekete Vértesek közé akárki nem kerülhet be, s ez így van jól.\n\nJómagad is már hetedik esztendeje szolgálsz a Fekete Vérteseknél, s már kapitányi rangig vitted. Nem csupán kiváló képességekkel rendelkezel, hanem ismered az esszencia-használat fortélyait is, ami különösen veszélyessé tesz a harcban. Talán ennek is köszönhető, hogy egy szép napon egy éjfekete ruhába öltözött fickó látogat meg éjnek évadján a szobádban. Királyi pecsétet mutat, majd a kezedbe nyom egy pergament, s mielőtt még bármit mondhatnál, szó nélkül távozik.\n\nMiután meggyőződtél arról, hogy nem kell újabb látogatóval számolnod, feltöröd a pecsétet, és nekilátsz a levél olvasásának.\n\nBüszke bajnokom!\n\nOlyan feladatra jelöllek ki, melynek végén dicsőség vagy csúfos halál vár rád. Tudom, hogy nem fogsz meghátrálni, és Yvorl dicsőségére sikerrel jársz majd. Mélyen be kell hatolnod az Átokmezsgyére, hogy felkutass egy renegát nemesdrén harcos sírját, akit egykoron csak Fekete Lovagként ismertek társai és ellenségei egyaránt. A sírban meg kell találnod a páncélját, valamint azt a Fókuszkristályt, aminek a segítségével Yvorl ádáz ellenségei térkaput kívánnak nyitni a Káoszmezsgye szívében, hogy aztán pusztító csapást mérhessenek ránk.\n\nNe feledd, ha a kristály nem pusztul el, akkor a Rend erői előnybe kerülhetnek... A kristályt azonban csak Fekete Lovagként pusztíthatod el, tehát meg kell fejtened a páncél rejtélyét, s nem csupán megtalálni, de magadra is ölteni azt.\n\nYvorl ügyelje lépteidet! A Káosz legyen veled, bajnokom!\n\nVyr-Drabad Tarmir, A Fekete Vértesek Főparancsnoka"
+}
