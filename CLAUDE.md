@@ -229,6 +229,11 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 - Mobile: sticky HP in topbar, slide-up stats drawer
 - PWA manifest + tower icons (icon-192.png, icon-512.png) for iOS home screen
 
+### Defense spells (added with the bug-fix PR)
+- When an `enemy_magic` foe casts a spell, a prompt offers the matching defense spell (`protects_against`; Semlegesítés stops anything but Halálvarázs). VE is spent either way; it works on a d6 within `activation_roll`. Élet Vize also heals 5 against Halálvarázs.
+- Healing spells carry `heal` in `rules.json` (Élet Vize 20, Gyógyító Kéz 15): cast from the spellbook outside combat.
+- Spellbook item is named `Varázskönyv` (old saves with `Varázskőnyv` are migrated on load).
+
 ### Spellbook viewer
 - Sidebar button opens modal with Támadó / Védő tabs
 - Each spell shows: name, VE cost (badge), damage, full description
@@ -264,7 +269,7 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 - Victory routes to section choices; death → new game prompt
 
 ### Magic combat system
-- Available when player has Varázskőnyv and varázserő > 0
+- Available when player has Varázskönyv and varázserő > 0
 - Roll 2d6 → pick attack spell → show spell card (name, cost, damage, description) → confirm
 - Fixed damage spells: apply directly
 - Special spells: Vakság (−5 enemy attack), Fullasztás (enemy skips turns, tracked per-enemy),
@@ -421,7 +426,7 @@ Full schema per section:
 
 - 5 stats with roll formulas
 - 5 races: Ember (baseline, no modifiers), Felfödi ember, Óriás, Manó, Tünder
-- Starting equipment (8 items): Varázskard (2-7), Gyógyító ital ×2 (15 HP), Gyorsító ital, Varázsgyűrű, Amulett (+3 all stats / −2 dmg), Étel és ital, Varázskőnyv, Aranypénz ×200
+- Starting equipment (8 items): Varázskard (2-7), Gyógyító ital ×2 (15 HP), Gyorsító ital, Varázsgyűrű, Amulett (+3 all stats / −2 dmg), Étel és ital, Varázskönyv, Aranypénz ×200
 - Amulett has `stat_bonus: {eletero:3, tamadasi_kepesseg:3, vedettsegi_szint:3, szerencse:3, varazserő:3}`
 - Combat rules, luck test rules
 - 16-entry damage table

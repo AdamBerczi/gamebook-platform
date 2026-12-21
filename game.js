@@ -53,12 +53,16 @@ function rollDamage(formula) {
     const base  = Math.round(rollDamage(f) / parseInt(parts[0]));
     return base + (parts[1] ? parseInt(parts[1]) : 0);
   }
-  const m = formula.match(/(?:(\d+)d(\d+)|d(\d+))(?:\+(\d+))?/);
-  if (!m) return parseInt(formula) || 0;
-  const count = parseInt(m[1] || '1');
-  const sides = parseInt(m[2] || m[3]);
-  const bonus = parseInt(m[4] || '0');
-  return d6x(count) + bonus;
+  // Sum of signed terms: dice (NdM or dM) and plain numbers, e.g. "2d6+2", "d6+d6-1", "1d10-2"
+  let total = 0, found = false;
+  for (const [, sign, count, sides, num] of formula.matchAll(/([+-]?)\s*(?:(\d*)d(\d+)|(\d+))/g)) {
+    found = true;
+    let part = num !== undefined ? parseInt(num) : 0;
+    if (sides !== undefined)
+      for (let i = 0, n = parseInt(count || '1'); i < n; i++) part += Math.floor(Math.random() * parseInt(sides)) + 1;
+    total += sign === '-' ? -part : part;
+  }
+  return found ? total : 0;
 }
 
 function damageFormulaForRange(range) {
@@ -737,24 +741,26 @@ function consumeItemQuantity(name, qty) {
 
 // ── SECTION LOADING ───────────────────────────────────────────────────────────
 
-function loadSection(id) {
+// opts.restore: re-show the current section after loading a save (no history entry, no costs, no events)
+function loadSection(id, opts = {}) {
+  const restore = !!opts.restore;
   const data = sections.sections[String(id)];
   revertCombatPenalties();
   state.combat = null;
   if (!data) { showSectionError(id); return; }
   state.currentSection = id;
-  state.history.push(id);
-  if (data.gold_cost) deductGold(data.gold_cost);
+  if (!restore) state.history.push(id);
+  const firstVisit = !restore && state.history.filter(x => x === id).length === 1;
+  if (firstVisit && data.gold_cost) deductGold(data.gold_cost);
 
   // Per-paragraph life drains (DRAIN_START): every new numbered paragraph costs life
   const drainTotal = Object.values(state.flags?.drains || {}).reduce((n, v) => n + v, 0);
-  if (drainTotal > 0 && state.history.length > 1) {
+  if (!restore && drainTotal > 0 && state.history.length > 1) {
     state.character.current.eletero -= drainTotal;
     showItemToast(`Életerő −${drainTotal} (átok / méreg)`, false);
   }
 
   // First-visit item exchanges (takes_items / gives_items)
-  const firstVisit = state.history.filter(x => x === id).length === 1;
   if (firstVisit) {
     // Section 1: hand out starting equipment from rules.json
     if (id === 1 && rules.starting_equipment?.length) {
@@ -868,6 +874,7 @@ function getCombatEvents(sectionData) {
 }
 
 function deductGold(amount) {
+  if (!(amount > 0)) return;
   const gold = state.character.inventory.find(i => i.name === 'Aranypénz');
   if (!gold) return;
   const actual = Math.min(amount, gold.qty);
@@ -1193,6 +1200,11 @@ function buyShopItem(shopItem) {
     effect:     shopItem.effect ?? null,
     stat_bonus: shopItem.stat_bonus ?? null,
     unique:     shopItem.unique ?? false,
+    slot:       shopItem.slot   ?? null,
+    damage:     shopItem.damage ?? null,
+    damage_reduction: shopItem.damage_reduction ?? null,
+    damage_bonus:     shopItem.damage_bonus ?? null,
+    magic:      shopItem.magic ?? null,
   });
 }
 
@@ -1551,6 +1563,10 @@ function renderCombatBlock(container, data) {
   // Apply player_pre_damage before combat starts
   for (const rule of specialRules) {
     if (rule.type === 'player_pre_damage') {
+      // applied once per section: a loaded save of this fight must not hurt the player again
+      state.flags.preDamageDone = state.flags.preDamageDone || {};
+      if (state.flags.preDamageDone[data.id]) continue;
+      state.flags.preDamageDone[data.id] = true;
       const player = state.character.current;
       const delta = rule.formula
         ? rollDamage(rule.formula.replace(/^-/, '')) * -1
@@ -1697,9 +1713,82 @@ function showEnemyTurn() {
 
 // ── MAGIC SYSTEM ──────────────────────────────────────────────────────────────
 
+// 'Varázskőnyv' was the old (misspelled) item name in earlier saves
+function hasSpellbook() {
+  return state.character.inventory.some(i => i.name === 'Varázskönyv' || i.name === 'Varázskőnyv');
+}
+
 function canCastSpell() {
-  const hasBook = state.character.inventory.some(i => i.name === 'Varázskőnyv');
+  const hasBook = hasSpellbook();
   return hasBook && state.character.current['varazserő'] > 0 && !state.combat?.noMagic;
+}
+
+// ── DEFENSE SPELLS ────────────────────────────────────────────────────────────
+
+// Defense spells that can answer an incoming enemy spell (`protects_against` = its name; Semlegesítés stops any but Halálvarázs)
+function defenseSpellsAgainst(spell) {
+  const mp = state.character.current['varazserő'];
+  return (rules.defense_spells || []).filter(d =>
+    mp >= d.cost &&
+    (d.protects_against === spell.name || (d.name === 'Semlegesítés' && spell.name !== 'Halálvarázs')));
+}
+
+// Casting a defense spell: VE is spent whether or not it works; it works on a d6 within `activation_roll` (e.g. "1-4")
+function castDefenseSpell(def) {
+  const player = state.character.current;
+  player['varazserő'] = Math.max(0, player['varazserő'] - def.cost);
+  const roll = d6();
+  const limit = parseInt(String(def.activation_roll || '1-6').split('-')[1]) || 6;
+  renderStats();
+  return { roll, limit, ok: roll <= limit };
+}
+
+// Asks the player whether to answer an enemy spell with a defense spell. Resolves true when the spell was stopped.
+function offerDefenseSpell(spell, enemy) {
+  if (!hasSpellbook() || state.combat?.noMagic) return Promise.resolve(false);
+  const options = defenseSpellsAgainst(spell);
+  if (!options.length) return Promise.resolve(false);
+  const actions = document.getElementById('combat-actions');
+  return new Promise(resolve => {
+    actions.innerHTML = `
+      <div class="spell-picker-wrap">
+        <div class="spell-picker-header"><span class="spell-choice-label">${enemy.name}: ${spell.name}! Védekezel?</span></div>
+        <div class="spell-picker-list">
+          ${options.map((d, i) => `<button class="spell-pick-row" data-i="${i}">
+            <div class="spell-pick-name">${d.name}</div>
+            <div class="spell-pick-meta">${d.cost} VE &nbsp;·&nbsp; sikerül: 1–${parseInt(String(d.activation_roll).split('-')[1]) || 6}</div></button>`).join('')}
+          <button class="spell-pick-row" id="btn-no-defense"><div class="spell-pick-name">Nem védekezem</div></button>
+        </div>
+      </div>`;
+    actions.querySelectorAll('[data-i]').forEach(btn => btn.addEventListener('click', () => {
+      const def = options[parseInt(btn.dataset.i)];
+      const r = castDefenseSpell(def);
+      addCombatLog(`${def.name}: dobás ${r.roll} (sikerhez ≤ ${r.limit}) – ${r.ok ? 'a varázslat hatástalan!' : 'nem sikerült.'}`);
+      if (r.ok && def.heal && spell.name === 'Halálvarázs') {
+        const p = state.character.current;
+        p.eletero = Math.min(state.character.max.eletero, p.eletero + 5);
+        addCombatLog('Élet Vize: +5 életerő.');
+        renderStats(); updatePlayerHpBar();
+      }
+      actions.innerHTML = '';
+      resolve(r.ok);
+    }));
+    actions.querySelector('#btn-no-defense').addEventListener('click', () => { actions.innerHTML = ''; resolve(false); });
+  });
+}
+
+// Healing defense spells (Élet Vize, Gyógyító Kéz) cast outside of combat, from the spellbook
+function castHealingSpell(def) {
+  const p = state.character.current;
+  const r = castDefenseSpell(def);
+  if (r.ok) {
+    p.eletero = Math.min(state.character.max.eletero, p.eletero + def.heal);
+    showItemToast(`${def.name}: +${def.heal} életerő`, true);
+  } else {
+    showItemToast(`${def.name} nem sikerült (dobás ${r.roll}, sikerhez ≤ ${r.limit})`, false);
+  }
+  renderStats();
+  renderSpellbookTab('defense');
 }
 
 // Player picks which spell to cast (replaces the old random 2d6 roll)
@@ -1747,7 +1836,7 @@ function showSpellConfirm(spell, multiTarget) {
     <div class="spell-result">
       <div class="spell-name">${spell.name}</div>
       <div class="spell-meta">Kész: ${cost} VE &nbsp;·&nbsp; Sebzés: ${spell.damage}</div>
-      <div class="spell-desc">${spell.description}</div>
+      <div class="spell-desc">${spell.description ?? ""}</div>
       <div class="spell-confirm-row">
         <button class="btn-secondary" id="btn-spell-back">← Vissza</button>
         <button class="btn-roll btn-magic" id="btn-cast-confirm">Elsütés!</button>
@@ -2050,6 +2139,8 @@ async function resolveAllEnemiesAttack() {
         }
         if (spell) {
           enemy._mp -= spell.cost;
+          addCombatLog(`${enemy.name} ${spell.name} varázslatot mond rád!`);
+          if (await offerDefenseSpell(spell, enemy)) continue;
           const dmg = parseInt(spell.damage) || 6; // special effects are simplified to a 6-point hit
           player.eletero -= dmg;
           addCombatLog(`${enemy.name} ${spell.name} varázslatot küld rád: −${dmg} ÉL (neki ${enemy._mp} VE marad).`);
@@ -2134,7 +2225,11 @@ async function resolveAllEnemiesAttack() {
           state.combat.empátiaPajzsRounds--;
           addCombatLog(`🛡 Empátia Pajzs: ${reflect} pont visszaverve ${enemy.name}-re. (még ${state.combat.empátiaPajzsRounds} kör)`);
           updateEnemyHpBar(e.idx);
-          if (enemy.currentHp <= 0) { addCombatLog(`${enemy.name} elesett!`); markEnemyDead(e.idx); }
+          if (enemy.currentHp <= 0) {
+            addCombatLog(`${enemy.name} elesett!`);
+            markEnemyDead(e.idx);
+            if (livingEnemies().length === 0) { combatVictory(); return; }
+          }
         }
       } else {
         addCombatLog(`${enemy.name} elvétette a csapást.`);
@@ -2280,7 +2375,7 @@ function renderSpellbookTab(tab) {
             <span class="spellbook-spell-cost">${cost}</span>
           </div>
           <div class="spellbook-spell-damage">${dmgLabel}</div>
-          <div class="spellbook-spell-desc">${spell.description}</div>
+          <div class="spellbook-spell-desc">${spell.description ?? ""}</div>
         </div>`;
     } else {
       return `
@@ -2290,10 +2385,14 @@ function renderSpellbookTab(tab) {
             <span class="spellbook-spell-cost">${cost}</span>
           </div>
           <div class="spellbook-spell-damage">Véd: ${spell.protects_against} &nbsp;·&nbsp; Dobás: 1–${spell.activation_roll.split('-')[1]}</div>
-          <div class="spellbook-spell-desc">${spell.description}</div>
+          <div class="spellbook-spell-desc">${spell.description ?? ""}</div>
+          ${spell.heal ? `<button class="item-panel-btn" data-heal="${spell.name}" ${canAfford && hasSpellbook() && !state.combat && state.character.current.eletero < state.character.max.eletero ? '' : 'disabled'}>Gyógyítás (+${spell.heal} ÉL)</button>` : ''}
         </div>`;
     }
   }).join('');
+
+  body.querySelectorAll('[data-heal]').forEach(btn => btn.addEventListener('click', () =>
+    castHealingSpell(rules.defense_spells.find(s => s.name === btn.dataset.heal))));
 
   // Update tab active state
   document.querySelectorAll('.modal-tab').forEach(t => {
@@ -2324,6 +2423,9 @@ function saveGame(name) {
     history:   [...state.history],
     flags:     { ...state.flags },
   };
+  // A fight in progress is not saved: take its temporary penalties off again (they are re-applied when the fight restarts)
+  for (const [stat, amount] of Object.entries(state.combat?.tempPenalties || {}))
+    slot.character.current[stat] = (slot.character.current[stat] || 0) + amount;
   // Replace existing save with same name, otherwise prepend
   const idx = saves.findIndex(s => s.name === name);
   if (idx >= 0) saves[idx] = slot;
@@ -2342,11 +2444,13 @@ function loadSave(slot) {
   state.currentSection = slot.section;
   state.combat        = null;
   state.flags         = { ...(slot.flags || {}) };
+  // Saves made before the spelling fix call the spellbook 'Varázskőnyv'
+  for (const it of state.character.inventory) if (it.name === 'Varázskőnyv') it.name = 'Varázskönyv';
 
   buildGameSidebar();
   closeModal('saveload-modal');
   showScreen('game');
-  loadSection(slot.section);
+  loadSection(slot.section, { restore: true });
 }
 
 function showSaveLoadModal() {
