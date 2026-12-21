@@ -121,6 +121,7 @@
       return;
     }
     if (id === 'magic') {
+      if (focusDefensePicker()) return;
       if (!clickId('btn-spell')) $('combat-block')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       return;
     }

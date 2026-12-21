@@ -1928,9 +1928,13 @@ function canCastSpell() {
 // Defense spells that can answer an incoming enemy spell (`protects_against` = its name; Semlegesítés stops any but Halálvarázs)
 function defenseSpellsAgainst(spell) {
   const mp = state.character.current['varazserő'];
-  return (rules.defense_spells || []).filter(d =>
-    mp >= d.cost &&
-    (d.protects_against === spell.name || (d.name === 'Semlegesítés' && spell.name !== 'Halálvarázs')));
+  const incoming = spellKey(spell.name);
+  return (rules.defense_spells || []).filter(d => {
+    const against = spellKey(d.protects_against);
+    return mp >= d.cost && (against === incoming ||
+      (incoming === 'erositesgyengites' && against === 'gyengites') ||
+      (spellKey(d.name) === 'semlegesites' && incoming !== 'halalvarazs'));
+  });
 }
 
 // Casting a defense spell: VE is spent whether or not it works; it works on a d6 within `activation_roll` (e.g. "1-4")
@@ -1958,6 +1962,15 @@ function offerDefenseSpell(spell, enemy) {
       resolve(ok);
     };
     cancelDefensePrompt = () => finish(false);
+    document.getElementById('d2-inv-close')?.click();
+    document.getElementById('btn-close-drawer')?.click();
+    closeModal('spellbook-modal');
+    closeModal('saveload-modal');
+    const jump = document.createElement('button');
+    jump.type = 'button'; jump.className = 'btn-secondary';
+    jump.textContent = 'Védekező varázslat választása';
+    jump.addEventListener('click', focusDefensePicker);
+    actions.replaceChildren(jump);
     openCombatSpellbar(options, {
       title: enemy.name + ': ' + spell.name + '!',
       defense: true,
@@ -1995,15 +2008,182 @@ function castHealingSpell(def) {
 }
 
 // Player picks which spell to cast (replaces the old random 2d6 roll)
-function spellVisual(spell, defense) {
-  const name = spell.name.toLowerCase();
-  if (defense) return ['ward', 'M12 2l8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5z M12 7v9m-4-4h8'];
-  if (/tűz|láng|ég/.test(name)) return ['fire', 'M13 2c1 6-5 7-5 11 0-2-2-3-2-4-7 11 10 18 13 8 2-6-3-7-3-11 0 3-2 4-3 5 1-3 1-6 0-9z'];
-  if (/fagy|jég|víz/.test(name)) return ['frost', 'M12 2v20M3 7l18 10M3 17 21 7M8 3l4 4 4-4M8 21l4-4 4 4'];
-  if (/szem|vakság|köd/.test(name)) return ['veil', 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0z'];
-  if (/halál|átok|lélek/.test(name)) return ['doom', 'M5 10c0-9 14-9 14 0v5l-3 2v4H8v-4l-3-2z M8 11h2m4 0h2m-5 6v4m3-4v4'];
-  if (/erő|kard|kéz|harcos/.test(name)) return ['steel', 'M4 20l5-5m-2-3 5 5m-3-2L18 3l3-1-1 4-10 10M3 21l1-1'];
-  return ['rune', 'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z M12 8v8m-4-4h8'];
+const SPELL_VISUALS = {
+  "gyilkosrem": [
+    "doom",
+    "M4 20v-6l3-7 5-4 5 4 3 7v6l-4-3-4 4-4-4z M8 12l2 1m4 0 2-1"
+  ],
+  "varazsnyil": [
+    "rune",
+    "M3 21 20 4m-7 0h7v7M4 14l6 6M2 17l5 5"
+  ],
+  "savgomb": [
+    "ward",
+    "M12 2c2 5 7 9 7 14a7 7 0 1 1-14 0c0-5 5-9 7-14z M8 16h1m4 2h2m-5-6h1"
+  ],
+  "lathatatlanharcos": [
+    "veil",
+    "M4 20 19 5m-6 0h6v6M4 15l5 5M3 7h6M2 11h4m10 5h5"
+  ],
+  "fagysugar": [
+    "frost",
+    "M12 2v20M3 7l18 10M3 17 21 7M8 3l4 4 4-4M8 21l4-4 4 4"
+  ],
+  "halalvarazs": [
+    "doom",
+    "M5 10c0-9 14-9 14 0v5l-3 2v4H8v-4l-3-2z M8 11h2m4 0h2m-5 6v4m3-4v4"
+  ],
+  "fullasztas": [
+    "veil",
+    "M3 4c7 0 4 7 9 7s2-7 9-7M3 20c7 0 4-7 9-7s2 7 9 7M3 7v10m18-10v10"
+  ],
+  "tuzlehelet": [
+    "fire",
+    "M2 14h6l6-9 1 6 6-4-2 7 3 1-9 4H5m-3-2h6"
+  ],
+  "villamcsapas": [
+    "rune",
+    "M13 2 4 14h7l-1 8 10-13h-7z"
+  ],
+  "erositesgyengites": [
+    "steel",
+    "M3 7h8m-4-4v8m6 6h8m-19 4L22 3"
+  ],
+  "empatiapajzs": [
+    "ward",
+    "M12 21C9 17 4 13 4 9a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 4-5 8-8 12z M3 13h5l2-4 4 7 2-3h5"
+  ],
+  "kodpatkany": [
+    "veil",
+    "M3 15c4-7 10-8 15-3l3 3-5 3H8c-3 0-5 2-5 3M11 10a2 2 0 1 1 4 0m3 4h1M3 8h5"
+  ],
+  "energialovedek": [
+    "rune",
+    "M4 20 15 9m-8 3 9-7m-3 13 7-9 M20 3l2 3-3 2-2-3z"
+  ],
+  "tuzcsapas": [
+    "fire",
+    "M13 2c1 6-5 7-5 11 0-2-2-3-2-4-7 11 10 18 13 8 2-6-3-7-3-11 0 3-2 4-3 5 1-3 1-6 0-9z"
+  ],
+  "vaksag": [
+    "veil",
+    "M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z M4 3l16 18"
+  ],
+  "rothasztas": [
+    "ward",
+    "M5 4c10 0 15 6 13 11-2 6-12 5-13-11z M6 6l12 15M9 10l5-3m-2 7 6-2m-7 2-4 2"
+  ],
+  "artoszem": [
+    "doom",
+    "M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z M12 7l2 5-2 5-2-5z"
+  ],
+  "eroskarok": [
+    "steel",
+    "M4 18l3-7 4 2 3-7 4-2 3 4-3 3-2 7-5 3z M9 15h4"
+  ],
+  "kettoscsapas": [
+    "steel",
+    "M3 3l13 13m-2 2 5-5m-2 4 4 4M21 3 8 16m2 2-5-5m2 4-4 4"
+  ],
+  "elzaras": [
+    "ward",
+    "M4 22V4h16v18M8 22V8h8v14m-6-8h4"
+  ],
+  "krillpajzsa": [
+    "ward",
+    "M12 3l8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6z M8 8h8m-8 4h8m-6 4h4"
+  ],
+  "brunhordoja": [
+    "ward",
+    "M7 3h10l3 5v8l-3 5H7l-3-5V8z M5 8h14M5 16h14M10 4l-1 16m5-16 1 16"
+  ],
+  "lathatatlanpajzs": [
+    "veil",
+    "M4 6l8-3 8 3v3m0 4v2l-4 4m-4 2-6-5m-2-3V9M2 3l20 18"
+  ],
+  "tuztukor": [
+    "fire",
+    "M4 3h16v18H4z M12 17c-4-2-4-5-1-8 0 2 1 2 2 1l2-3c3 4 1 8-3 10z"
+  ],
+  "eletvize": [
+    "frost",
+    "M12 2c2 5 7 9 7 14a7 7 0 1 1-14 0c0-5 5-9 7-14z M12 10v8m-4-4h8"
+  ],
+  "nagytudo": [
+    "veil",
+    "M11 3v10c-1 4-4 7-8 6V12l4-6 2 1m4-4v10c1 4 4 7 8 6V12l-4-6-2 1"
+  ],
+  "jegfal": [
+    "frost",
+    "M3 21V8l3-5 3 5 3-3 3 4 3-7 3 6v13z M3 15h18m-12-7v13m6-12v12"
+  ],
+  "serthetetlenseg": [
+    "ward",
+    "M12 2l8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5z M12 7l4 5-4 5-4-5z"
+  ],
+  "erosites": [
+    "steel",
+    "M4 18l8-8 8 8M4 12l8-8 8 8"
+  ],
+  "semlegesites": [
+    "rune",
+    "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0zM5 19 19 5"
+  ],
+  "eluzes": [
+    "ward",
+    "M3 5h8v14H3m6-7h12m-5-5 5 5-5 5"
+  ],
+  "bubaj": [
+    "veil",
+    "M3 5c4 1 5 2 9 2s5-1 9-2v7c-2 4-6 6-9 7-3-1-7-3-9-7z M6 11l3 2m6 0 3-2"
+  ],
+  "szelvaras": [
+    "veil",
+    "M3 7h13c4 0 4-5 1-5M2 12h18c3 0 3 5 0 5M5 17h8c4 0 4 5 0 5"
+  ],
+  "energiapajzs": [
+    "rune",
+    "M12 3l8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6z M8 13l4-5v4h4l-4 5"
+  ],
+  "jegpajzs": [
+    "frost",
+    "M12 2l8 6-3 10-5 4-5-4-3-10z M4 8h16m-8-6v20M7 18l10-10"
+  ],
+  "ymdarszeme": [
+    "veil",
+    "M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z M12 8v8m-4-4h8M12 2v2m0 16v2"
+  ],
+  "gyogyitokez": [
+    "ward",
+    "M5 12V8h3v4-7h3v7-9h3v9-7h3v7l3-3 2 2-5 9H8z M12 14v4m-2-2h4"
+  ],
+  "lathatatlansag": [
+    "veil",
+    "M9 8a3 3 0 1 1 6 0m-8 12v-3m2-2 2-2h3m2 2 2 2v3M3 3l18 18"
+  ],
+  "gyongeseg": [
+    "steel",
+    "M4 7l8 8 8-8M4 13l8 8 8-8"
+  ],
+  "halalvarazselleni": [
+    "doom",
+    "M12 2l8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5z M5 17 18 6m-9 3h6m-6 5h6"
+  ],
+  "fagyvedelem": [
+    "frost",
+    "M3 5l9-3 9 3v12l-9 5-9-5z M12 6v12m-5-9 10 6M7 15l10-6"
+  ]
+};
+function spellKey(name) {
+  const key = String(name || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z]/g, '');
+  return key === 'varazsnyl' ? 'varazsnyil' : key;
+}
+function spellVisual(spell) {
+  return SPELL_VISUALS[spellKey(spell.name)] || ['rune', 'M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'];
+}
+function spellIcon(spell) {
+  const [look, path] = spellVisual(spell);
+  return '<span class="spell-art spell-quick-' + look + '" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' + path + '"/></svg></span>';
 }
 
 function openCombatSpellbar(spells, { title, defense = false, onConfirm, onCancel, cancelLabel = 'Vissza' }) {
@@ -2039,27 +2219,22 @@ function openCombatSpellbar(spells, { title, defense = false, onConfirm, onCance
     const summary = defense ? (spell.protects_against + ' ellen · dobás: ' + (spell.activation_roll || '1–6')) :
       (spell.damage != null ? 'Sebzés: ' + spell.damage : '');
     const tip = [spell.name + ' · ' + cost + ' VE', summary, spell.description, available ? '' : 'Nincs elég varázserő.'].filter(Boolean).join(' — ');
-    const [look, icon] = spellVisual(spell, defense);
+    const [look] = spellVisual(spell);
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'spell-quick-icon spell-quick-' + look;
     btn.classList.toggle('unaffordable', !available);
-    btn.title = tip;
     btn.setAttribute('aria-label', spell.name + ', ' + cost + ' VE');
     btn.setAttribute('aria-describedby', details.id);
     btn.setAttribute('aria-pressed','false');
-    btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + icon + '"/></svg>';
+    btn.innerHTML = spellIcon(spell);
     const value = document.createElement('span'); value.textContent = cost + ' VE';
     btn.append(value);
-    const preview = () => { details.textContent = tip; };
-    const reset = () => { details.textContent = selected?.tip || defaultHint; };
-    btn.addEventListener('mouseenter', preview); btn.addEventListener('focus', preview);
-    btn.addEventListener('mouseleave', reset); btn.addEventListener('blur', reset);
     btn.addEventListener('click', () => {
       choiceButton?.setAttribute('aria-pressed','false');
       choiceButton = btn; btn.setAttribute('aria-pressed','true');
       selected = {spell, cost, available, tip};
       confirm.disabled = !available;
-      preview();
+      details.textContent = tip;
     });
     row.append(btn);
   });
@@ -2775,17 +2950,27 @@ function showDefeat(data, combatLoss = false) {
 
 // ── SPELLBOOK MODAL ───────────────────────────────────────────────────────────
 
+function focusDefensePicker() {
+  if (!cancelDefensePrompt) return false;
+  const bar = document.getElementById('combat-spellbar');
+  bar.scrollIntoView({block:'end', behavior:'instant'});
+  (bar.querySelector('[aria-pressed=true]') || bar.querySelector('.spell-quick-icon'))?.focus({preventScroll:true});
+  return true;
+}
+
 function showSpellbookModal() {
+  if (focusDefensePicker()) return;
   renderSpellbookTab('attack');
   document.getElementById('spellbook-modal').classList.remove('hidden');
 }
 
 function renderSpellbookTab(tab) {
   const body   = document.getElementById('spellbook-body');
-  const spells = tab === 'attack' ? rules.attack_spells : rules.defense_spells;
+  const spells = (tab === 'attack' ? rules?.attack_spells : rules?.defense_spells) || [];
   const mp     = state.character.current?.['varazserő'] ?? Infinity;
 
-  body.innerHTML = spells.map(spell => {
+  const hint = tab === 'defense' && spells.length ? '<p class="spellbook-hint">Védekező varázslatot az ellenfél varázslatára válaszul használhatsz. A megfelelő varázslatok ekkor jelennek meg. A gyógyító varázslatok harcon kívül innen használhatók.</p>' : '';
+  body.innerHTML = hint + (spells.length ? spells.map(spell => {
     const cost      = spell.cost === 'mind' ? 'Összes VE' : `${spell.cost} VE`;
     const canAfford = spell.cost === 'mind'
       ? mp >= (spell.cost_min ?? 0)
@@ -2796,7 +2981,7 @@ function renderSpellbookTab(tab) {
       return `
         <div class="spellbook-entry ${canAfford ? '' : 'unaffordable'}">
           <div class="spellbook-entry-header">
-            <span class="spellbook-spell-name">${spell.name}</span>
+            <span class="spellbook-name-icon">${spellIcon(spell)}<span class="spellbook-spell-name">${spell.name}</span></span>
             <span class="spellbook-spell-cost">${cost}</span>
           </div>
           <div class="spellbook-spell-damage">${dmgLabel}</div>
@@ -2806,15 +2991,16 @@ function renderSpellbookTab(tab) {
       return `
         <div class="spellbook-entry ${canAfford ? '' : 'unaffordable'}">
           <div class="spellbook-entry-header">
-            <span class="spellbook-spell-name">${spell.name}</span>
+            <span class="spellbook-name-icon">${spellIcon(spell)}<span class="spellbook-spell-name">${spell.name}</span></span>
             <span class="spellbook-spell-cost">${cost}</span>
           </div>
-          <div class="spellbook-spell-damage">Véd: ${spell.protects_against} &nbsp;·&nbsp; Dobás: 1–${spell.activation_roll.split('-')[1]}</div>
+          <div class="spellbook-spell-damage">Véd: ${spell.protects_against} &nbsp;·&nbsp; Dobás: ${spell.activation_roll || '1-6'}</div>
           <div class="spellbook-spell-desc">${spell.description ?? ""}</div>
           ${spell.heal ? `<button class="item-panel-btn" data-heal="${spell.name}" ${canAfford && hasSpellbook() && !state.combat && state.character.current.eletero < state.character.max.eletero ? '' : 'disabled'}>Gyógyítás (+${spell.heal} ÉL)</button>` : ''}
         </div>`;
     }
-  }).join('');
+  }).join('') : '<p class="spellbook-hint">Ehhez a kötethez nincsenek ilyen varázslatok.</p>');
+  body.scrollTop = 0;
 
   body.querySelectorAll('[data-heal]').forEach(btn => btn.addEventListener('click', () =>
     castHealingSpell(rules.defense_spells.find(s => s.name === btn.dataset.heal))));
