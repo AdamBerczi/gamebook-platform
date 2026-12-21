@@ -912,6 +912,31 @@ function drainItemToastQueue() {
   }, 1800);
 }
 
+// The printed "Ha ..., lapozz a N-re!" lines at the end of a section duplicate the choice buttons.
+// Strip them at render time only (stored text stays intact). A line is removed only when it starts
+// with the text of a choice that points to the same number, so riddles, "ha nem tudod a választ"
+// lines and prose that merely mentions "lapozz" keep their information.
+function stripChoiceLines(text, choices) {
+  if (!text || !choices?.length) return text;
+  const lines = text.split('\n');
+  const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+  let end = lines.length;
+  while (end > 0) {
+    const line = norm(lines[end - 1]);
+    if (!line) { end--; continue; }
+    const num = line.match(/lapozz.*?(\d+)/i);
+    // a bare "Lapozz a N-re!" belongs to a choice without its own text (its button reads "Lapozz a N. szakaszra")
+    const bare = num && /^lapozz( vissza)?( előre)? az? \d+-\p{L}+!*$/iu.test(line);
+    const hit = num && choices.some(c => c.target === Number(num[1]) &&
+      (norm(c.text) ? line.startsWith(norm(c.text)) : bare));
+    if (!hit) break;
+    end--;
+  }
+  // Sections that consist only of choice lines keep them: the bare buttons ('Ha nem,') would lose their context
+  const kept = lines.slice(0, end).join('\n').replace(/\s+$/, '');
+  return kept.trim() ? kept : text;
+}
+
 function renderSection(data) {
   const wrap      = document.getElementById('section-wrap');
   const numEl     = document.getElementById('section-number');
@@ -932,7 +957,8 @@ function renderSection(data) {
     return;
   }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
-  if (data.enemies?.length > 0) { renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
+  // combat: the victory/defeat buttons repeat the printed 'Ha győztél, lapozz a N-re!' lines, so hide them too
+  if (data.enemies?.length > 0) { textEl.textContent = stripChoiceLines(data.text, data.choices); renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.random_jump) { renderRandomJumpBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_dice_check && data.choices.length >= 2) { renderDiceCheckBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_chase    && data.choices.length >= 2) { renderChaseBlock(choicesEl, data);    wrap.classList.add('visible'); return; }
@@ -944,6 +970,7 @@ function renderSection(data) {
     const shopData = shopEvent ? { items: shopEvent.items } : data.shop;
     renderShopBlock(choicesEl, { ...data, shop: shopData, has_shop: true });
   }
+  textEl.textContent = stripChoiceLines(data.text, data.choices);
   renderChoices(choicesEl, data.choices);
   wrap.classList.add('visible');
 }
