@@ -375,6 +375,8 @@ Amikor a mestered nincs otthon, beosonsz a dolgozószobájába. A Tudások Köny
 Itt az alkalom, gondolod magadban.`;
 
 function showPrologue() {
+  resetCombatControls();
+  document.getElementById("screen-game").classList.remove("defeat-screen");
   const wrap    = document.getElementById('section-wrap');
   const numEl   = document.getElementById('section-number');
   const textEl  = document.getElementById('section-text');
@@ -967,6 +969,8 @@ function stripChoiceLines(text, choices) {
 }
 
 function renderSection(data) {
+  resetCombatControls();
+  document.getElementById("screen-game").classList.remove("defeat-screen");
   const wrap      = document.getElementById('section-wrap');
   const numEl     = document.getElementById('section-number');
   const textEl    = document.getElementById('section-text');
@@ -977,14 +981,7 @@ function renderSection(data) {
   choicesEl.innerHTML = '';
   loadSectionIllustration(data.id);
 
-  if (!data.enemies?.length && !data.is_ending && state.character.current?.eletero <= 0) {
-    // Life points ran out outside combat: only a printed "if you died" branch (requires_hp: 'dead') may continue
-    const deadBranch = (data.choices || []).filter(c => c.requires_hp === 'dead');
-    if (deadBranch.length) renderChoices(choicesEl, deadBranch);
-    else renderEnding(choicesEl);
-    wrap.classList.add('visible');
-    return;
-  }
+  if (state.character.current?.eletero <= 0) { showDefeat(data, Boolean(data.enemies?.length)); return; }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
   // combat: the victory/defeat buttons repeat the printed 'Ha győztél, lapozz a N-re!' lines, so hide them too
   if (data.enemies?.length > 0) { textEl.textContent = stripChoiceLines(data.text, data.choices); renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
@@ -1604,6 +1601,7 @@ function renderCombatBlock(container, data) {
   block.className = 'system-block combat-block';
   block.id = 'combat-block';
   container.appendChild(block);
+  if (state.character.current.eletero <= 0) { showDefeat(data, true); return; }
   renderCombatUI(block);
   // Flush pre-damage messages into the combat log after UI exists
   for (const msg of (state.combat._preDamageLog || [])) addCombatLog(msg);
@@ -1680,6 +1678,8 @@ function rollInitiative() {
 }
 
 function showPlayerTurn() {
+  hideCombatSpellbar();
+  state.combat.phase = 'player';
   const actions     = document.getElementById('combat-actions');
   const alive       = livingEnemies();
   const multiTarget = alive.length > 1;
@@ -1703,6 +1703,7 @@ function showPlayerTurn() {
 function showTargetButtons(mode) {
   const actions = document.getElementById('combat-actions');
   const alive   = livingEnemies();
+  hideCombatSpellbar();
   const label   = mode === 'spell' ? 'Kire sütsz varázslatot?' : 'Kit támadsz?';
   actions.innerHTML = `
     <div class="target-label">${label}</div>
@@ -1726,11 +1727,40 @@ function showTargetButtons(mode) {
   });
 }
 
+let combatTurnTimer = null;
+let cancelDefensePrompt = null;
+const combatIsCurrent = combat => Boolean(combat && state.combat === combat &&
+  document.getElementById('screen-game').classList.contains('active'));
+
+function hideCombatSpellbar() {
+  const bar = document.getElementById('combat-spellbar');
+  bar.classList.add('hidden');
+  bar.replaceChildren();
+}
+
+function resetCombatControls() {
+  clearTimeout(combatTurnTimer);
+  combatTurnTimer = null;
+  cancelDefensePrompt?.();
+  hideCombatSpellbar();
+}
+
 function showEnemyTurn() {
+  const combat = state.combat;
+  if (!combatIsCurrent(combat) || ['enemy-wait','enemy','ended'].includes(combat.phase)) return;
+  combat.phase = 'enemy-wait';
+  hideCombatSpellbar();
   const actions = document.getElementById('combat-actions');
-  const count   = livingEnemies().length;
-  actions.innerHTML = `<button class="btn-roll" id="btn-enemy-turn">${count > 1 ? count + ' ellenfél támad' : 'Ellenfél támad'} (2d6 × ${count})</button>`;
-  document.getElementById('btn-enemy-turn').addEventListener('click', resolveAllEnemiesAttack);
+  const status = document.createElement('p');
+  status.className = 'combat-turn-status';
+  status.setAttribute('role','status');
+  status.textContent = 'Az ellenfél támadásra készül…';
+  actions.replaceChildren(status);
+  clearTimeout(combatTurnTimer);
+  combatTurnTimer = setTimeout(() => {
+    combatTurnTimer = null;
+    if (combatIsCurrent(combat) && combat.phase === 'enemy-wait') resolveAllEnemiesAttack();
+  }, 420);
 }
 
 // ── MAGIC SYSTEM ──────────────────────────────────────────────────────────────
@@ -1770,32 +1800,35 @@ function offerDefenseSpell(spell, enemy) {
   if (!hasSpellbook() || state.combat?.noMagic) return Promise.resolve(false);
   const options = defenseSpellsAgainst(spell);
   if (!options.length) return Promise.resolve(false);
+  const combat = state.combat;
   const actions = document.getElementById('combat-actions');
   return new Promise(resolve => {
-    actions.innerHTML = `
-      <div class="spell-picker-wrap">
-        <div class="spell-picker-header"><span class="spell-choice-label">${enemy.name}: ${spell.name}! Védekezel?</span></div>
-        <div class="spell-picker-list">
-          ${options.map((d, i) => `<button class="spell-pick-row" data-i="${i}">
-            <div class="spell-pick-name">${d.name}</div>
-            <div class="spell-pick-meta">${d.cost} VE &nbsp;·&nbsp; sikerül: 1–${parseInt(String(d.activation_roll).split('-')[1]) || 6}</div></button>`).join('')}
-          <button class="spell-pick-row" id="btn-no-defense"><div class="spell-pick-name">Nem védekezem</div></button>
-        </div>
-      </div>`;
-    actions.querySelectorAll('[data-i]').forEach(btn => btn.addEventListener('click', () => {
-      const def = options[parseInt(btn.dataset.i)];
-      const r = castDefenseSpell(def);
-      addCombatLog(`${def.name}: dobás ${r.roll} (sikerhez ≤ ${r.limit}) – ${r.ok ? 'a varázslat hatástalan!' : 'nem sikerült.'}`);
-      if (r.ok && def.heal && spell.name === 'Halálvarázs') {
-        const p = state.character.current;
-        p.eletero = Math.min(state.character.max.eletero, p.eletero + 5);
-        addCombatLog('Élet Vize: +5 életerő.');
-        renderStats(); updatePlayerHpBar();
+    const finish = ok => {
+      cancelDefensePrompt = null;
+      hideCombatSpellbar();
+      if (combatIsCurrent(combat)) actions.replaceChildren();
+      resolve(ok);
+    };
+    cancelDefensePrompt = () => finish(false);
+    openCombatSpellbar(options, {
+      title: enemy.name + ': ' + spell.name + '!',
+      defense: true,
+      cancelLabel: 'Nem védekezem',
+      onCancel: () => finish(false),
+      onConfirm: def => {
+        if (!combatIsCurrent(combat)) { finish(false); return; }
+        const result = castDefenseSpell(def);
+        addCombatLog(def.name + ': ' + result.roll + ' / ' + result.limit + ' · ' +
+          (result.ok ? 'a varázslat hatástalan!' : 'nem sikerült.'));
+        if (result.ok && def.heal && spell.name === 'Halálvarázs') {
+          const player = state.character.current;
+          player.eletero = Math.min(state.character.max.eletero, player.eletero + 5);
+          addCombatLog('Élet Vize: +5 életerő.');
+          renderStats(); updatePlayerHpBar();
+        }
+        finish(result.ok);
       }
-      actions.innerHTML = '';
-      resolve(r.ok);
-    }));
-    actions.querySelector('#btn-no-defense').addEventListener('click', () => { actions.innerHTML = ''; resolve(false); });
+    });
   });
 }
 
@@ -1814,69 +1847,107 @@ function castHealingSpell(def) {
 }
 
 // Player picks which spell to cast (replaces the old random 2d6 roll)
-function showSpellPicker(multiTarget) {
-  const actions = document.getElementById('combat-actions');
-  const mp      = state.character.current['varazserő'];
-
-  const spellRows = rules.attack_spells.map(spell => {
-    const cost      = spell.cost === 'mind' ? mp : spell.cost;
-    const canAfford = mp >= cost;
-    const dmgLabel  = isNaN(parseInt(spell.damage)) ? 'különleges' : `${spell.damage} pont`;
-    return `
-      <button class="spell-pick-row ${canAfford ? '' : 'unaffordable'}"
-              data-roll="${spell.roll}" ${canAfford ? '' : 'disabled'}>
-        <div class="spell-pick-name">${spell.name}</div>
-        <div class="spell-pick-meta">${cost} VE &nbsp;·&nbsp; ${dmgLabel}</div>
-      </button>`;
-  }).join('');
-
-  actions.innerHTML = `
-    <div class="spell-picker-wrap">
-      <div class="spell-picker-header">
-        <span class="spell-choice-label">Varázserő: <strong>${mp}</strong></span>
-        <button class="btn-secondary" id="btn-spell-cancel">Vissza</button>
-      </div>
-      <div class="spell-picker-list">${spellRows}</div>
-    </div>`;
-
-  document.getElementById('btn-spell-cancel').addEventListener('click', showPlayerTurn);
-  actions.querySelectorAll('.spell-pick-row:not([disabled])').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const roll  = parseInt(btn.dataset.roll);
-      const spell = rules.attack_spells.find(s => s.roll === roll);
-      showSpellConfirm(spell, multiTarget);
-    });
-  });
+function spellVisual(spell, defense) {
+  const name = spell.name.toLowerCase();
+  if (defense) return ['ward', 'M12 2l8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5z M12 7v9m-4-4h8'];
+  if (/tűz|láng|ég/.test(name)) return ['fire', 'M13 2c1 6-5 7-5 11 0-2-2-3-2-4-7 11 10 18 13 8 2-6-3-7-3-11 0 3-2 4-3 5 1-3 1-6 0-9z'];
+  if (/fagy|jég|víz/.test(name)) return ['frost', 'M12 2v20M3 7l18 10M3 17 21 7M8 3l4 4 4-4M8 21l4-4 4 4'];
+  if (/szem|vakság|köd/.test(name)) return ['veil', 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0z'];
+  if (/halál|átok|lélek/.test(name)) return ['doom', 'M5 10c0-9 14-9 14 0v5l-3 2v4H8v-4l-3-2z M8 11h2m4 0h2m-5 6v4m3-4v4'];
+  if (/erő|kard|kéz|harcos/.test(name)) return ['steel', 'M4 20l5-5m-2-3 5 5m-3-2L18 3l3-1-1 4-10 10M3 21l1-1'];
+  return ['rune', 'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z M12 8v8m-4-4h8'];
 }
 
-function showSpellConfirm(spell, multiTarget) {
-  const actions = document.getElementById('combat-actions');
-  const mp      = state.character.current['varazserő'];
-  const cost    = spell.cost === 'mind' ? mp : spell.cost;
+function openCombatSpellbar(spells, { title, defense = false, onConfirm, onCancel, cancelLabel = 'Vissza' }) {
+  const bar = document.getElementById('combat-spellbar');
+  const combat = state.combat;
+  const mp = state.character.current['varazserő'];
+  const heading = document.createElement('h2');
+  heading.textContent = title + ' · ' + mp + ' VE';
+  const details = document.createElement('p');
+  details.className = 'spell-quick-details';
+  details.id = 'combat-spell-details';
+  details.setAttribute('aria-live','polite');
+  const defaultHint = 'Válassz egy ikont a hatás és a költség megtekintéséhez.';
+  details.textContent = defaultHint;
+  const row = document.createElement('div');
+  row.className = 'spell-quick-row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label','Varázslatok');
+  const controls = document.createElement('div');
+  controls.className = 'spell-quick-controls';
+  const cancel = document.createElement('button');
+  cancel.type = 'button'; cancel.className = 'btn-secondary'; cancel.textContent = cancelLabel;
+  cancel.addEventListener('click', onCancel);
+  const confirm = document.createElement('button');
+  confirm.type = 'button'; confirm.className = 'btn-primary'; confirm.id = 'btn-cast-confirm';
+  confirm.textContent = defense ? 'Védekezés' : 'Elsütés';
+  confirm.disabled = true;
+  let selected = null;
+  let choiceButton = null;
+  spells.forEach(spell => {
+    const cost = spell.cost === 'mind' ? mp : Number(spell.cost);
+    const available = Number.isFinite(cost) && mp >= (spell.cost === 'mind' ? (spell.cost_min ?? 1) : cost);
+    const summary = defense ? (spell.protects_against + ' ellen · dobás: ' + (spell.activation_roll || '1–6')) :
+      (spell.damage != null ? 'Sebzés: ' + spell.damage : '');
+    const tip = [spell.name + ' · ' + cost + ' VE', summary, spell.description, available ? '' : 'Nincs elég varázserő.'].filter(Boolean).join(' — ');
+    const [look, icon] = spellVisual(spell, defense);
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'spell-quick-icon spell-quick-' + look;
+    btn.classList.toggle('unaffordable', !available);
+    btn.title = tip;
+    btn.setAttribute('aria-label', spell.name + ', ' + cost + ' VE');
+    btn.setAttribute('aria-describedby', details.id);
+    btn.setAttribute('aria-pressed','false');
+    btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + icon + '"/></svg>';
+    const value = document.createElement('span'); value.textContent = cost + ' VE';
+    btn.append(value);
+    const preview = () => { details.textContent = tip; };
+    const reset = () => { details.textContent = selected?.tip || defaultHint; };
+    btn.addEventListener('mouseenter', preview); btn.addEventListener('focus', preview);
+    btn.addEventListener('mouseleave', reset); btn.addEventListener('blur', reset);
+    btn.addEventListener('click', () => {
+      choiceButton?.setAttribute('aria-pressed','false');
+      choiceButton = btn; btn.setAttribute('aria-pressed','true');
+      selected = {spell, cost, available, tip};
+      confirm.disabled = !available;
+      preview();
+    });
+    row.append(btn);
+  });
+  confirm.addEventListener('click', () => {
+    if (!selected?.available || !combatIsCurrent(combat)) return;
+    confirm.disabled = true;
+    onConfirm(selected.spell, selected.cost);
+  });
+  controls.append(cancel, confirm);
+  bar.replaceChildren(heading, row, details, controls);
+  bar.classList.remove('hidden');
+  (row.firstElementChild || cancel).focus({preventScroll:true});
+  bar.scrollIntoView({block:'end', behavior:'instant'});
+}
 
-  actions.innerHTML = `
-    <div class="spell-result">
-      <div class="spell-name">${spell.name}</div>
-      <div class="spell-meta">Kész: ${cost} VE &nbsp;·&nbsp; Sebzés: ${spell.damage}</div>
-      <div class="spell-desc">${spell.description ?? ""}</div>
-      <div class="spell-confirm-row">
-        <button class="btn-secondary" id="btn-spell-back">← Vissza</button>
-        <button class="btn-roll btn-magic" id="btn-cast-confirm">Elsütés!</button>
-      </div>
-    </div>`;
-
-  document.getElementById('btn-spell-back').addEventListener('click', () => showSpellPicker(multiTarget));
-  document.getElementById('btn-cast-confirm').addEventListener('click', () => {
-    if (multiTarget) {
-      state.combat._pendingSpell = { spell, cost };
-      showTargetButtons('spell');
-    } else {
-      resolveSpellDamage(spell, cost, livingEnemies()[0].idx);
+function showSpellPicker(multiTarget) {
+  if (state.combat?.phase !== 'player') return;
+  const spellButton = document.getElementById('btn-spell');
+  openCombatSpellbar(rules.attack_spells || [], {
+    title: 'Támadó varázslatok',
+    onCancel: () => { hideCombatSpellbar(); spellButton?.focus({preventScroll:true}); },
+    onConfirm: (spell, cost) => {
+      hideCombatSpellbar();
+      if (multiTarget && livingEnemies().length > 1) {
+        state.combat._pendingSpell = {spell, cost};
+        showTargetButtons('spell');
+      } else {
+        const target = livingEnemies()[0];
+        if (target) resolveSpellDamage(spell, cost, target.idx);
+      }
     }
   });
 }
 
 function resolveSpellDamage(spell, cost, targetIdx) {
+  document.getElementById('combat-actions').replaceChildren();
   const enemy  = state.combat.enemies[targetIdx];
   const player = state.character.current;
   player['varazserő'] = Math.max(0, player['varazserő'] - cost);
@@ -1900,7 +1971,7 @@ function resolveSpellDamage(spell, cost, targetIdx) {
     markEnemyDead(targetIdx);
     if (livingEnemies().length === 0) { combatVictory(); return; }
   }
-  setTimeout(showEnemyTurn, 800);
+  showEnemyTurn();
 }
 
 function applySpellEffect(spell, enemy, player, targetIdx) {
@@ -2096,7 +2167,10 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
   const stillAlive = livingEnemies();
   if (combat.speedPotion && !secondAttack && stillAlive.length > 0) {
     addCombatLog('⚡ Gyorsító ital: második csapás!');
-    setTimeout(() => {
+    document.getElementById('combat-actions').replaceChildren();
+    combatTurnTimer = setTimeout(() => {
+      combatTurnTimer = null;
+      if (!combatIsCurrent(combat)) return;
       if (stillAlive.length > 1) {
         showTargetButtons('sword2');
       } else {
@@ -2104,12 +2178,14 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
       }
     }, 800);
   } else {
-    setTimeout(showEnemyTurn, 800);
+    showEnemyTurn();
   }
 }
 
 async function resolveAllEnemiesAttack() {
   const combat = state.combat;
+  if (!combatIsCurrent(combat) || combat.phase !== 'enemy-wait') return;
+  combat.phase = 'enemy';
   const player = state.character.current;
   const alive  = livingEnemies();
   document.getElementById('combat-actions').innerHTML = '';
@@ -2119,6 +2195,7 @@ async function resolveAllEnemiesAttack() {
     const enemy = combat.enemies[e.idx];
     if ((enemy.fogRatRounds || 0) > 0) {
       await new Promise(r => setTimeout(r, 400));
+      if (!combatIsCurrent(combat)) return;
       const dot = enemy._fogRatDmg || 3;
       enemy.currentHp -= dot;
       enemy.fogRatRounds--;
@@ -2140,6 +2217,7 @@ async function resolveAllEnemiesAttack() {
   for (const e of livingEnemies()) {
     const enemy = combat.enemies[e.idx];
     await new Promise(r => setTimeout(r, 600));
+    if (!combatIsCurrent(combat)) return;
 
     // Fullasztás: skip turn
     if ((enemy.skipTurns || 0) > 0) {
@@ -2162,7 +2240,9 @@ async function resolveAllEnemiesAttack() {
         if (spell) {
           enemy._mp -= spell.cost;
           addCombatLog(`${enemy.name} ${spell.name} varázslatot mond rád!`);
-          if (await offerDefenseSpell(spell, enemy)) continue;
+          const defended = await offerDefenseSpell(spell, enemy);
+          if (!combatIsCurrent(combat)) return;
+          if (defended) continue;
           const dmg = parseInt(spell.damage) || 6; // special effects are simplified to a 6-point hit
           player.eletero -= dmg;
           addCombatLog(`${enemy.name} ${spell.name} varázslatot küld rád: −${dmg} ÉL (neki ${enemy._mp} VE marad).`);
@@ -2205,6 +2285,7 @@ async function resolveAllEnemiesAttack() {
     for (let atk = 0; atk < attackCount; atk++) {
       if (livingEnemies().length === 0 || player.eletero <= 0) break;
       await new Promise(r => setTimeout(r, atk > 0 ? 500 : 0));
+      if (!combatIsCurrent(combat)) return;
 
       const roll  = roll2d6();
       const power = roll + enemy.tamadasi_kepesseg;
@@ -2284,6 +2365,7 @@ async function resolveAllEnemiesAttack() {
   }
 
   await new Promise(r => setTimeout(r, 400));
+  if (!combatIsCurrent(combat)) return;
   showPlayerTurn();
 }
 
@@ -2344,6 +2426,8 @@ function revertCombatPenalties() {
 }
 
 function combatVictory() {
+  resetCombatControls();
+  state.combat.phase = 'ended';
   addCombatLog('Győzelem!');
   // Temporary combat-only penalties (e.g. fighting on a tree) end with the fight
   revertCombatPenalties();
@@ -2357,17 +2441,59 @@ function combatVictory() {
 }
 
 function combatDeath() {
-  addCombatLog('Meghaltál. A kaland véget ért.');
-  const actions = document.getElementById('combat-actions');
-  // Some books print a short death passage for the defeat link ("Ha téged győztek le, lapozz a N-re!")
-  const defeat = (state.combat?.sectionData?.choices || []).find(c => /téged győztek le|veszít|legyőztek/i.test(c.text || ""));
-  actions.innerHTML = `
-    <div class="choice-btn dead-end">Életerőd nullára csökkent. Kalandod véget ért.</div>
-    ${defeat ? `<button class="btn-secondary" id="btn-defeat-section" style="margin-top:1rem">Olvasd el, mi történt → ${defeat.target}</button>` : ''}
-    <button class="btn-secondary" id="btn-defeat-menu" style="margin-top:1rem">Főmenü</button>
-  `;
-  if (defeat) actions.querySelector('#btn-defeat-section').addEventListener('click', () => loadSection(defeat.target));
-  actions.querySelector('#btn-defeat-menu').addEventListener('click', () => showScreen('menu'));
+  showDefeat(state.combat?.sectionData || sections.sections[String(state.currentSection)], true);
+}
+
+function showDefeat(data, combatLoss = false) {
+  resetCombatControls();
+  revertCombatPenalties();
+  state.combat = null;
+  state.character.current.eletero = Math.min(0, state.character.current.eletero);
+  const choices = data?.choices || [];
+  const explicit = choices.filter(c => c.requires_hp === 'dead');
+  const defeat = explicit.length ? explicit : (combatLoss ? choices.filter(c => /téged győztek le|veszít|legyőztek|meghaltál/i.test(c.text || '')) : []);
+  const target = defeat.length === 1 ? sections.sections[String(defeat[0].target)] : null;
+  const chapter = target || data;
+  if (target && target.id !== state.currentSection) {
+    state.currentSection = target.id;
+    state.history.push(target.id);
+  }
+  const screen = document.getElementById('screen-game');
+  screen.classList.add('defeat-screen');
+  const wrap = document.getElementById('section-wrap');
+  const title = document.getElementById('section-number');
+  title.textContent = 'A kaland véget ért';
+  title.tabIndex = -1;
+  document.getElementById('section-text').textContent = chapter?.text || 'Életerőd elfogyott.';
+  loadSectionIllustration(chapter?.id);
+  const actions = document.getElementById('choices');
+  actions.replaceChildren();
+  if (!target && defeat.length > 1) {
+    // When the book offers multiple death passages, never pick a route arbitrarily.
+    for (const choice of defeat) {
+      const ending = sections.sections[String(choice.target)];
+      if (!ending) continue;
+      const link = document.createElement('button');
+      link.type = 'button'; link.className = 'btn-secondary';
+      link.textContent = choice.text || 'Olvasd el, mi történt';
+      link.addEventListener('click', () => {
+        state.currentSection = ending.id;
+        state.history.push(ending.id);
+        showDefeat({...ending, choices: []});
+      });
+      actions.append(link);
+    }
+  }
+  const back = document.createElement('button');
+  back.type = 'button'; back.id = 'btn-defeat-menu'; back.className = 'btn-secondary';
+  back.textContent = 'Vissza a könyvekhez';
+  back.addEventListener('click', () => showScreen('menu'));
+  actions.append(back);
+  wrap.classList.add('visible');
+  renderStats();
+  document.getElementById('main').scrollTo({top:0});
+  window.scrollTo({top:0});
+  title.focus({preventScroll:true});
 }
 
 // ── SPELLBOOK MODAL ───────────────────────────────────────────────────────────
@@ -2650,6 +2776,12 @@ function initDrawer() {
 // ── UI HELPERS ────────────────────────────────────────────────────────────────
 
 function showScreen(name) {
+  if (name !== 'game') {
+    resetCombatControls();
+    revertCombatPenalties();
+    state.combat = null;
+    document.getElementById('screen-game').classList.remove('defeat-screen');
+  }
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(`screen-${name}`).classList.add('active');
   if (name === 'menu') refreshBookActions();
