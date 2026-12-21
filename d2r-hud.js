@@ -70,6 +70,7 @@
         <div class="d2-inv-body">
           <div class="d2-doll">
             <svg class="d2-doll-figure" viewBox="0 0 200 470" aria-hidden="true" focusable="false"><use href="#d2-knight" fill="url(#d2steel)" stroke="#000"/></svg>
+            <button type="button" class="d2-eq" data-slot="helmet"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
             <button type="button" class="d2-eq" data-slot="weapon"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
             <button type="button" class="d2-eq" data-slot="armor"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
             <button type="button" class="d2-eq" data-slot="shield"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
@@ -155,7 +156,7 @@
 
   function itemType(item) {
     const action = typeof getItemAction === 'function' ? getItemAction(item) : null;
-    if (['weapon', 'shield', 'armor'].includes(item.slot)) return item.slot;
+    if (['weapon', 'shield', 'armor', 'helmet'].includes(item.slot)) return item.slot;
     if (['potion', 'gyorsito'].includes(action?.type)) return 'potion';
     if (action?.type === 'food') return 'food';
     if (/arany|pénz/i.test(item.name)) return 'gold';
@@ -268,7 +269,7 @@
       const slot = b.dataset.slot;
       const idx = equippedIndex(slot);
       const item = idx >= 0 ? c.inventory[idx] : null;
-      const label = { weapon: 'Fegyver', armor: 'Páncél', shield: 'Pajzs' }[slot];
+      const label = { weapon: 'Fegyver', armor: 'Páncél', shield: 'Pajzs', helmet: 'Sisak' }[slot];
       const key = item ? item.name : '';
       if (b.dataset.key === key) return;
       b.dataset.key = key;

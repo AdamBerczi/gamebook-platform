@@ -191,6 +191,7 @@ button.d2-hot.d2-empty:hover { box-shadow: none; background: transparent; }
   font: .72rem/1.15 var(--d2-label); text-align: center;
 }
 .d2-eq[data-slot="weapon"] { left: 4%; top: 24%; width: 24%; height: 36%; }
+.d2-eq[data-slot="helmet"] { left: 36%; top: 6%; width: 28%; height: 18%; }
 .d2-eq[data-slot="armor"]  { left: 36%; top: 30%; width: 28%; height: 24%; background: #0a0a0aa8; }
 .d2-eq[data-slot="shield"] { right: 4%; top: 24%; width: 24%; height: 36%; }
 .d2-eq:not(.is-empty) { background: #2a2a6a73; color: #ecebe8; }
@@ -247,6 +248,7 @@ button.d2-hot.d2-empty:hover { box-shadow: none; background: transparent; }
   .d2-doll-figure { top: 4%; height: 92%; }
   .d2-eq[data-slot="weapon"], .d2-eq[data-slot="shield"] { top: 20%; height: 42%; }
   .d2-eq[data-slot="armor"] { top: 30%; height: 28%; }
+  .d2-eq[data-slot="helmet"] { top: 4%; height: 21%; }
   .mobile-drawer { background: var(--d2-stone), var(--d2-slab); background-size: 260px 260px, auto; border-radius: 0; border-top: 2px solid #8c8a86; }
 }
 
