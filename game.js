@@ -73,9 +73,12 @@ function damageFormulaForRange(range) {
 
 // ── DEVELOPER MODE ────────────────────────────────────────────────────────────
 
-let devMode = localStorage.getItem('hk_devmode') === 'true';
+// Developer tools (section jump / step back) are switched off; set to true to bring the toggle button back
+const DEV_MODE_ENABLED = false;
+let devMode = DEV_MODE_ENABLED && localStorage.getItem('hk_devmode') === 'true';
 
 function toggleDevMode() {
+  if (!DEV_MODE_ENABLED) return;
   devMode = !devMode;
   localStorage.setItem('hk_devmode', devMode);
   updateDevModeUI();
@@ -118,6 +121,13 @@ function devJumpTo() {
 }
 
 function initDevMode() {
+  if (!DEV_MODE_ENABLED) {
+    devMode = false;
+    localStorage.removeItem('hk_devmode');
+    document.querySelectorAll('.dev-mode-toggle-btn').forEach(b => { b.hidden = true; b.style.display = 'none'; });
+    updateDevModeUI();
+    return;
+  }
   document.querySelectorAll('.dev-mode-toggle-btn').forEach(btn =>
     btn.addEventListener('click', toggleDevMode));
   document.getElementById('dev-jump-btn')?.addEventListener('click', devJumpTo);
@@ -1569,13 +1579,15 @@ function renderCombatBlock(container, data) {
 
   // player_combat_penalty: temporary stat penalties that last until the combat ends
   for (const rule of specialRules) {
-    if (rule.type === 'player_combat_penalty') {
-      for (const [stat, amount] of Object.entries(rule.stats || {})) {
+    // player_stat_penalty { stat, amount } is the single-stat spelling of player_combat_penalty (amount may be written negative)
+    const penaltyStats = rule.type === 'player_stat_penalty' ? { [rule.stat]: Math.abs(rule.amount || 0) } : rule.stats;
+    if (rule.type === 'player_combat_penalty' || rule.type === 'player_stat_penalty') {
+      for (const [stat, amount] of Object.entries(penaltyStats || {})) {
         state.character.current[stat] = (state.character.current[stat] || 0) - amount;
         state.combat.tempPenalties[stat] = (state.combat.tempPenalties[stat] || 0) + amount;
       }
       state.combat._preDamageLog = state.combat._preDamageLog || [];
-      state.combat._preDamageLog.push(`⚠ ${rule.reason || 'Hátrányos körülmények'}: ${Object.entries(rule.stats).map(([k, v]) => `${STAT_LABELS[k] || k} −${v}`).join(', ')} a harc idejére`);
+      state.combat._preDamageLog.push(`⚠ ${rule.reason || 'Hátrányos körülmények'}: ${Object.entries(penaltyStats).map(([k, v]) => `${STAT_LABELS[k] || k} −${v}`).join(', ')} a harc idejére`);
     }
   }
 
@@ -2425,6 +2437,11 @@ function revertCombatPenalties() {
   if (state.combat) state.combat.tempPenalties = {};
 }
 
+// Explicit metadata wins over older wording-based defeat detection.
+function isDefeatChoice(c) {
+  return c.defeat === true || c.requires_hp === 'dead' || /téged győztek le|veszít|legyőztek|meghaltál/i.test(c.text || '');
+}
+
 function combatVictory() {
   resetCombatControls();
   state.combat.phase = 'ended';
@@ -2435,8 +2452,7 @@ function combatVictory() {
   const actions = document.getElementById('combat-actions');
   actions.innerHTML = '';
   const data = state.combat.sectionData;
-  const victoryChoices = data.choices.filter(c =>
-    !c.text || !/veszít|téged győztek le|legyőztek/i.test(c.text));
+  const victoryChoices = data.choices.filter(c => !isDefeatChoice(c));
   renderChoices(actions, victoryChoices.length > 0 ? victoryChoices : data.choices);
 }
 
@@ -2450,8 +2466,8 @@ function showDefeat(data, combatLoss = false) {
   state.combat = null;
   state.character.current.eletero = Math.min(0, state.character.current.eletero);
   const choices = data?.choices || [];
-  const explicit = choices.filter(c => c.requires_hp === 'dead');
-  const defeat = explicit.length ? explicit : (combatLoss ? choices.filter(c => /téged győztek le|veszít|legyőztek|meghaltál/i.test(c.text || '')) : []);
+  const explicit = choices.filter(c => c.requires_hp === 'dead' || c.defeat === true);
+  const defeat = explicit.length ? explicit : (combatLoss ? choices.filter(isDefeatChoice) : []);
   const target = defeat.length === 1 ? sections.sections[String(defeat[0].target)] : null;
   const chapter = target || data;
   if (target && target.id !== state.currentSection) {
