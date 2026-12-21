@@ -215,28 +215,41 @@ function buildCharacterCreation() {
 
 function buildRaceGrid() {
   const grid = document.getElementById('race-grid');
-  grid.innerHTML = '';
+  grid.replaceChildren();
   for (const [key, race] of Object.entries(rules.races)) {
-    const modLines = Object.entries(race.modifiers)
-      .map(([s, v]) => `${STAT_LABELS[s] || s} ${v > 0 ? '+' : ''}${v}`)
-      .join(', ');
-    const card = document.createElement('div');
-    card.className = 'race-card' + (state.selectedRace === key ? ' selected' : '');
+    const mods = Object.entries(race.modifiers || {})
+      .map(([stat, value]) => `${STAT_LABELS[stat] || stat} ${value > 0 ? '+' : ''}${value}`);
+    if (race.varazserő_halve) mods.push('Varázserő ÷2');
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'race-card';
     card.dataset.race = key;
-    card.innerHTML = `
-      <div class="race-card-name">${race.label}</div>
-      <div class="race-card-desc">${race.description}</div>
-      <div class="race-card-mods">${modLines || 'Nincs módosító'}</div>
-    `;
+    card.setAttribute('aria-controls', 'race-summary');
+    const name = document.createElement('span');
+    name.className = 'race-card-name';
+    name.textContent = race.label;
+    const details = document.createElement('span');
+    details.className = 'race-card-mods';
+    details.textContent = mods.join(' · ') || 'Nincs módosító';
+    card.append(name, details);
     card.addEventListener('click', () => selectRace(key));
     grid.appendChild(card);
   }
+  updateRaceSelection();
+}
+
+function updateRaceSelection() {
+  document.querySelectorAll('.race-card').forEach(card => {
+    const selected = card.dataset.race === state.selectedRace;
+    card.classList.toggle('selected', selected);
+    card.setAttribute('aria-pressed', String(selected));
+  });
+  document.getElementById('race-summary').textContent = rules.races[state.selectedRace]?.description || '';
 }
 
 function selectRace(key) {
   state.selectedRace = key;
-  document.querySelectorAll('.race-card').forEach(c =>
-    c.classList.toggle('selected', c.dataset.race === key));
+  updateRaceSelection();
   renderStatRolls();
 }
 

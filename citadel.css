@@ -360,3 +360,52 @@ input,select,textarea { min-width: 0; min-height: 44px; font-size: 16px; }
   .mobile-topbar-right { gap: .3rem; }
   .mobile-topbar .btn-icon { flex-shrink: 0; }
 }
+
+/* Compact character setup: only the content pane scrolls. */
+#screen-create.active {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch;
+  justify-content: stretch; height: 100dvh; padding: 0; overflow: hidden;
+}
+#screen-create.active:has(~ .dev-toolbar:not(.hidden)) { padding-bottom: calc(52px + var(--bottom)); }
+.create-scroll { min-height: 0; overflow: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; }
+.create-wrapper {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  width: min(100% - 1.5rem, 66rem); max-width: none; margin: 0 auto;
+  padding: calc(.65rem + var(--top)) 0 .75rem; gap: .55rem;
+}
+.create-header { grid-column: 1 / -1; padding-top: 0; }
+.create-header::after { margin-top: .5rem; height: 5px; }
+.create-subtitle { margin-bottom: .12rem; }
+.create-title { font-size: clamp(1.35rem, 4vw, 2rem); margin-bottom: .12rem; }
+.create-author { font-size: .85rem; }
+.create-section { min-width: 0; padding: .62rem; }
+.create-section h2 { margin: 0 0 .4rem; }
+.race-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+.race-card { min-width: 0; min-height: 52px; padding: .4rem .45rem; align-self: stretch; }
+.race-card-name, .race-card-mods { display: block; margin: 0; }
+.race-card-name { font-size: .98rem; line-height: 1.15; }
+.race-card-mods { margin-top: .18rem; font-size: .78rem; line-height: 1.25; }
+#race-summary { margin: .45rem 0 0; font-size: .86rem; line-height: 1.4; }
+#race-summary:empty { display: none; }
+.stats-roll-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; margin-bottom: 0; }
+.stat-roll-item { padding: .33rem .42rem; min-width: 0; }
+.stat-roll-label { font-size: .83rem; }
+.create-actions {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: stretch;
+  gap: .36rem; width: min(100% - 1.5rem, 66rem); margin: 0 auto;
+  padding: .36rem .45rem calc(.38rem + var(--bottom)); background: var(--stone);
+  border: 1px solid var(--bronze); border-bottom: 0; border-radius: 6px 6px 0 0;
+}
+.create-actions button { min-height: 44px; margin: 0; padding: .33rem .48rem; font-size: .88rem; }
+.create-actions #btn-start { position: static; inset: auto; width: 100%; }
+@media (min-width: 760px) {
+  .create-wrapper { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; gap: .6rem; }
+  .race-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .create-actions { grid-template-columns: auto auto minmax(12rem, 20rem); justify-content: end; }
+}
+@media (min-width: 721px) and (max-height: 800px) {
+  .menu-wrapper { padding-block: .9rem 1rem; }
+  .menu-header { margin-bottom: .68rem; }
+  .book-card-cover { height: clamp(105px, 26dvh, 194px); }
+  .book-card-info { padding: .58rem; }
+}

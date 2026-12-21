@@ -13,7 +13,7 @@
 
 
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="citadel.css?v=2">
+  <link rel="stylesheet" href="citadel.css?v=3">
 </head>
 <body>
 
@@ -32,26 +32,28 @@
 
   <!-- ── CHARACTER CREATION ── -->
   <div id="screen-create" class="screen">
-    <div class="create-wrapper">
-      <header class="create-header">
-        <button class="btn-back" id="btn-back-to-menu">← Vissza</button>
-        <p class="create-subtitle" id="create-subtitle">Harcos Képzelet</p>
-        <h1 class="create-title" id="create-title">—</h1>
-        <p class="create-author" id="create-author">—</p>
-      </header>
-
-      <section class="create-section">
-        <h2>Válassz fajt</h2>
-        <div class="race-grid" id="race-grid"></div>
-      </section>
-
-      <section class="create-section">
-        <h2>Tulajdonságaid</h2>
-        <div class="stats-roll-grid" id="stats-roll-grid"></div>
-        <button class="btn-secondary" id="btn-reroll">Újra dob</button>
-      </section>
-
-      <button class="btn-primary" id="btn-start">Kaland kezdése</button>
+    <div class="create-scroll">
+      <div class="create-wrapper">
+        <header class="create-header">
+          <p class="create-subtitle" id="create-subtitle">Harcos Képzelet</p>
+          <h1 class="create-title" id="create-title">—</h1>
+          <p class="create-author" id="create-author">—</p>
+        </header>
+        <section class="create-section create-races" aria-labelledby="create-race-heading">
+          <h2 id="create-race-heading">Válassz fajt</h2>
+          <div class="race-grid" id="race-grid"></div>
+          <p class="race-card-desc" id="race-summary"></p>
+        </section>
+        <section class="create-section create-stats" aria-labelledby="create-stats-heading">
+          <h2 id="create-stats-heading">Tulajdonságaid</h2>
+          <div class="stats-roll-grid" id="stats-roll-grid"></div>
+        </section>
+      </div>
+    </div>
+    <div class="create-actions">
+      <button type="button" class="btn-back" id="btn-back-to-menu">← Vissza</button>
+      <button type="button" class="btn-secondary" id="btn-reroll">Újra dob</button>
+      <button type="button" class="btn-primary" id="btn-start">Kaland kezdése</button>
     </div>
   </div>
 
@@ -166,6 +168,6 @@
     <button class="dev-jump-btn" id="dev-jump-btn">Ugrás</button>
   </div>
 
-  <script src="game.js?v=citadel2"></script>
+  <script src="game.js?v=citadel3"></script>
 </body>
 </html>
