@@ -57,6 +57,26 @@ Designed for personal use and as a learning project. Built step by step — ask 
 - Engine additions (all generic): choice `requires_hp: alive|dead` + automatic death when life runs out outside combat; `DAY_PASS`; event `unless_flag`; dice_check `max` / `trials` / `retry` / `fail_damage` / `go` / `fail`; combat rules `only_magic`, `yield_at_hp`, `enemy_magic` (caster foes with spell points), `enemy_first_round`; items `magic` and `damage_bonus`; combat defeat links ("Ha veszítettél …") now open the printed defeat section
 - Simplifications: foe spells always hit and special effects count as a 6-point hit (no defensive spells vs. foes); paid answers (5 / 10 / 25 aranyat per question) and the dice gambling games (secs 152, 289) are text only; the torch delay in sec 38 and the sec 200 bonus attack are not simulated; the loot in secs 141 / 252 is added in full ("ha valamit megtartasz")
 
+**Halálvadász** (vol. 40) — Alex R. Wermin, Cherubion 2001
+- 300 numbered sections, 300/300 reachable counting the two riddle answers (sec 32 TÜKÖR → 124, sec 89 missing letters of "Yvassath gron svaaasth" → 115; 115 → 21 → 125)
+- Read straight from the scan (Tesseract was far too noisy), transcribed, `10_apply_rescan.py` + `13_curate_halalvadasz.py`; ruleset = Megmérgezve's printed rules, but the prologue's Green-Cloak gifts replace the kit: sword 3-18, light armour (VS +5), antler helmet (VS +4, TK +3, VE +10), necklace, headband, 2-charge wristguard (lizardman form, item quantity = charges), extra 4d6 healing potion
+- Mechanics: Pszionata woman (`mental_drain`: even d6 = every stat but luck −1 for good, immune to magic), charpix + rider multi-foe, three-lizardman fights, golem race (sec 207, `chase.race`), lever puzzle (secs 6/74/153/178/297), the sec 166 permanent halving of life, the altar blessing (sec 175)
+- Simplifications: the Borostyángyík's spell reflection and regeneration section chain are text only, "Zvarabdra always starts" is only the first round, sequential charpix / lizardman fights (sec 138) run as one multi-foe fight
+
+**Rémkirály** (vol. 41) — Alex R. Wermin, Cherubion 2001
+- 300 numbered sections, 300/300 reachable; sec 104 is a random jump (`random_jump`: 3d6, even → 104 − sum, odd → 104 + sum); sec 96 prints no route for being caught
+- `14_curate_remkiraly.py`: cursed dagger (sec 42, `DRAIN_START`: 1 life per new paragraph), the knight's key and the Repülés ring gate choices, genie wishes (secs 13/120/200/229), spell-casting foes (`enemy_magic`), `only_magic` golems, magic-immune skeleton warriors, sand horror (`fixed_weapon_damage` 1), regenerating werewolf, sec 81 stripped state (VS set to 6, restored in sec 93)
+- Simplifications: spider poison (secs 23/142) not simulated, the Lícs casts every round (printed: every second), genie wishes are repeatable, +3 luck is not capped at 12
+
+**A Halálontúli Király** (vol. 44) — Wallace G. Archer, Cherubion 2002
+- 300 numbered sections, 300/300 reachable counting the riddle answers (sec 299 HOLD → 72; secs 3 and 77 HARB DORAE → 153)
+- Prologue raises the base rolls (ÉP +3d6, TK +2d6+6, VS +1d6+10, VE +1d6+10 — applied as permanent events of sec 1), special armour absorbing 2 per physical wound (`damage_reduction`), sword 2-12 (6-reroll not simulated)
+- `15_curate_a_halalontuli_kiraly.py`: bridge race (sec 167, `chase.race` with `fall_rate`), magic puddles (secs 179/201, `mirror_sign` −1), dice checks with 3d6/5d6/6d6 sums, magic-immune foes, caster foes
+- Printed oddities left as printed: sec 260 offers only two of its three mirror choices, sec 262 ends with 281 where the identical sec 126 has 218
+- Simplifications: armour does not absorb foe spell damage, giant-spider 2-point permanent bite loss, exploding magic items (6/35/59/132/157/178/298), gem recharge costs and the luck test +2 of sec 150 are text only
+
+**Engine additions for these three books** (all generic, no styling or layout touched): combat rules `mental_drain` (psionic strike: even d6 = every stat but luck −1 for good) and `fixed_weapon_damage`; `chase.race` (round-by-round race with `target`, `lead`, `gap`, `fall_rate`, `escaped_idx`); section `random_jump` (3d6, even → base − sum, odd → base + sum); events `DRAIN_START` / `DRAIN_STOP` (life lost on every new paragraph, e.g. a cursed dagger); `STAT_CHANGE` options `set_to` and `mirror_sign`; combat defeat links also match "legyőztek".
+
 ---
 
 ## Project Structure
@@ -74,6 +94,8 @@ Designed for personal use and as a learning project. Built step by step — ask 
     patch_missing_sections.py ← manual patch of 6 OCR-absent sections
     diagnose_choices.py       ← read-only: diff in-text "lapozz a N" refs vs parsed choices; reachability
     12_curate_megmergezve.py  ← hand-curated Megmérgezve events/dice/items (run after 10_apply_rescan.py)
+    curate_lib.py             ← helpers for the three curation scripts below
+    13_curate_halalvadasz.py, 14_curate_remkiraly.py, 15_curate_a_halalontuli_kiraly.py  ← hand-curated events/dice/items
     repair_choices.py         ← dry-run repair of dropped/mis-numbered links (NOT yet applied — see Session 12)
   /books
     index.json                ← multi-book manifest

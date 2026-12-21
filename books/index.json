@@ -64,6 +64,45 @@
       "sections": "/books/megmergezve/sections.json",
       "rules": "/books/megmergezve/rules.json",
       "description": "Egy borús reggelen rájössz, hogy valaki gyilkos mérget juttatott a testedbe. Három napod maradt, hogy megtaláld a gyógyítót, és megszerezd az ellenszer ritka alapanyagait, mielőtt a méreg végez veled."
+    },
+    {
+      "id": "halalvadasz",
+      "title": "Halálvadász",
+      "author": "Alex R. Wermin",
+      "year": 2001,
+      "series": "Harcos Képzelet",
+      "volume": 40,
+      "cover": "/books/halalvadasz/images/cover.jpg",
+      "images": "/books/halalvadasz/images",
+      "sections": "/books/halalvadasz/sections.json",
+      "rules": "/books/halalvadasz/rules.json",
+      "description": "Kemwell seregei kifosztották Scyssath isten kincseskamráját, mire gyíkember hordák támadták meg az országot. Mioku király magányos bajnokot küld a Badra Mocsárba, hogy megtalálja a titkos szentélyt, és átadja a király levelét Scyth-Scyssith pátriárkának."
+    },
+    {
+      "id": "remkiraly",
+      "title": "Rémkirály",
+      "author": "Alex R. Wermin",
+      "year": 2001,
+      "series": "Harcos Képzelet",
+      "volume": 41,
+      "cover": "/books/remkiraly/images/cover.jpg",
+      "images": "/books/remkiraly/images",
+      "sections": "/books/remkiraly/sections.json",
+      "rules": "/books/remkiraly/rules.json",
+      "description": "Megnyílik a Kapu a Káosz síkjára, és a Rémkirály feléled a Tizenharmadik síkon. A Kiválasztott elbukik, helyette egy magabiztos kincskereső tolvaj indul a Limbóra, hogy megakadályozza a Kapu kinyílását."
+    },
+    {
+      "id": "a-halalontuli-kiraly",
+      "title": "A Halálontúli Király",
+      "author": "Wallace G. Archer",
+      "year": 2002,
+      "series": "Harcos Képzelet",
+      "volume": 44,
+      "cover": "/books/a-halalontuli-kiraly/images/cover.jpg",
+      "images": "/books/a-halalontuli-kiraly/images",
+      "sections": "/books/a-halalontuli-kiraly/sections.json",
+      "rules": "/books/a-halalontuli-kiraly/rules.json",
+      "description": "Az Ordinis lovagrend ifjú beavatottjaként a Vas-hegység alatti ősi kazamatákban kell megkeresned a Halálontúli Király kriptáját, és megakadályoznod a feléledését, mielőtt a lícs Lynion Notaek elbukik."
     }
   ]
 }
