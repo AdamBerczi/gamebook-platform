@@ -73,9 +73,12 @@ function damageFormulaForRange(range) {
 
 // ── DEVELOPER MODE ────────────────────────────────────────────────────────────
 
-let devMode = localStorage.getItem('hk_devmode') === 'true';
+// Developer tools (section jump / step back) are switched off; set to true to bring the toggle button back
+const DEV_MODE_ENABLED = false;
+let devMode = DEV_MODE_ENABLED && localStorage.getItem('hk_devmode') === 'true';
 
 function toggleDevMode() {
+  if (!DEV_MODE_ENABLED) return;
   devMode = !devMode;
   localStorage.setItem('hk_devmode', devMode);
   updateDevModeUI();
@@ -118,6 +121,13 @@ function devJumpTo() {
 }
 
 function initDevMode() {
+  if (!DEV_MODE_ENABLED) {
+    devMode = false;
+    localStorage.removeItem('hk_devmode');
+    document.querySelectorAll('.dev-mode-toggle-btn').forEach(b => { b.hidden = true; b.style.display = 'none'; });
+    updateDevModeUI();
+    return;
+  }
   document.querySelectorAll('.dev-mode-toggle-btn').forEach(btn =>
     btn.addEventListener('click', toggleDevMode));
   document.getElementById('dev-jump-btn')?.addEventListener('click', devJumpTo);
@@ -1572,13 +1582,15 @@ function renderCombatBlock(container, data) {
 
   // player_combat_penalty: temporary stat penalties that last until the combat ends
   for (const rule of specialRules) {
-    if (rule.type === 'player_combat_penalty') {
-      for (const [stat, amount] of Object.entries(rule.stats || {})) {
+    // player_stat_penalty { stat, amount } is the single-stat spelling of player_combat_penalty (amount may be written negative)
+    const penaltyStats = rule.type === 'player_stat_penalty' ? { [rule.stat]: Math.abs(rule.amount || 0) } : rule.stats;
+    if (rule.type === 'player_combat_penalty' || rule.type === 'player_stat_penalty') {
+      for (const [stat, amount] of Object.entries(penaltyStats || {})) {
         state.character.current[stat] = (state.character.current[stat] || 0) - amount;
         state.combat.tempPenalties[stat] = (state.combat.tempPenalties[stat] || 0) + amount;
       }
       state.combat._preDamageLog = state.combat._preDamageLog || [];
-      state.combat._preDamageLog.push(`⚠ ${rule.reason || 'Hátrányos körülmények'}: ${Object.entries(rule.stats).map(([k, v]) => `${STAT_LABELS[k] || k} −${v}`).join(', ')} a harc idejére`);
+      state.combat._preDamageLog.push(`⚠ ${rule.reason || 'Hátrányos körülmények'}: ${Object.entries(penaltyStats).map(([k, v]) => `${STAT_LABELS[k] || k} −${v}`).join(', ')} a harc idejére`);
     }
   }
 
@@ -2343,6 +2355,11 @@ function revertCombatPenalties() {
   if (state.combat) state.combat.tempPenalties = {};
 }
 
+// The printed "if you lost" link of a fight: marked `defeat: true` in the data, or recognised by its wording
+function isDefeatChoice(c) {
+  return !!c.defeat || /téged győztek le|veszít|legyőztek/i.test(c.text || '');
+}
+
 function combatVictory() {
   addCombatLog('Győzelem!');
   // Temporary combat-only penalties (e.g. fighting on a tree) end with the fight
@@ -2351,8 +2368,7 @@ function combatVictory() {
   const actions = document.getElementById('combat-actions');
   actions.innerHTML = '';
   const data = state.combat.sectionData;
-  const victoryChoices = data.choices.filter(c =>
-    !c.text || !/veszít|téged győztek le|legyőztek/i.test(c.text));
+  const victoryChoices = data.choices.filter(c => !isDefeatChoice(c));
   renderChoices(actions, victoryChoices.length > 0 ? victoryChoices : data.choices);
 }
 
@@ -2360,7 +2376,7 @@ function combatDeath() {
   addCombatLog('Meghaltál. A kaland véget ért.');
   const actions = document.getElementById('combat-actions');
   // Some books print a short death passage for the defeat link ("Ha téged győztek le, lapozz a N-re!")
-  const defeat = (state.combat?.sectionData?.choices || []).find(c => /téged győztek le|veszít|legyőztek/i.test(c.text || ""));
+  const defeat = (state.combat?.sectionData?.choices || []).find(isDefeatChoice);
   actions.innerHTML = `
     <div class="choice-btn dead-end">Életerőd nullára csökkent. Kalandod véget ért.</div>
     ${defeat ? `<button class="btn-secondary" id="btn-defeat-section" style="margin-top:1rem">Olvasd el, mi történt → ${defeat.target}</button>` : ''}

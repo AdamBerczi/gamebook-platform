@@ -2990,7 +2990,8 @@
         },
         {
           "text": "Ha háromszor eltaláltak,",
-          "target": 227
+          "target": 227,
+          "defeat": true
         }
       ],
       "enemies": [
@@ -5271,7 +5272,8 @@
       "choices": [
         {
           "text": "Ha háromszor eltaláltak,",
-          "target": 227
+          "target": 227,
+          "defeat": true
         },
         {
           "text": "Ha nem talált el,",

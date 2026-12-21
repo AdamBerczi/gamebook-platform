@@ -38,7 +38,8 @@
         },
         {
           "text": "Ha alulmaradtál,",
-          "target": 237
+          "target": 237,
+          "defeat": true
         }
       ],
       "enemies": [
@@ -3291,7 +3292,8 @@
         },
         {
           "text": "Ha a lovag diadalmaskodott,",
-          "target": 82
+          "target": 82,
+          "defeat": true
         }
       ],
       "enemies": [
@@ -3717,7 +3719,8 @@
         },
         {
           "text": "Ha alulmaradtál,",
-          "target": 131
+          "target": 131,
+          "defeat": true
         }
       ],
       "enemies": [

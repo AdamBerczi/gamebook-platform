@@ -234,6 +234,10 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 - Healing spells carry `heal` in `rules.json` (Élet Vize 20, Gyógyító Kéz 15): cast from the spellbook outside combat.
 - Spellbook item is named `Varázskönyv` (old saves with `Varázskőnyv` are migrated on load).
 
+### Combat defeat links and dev mode
+- A choice can carry `defeat: true` to mark the printed "if you lost" link; otherwise it is recognised by wording (veszít / legyőztek / téged győztek le). Marked in A Démon Szeme secs 2/187/211 and Mágusok Tornya secs 152/268.
+- Developer mode (section jump) is switched off by `DEV_MODE_ENABLED = false` at the top of the dev-mode block in `game.js`.
+
 ### Spellbook viewer
 - Sidebar button opens modal with Támadó / Védő tabs
 - Each spell shows: name, VE cost (badge), damage, full description
@@ -328,7 +332,7 @@ Each section's `events` array holds typed event objects processed by `applyEvent
 - `enemy_regenerate` → `enemy._regenerate = N` — heals N HP after each player hit
 - `multi_attack` → `enemy._multiAttack = N` — attacks N times per round
 - `stat_drain` → `enemy._statDrain = {stat, amount}` — permanently reduces player stat on each hit
-- `player_pre_damage` → applies HP/stat loss to player before combat begins
+- `player_pre_damage` → applies HP/stat loss to player before combat begins (once per section)
 - `no_flee` → sets `state.combat.noFlee = true`
 
 Combat rule application:
@@ -413,7 +417,7 @@ Full schema per section:
   - Sec 55: large permanent stat bonuses (+5 TK, +3 HP, +4 Szerencse) from ancient writing — legitimate
   - Sec 81: `stat_drain` target "fekete lovag" won't match actual enemy "Goreel fejvadász" — harmless
   - Sec 36/37: uses unknown types `enemy_first_always` / `initiative_always_loses` (cursed mask) — ignored by engine
-  - Sec 284: uses unknown type `player_stat_penalty` for temporary −5 TK/VS — ignored by engine (future work)
+  - Secs 114/284: `player_stat_penalty` (temporary −5 TK/VS) is now applied as a combat-only penalty, same as `player_combat_penalty`
 
 ### viharuzok sections.json
 - 300/300 sections, 95/300 have non-empty `events` arrays
