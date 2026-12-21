@@ -323,8 +323,9 @@
           "special_rules": [
             {
               "type": "enemy_magic",
+              "target": "Lícs",
               "mp": 30,
-              "target": "Lícs"
+              "rounds": "even"
             }
           ]
         }
@@ -498,7 +499,20 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "poison_on_hit",
+              "target": "Óriáspók",
+              "id": "pok-meregt",
+              "amount": 5,
+              "message": "Mérgező harapás: minden új bekezdésnél −5 ÉL, amíg nem találsz ellenmérget"
+            }
+          ]
+        }
+      ]
     },
     "24": {
       "id": 24,

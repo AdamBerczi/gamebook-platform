@@ -1323,7 +1323,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Élőhalott öregember",
+              "mp": 30
+            }
+          ]
+        }
+      ]
     },
     "87": {
       "id": 87,
@@ -2038,7 +2049,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Halálhozó",
+              "mp": 20
+            }
+          ]
+        }
+      ]
     },
     "126": {
       "id": 126,
@@ -3688,7 +3710,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Élőhalott öregember",
+              "mp": 30
+            }
+          ]
+        }
+      ]
     },
     "210": {
       "id": 210,
@@ -4242,7 +4275,8 @@
               "name": "Lovag pallosa",
               "note": "2-12 életerőpont veszteséget okoz; minden sikeres támadásnál 1 ponttal maradandóan csökken az ellenfél támadási képessége",
               "slot": "weapon",
-              "damage": "2-12"
+              "damage": "2-12",
+              "hit_drain_enemy_tk": 1
             }
           ]
         }
@@ -4493,7 +4527,16 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "player_first_round"
+            }
+          ]
+        }
+      ]
     },
     "260": {
       "id": 260,
@@ -4630,7 +4673,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "first_after_hit",
+              "target": "Óriáspók"
+            }
+          ]
+        }
+      ]
     },
     "266": {
       "id": 266,
@@ -4679,7 +4732,8 @@
           "items": [
             {
               "name": "Fekete ékköves nyaklánc",
-              "note": "Egyszer bármilyen rád irányuló varázslatot semlegesít, varázspont nélkül."
+              "note": "Egyszer bármilyen rád irányuló varázslatot semlegesít, varázspont nélkül.",
+              "spell_negate_once": true
             }
           ]
         }
@@ -4766,7 +4820,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Élőhalott öregember",
+              "mp": 30
+            }
+          ]
+        }
+      ]
     },
     "277": {
       "id": 277,
@@ -4943,7 +5008,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "first_after_hit",
+              "target": "Óriáspók"
+            }
+          ]
+        }
+      ]
     },
     "287": {
       "id": 287,
@@ -5192,7 +5267,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Élőhalott öregember",
+              "mp": 30
+            }
+          ]
+        }
+      ]
     },
     "13": {
       "id": 13,
@@ -5426,7 +5512,8 @@
           "items": [
             {
               "name": "Vérégetés (varázslat)",
-              "note": "Csak 0 varázserőnél mondható el: életerőpontokat áldozhatsz fel, ugyanennyivel nő ideiglenesen a varázserőd."
+              "note": "Csak 0 varázserőnél mondható el: életerőpontokat áldozhatsz fel, ugyanennyivel nő ideiglenesen a varázserőd.",
+              "action": "bloodburn"
             }
           ]
         }
@@ -5708,7 +5795,8 @@
           "items": [
             {
               "name": "Ékköves homlokpánt",
-              "note": "A rád mondott, életerőt sebző varázslatok hatása a felére csökken (felfelé kerekítve)."
+              "note": "A rád mondott, életerőt sebző varázslatok hatása a felére csökken (felfelé kerekítve).",
+              "spell_halve": true
             }
           ]
         }
@@ -6649,7 +6737,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Élőhalott öregember",
+              "mp": 30
+            }
+          ]
+        }
+      ]
     }
   }
 }

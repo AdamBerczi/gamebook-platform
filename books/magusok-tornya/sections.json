@@ -627,6 +627,21 @@
           "amount": -2,
           "permanent": true,
           "reason": "tüske"
+        },
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "periodic_attack",
+              "target": "Kordangyík",
+              "every": 2,
+              "damage": 4,
+              "stats": {
+                "tamadasi_kepesseg": 2
+              },
+              "name": "Kordangyík tüskéje"
+            }
+          ]
         }
       ]
     },
@@ -2806,13 +2821,24 @@
           "eletero": 21,
           "tamadasi_kepesseg": 12,
           "vedettsegi_szint": 35,
-          "damage": null
+          "damage": "6-6"
         }
       ],
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "auto_hit",
+              "target": "Öreg varázsló",
+              "amount": 6
+            }
+          ]
+        }
+      ]
     },
     "144": {
       "id": 144,
@@ -3006,7 +3032,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "consecutive_hits_to_lose",
+              "target": "Tarajos aggeron",
+              "count": 3
+            }
+          ]
+        }
+      ]
     },
     "153": {
       "id": 153,
@@ -3379,7 +3416,7 @@
           "eletero": 33,
           "tamadasi_kepesseg": 22,
           "vedettsegi_szint": 23,
-          "damage": null
+          "damage": "4-4"
         }
       ],
       "is_ending": false,
@@ -5292,7 +5329,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "consecutive_hits_to_lose",
+              "target": "Tarajos aggeron",
+              "count": 3
+            }
+          ]
+        }
+      ]
     },
     "269": {
       "id": 269,

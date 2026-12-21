@@ -669,7 +669,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "permanent_part",
+              "amount": 2
+            }
+          ]
+        }
+      ]
     },
     "33": {
       "id": 33,
@@ -2786,8 +2796,9 @@
           "special_rules": [
             {
               "type": "enemy_magic",
+              "target": "Szarvas-oroszlán",
               "mp": 40,
-              "target": "Szarvas-oroszlán"
+              "rounds": "odd"
             }
           ]
         }
@@ -4013,8 +4024,9 @@
           "special_rules": [
             {
               "type": "enemy_magic",
+              "target": "Sybrath démon",
               "mp": 33,
-              "target": "Sybrath démon"
+              "rounds": "odd"
             }
           ]
         }
@@ -5411,7 +5423,16 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_first_round"
+            }
+          ]
+        }
+      ]
     },
     "262": {
       "id": 262,
