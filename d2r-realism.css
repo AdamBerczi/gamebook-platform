@@ -276,3 +276,16 @@ body {
 }
 
 .defeat-screen :is(.item-toast,.gold-toast) { visibility:hidden; }
+
+/* Fixed spellbook frame and selection-only, in-flow spell details. */
+#spellbook-modal .modal-panel { flex:0 1 34rem; inline-size:100%; min-inline-size:0; max-inline-size:34rem; block-size:min(40rem, 85dvh); }
+#spellbook-body { min-inline-size:0; scrollbar-gutter:stable; }
+.spellbook-hint { color:#e0cba6; font-size:.88rem; margin:.1rem 0 .45rem; }
+#spellbook-modal .spellbook-entry-header { flex-wrap:nowrap; align-items:center; }
+.spellbook-name-icon { display:flex; align-items:center; gap:.55rem; min-inline-size:0; overflow-wrap:anywhere; }
+#spellbook-modal .spellbook-spell-cost { flex:none; white-space:nowrap; }
+.spell-art { display:inline-grid; place-items:center; flex:none; inline-size:28px; block-size:28px; }
+.spell-art svg { width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+.combat-spellbar:not(.hidden) { width:100%; min-width:0; }
+.spell-quick-details { overflow-wrap:anywhere; scrollbar-gutter:stable; }
+@media (max-width:720px) { .d2r-on #combat-spellbar:not(.hidden) { width:calc(100% - .7rem); } }
