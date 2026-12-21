@@ -77,6 +77,13 @@ Designed for personal use and as a learning project. Built step by step — ask 
 
 **Engine additions for these three books** (all generic, no styling or layout touched): combat rules `mental_drain` (psionic strike: even d6 = every stat but luck −1 for good) and `fixed_weapon_damage`; `chase.race` (round-by-round race with `target`, `lead`, `gap`, `fall_rate`, `escaped_idx`); section `random_jump` (3d6, even → base − sum, odd → base + sum); events `DRAIN_START` / `DRAIN_STOP` (life lost on every new paragraph, e.g. a cursed dagger); `STAT_CHANGE` options `set_to` and `mirror_sign`; combat defeat links also match "legyőztek".
 
+
+**Audit fixes (items and monster rules, Dec 2026)** — `pipeline/16_audit_rules.py` (idempotent, run after the curation scripts 10–15 because those rebuild their books) adds the missing rules to Mágusok Tornya, Viharűzők, A Démon Szeme, A Fekete Lovag, Megmérgezve, Halálvadász, Rémkirály and A Halálontúli Király. Report: project files `audit/items-and-monsters-audit-2026-12-21.md`.
+- New generic combat rules (`COMBAT` event `special_rules`): `auto_hit` {amount}, `periodic_attack` {every, damage, stats, needs_hit}, `death_roll` {total}, `max_hit_drain` {stat, amount}, `attack_damages` {list}, `permanent_part` {amount}, `consecutive_hits_to_lose` {count}, `poison_on_hit` {id, amount}, `first_after_hit`, `extra_attack_on_max`, `reflect_spells`, `skip_first_round`, `first_round_bonus` {roll, damage_mult}, `player_first_round`, `player_damage_penalty` {amount}, `player_stunned` {rounds, vs_penalty}; `enemy_magic` takes `rounds: 'odd'|'even'`.
+- New item fields: `hit_drain_enemy_tk`, `spell_halve`, `spell_negate_once`, `no_auto_equip`, `action: 'bloodburn'`; `slot: 'ring'` exists. `damage_bonus` / `damage_reduction` count only for carried non-slot items and worn slot items (`activeItems()`).
+- `REST` restores to base plus the bonuses of worn items (`wornStatBonus`). The sec 1 starting kit passes every item field. `calcDamage` clamps table results to the printed range.
+- The combat UI has no flee button, so `no_flee` is moot. The Élőhalott öregember / Halálhozó of A Démon Szeme and the Viharűzők casters use the book's attack-spell table (the books print no list). Printed but not simulated: Mágusok Tornya Varázsgyűrű / Karpánt / Kötél / Ló have no mechanical effect in the text either; Viharűzők sec 211 Őrdémon "nagyon gyors" has no precise rule.
+
 ---
 
 ## Project Structure

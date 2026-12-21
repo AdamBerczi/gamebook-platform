@@ -1066,7 +1066,19 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Idegen harcos",
+              "mp": 18,
+              "rounds": "even"
+            }
+          ]
+        }
+      ]
     },
     "55": {
       "id": 55,
@@ -1398,7 +1410,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "death_roll",
+              "target": "Csuklyás kígyó",
+              "total": 2
+            }
+          ]
+        }
+      ]
     },
     "71": {
       "id": 71,
@@ -1873,7 +1896,19 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "max_hit_drain",
+              "target": "Óriáspók",
+              "stat": "tamadasi_kepesseg",
+              "amount": 1
+            }
+          ]
+        }
+      ]
     },
     "94": {
       "id": 94,
@@ -2266,7 +2301,8 @@
               "note": "Támadási képesség +6, fegyveres sebzés +2",
               "stat_bonus": {
                 "tamadasi_kepesseg": 6
-              }
+              },
+              "damage_bonus": 2
             }
           ]
         }
@@ -2417,7 +2453,25 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "player_combat_penalty",
+              "stats": {
+                "tamadasi_kepesseg": 5,
+                "vedettsegi_szint": 5
+              },
+              "reason": "vízben harcolsz"
+            },
+            {
+              "type": "player_damage_penalty",
+              "amount": 2
+            }
+          ]
+        }
+      ]
     },
     "121": {
       "id": 121,
@@ -4143,7 +4197,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Maszkos férfi",
+              "mp": 22
+            }
+          ]
+        }
+      ]
     },
     "209": {
       "id": 209,
@@ -4560,7 +4625,19 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "max_hit_drain",
+              "target": "Óriáspók",
+              "stat": "tamadasi_kepesseg",
+              "amount": 1
+            }
+          ]
+        }
+      ]
     },
     "229": {
       "id": 229,
@@ -4891,7 +4968,8 @@
           "items": [
             {
               "name": "Átkozott karpánt",
-              "note": "Levehetetlen; fegyveres sebzés −2"
+              "note": "Levehetetlen; fegyveres sebzés −2",
+              "damage_bonus": -2
             }
           ]
         }
@@ -4922,7 +5000,19 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Idegen harcos",
+              "mp": 18,
+              "rounds": "even"
+            }
+          ]
+        }
+      ]
     },
     "243": {
       "id": 243,
@@ -5010,7 +5100,25 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "player_combat_penalty",
+              "stats": {
+                "tamadasi_kepesseg": 5,
+                "vedettsegi_szint": 5
+              },
+              "reason": "vízben harcolsz"
+            },
+            {
+              "type": "player_damage_penalty",
+              "amount": 2
+            }
+          ]
+        }
+      ]
     },
     "248": {
       "id": 248,
@@ -5070,7 +5178,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Maszkos férfi",
+              "mp": 22
+            }
+          ]
+        }
+      ]
     },
     "251": {
       "id": 251,
@@ -5097,7 +5216,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "death_roll",
+              "target": "Csuklyás kígyó",
+              "total": 2
+            }
+          ]
+        }
+      ]
     },
     "252": {
       "id": 252,
@@ -5586,7 +5716,8 @@
             {
               "item": "Fegyverkenőcs",
               "price": 5,
-              "note": "+1 ÉP sebzés"
+              "note": "+1 ÉP sebzés",
+              "damage_bonus": 1
             },
             {
               "item": "Hosszúkard",

@@ -58,7 +58,19 @@
       ],
       "is_ending": false,
       "has_combat": true,
-      "has_luck_test": false
+      "has_luck_test": false,
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Kétfejű ogár (második)",
+              "mp": 25
+            }
+          ]
+        }
+      ]
     },
     "3": {
       "id": 3,
@@ -325,7 +337,18 @@
       ],
       "is_ending": false,
       "has_combat": true,
-      "has_luck_test": false
+      "has_luck_test": false,
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "extra_attack_on_max",
+              "target": "Zybal-bogár"
+            }
+          ]
+        }
+      ]
     },
     "16": {
       "id": 16,
@@ -533,7 +556,19 @@
       ],
       "is_ending": false,
       "has_combat": true,
-      "has_luck_test": false
+      "has_luck_test": false,
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Kétfejű ogár (második)",
+              "mp": 25
+            }
+          ]
+        }
+      ]
     },
     "26": {
       "id": 26,
@@ -1054,7 +1089,19 @@
       ],
       "is_ending": false,
       "has_combat": true,
-      "has_luck_test": false
+      "has_luck_test": false,
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Kétfejű ogár (második)",
+              "mp": 25
+            }
+          ]
+        }
+      ]
     },
     "53": {
       "id": 53,
@@ -1492,10 +1539,15 @@
           "kind": "COMBAT",
           "special_rules": [
             {
-              "type": "stat_drain",
+              "type": "periodic_attack",
               "target": "Rondellan",
-              "stat": "tamadasi_kepesseg",
-              "amount": 1
+              "every": 2,
+              "needs_hit": true,
+              "stats": {
+                "tamadasi_kepesseg": 2,
+                "vedettsegi_szint": 2
+              },
+              "name": "Skorpiófarok"
             }
           ]
         }
@@ -2131,7 +2183,8 @@
             },
             {
               "name": "Fegyverolaj",
-              "note": "+2 maradandóan a vele bevont fegyver sebzéséhez (csak egy fegyverre elég)"
+              "note": "+2 maradandóan a vele bevont fegyver sebzéséhez (csak egy fegyverre elég)",
+              "damage_bonus": 2
             },
             {
               "name": "Különleges gyógyital",
@@ -2267,7 +2320,19 @@
       ],
       "is_ending": false,
       "has_combat": true,
-      "has_luck_test": false
+      "has_luck_test": false,
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "enemy_magic",
+              "target": "Kétfejű ogár (második)",
+              "mp": 25
+            }
+          ]
+        }
+      ]
     },
     "112": {
       "id": 112,
@@ -3415,7 +3480,17 @@
       ],
       "is_ending": false,
       "has_combat": true,
-      "has_luck_test": false
+      "has_luck_test": false,
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "player_first_round"
+            }
+          ]
+        }
+      ]
     },
     "166": {
       "id": 166,
@@ -4027,6 +4102,15 @@
               "type": "multi_attack",
               "target": "Gadlicon",
               "count": 3
+            },
+            {
+              "type": "attack_damages",
+              "target": "Gadlicon",
+              "list": [
+                "1-6",
+                "1-6",
+                "2-12"
+              ]
             }
           ]
         }
@@ -4100,6 +4184,9 @@
           "special_rules": [
             {
               "type": "no_magic"
+            },
+            {
+              "type": "player_first_round"
             }
           ]
         }

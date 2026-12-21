@@ -534,6 +534,7 @@ function renderInventory() {
 
 function getItemAction(item) {
   if (item.slot) return { type: 'equip', slot: item.slot };
+  if (item.action === 'bloodburn') return { type: 'bloodburn', hint: 'áldoz' };
   const note = item.note || '';
   const healMatch = note.match(/(\d+d6|\d+)\s*életerőpontot?\s*gyógyít/i);
   if (healMatch) return { type: 'potion', heal: healMatch[1], hint: 'iszik' };
@@ -575,7 +576,7 @@ function toggleItemPanel(idx, item, action, button) {
 function renderItemPanel(panel, item, action, idx) {
   if (action.type === 'equip') {
     const isEquipped = state.character.equipped?.[action.slot] === item.name;
-    const slotLabel  = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak' }[action.slot] ?? action.slot;
+    const slotLabel  = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak', ring: 'Gyűrű' }[action.slot] ?? action.slot;
     const dmgLine    = item.damage ? `<div class="item-panel-label">Sebzés: ${item.damage}</div>` : '';
     const bonusLine  = item.stat_bonus
       ? `<div class="item-panel-label">${Object.entries(item.stat_bonus).map(([k,v]) => `+${v} ${k}`).join(', ')}</div>`
@@ -609,6 +610,23 @@ function renderItemPanel(panel, item, action, idx) {
         : parseInt(action.heal);
       state.character.current.eletero = Math.min(max, cur + healAmount);
       consumeItem(idx);
+    });
+  } else if (action.type === 'bloodburn') {
+    // Vérégetés: only at 0 varázserő — each life point given buys one temporary varázserő point
+    const ve = state.character.current['varazserő'];
+    const hp = state.character.current.eletero;
+    panel.innerHTML = `
+      <div class="item-panel-label">Csak 0 varázserőnél: 1 életerő → +1 varázserő (ideiglenesen)</div>
+      <button class="item-panel-btn" id="item-blood-${idx}" ${ve > 0 && !state.flags.bloodBurning || hp <= 1 ? 'disabled' : ''}>
+        ${hp <= 1 ? 'Nincs mit feláldozni' : ve > 0 && !state.flags.bloodBurning ? 'Még van varázserőd' : 'Feláldozok 1 életerőt'}
+      </button>
+    `;
+    document.getElementById(`item-blood-${idx}`).addEventListener('click', () => {
+      state.flags.bloodBurning = true;
+      state.character.current.eletero -= 1;
+      state.character.current['varazserő'] += 1;
+      renderStats(); updatePlayerHpBar();
+      renderItemPanel(panel, item, action, idx);
     });
   } else if (action.type === 'gyorsito') {
     const inCombat = !!state.combat;
@@ -714,6 +732,22 @@ function inferItemSlot(name, slot) {
   return slot ?? (HELMET_NAME_RE.test(name || '') ? 'helmet' : null);
 }
 
+// Extra item fields beyond name/qty/note/stat_bonus/slot/damage that the engine reads
+const ITEM_EXTRA_KEYS = ['damage_reduction', 'magic', 'damage_bonus', 'hit_drain_enemy_tk',
+  'spell_halve', 'spell_negate_once', 'no_auto_equip', 'action'];
+
+// Items whose effect is always on: everything that is not a slot item, plus slot items that are worn
+function activeItems() {
+  const eq = state.character.equipped || {};
+  return state.character.inventory.filter(i => !i.slot || eq[i.slot] === i.name);
+}
+function sumActive(key) { return activeItems().reduce((n, i) => n + (i[key] || 0), 0); }
+
+// Sum of the stat bonuses that worn / carried items currently give (REST events restore to base + this)
+function wornStatBonus(stat) {
+  return activeItems().reduce((n, i) => n + (i.stat_bonus?.[stat] || 0), 0);
+}
+
 function addItemToInventory(itemDef) {
   const itemName = itemDef.item ?? itemDef.name; // ITEM_GAIN events use 'name', shop/gives_items use 'item'
   const existing = state.character.inventory.find(i => i.name === itemName);
@@ -728,16 +762,16 @@ function addItemToInventory(itemDef) {
       stat_bonus: itemDef.stat_bonus ?? null,
       slot:       inferItemSlot(itemName, itemDef.slot),
       damage:     itemDef.damage    ?? null,
-      damage_reduction: itemDef.damage_reduction ?? null,
-      magic:      itemDef.magic ?? null,
-      damage_bonus: itemDef.damage_bonus ?? null,
     };
+    for (const k of ITEM_EXTRA_KEYS) if (itemDef[k] !== undefined && itemDef[k] !== null) newItem[k] = itemDef[k];
     state.character.inventory.push(newItem);
     if (newItem.slot) {
       // Equippable items: auto-equip if slot is free, otherwise just add to inventory unequipped
-      if (!state.character.equipped[newItem.slot]) {
+      if (!state.character.equipped[newItem.slot] && !newItem.no_auto_equip) {
         state.character.equipped[newItem.slot] = itemName;
         applyItemStatBonus(newItem);
+      } else if (state.character.equipped[newItem.slot] !== itemName) {
+        showItemToast(`${itemName}: vedd fel az eszköztárban`, true);
       }
     } else {
       // Non-equippable items: apply stat_bonus immediately on pickup (Amulett etc.)
@@ -773,7 +807,14 @@ function consumeItemQuantity(name, qty) {
   item.qty = Math.max(0, item.qty - qty);
   showItemToast(`${name} −${qty}`, false);
   if (item.qty <= 0) {
-    revertItemStatBonus(item);
+    if (item.slot) {
+      if (state.character.equipped[item.slot] === name) {
+        revertItemStatBonus(item);
+        state.character.equipped[item.slot] = null;
+      }
+    } else {
+      revertItemStatBonus(item);
+    }
     state.character.inventory = state.character.inventory.filter(i => i.name !== name);
   }
   renderInventory();
@@ -788,6 +829,7 @@ function loadSection(id, opts = {}) {
   const data = sections.sections[String(id)];
   revertCombatPenalties();
   state.combat = null;
+  if (state.flags) state.flags.bloodBurning = false;
   if (!data) { showSectionError(id); return; }
   state.currentSection = id;
   if (!restore) state.history.push(id);
@@ -805,9 +847,7 @@ function loadSection(id, opts = {}) {
   if (firstVisit) {
     // Section 1: hand out starting equipment from rules.json
     if (id === 1 && rules.starting_equipment?.length) {
-      for (const eq of buildStartingInventory()) {
-        addItemToInventory({ item: eq.name, quantity: eq.qty, unit: eq.unit, note: eq.note, stat_bonus: eq.stat_bonus, slot: eq.slot, damage: eq.damage });
-      }
+      for (const eq of rules.starting_equipment) addItemToInventory(eq);
     }
     if (data.takes_items?.length) {
       for (const name of data.takes_items) removeItemByName(name);
@@ -895,7 +935,8 @@ function applyEvents(sectionData, timing) {
       }
     } else if (ev.kind === 'REST') {
       for (const stat of (ev.restores || [])) {
-        if (state.character.base[stat] !== undefined) player[stat] = state.character.base[stat];
+        // base excludes item bonuses, so add back what worn / carried items give right now
+        if (state.character.base[stat] !== undefined) player[stat] = state.character.base[stat] + wornStatBonus(stat);
       }
     } else if (ev.kind === 'DRAIN_START' && (ev.timing || 'on_enter') === timing) {
       // from now on every new paragraph costs `amount` life points (cursed dagger, poison…)
@@ -1274,9 +1315,7 @@ function buyShopItem(shopItem) {
     unique:     shopItem.unique ?? false,
     slot:       shopItem.slot   ?? null,
     damage:     shopItem.damage ?? null,
-    damage_reduction: shopItem.damage_reduction ?? null,
-    damage_bonus:     shopItem.damage_bonus ?? null,
-    magic:      shopItem.magic ?? null,
+    ...Object.fromEntries(ITEM_EXTRA_KEYS.filter(k => shopItem[k] != null).map(k => [k, shopItem[k]])),
   });
 }
 
@@ -1593,7 +1632,20 @@ function renderCombatBlock(container, data) {
       if (rule.type === 'fixed_weapon_damage') obj._fixedWeaponDamage = rule.amount; // weapon hits always do exactly this much (spells unaffected)
       if (rule.type === 'only_magic')        obj._onlyMagic = true;           // hurt only by spells or a magic weapon
       if (rule.type === 'yield_at_hp')       obj._yieldHp = rule.hp;          // gives up at or below this many HP
-      if (rule.type === 'enemy_magic')       { obj._mp = rule.mp; obj._fleeNoMp = !!rule.flee_when_empty; }
+      if (rule.type === 'enemy_magic')       { obj._mp = rule.mp; obj._fleeNoMp = !!rule.flee_when_empty; obj._magicRounds = rule.rounds || null; } // rounds: 'odd' | 'even' = casts only on those rounds
+      if (rule.type === 'auto_hit')          obj._autoHit = rule.amount;       // every round it hurts you for exactly this much, no attack roll
+      if (rule.type === 'periodic_attack')   obj._periodic = rule;             // extra strike every N rounds (damage / stat loss, optional attack roll)
+      if (rule.type === 'death_roll')        obj._deathRoll = rule.total;      // each hit: 2d6 equal to total = instant death
+      if (rule.type === 'max_hit_drain')     obj._maxHitDrain = { stat: rule.stat, amount: rule.amount }; // a maximum damage roll costs a stat point for good
+      if (rule.type === 'attack_damages')    obj._attackDamages = rule.list;   // per-attack damage ranges of a multi-attack foe
+      if (rule.type === 'permanent_part')    obj._permanentPart = rule.amount; // that much of every wound is permanent
+      if (rule.type === 'consecutive_hits_to_lose') obj._consecLose = rule.count; // N hits in a row end the fight in defeat
+      if (rule.type === 'poison_on_hit')     obj._poison = rule;               // first hit starts a per-paragraph life drain
+      if (rule.type === 'first_after_hit')   obj._firstAfterHit = true;        // once it has hurt you it strikes first
+      if (rule.type === 'extra_attack_on_max') obj._extraOnMax = true;         // a maximum damage roll gives it another attack
+      if (rule.type === 'reflect_spells')    obj._reflectSpells = true;        // d6 1-3: your spell hits you instead
+      if (rule.type === 'skip_first_round')  obj._skipFirstRound = true;       // does not attack in round one
+      if (rule.type === 'first_round_bonus') obj._firstRoundBonus = rule;      // your first strike on it: +roll, damage x mult
       if (rule.type === 'mirror_player') {
         // The foe has the player's current stats and fights with the same weapon
         const pc = state.character.current;
@@ -1617,8 +1669,25 @@ function renderCombatBlock(container, data) {
     noFlee: specialRules.some(r => r.type === 'no_flee'),
     noMagic: specialRules.some(r => r.type === 'no_magic'),
     enemyFirstRound: specialRules.some(r => r.type === 'enemy_first_round'),
+    playerFirstRound: specialRules.some(r => r.type === 'player_first_round'),
+    playerDamagePenalty: specialRules.filter(r => r.type === 'player_damage_penalty').reduce((n, r) => n + (r.amount || 0), 0),
+    round: 0,
+    playerAttackCount: 0,
+    enemyStarted: false,
     tempPenalties: {},
   };
+  // player_stunned: you cannot attack for a few rounds (VS is lowered meanwhile)
+  for (const rule of specialRules) {
+    if (rule.type !== 'player_stunned') continue;
+    state.combat.stunRounds = rollDamage(String(rule.rounds || 'd6'));
+    if (rule.vs_penalty) {
+      state.character.current.vedettsegi_szint -= rule.vs_penalty;
+      state.combat.tempPenalties.vedettsegi_szint = (state.combat.tempPenalties.vedettsegi_szint || 0) + rule.vs_penalty;
+      state.combat.stunVsPenalty = rule.vs_penalty;
+    }
+    state.combat._preDamageLog = state.combat._preDamageLog || [];
+    state.combat._preDamageLog.push(`⚠ ${rule.reason || 'Nem tudsz támadni'}: ${state.combat.stunRounds} körig`);
+  }
 
   // player_combat_penalty: temporary stat penalties that last until the combat ends
   for (const rule of specialRules) {
@@ -1715,9 +1784,16 @@ function rollInitiative() {
   const enemyRoll  = d6();
   const names = livingEnemies().map(e => e.name).join(' & ');
   addCombatLog(`Kezdeményezés: te ${playerRoll}, ${names} ${enemyRoll}`);
+  if (state.combat.playerFirstRound) {
+    state.combat.playerFirstRound = false;
+    addCombatLog('A könyv szerint az első csapás a tiéd!');
+    showPlayerTurn();
+    return;
+  }
   if (state.combat.enemyFirstRound) {
     // The book gives the foe the first strike in the opening round only
     state.combat.enemyFirstRound = false;
+    state.combat.enemyStarted = true;
     addCombatLog(`${names} első csapása biztos (a könyv szerint az első körben az övé a kezdeményezés)!`);
     showEnemyTurn();
     return;
@@ -1725,6 +1801,7 @@ function rollInitiative() {
   if (state.flags?.cursedMask || playerRoll < enemyRoll) {
     if (state.flags?.cursedMask) addCombatLog('Az átkozott maszk miatt az ellenfeled kezd!');
     else addCombatLog(`${names} támad először!`);
+    state.combat.enemyStarted = true;
     showEnemyTurn();
   } else {
     addCombatLog('Te támadsz először!');
@@ -1735,6 +1812,21 @@ function rollInitiative() {
 function showPlayerTurn() {
   hideCombatSpellbar();
   state.combat.phase = 'player';
+  if ((state.combat.stunRounds || 0) > 0) {
+    const c = state.combat;
+    c.stunRounds--;
+    addCombatLog(`Nem tudsz támadni (még ${c.stunRounds} kör)…`);
+    if (c.stunRounds === 0 && c.stunVsPenalty) {
+      state.character.current.vedettsegi_szint += c.stunVsPenalty;
+      c.tempPenalties.vedettsegi_szint -= c.stunVsPenalty;
+      c.stunVsPenalty = 0;
+      renderStats();
+      addCombatLog('Kiszabadultál, a védettséged visszaállt.');
+    }
+    document.getElementById('combat-actions').replaceChildren();
+    combatTurnTimer = setTimeout(() => { combatTurnTimer = null; if (combatIsCurrent(c)) showEnemyTurn(); }, 700);
+    return;
+  }
   const actions     = document.getElementById('combat-actions');
   const alive       = livingEnemies();
   const multiTarget = alive.length > 1;
@@ -2008,6 +2100,19 @@ function resolveSpellDamage(spell, cost, targetIdx) {
   player['varazserő'] = Math.max(0, player['varazserő'] - cost);
   renderStats();
 
+  if (enemy._reflectSpells) {
+    const rr = d6();
+    addCombatLog(`${enemy.name} visszaverheti a varázslatot: dobás ${rr} (1-3: rád fordul).`);
+    if (rr <= 3) {
+      const back = parseInt(spell.damage) || 6;
+      player.eletero -= back;
+      addCombatLog(`${spell.name} visszaszáll rád: −${back} ÉL.`);
+      renderStats(); updatePlayerHpBar();
+      if (player.eletero <= 0) { combatDeath(); return; }
+      showEnemyTurn();
+      return;
+    }
+  }
   let dmg = 0;
   const numericDmg = parseInt(spell.damage);
   if (!isNaN(numericDmg)) {
@@ -2166,7 +2271,9 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
   const combat = state.combat;
   const enemy  = combat.enemies[targetIdx];
   const player = state.character.current;
-  const power  = roll + player.tamadasi_kepesseg;
+  const firstStrike = combat.playerAttackCount === 0 && enemy._firstRoundBonus ? enemy._firstRoundBonus : null;
+  combat.playerAttackCount++;
+  const power  = roll + player.tamadasi_kepesseg + (firstStrike?.roll || 0);
 
   addCombatLog(`Támadás ${enemy.name} ellen: ${roll} + ${player.tamadasi_kepesseg} = ${power} vs ${enemy.vedettsegi_szint}`);
 
@@ -2184,7 +2291,8 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
   if (power > enemy.vedettsegi_szint) {
     let dmg = calcDamage(getEquippedWeaponDamage());
     // Items with damage_bonus (e.g. a bracer) add to every weapon hit
-    dmg += state.character.inventory.reduce((n, i) => n + (i.damage_bonus || 0), 0);
+    dmg = Math.max(0, dmg + sumActive('damage_bonus') - (combat.playerDamagePenalty || 0));
+    if (firstStrike?.damage_mult) { dmg *= firstStrike.damage_mult; addCombatLog(`Meglepett ellenfél: a találat ${firstStrike.damage_mult}-szeres!`); }
     if (enemy._fixedWeaponDamage !== undefined) dmg = enemy._fixedWeaponDamage;
     if (enemy._onlyMagic) {
       const wpn = state.character.inventory.find(i => i.name === state.character.equipped?.weapon);
@@ -2199,6 +2307,13 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
     }
     enemy.currentHp -= dmg;
     addCombatLog(`Találat! ${enemy.name} ${dmg} életerőt veszít. (marad: ${Math.max(0, enemy.currentHp)})`);
+    // weapons that wear the foe down (Lovag pallosa): every hit costs it attack skill for good
+    const wpnDrain = state.character.inventory.find(i => i.name === state.character.equipped?.weapon)?.hit_drain_enemy_tk;
+    if (wpnDrain && dmg > 0) {
+      enemy.tamadasi_kepesseg = Math.max(0, enemy.tamadasi_kepesseg - wpnDrain);
+      addCombatLog(`${enemy.name} támadási képessége −${wpnDrain} (marad: ${enemy.tamadasi_kepesseg}).`);
+      if (typeof updateEnemyStatLine === 'function') updateEnemyStatLine(targetIdx);
+    }
     if (enemy._yieldHp !== undefined && enemy.currentHp > 0 && enemy.currentHp <= enemy._yieldHp) {
       addCombatLog(`${enemy.name} már alig áll a lábán, és megadja magát!`);
       enemy.currentHp = 0;
@@ -2241,6 +2356,7 @@ async function resolveAllEnemiesAttack() {
   const combat = state.combat;
   if (!combatIsCurrent(combat) || combat.phase !== 'enemy-wait') return;
   combat.phase = 'enemy';
+  combat.round = (combat.round || 0) + 1;
   const player = state.character.current;
   const alive  = livingEnemies();
   document.getElementById('combat-actions').innerHTML = '';
@@ -2282,9 +2398,16 @@ async function resolveAllEnemiesAttack() {
       continue;
     }
 
+    // skip_first_round: e.g. a beggar who still has to get up
+    if (enemy._skipFirstRound && combat.round === 1) {
+      addCombatLog(`${enemy.name} még feltápászkodik, az első körben nem támad.`);
+      continue;
+    }
+
     // enemy_magic: a caster attacks with a random attack spell while it has spell points
     if (enemy._mp !== undefined) {
-      if (enemy._mp > 0) {
+      const castNow = !enemy._magicRounds || (enemy._magicRounds === 'odd' ? combat.round % 2 === 1 : combat.round % 2 === 0);
+      if (enemy._mp > 0 && castNow) {
         let spell = null;
         for (let tries = 0; tries < 4 && !spell; tries++) {
           const castRoll = roll2d6();
@@ -2295,10 +2418,19 @@ async function resolveAllEnemiesAttack() {
         if (spell) {
           enemy._mp -= spell.cost;
           addCombatLog(`${enemy.name} ${spell.name} varázslatot mond rád!`);
+          // Fekete ékköves nyaklánc: cancels one spell cast at you
+          const ward = state.character.inventory.find(i => i.spell_negate_once);
+          if (ward) {
+            addCombatLog(`${ward.name}: a varázslat hatástalan, a tárgy elhasználódott.`);
+            removeItemByName(ward.name);
+            continue;
+          }
           const defended = await offerDefenseSpell(spell, enemy);
           if (!combatIsCurrent(combat)) return;
           if (defended) continue;
-          const dmg = parseInt(spell.damage) || 6; // special effects are simplified to a 6-point hit
+          let dmg = parseInt(spell.damage) || 6; // special effects are simplified to a 6-point hit
+          // Ékköves homlokpánt: life-draining spells do half damage (rounded up)
+          if (activeItems().some(i => i.spell_halve)) { dmg = Math.ceil(dmg / 2); addCombatLog(`Ékköves homlokpánt: a varázslat hatása felére csökken.`); }
           player.eletero -= dmg;
           addCombatLog(`${enemy.name} ${spell.name} varázslatot küld rád: −${dmg} ÉL (neki ${enemy._mp} VE marad).`);
           renderStats(); updatePlayerHpBar();
@@ -2307,7 +2439,7 @@ async function resolveAllEnemiesAttack() {
         }
         enemy._mp = 0;
       }
-      if (enemy._fleeNoMp) {
+      if (enemy._mp <= 0 && enemy._fleeNoMp) {
         addCombatLog(`${enemy.name} varázspontjai elfogytak, menekülőre fogja.`);
         enemy.currentHp = 0;
         markEnemyDead(e.idx);
@@ -2334,7 +2466,7 @@ async function resolveAllEnemiesAttack() {
     }
 
     // multi_attack: enemy attacks N times per round
-    const attackCount = enemy._multiAttack || 1;
+    let attackCount = enemy._multiAttack || 1;
     if (attackCount > 1) addCombatLog(`${enemy.name} ${attackCount} csapást mér!`);
 
     for (let atk = 0; atk < attackCount; atk++) {
@@ -2342,17 +2474,27 @@ async function resolveAllEnemiesAttack() {
       await new Promise(r => setTimeout(r, atk > 0 ? 500 : 0));
       if (!combatIsCurrent(combat)) return;
 
-      const roll  = roll2d6();
-      const power = roll + enemy.tamadasi_kepesseg;
-      addCombatLog(`${enemy.name}: ${roll} + ${enemy.tamadasi_kepesseg} = ${power} vs ${player.vedettsegi_szint}`);
+      let roll = 0, power = 0;
+      if (enemy._autoHit === undefined) {
+        roll  = roll2d6();
+        power = roll + enemy.tamadasi_kepesseg;
+        addCombatLog(`${enemy.name}: ${roll} + ${enemy.tamadasi_kepesseg} = ${power} vs ${player.vedettsegi_szint}`);
+      } else {
+        power = Infinity;
+        addCombatLog(`${enemy.name} automatikusan sebez.`);
+      }
 
       if (power > player.vedettsegi_szint) {
-        let dmg = calcDamage(enemy.damage);
+        const attackRange = enemy._attackDamages?.[atk] ?? enemy.damage;
+        let dmg = enemy._autoHit !== undefined ? enemy._autoHit : calcDamage(attackRange);
+        const rawDmg = dmg;
+        const rangeHi = parseInt(String(attackRange || '').replace(/[–—]/g, '-').split('-')[1]);
         // Items with damage_reduction (e.g. Karpánt) absorb part of every hit
-        const absorb = state.character.inventory.reduce((n, i) => n + (i.damage_reduction || 0), 0);
+        const absorb = sumActive('damage_reduction');
         if (absorb > 0 && dmg > 0) {
           dmg = Math.max(0, dmg - absorb);
-          addCombatLog(`Karpánt: ${absorb} pont sebzés elnyelve.`);
+          const absorbers = activeItems().filter(i => i.damage_reduction).map(i => i.name).join(', ');
+          addCombatLog(`${absorbers}: ${absorb} pont sebzés elnyelve.`);
         }
         const hasAmulett = state.character.inventory.some(i => i.name === 'Amulett');
         if (hasAmulett && dmg > 0) {
@@ -2365,6 +2507,41 @@ async function resolveAllEnemiesAttack() {
           addCombatLog(`Találat! ${dmg} életerőt veszítesz — MARADANDÓAN! (max: ${state.character.max.eletero})`);
         } else {
           addCombatLog(`Találat! ${dmg} életerőt veszítesz. (marad: ${Math.max(0, player.eletero)})`);
+        }
+        enemy._hitStreak = (enemy._hitStreak || 0) + 1;
+        if (enemy._permanentPart) {
+          const lost = Math.min(dmg, enemy._permanentPart);
+          state.character.max.eletero = Math.max(0, (state.character.max.eletero || 0) - lost);
+          addCombatLog(`${lost} pont a sebből maradandó (max: ${state.character.max.eletero}).`);
+        }
+        if (enemy._maxHitDrain && rawDmg === rangeHi) {
+          const { stat, amount } = enemy._maxHitDrain;
+          player[stat] = Math.max(0, (player[stat] || 0) - amount);
+          state.character.base[stat] = Math.max(0, (state.character.base[stat] || 0) - amount);
+          addCombatLog(`Maximális sebzés: ${STAT_LABELS[stat] || stat} −${amount}, maradandóan.`);
+        }
+        if (enemy._extraOnMax && rawDmg === rangeHi && player.eletero > 0) {
+          attackCount++;
+          addCombatLog(`${enemy.name} maximális sebzést ért el, újra támad!`);
+        }
+        if (enemy._poison && !(state.flags.drains || {})[enemy._poison.id]) {
+          state.flags.drains = { ...(state.flags.drains || {}), [enemy._poison.id]: enemy._poison.amount };
+          showItemToast(enemy._poison.message || `Méreg: minden új bekezdésnél −${enemy._poison.amount} ÉL`, false);
+          addCombatLog(`${enemy.name} megmart: megmérgeztél (−${enemy._poison.amount} ÉL minden új bekezdésnél, amíg nem találsz ellenszert).`);
+        }
+        if (enemy._firstAfterHit && !combat.enemyStarted && !combat._flipped) {
+          combat._flipPending = combat._flipped = true;
+          addCombatLog(`${enemy.name} mérge lelassít: mostantól ő támad először.`);
+        }
+        if (enemy._deathRoll) {
+          const dr = roll2d6();
+          addCombatLog(`${enemy.name} marása: dobás ${dr}${dr === enemy._deathRoll ? ' — azonnali halál!' : ''}`);
+          if (dr === enemy._deathRoll) { player.eletero = 0; renderStats(); updatePlayerHpBar(); combatDeath(); return; }
+        }
+        if (enemy._consecLose && enemy._hitStreak >= enemy._consecLose) {
+          addCombatLog(`${enemy.name}: ${enemy._hitStreak} találat egymás után — vége.`);
+          showDefeat(combat.sectionData, true);
+          return;
         }
         // stat_drain: successful hit drains a player stat permanently
         if (enemy._statDrain) {
@@ -2390,8 +2567,33 @@ async function resolveAllEnemiesAttack() {
           }
         }
       } else {
+        enemy._hitStreak = 0;
         addCombatLog(`${enemy.name} elvétette a csapást.`);
       }
+    }
+
+    // periodic_attack: a second weapon (tail, spike…) strikes every N rounds
+    const per = enemy._periodic;
+    if (per && combat.round % (per.every || 2) === 0 && player.eletero > 0 && enemy.currentHp > 0) {
+      let hits = true;
+      if (per.needs_hit) {
+        const pr = roll2d6();
+        hits = pr + enemy.tamadasi_kepesseg > player.vedettsegi_szint;
+        addCombatLog(`${per.name || 'Különleges támadás'}: ${pr} + ${enemy.tamadasi_kepesseg} vs ${player.vedettsegi_szint}`);
+      }
+      if (hits) {
+        if (per.damage) {
+          player.eletero -= per.damage;
+          addCombatLog(`${per.name || 'Különleges támadás'}: −${per.damage} ÉL.`);
+        }
+        for (const [st, amt] of Object.entries(per.stats || {})) {
+          player[st] = Math.max(0, (player[st] || 0) - amt);
+          state.character.base[st] = Math.max(0, (state.character.base[st] || 0) - amt);
+          addCombatLog(`${STAT_LABELS[st] || st} −${amt}, maradandóan.`);
+        }
+        renderStats(); updatePlayerHpBar();
+        if (player.eletero <= 0) { combatDeath(); return; }
+      } else addCombatLog(`${per.name || 'A különleges támadás'} elhibázta.`);
     }
 
     // ── Tick timed debuffs after each enemy attack ──
@@ -2421,6 +2623,13 @@ async function resolveAllEnemiesAttack() {
 
   await new Promise(r => setTimeout(r, 400));
   if (!combatIsCurrent(combat)) return;
+  if (combat._flipPending) {
+    combat._flipPending = false;
+    combat.enemyStarted = true;
+    combat.phase = 'player';
+    showEnemyTurn();
+    return;
+  }
   showPlayerTurn();
 }
 
@@ -2429,7 +2638,12 @@ function calcDamage(damageRange) {
   // OCR often produces en-dash, em-dash, or box-drawing chars instead of hyphen
   const range = damageRange.replace(/[–—─―─-╿]/g, '-').trim();
   const formula = damageFormulaForRange(range);
-  if (formula) return rollDamage(formula);
+  if (formula) {
+    // a printed N-M range never rolls outside N..M (the table's rounding can give 0 for 1-2)
+    const b = range.match(/^(\d+)-(\d+)$/);
+    const v = rollDamage(formula);
+    return b ? Math.min(parseInt(b[2]), Math.max(parseInt(b[1]), v)) : v;
+  }
   // Range not in damage table: roll uniformly within stated N-M bounds
   const m = range.match(/^(\d+)-(\d+)$/);
   if (m) {

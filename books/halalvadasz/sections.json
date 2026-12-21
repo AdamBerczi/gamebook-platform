@@ -2533,7 +2533,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "reflect_spells",
+              "target": "Borostyángyík"
+            }
+          ]
+        }
+      ]
     },
     "119": {
       "id": 119,
@@ -2632,6 +2642,10 @@
           "special_rules": [
             {
               "type": "enemy_first_round"
+            },
+            {
+              "type": "reflect_spells",
+              "target": "Borostyángyík"
             }
           ]
         }
@@ -4159,7 +4173,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "reflect_spells",
+              "target": "Borostyángyík"
+            }
+          ]
+        }
+      ]
     },
     "188": {
       "id": 188,
@@ -4445,6 +4469,10 @@
           "special_rules": [
             {
               "type": "enemy_first_round"
+            },
+            {
+              "type": "reflect_spells",
+              "target": "Borostyángyík"
             }
           ]
         }
@@ -5003,7 +5031,8 @@
             {
               "item": "Gyíkember tőre",
               "note": "A nyelében tekercs: Yvassath gron svaaasth",
-              "damage": "1-6"
+              "damage": "1-6",
+              "slot": "weapon"
             }
           ]
         }
@@ -5297,7 +5326,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "reflect_spells",
+              "target": "Borostyángyík"
+            }
+          ]
+        }
+      ]
     },
     "237": {
       "id": 237,

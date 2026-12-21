@@ -659,6 +659,14 @@
           "timing": "on_enter",
           "amount": -3,
           "reason": "a koldus ütése"
+        },
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "player_first_round"
+            }
+          ]
         }
       ]
     },
@@ -2240,7 +2248,8 @@
               "note": "+6 védettségi szint, amíg viseled",
               "stat_bonus": {
                 "vedettsegi_szint": 6
-              }
+              },
+              "slot": "ring"
             }
           ]
         }
@@ -3247,7 +3256,8 @@
             {
               "item": "Tőr",
               "note": "3-5 életerőpont veszteséget okoz",
-              "damage": "3-5"
+              "damage": "3-5",
+              "slot": "weapon"
             },
             {
               "item": "Acél karpántok",
@@ -4659,7 +4669,23 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "skip_first_round",
+              "target": "Koldus"
+            },
+            {
+              "type": "first_round_bonus",
+              "target": "Koldus",
+              "roll": 10,
+              "damage_mult": 2
+            }
+          ]
+        }
+      ]
     },
     "201": {
       "id": 201,
@@ -5061,6 +5087,17 @@
           "timing": "on_enter",
           "formula": "-2d6",
           "reason": "a deszkák alá kerülsz"
+        },
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "player_stunned",
+              "rounds": "d6",
+              "vs_penalty": 5,
+              "reason": "a deszkák alatt szabadulsz"
+            }
+          ]
         }
       ]
     },
@@ -5878,7 +5915,8 @@
             {
               "item": "Tőr",
               "note": "3-5 életerőpont veszteséget okoz",
-              "damage": "3-5"
+              "damage": "3-5",
+              "slot": "weapon"
             },
             {
               "item": "Acél karpántok",
@@ -6109,7 +6147,12 @@
           "items": [
             {
               "item": "Oltalmazó gyűrű (nem viseled)",
-              "note": "Később a 100. szakaszban felhúzhatod (lásd a szöveget)"
+              "note": "+6 védettségi szint, ha felhúzod",
+              "slot": "ring",
+              "no_auto_equip": true,
+              "stat_bonus": {
+                "vedettsegi_szint": 6
+              }
             }
           ]
         }
