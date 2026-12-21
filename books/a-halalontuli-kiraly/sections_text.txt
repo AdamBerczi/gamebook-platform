@@ -1,0 +1,1544 @@
+=== 000 ELŐZMÉNYEK ===
+Notaek a Zhíl Birodalom egyik legnagyobb tartománya, és egy lícs, minden halálontúliak leghatalmasabbika ül a trónján. Lynion Notaek, a tartomány lícs uralkodója iszonyatos hatalommal bír, ám még ő sem sejti, hogy a háttérben miféle pokoli erők áskálódnak ellene. Egyszer már visszatért a halálból – keveseknek adatik ez meg –, ám könnyen előfordulhat, hogy hamarosan ismét átkényszerül majd a túloldalra, s ezúttal végleg ott is ragad.
+A lícs ellen ugyanis egy régi mágusfejedelmet akarnak megidézni, akinek a testébe ősi praktikák segítségével egy démont börtönöztek be. Ha a Halálontúli Király visszatér a halálból, akkor a lícsnek minden erejére szüksége lesz a legyőzésére, és időleges meggyengülését ellenfelei nem fogják tétlenül nézni...
+A Halálontúli Király kriptája a Vas-hegység alatt húzódó ősi kazamatákban található, de hogy pontosan hol, arról senkinek nincs tudomása. Az Ordinis lovagrend ifjú beavatottjaként neked jut a megtisztelő feladat, hogy keresd meg a kriptát, kutasd fel a Halálontúli Királyt, s akár életed árán is, de akadályozd meg a feléledését.
+Mint az Ordinis lovagrend ifjú beavatottja, magad mögött hagytál már jó néhány szívderítő kalandot, s tudásod jócskán gyarapodott is az elmúlt évek során. Így a főértékeid némileg megnövekedtek, ezért még indulás előtt módosítanod kell valamennyit. Az életerőd 3d6, a támadási képességed 2d6+6, a védettségi szinted 1d6+10, a varázserőd 1d6+10 ponttal növekedett (a szerencséd változatlan, ám ha hatnál kevesebb lenne az alapérték, akkor dobhatsz egy kockával, s a kapott értékkel megnövelheted).
+A fentieken kívül egy különleges páncélt viselsz, ami minden téged ért sebzésből 2 pontot elnyel (azaz ennyivel kell csökkentened az ellenfeled által dobott sebzéseket), akár fizikai támadásról, akár mágiáról van szó. A kardod már szinte hozzád nőtt, s bár nem bír mágiával, mégis hatalmas sebzéseket tudsz bevinni vele (az alapsebzése 2-12, de ha bármelyik kockával hatost dobtál, akkor újra dobhatsz mindkettővel, s a második dobás összege hozzáadódik az elsőhöz).
+
+=== 001 ===
+A Vas-hegység ősi kazamatái nyomasztóan hatnak mindenkire, aki valaha is megfordult a felszínen. A távolból furcsa, recsegő hangok szivárognak el hozzád, a mennyezetről csöpögő víz pedig olybá tűnik, mintha egy gigász elhulló vérét bámulnád. Igazság szerint legszívesebben mérföldekre lennél ettől a szörnyű helytől, ám nem teheted, esküd kötelez. Ráadásul a varázslók túl sok energiát fektettek abba, hogy idáig eljuttassanak, s ne odafenn, a felszínen kelljen küzdened a Vas-hegység humanoidjaival. Mert akkor talán soha nem értél volna ide. Így is, odafenn egy kisebb csapat ügyeskedik azon, hogy rendszeresen zaklassa az erre élő manókat, hogy legalább velük ne kelljen foglalkoznod.
+Úgy becsülöd, valahol a második-harmadik szintjén lehetsz annak a gigantikus barlangrendszernek, mely a Vas-hegység alatt húzódik. Ha helyesek az értesüléseid, akkor a felső szintet ezen a vidéken szinte kizárólag a manók birtokolják, ők bizonyára nem merészkednek ennyire le. Ami persze nem jelenti azt, hogy eseménytelen út elé nézel... Sőt!
+A felfelé vezető járat valószínűleg a manókhoz visz, míg a lefelé vivő a mélységbe vezet. Szerencsére a fénnyel nincs semmi bajod, Yvrain Magiszter megbűvölte a szemed, s így számodra idelent is nappali világosság van.
+Ha felfelé indulsz, lapozz a 133-ra!
+Ha lefelé, lapozz a 274-re!
+
+=== 002 ===
+A különös teremtmény ellenállhatatlan energiával ront neked, és ez egy kicsit meg is rettent. Talán ennek köszönhető, hogy hiába veted be minden tudásod, valahogy rendre nem úgy sikerülnek a támadásaid, ahogyan szeretnéd, s néhány igen kritikus hibát is vétesz. Kalandod véget ért.
+
+=== 003 ===
+Nem történik semmi különös. Ügyesen kiemeled a papírlapot, melyen mindössze két, értelmetlennek tűnő szócska olvasható: HARB DORAE.
+Lapozz előre a Rejtvények és rejtjelkulcsok című részhez, és a betűk alapján számold ki, hova kell továbblapoznod!
+
+=== 004 ===
+Akárhogy erőlteted az elmédet, egyszerűen képtelen vagy rájönni a megfejtésre. Széttörni nem mered a ládát, hiszen akár olyan védővarázslat is lehet rajta, ami nem csak a benne tárolt értéknek árthat, hanem neked is végzetedet okozhatja. Így aztán jobbnak látod, ha békén hagyod. Mivel idelent már úgysem terem számodra több babér, felmész a csigalépcsőn.
+Lapozz a 102-re!
+
+=== 005 ===
+Óvatosan letörlöd a nyálkát egy darab ronggyal, és elhajtod a haszontalan szövetet. Valami azt súgja neked, hogy nagy kellemetlenséget kerültél ez által el. Ezek után azonban már semmi akadály, hogy működésbe hozd a szerkezetet, és kisvártatva ismét kitárul felette a csapóajtó, és visszakapaszkodhatsz a lépcsősorra, ahonnan ide zuhantál. A csapóajtó hangtalanul visszazárul, te pedig megpillantod a szobrot, mely imént az életedre tört. A szobor közben felvette eredeti helyzetét, s úgy tűnik, nem reagál a jelenlétedre.
+Alaposan megizzadtál, de úgy tűnik, túl vagy egy próbatételen. A kérdés csupán az, miféle próbán? Vajon várnak még rád ilyen meglepetések, vagy csak éppen belebotlottál az egyik ősök hagyatékába?
+Ha folytatod felfelé az utad, lapozz a 90-re!
+Ha inkább a grádicsot választod, lapozz a 206-ra!
+Ha lefelé indulsz, lapozz a 274-re!
+Ha nekiállsz összetörni a szobrokat, lapozz a 182-re!
+
+=== 006 ===
+A szikrázás lassan abbamarad, és nyugodtan visszaveheted a varázstárgyaidat. Fogalmad sincs, miféle mágikus vihar söpört végig a területen, de viszonylag simán megúsztad. Folytathatod az utad.
+Lapozz a 96-ra!
+
+=== 007 ===
+Megtörlöd a homlokod, amikor sikerül épségben leérned. Ez nem volt könnyű feladat, de ezúttal is sikerült megoldanod. Mindenesetre egy biztos, a grádics már nem alkalmas arra, hogy megpróbálj rajta keresztül feljutni. Kénytelen vagy a lépcsőre hagyatkozni vagy más irányt választani.
+Ha a lépcsőn indulsz felfelé, lapozz a 122-re!
+Ha lefelé, lapozz a 274-re!
+
+=== 008 ===
+A folyosón tátongó sötétség egyszerűen magába szippant, mielőtt egyáltalán eldönthetnéd, akarsz-e arrafelé menni. Fogalmad sincs, mi történik veled, de egy ismeretlen erő ragad magával. Pár másodperc múlva ismét a magad ura vagy, és a sötétség is oszlani kezd. Egy ősrégi járatban találod magad... a levegő állagából és a mindent elborító por alapján meglehetősen mélyre.
+Lapozz a 33-ra!
+
+=== 009 ===
+Talán még soha életedben nem rohantál ennyire gyorsan, s ennek meg is lesz az eredménye. A szörnyeteg hamar feladja az üldözést, és lassabb étkezés után néz. Megpihensz és kifújod magad, majd folytatod az utad.
+Lapozz a 240-re!
+
+=== 010 ===
+Előtted fal (ne felejtsd el, úgy látod a labirintust, mintha mindig északra néznél!), balra azonban folytathatod az utat, mint ahogy déli irányban is.
+Ha balra mész, lapozz a 141-re!
+Ha délre, lapozz a 249-re!
+
+=== 011 ===
+Ne feledd, a Semlegesítés varázslat használata alkalmanként 12 varázserőpontodba kerül! (Minden varázslat után módosítsd az aktuális értéket a Kalandlapodon!)
+Ha a bal oldali nyíláson lévő mágikus sötétséget semlegesíted, lapozz a 187-re!
+Ha a jobb oldalin lévőt, lapozz a 296-ra!
+
+=== 012 ===
+A bordarepesztő ütésekkel szemben nem találsz megfelelő ellenszert. Fürgeséged ugyan ideig-óráig előnyt nyújt, ám ha az óriás ütése eltalál, az olyan, mintha egy hatalmas követ ejtenének rád. Az utolsó ütést követően elsötétül előtted a világ. Kalandod véget ért.
+
+=== 013 ===
+Óvatosan elhátrálsz az óriásoktól, akik hamarosan visszatérnek iménti elfoglaltságukhoz. Nem sokkal később a hatalmas folyosón találod magad, s pár percnyi gyaloglás után a folyosóról nyíló lépcsőnél torpansz meg.
+Ha felmész a lépcsőn, lapozz a 166-ra!
+Ha megint az óriások felé indulsz, lapozz a 258-ra!
+
+=== 014 ===
+A meredély alján csillogó köveket találsz, amennyire meg tudod állapítani, gyémántot. Ha csak néhányat elviszel innen, már akkor is gazdag lehetsz. Ám akad néhány intő jel, pár viseltes csontdarab a gyémántok között. Ráadásul, amikor jobban megnézed az értékes köveket, valamennyi belsejében különös képeket látsz: eltorzult arcú, fájdalomért üvöltő emberek képét. Vajon hogyan kerültek oda?
+Ha szedsz a gyémántokból, lapozz a 168-ra!
+Ha visszamászol az üreghez, lapozz a 236-ra!
+
+=== 015 ===
+Miközben döbbenten hátrálsz, a szörnyeteg egyszerűen kilép a tükörből, és hátborzongatóan üvöltve neked támad. Ha nem tudnád, hogy reménytelen lenne elmenekülni előle, bizony hátat fordítanál neki, hogy sikoltozva tűnj el a sötétben. De úgyis utánad jönne, s akkor már jobb, ha itt teszed próbára a tudásod és a szerencsédet.
+Tükörszörny: életerő 45, támadási képesség 28, védettségi szint 34. A tükörszörny immúnis a mágiára, azaz hiába varázsolsz rá, nem fognak rá hatni! A szörnyeteg hatalmas karmaival támad, összesen 3-18 életerő veszteséget okozva.
+Ha győztél, lapozz a 214-re!
+Ha téged győztek le, lapozz a 87-re!
+
+=== 016 ===
+Ügyesen megőrzöd az egyensúlyodat, és sietős léptekkel igyekszel lefelé. A meredély elég meredek és hosszú, de az aljában mintha csillogna valami. Ereszkedés közben egy üreget is megpillantasz, ami elég nagy ahhoz, hogy akár az odafenn keringő wyvern is simán beleférjen.
+Ha folytatod az ereszkedést, lapozz a 14-re!
+Ha bemászol az üregbe, lapozz a 236-ra!
+
+=== 017 ===
+Amikor rálépsz az első fekete kőre, akkor különös érzésed támad, de nem tapasztalsz semmi különöset. Mégis, valami határozottan nem stimmel, csak azt nem tudod, hogy micsoda.
+Ha tovább mész, lapozz a 77-re!
+Ha visszafordulsz, lapozz a 196-ra!
+Ha fehér köveken haladsz tovább, lapozz a 164-re!
+
+=== 018 ===
+Jobb kéz felé indulsz, mert arra mintha emelkedne egy kissé a talaj. Talán visszajuthatsz a lépcsőhöz, ahonnan az alattomos csapdán keresztül ide jutottál. A folyosó fala nedvességtől csillog, noha lábad alatt poros a kő. Néha mintha ijesztő alakzat formálódna a falakon, de amikor odakapod a fejed, csak az árnyékokat látod. Kezdesz ideges lenni, valami határozottan nyomasztó van ezen a helyen...
+Ha tovább mész, lapozz a 67-re!
+Ha inkább a másik irányba indulsz, lapozz a 194-re!
+Ha visszatérsz a csapdához, lapozz a 228-ra!
+
+=== 019 ===
+Északra egy fal állja az utadat, ám délre szabad az út, mint ahogy jobb kéz felé is akadály nélkül elindulhatsz. Bár az igazság az, hogy kezd nagyon eleged lenni ebből a labirintusból, ahol már az is külön feladat, ha észben akarod tartani, hol is jársz éppen.
+Ha délre indulsz, lapozz a 193-ra!
+Ha jobbra, lapozz a 172-re!
+
+=== 020 ===
+Egészen a falnak simulsz, s bízol benne, hogy az óriás túlságosan bamba ahhoz, hogy észrevegyen. Nos, kis híján bejön, amire számítasz, hiszen az óriás pár lépéssel már túljut rajtad, amikor értelem költözik busa fejébe, hirtelen megtorpan, megfordul és utánad kap.
+Ha megpróbálsz elmenekülni, lapozz a 217-re!
+Ha ráveted magad, lapozz a 75-re!
+
+=== 021 ===
+Apró léptek? Valószínűleg patkányok lehetnek... Nem is foglalkozol a zajokkal. Éppen egy nagyobb kiszögellést akarsz megkerülni, amikor a surrogás felerősödik, és a következő pillanatban a vállad felett ezer apró lényt pillantasz meg. Nem ismered a fajtájukat, de elég sokan vannak, hogy megrémítsenek bárkit.
+Ha megpróbálsz elszaladni, lapozz a 64-re!
+Ha tűzzel próbálod megfékezni őket, lapozz a 98-ra!
+Ha harcolni akarsz velük, lapozz a 202-re!
+
+=== 022 ===
+Hamarosan megpillantod, mi jár a katakombában: egy furcsa humanoid, aminek érdekesen hosszúkás a feje, tarkóján sörényszerű kinövés látható, hatalmas tappancsain mindössze három ujj árválkodik, s azokon akkora körmök, hogy szinte már karommal is felérnek. Az oldalán érdekes kinövések kígyóznak, mint ahogy a könyökén is van valami oda nem illő. Amint megpillant, félelmetesen elbődül, és feléd iramodik.
+Ha megpróbálsz elmenekülni előle, lapozz a 116-ra!
+Ha harcba szállsz vele, lapozz a 245-re!
+
+=== 023 ===
+Amennyire lehet, lehasalsz a lépcsőkre, mert határozottan baljós érzéseid támadnak a surrogás hallatán. És megérzésed nem csal meg. Két mágikus penge közeledik egymás után, az egyik hosszában, a másik keresztben hasítja a levegőt, gyakorlatilag lehetetlenné téve, hogy elkerüld őket. Talán csak a veszteséget tudod minimalizálni, mást nem tehetsz. Ám hamarosan arra is rá kell jönnöd, hogy a szerkezet rafináltabb, mintsem gondoltad volna, mert amikor beléd hasít az egyik, a másik őrült motolla módjára kezd forgolódni körülötte, s mielőtt egyáltalán felfoghatnád, mi is történt, már véget ért minden. Kalandod véget ért.
+
+=== 024 ===
+Néhány mágikusan animált koponya, és mégis felülkerekednek rajtad. Igaz, létszámfölényben voltak, ám az esélyed megvolt a győzelemre, csak most a szerencséd bizonyult túl kevésnek. Kalandod véget ért.
+
+=== 025 ===
+Fogalmad sincs, mi várhat odafent rád, hiszen már ez a pár lépcsőfok megtétele is komoly nehézségeket támasztott. Ha ez így megy tovább, itt fogsz elvérezni a feladaton, mielőtt egyáltalán belekezdtél volna. Talán mégis lefele kellene indulnod?
+Ha mégis lefelé indulsz, lapozz a 274-re!
+Ha felfelé haladsz tovább, lapozz a 173-ra!
+
+=== 026 ===
+Semmi nem térítheti el téged a célod elérésétől. Amikor bólintasz, a szarvas-oroszlán kivillantja fogait.
+– Rendben, akkor indulj! – mondja, és felemeli a kezét. A következő pillanatban egy tükörsima falú folyosóban állsz, előtted és mögötted sima falak, két oldalt azonban járat vezet. (A könnyebb érthetőség érdekében minden alkalommal úgy írjuk le a környezetet, mintha északi irányban néznél!)
+Lapozz a 80-ra!
+
+=== 027 ===
+Kérdésed nem gyújt fényt az óriások szemében, szemmel láthatóan soha nem hallottak a Halálontúli Királyról. Vagy esetleg csak más néven ismerik. Ha így is van, sem kérdezhetsz rá, hiszen ehhez túl kevés az információd.
+Ha a manók felől érdeklődsz, lapozz a 114-re!
+Ha ott hagyod az óriásokat, lapozz a 234-re!
+Ha rájuk támadsz, lapozz a 210-re!
+
+=== 028 ===
+Ekkora tömeggel szemben a tűz az egyetlen, amiben bízol. Ennek megfelelően kiválasztod a Tűzlehelet varázslatot (csak akkor alkalmazhatod, ha még van 9 varázserő pontod), és az apró teremtmények felé fordulva tüzet lehelsz rájuk. A lángok gyorsan végeznek az elöl haladókkal, a többiek pedig jobbnak látják, ha elmenekülnek. Ezt a problémát sikerült megoldanod.
+Nincs akadálya, hogy folytasd az utad.
+Hamarosan egy különös szoborhoz érsz, ami egy lovagot ábrázol. Olybá tűnik, mintha élne, ám amikor megérinted, rá kell döbbenned, hogy kőből van. Mintha valaki kővé változtatta volna.
+Ha elkezded felkutatni, ki tehette ezt, lapozz a 70-re!
+Ha gyorsan tovább haladsz, lapozz a 145-re!
+Ha összetöröd a szobrot, lapozz a 216-ra!
+
+=== 029 ===
+Ráteszed a kezed a drágakőre, és arra koncentrálsz, hogy varázserőd egy része a drágakőbe áramoljon. A kő halványsárga árnyalatúvá változik, de nem történik semmi.
+Ha összesen 20 pontot áldozol a feltöltésre (azaz további tízet), lapozz a 73-ra!
+Ha összesen 30 pontot, lapozz a 198-ra!
+Ha visszatérsz a csapóajtóhoz, lapozz a 228-ra!
+
+=== 030 ===
+Ha a bal oldalit (lovag) érinted meg, lapozz a 92-re!
+Ha a középsőt (kétfejű wyvern), lapozz a 148-ra!
+Ha a jobb oldalit (szarvas-oroszlán), lapozz a 233-ra!
+
+=== 031 ===
+Ha nem tudsz elfutni, az még nem jelenti azt, hogy vége mindennek. Egy alkalmas pillanatban megtorpansz, és fordulásból azonnal támadásba mész át.
+Kóbor zabáló: életerő 39, támadási képesség 31, védettségi szint 37, varázserő 19 (kizárólag védekezésre használja varázslatpontjait). A szörnyeteg hatalmas csapásokkal és harapással támad, összesen 6-14 életerő veszteséget okozva.
+Ha győztél, lapozz a 125-re!
+Ha téged győztek le, lapozz a 60-ra!
+
+=== 032 ===
+Átszakítod a pókhálót, mely eléggé tapad, így elvesztegetsz pár percet, mire nagyjából megszabadulsz tőle. S mire ezzel éppen végzel, idegesítő surrogás hallatszik, s a fejed felett két hatalmasra nőtt pók jelenik meg. Egyenként is elérik egy kifejlett borjú méretét, így komoly ellenfeleknek számítanak, a rágójukról csöpögő méregről nem is beszélve.
+Sajnos, már nincs időd elmenekülni, kénytelen vagy összecsapni velük, ha élni akarsz.
+Első óriáspók: életerő 23, támadási képesség 28, védettségi szint 30. Az óriáspók harapásaival támad, 2-7 életerő veszteséget okozva (ebből harapásonként 2 pont maradandó veszteség).
+Második óriáspók: életerő 26, támadási képesség 26, védettségi szint 31. Az óriáspók harapásaival támad, 3-8 életerő veszteséget okozva (ebből harapásonként 2 pont maradandó veszteség).
+Ha győztél, lapozz a 123-ra!
+Ha téged győztek le, lapozz a 74-re!
+
+=== 033 ===
+Kisebb-nagyobb sziklák között visz az utad, s amennyire meg tudod állapítani, ezek a darabok elég magasról zuhantak le ide. Amikor felnézel, valamiféle rámpát is felfedezni vélsz, ám képtelenségnek tűnik feljutni rá, mert jókora darabon leszakadt.
+Ha mégis megpróbálsz feljutni, lapozz a 84-re!
+Ha haladsz tovább, lapozz a 183-ra!
+
+=== 034 ===
+Zuhanásod hosszúnak tűnik, jóllehet, biztos vagy benne, pár méternél nem estél többet. Igaz, eléggé megütöd magad (1d6 életerőt veszítesz), de a tárgyaid is sérülés nélkül vészelik át a megpróbáltatást. Sajnos, felette a csapóajtó nyomban bezáródik, így esélyed sincs arra, hogy visszakapaszkodj a lépcsőre. Mindenesetre életben vagy, s most csak ez számít. Biztos vagy benne, hogy ha körbenézel idelent, találni fogsz egy alternatív útvonalat, mely visszajuttat a katakombába, vagy pedig közelebb visz utad végcéljához.
+Annyit sikerül megállapítanod, hogy egy régi csapdakútba kerültél, melynek alján rozsdás vasnyársak meredeznek. Csak a szerencsédnek köszönheted, hogy mindet elkerülted. Néhány csontdarab is roppan a lábad alatt, bár abban biztos vagy, az elmúlt évtizedben te vagy az első, aki idekerültél. A kövek között elég nagy réseket látsz, amelyeken akár fel is kapaszkodhatsz. Ráadásul a levegő sem olyan száraz és áporodott, ami arra enged következtetni, hogy valamiképpen cserélődik. Talán az apró réseken.
+Ha felkapaszkodsz a csapóajtóig, lapozz a 79-re!
+Ha megpróbálsz meglazítani néhány kisebb követ, lapozz a 144-re!
+
+=== 035 ===
+A szikrázás lassan abbamarad. Fogalmad sincs, miféle mágikus vihar söpört végig a területen, de viszonylag simán megúsztad. Folytathatod az utad.
+Lapozz a 96-ra!
+
+=== 036 ===
+A jobb oldali folyosó sokkal monumentálisabb, mint amelyiken eddig haladtál. Úgy tűnik, óriások építették őket, esetleg titánok. Több méteres magasságban szoborfejek díszelegnek a falakon, olyan rút teremtmények hű utánzatai, melyek alighanem itt élnek, odalent, a mélyben. Márpedig ha ez így van, akkor sokkal nehezebb dolgod lesz, mint azt vélted.
+Váratlanul egy sötét alak bukkan fel veled szemben, egy óriás. Épp olyan, mint a társai a teremben. Éppen feléd tart, s ha nem is vett még észre, ez csak idő kérdése.
+Ha megpróbálsz felkapaszkodni a szobrokhoz, hogy elkerüld a találkozást, lapozz a 176-ra!
+Ha bevárod, lapozz a 280-ra!
+
+=== 037 ===
+Hátrálsz egy kicsit, amennyire a hely engedi, majd egy gyors nekifutás után elrugaszkodsz. (Dobj három kockával, és add össze az értéküket!)
+Ha az eredmény nagyobb 13-nál, lapozz a 78-ra!
+Ha kisebb vagy egyenlő, lapozz a 179-re!
+
+=== 038 ===
+A lény nehézkesen fújtat egyet, majd lassan oldalazni kezd; távolodik tőled. Aztán amikor biztonságos távolságba ér, hátat fordít neked, és eltűnik a katakombában. Érezhetően megkönnyebbülsz, egy esetleges összecsapásból egyáltalán nem biztos, hogy te kerültél volna ki győztesen.
+Amikor már biztos vagy benne, hogy nincs a közelben, folytatod az utad.
+Lapozz a 240-re!
+
+=== 039 ===
+Lassan kezded elveszíteni a fonalat, bár még nagyjából tudod, hol tartasz ebben az átkozott labirintusban. Elindulhatsz jobbra, és észak felé is vezet egy járat, amiből belátható időn belül még egy elágazás nyílik.
+Ha északra mész, lapozz a 193-ra!
+Ha jobbra, lapozz a 61-re!
+
+=== 040 ===
+Ha tovább vizsgálódsz idelent, lapozz a 299-re!
+Ha felmész a csigalépcsőn, lapozz a 102-re!
+
+=== 041 ===
+Kicsit megizzadsz, mire felérsz, ám elég magabiztos voltál magadban, hogy egyáltalán megpróbálkozz vele, s lám, erőfeszítésedet siker koronázta. Most, hogy feljutottál, végre nekiindulhatsz a kazamaták végtelenének, hogy utánanézz, merre járnak a manók. A teremből kivezető út egy széles folyosóra visz, melynek falain ugyan látszik a megmunkálás nyoma, ám lényegében alig változott az eredeti állapothoz képest. A folyosó két oldalán rozsdás fáklyatartók vannak a sziklára erősítve, és a falak kormosak. Amennyire meg tudod ítélni, évek óta nem járt erre senki. A folyosó meglepően hosszú, már gyalogolsz egy ideje, amikor bal kéz felől egy keskeny lépcsősort pillantasz meg az egyik beugróban, amelyik felfelé vezet.
+Ha a folyosón mész tovább, lapozz a 109-re!
+Ha a lépcsőt választod, lapozz a 166-ra!
+
+=== 042 ===
+A lovag hihetetlenül könnyedén forgatja a pallosát, mintha nem is egy nehéz fegyvert, hanem egy könnyű tőrt használna. Minden mozdulatából sugárzik az erő, s szinte minden csapása vérző sebeket fakaszt testeden. Hiába minden tudás, hiába a mágikus páncél... egyszerűen képtelen vagy érdemben felvenni vele a küzdelmet. Kalandod véget ért.
+
+=== 043 ===
+Átlépsz a kapun, és a lépcső pillanatok alatt magával ragad. Nem mész túl gyorsan, ám mégsem tudsz szinte semmit kivenni a környezetedből. Mintha egy zárt alagútban haladnál, olyan érzésed támad. Mindenesetre, amikor véget ér a lépcsősor, örömmel szállsz le róla. Kedveled a mágiát, de jobb szereted, ha olyannal találkozol, amelyiket már ismered. Ráadásul, amikor hátrafordulsz, már nem látod magad mögött. Egyirányú úton érkeztél, vissza nem mehetsz.
+A lépcső egy koponyákkal kirakott helyiségbe visz, amennyire meg tudod állapítani, valamiféle temetkezési helyre jutottál. A koponyákat egymásra pakolták, kisebb halmokba, de szemmel láthatóan minden tiszteletet megadva nekik. Körbenézel, és a helyiség túlsó végén egy csigalépcsőt fedezel fel, amely felfelé vezet.
+Ha elindulsz rajta felfelé, lapozz a 102-re!
+Ha idelent nézel körbe alaposabban, lapozz a 242-re!
+
+=== 044 ===
+A bal oldalit választod, és nekivágsz az útnak. A lejtő eléggé meredek, gyakran a falba kell kapaszkodnod, nehogy a lendület térdre kényszerítsen, és esetleg a nyakadat szegd odalent. Jó néhány percre gyalogolsz, amikor omlás állja az utadat, amely eléggé kiterjedtnek tűnik ahhoz, hogy reménytelennek ítéld meg a szétbontását. Kénytelen vagy visszamenni.
+Ha a jobb oldali járaton indulsz el, lapozz a 257-re!
+Ha visszamész az átjárókig, lapozz a 88-ra!
+
+=== 045 ===
+Kóbor zabáló: életerő 39, támadási képesség 31, védettségi szint 37, varázserő 19 (kizárólag védekezésre használja varázslatpontjait). A szörnyeteg hatalmas csapásokkal és harapással támad, összesen 6-14 életerő veszteséget okozva.
+Ha győztél, lapozz a 125-re!
+Ha téged győztek le, lapozz a 2-re!
+
+=== 046 ===
+Sebesre fogod lépteidet, s néhány trükköt is bevetsz, amikor egy alkalmas helyhez érsz: egy keskeny párkányon egyensúlyozol mintegy három méter magasban, míg alattad egy sötét repedés fut; talán elnyeli a követőidet. Úgy tűnik, a módszer bevált, mert a követőid többé nem bukkannak fel.
+Hamarosan egy különös szoborhoz érsz, ami egy lovagot ábrázol. Olybá tűnik, mintha élne, ám amikor megérinted, rá kell döbbenned, hogy kőből van. Mintha valaki kővé változtatta volna.
+Ha elkezded felkutatni, ki tehette ezt, lapozz a 70-re!
+Ha gyorsan tovább haladsz, lapozz a 145-re!
+Ha összetöröd a szobrot, lapozz a 216-ra!
+
+=== 047 ===
+A szikla meglepően könnyen enged, kis híján orra bucskázol a nagy lendülettől. Mire visszanyered egyensúlyodat, hátad mögött már nyoma sincs a rejtekajtónak, mely – úgy tűnik – egyirányú. Körbenézel, és némileg megkönnyebbülten veszed észre, hogy majdnem ugyanott vagy, ahonnan elindultál.
+Két grádics is vezet felfelé. Egy széles lépcsősor, melynek két oldalán háromembernyi kőszobrok állnak – fogalmad sincs, kiket ábrázolhatnak –, valamint egy meglehetősen romos állapotú grádics, ami csigaházként tekeregve emelkedik az ismeretlenbe.
+Ha a lépcsősoron indulsz felfelé, lapozz az 54-re!
+Ha a grádicson, lapozz a 206-ra!
+
+=== 048 ===
+Kicsit hátrálsz, hogy legyen helyed nekifutni, sőt, még egy közepes méretű sziklát is kiszemelsz, amiről elrugaszkodhatsz... ám mindez kevésnek bizonyul. Ujjaid elvétik a kiszemelt kapaszkodót, és jócskán összetörve magad zuhansz alá (veszítesz 2d6 életerőt).
+Ha teszel még egy próbát, lapozz a 94-re!
+Ha haladsz tovább, lapozz a 183-ra!
+
+=== 049 ===
+Nem vagy biztos abban, hogy le tudnád győzni a lovagot, ezért aztán elfogadod az ajánlatát. Szinte mindened átadod, a ruházatodon és a kardodon kívül. Bízol benne, hogy ennyi is elegendő lesz a feladatod teljesítéséhez. Persze nem árt majd jobban beosztanod az erődet, s talán hasznos lenne majd mielőbb egy páncél után nézni.
+Szerencsére a lovag szavatartó, hiszen amikor az utolsó mágikus eszközt is lerakod elé a földre, akkor felemeli a kezét, és mozdulata nyomán kinyílik a hatalmas kapu.
+– Menj! – mondja akkor, te pedig átlépsz a kapun.
+Egy vörös kristályok borította járatba jutottál. A hely eléggé kísérteties, a papok hasonlóan festették le az Alsóbb Világokat. Őszintén reméled, hogy azért még nem ereszkedtél olyan mélyre...
+Folytatod az utad, és hamarosan magad mögött hagyod a helyet. Ekkor egy ismerős alak lép eléd: a lovag, aki átengedett a Kapun. A felszerelésed hozza hiánytalanul.
+– Remélem, képes leszel végrehajtani a feladatodat! – mondja magyarázkodás helyett. – Csak így segíthettem túljutni az egyik legveszélyesebb helyen. – Pillanatokkal később már nyomát sem látod.
+Lapozz a 96-ra!
+
+=== 050 ===
+Magad sem tudod, miért, de ezúttal sokkal csábítóbb a menekülés, mint a harc, s ennek megfelelően cselekszel. Még mielőtt a lény egyáltalán végig is gondolhatná, mivel hozta őt össze a sors, megfordulsz, és teljes erőbedobással rohanni kezdesz bele a vakvilágba, bízva benne, hogy sikerül leráznod üldözőidet. (Dobj ötször a kockával! A dobott értékeket add össze!)
+Ha a dobások összege nagyobb, mint 20, lapozz a 9-re!
+Ha kisebb vagy egyenlő, lapozz a 190-re!
+
+=== 051 ===
+Elég volt csupán egyetlen lépést elvétened ahhoz, hogy a bokád megbicsaklódjon, aztán máris átbucskázol a fejeden, s innentől kezdve nincs megállás. A meredély elég magas, s mire leérsz, már nem vagy eszméleteden. Rengeteg apró sérülést szenvedtél, s csontjaid között sem sok maradt épségben. Kalandod véget ért.
+
+=== 052 ===
+A szappanbuborék, várakozásoddal ellentétben, nem pukkan el, ám te hamarosan ott állsz a csigalépcső közelében. Mögötted egy hosszú folyosó terül el, amin egy hatalmas termetű lény éppen távolodik tőled. A szappanbuborékot viszont sehol nem látod.
+Ha a csigalépcső felé indulsz, lapozz a 276-ra!
+Ha követed a lényt, lapozz a 171-re!
+
+=== 053 ===
+A teleportáló-kör kristályai egyre erősebb fénnyel világítanak, aztán hirtelen fordul egyet a világ, s mire ismét fel tudod mérni a környezetedet, már egészen máshol jársz. A hely furcsamód ismerősnek tűnik, mintha egyszer már jártál volna ezen a helyen. Percekbe telik, mire rájössz, hova kerültél... oda, ahonnan elindultál.
+Úgy becsülöd, valahol a második-harmadik szintjén lehetsz annak a gigantikus barlangrendszernek, mely a Vas-hegység alatt húzódik. Ha helyesek az értesüléseid, akkor a felső szintet ezen a vidéken szinte kizárólag a manók birtokolják, ők bizonyára nem merészkednek ennyire le. Ami persze nem jelenti azt, hogy eseménytelen út elé nézel... Sőt!
+A felfelé vezető járat valószínűleg a manókhoz visz, míg a lefelé vivő a mélységbe vezet. Szerencsére a fénnyel nincs semmi bajod, Yvrain Magiszter megbűvölte a szemed, s így számodra idelent is nappali világosság van.
+Ha felfelé indulsz, lapozz a 133-ra!
+Ha lefelé, lapozz a 274-re!
+
+=== 054 ===
+Még két lépést sem teszel meg, amikor két dolog is történik egyszerre: az egyik szobor feléd fordul, és azzal a hatalmas pallossal lecsap rád, amire eddig támaszkodott. Ezzel egy időben a lábad alatt megnyílik a talaj... Csupán az egyik eseményre reagálhatsz, a döntés a kezedben van!
+Ha lehúzódsz a pallos elől, lapozz a 269-re!
+Ha megpróbálod elkerülni a zuhanást, lapozz a 155-re!
+
+=== 055 ===
+– A Halálontúli Királyt keresem! – mondod a szarvas-oroszlánnak, mert titkon arra számítasz, nem csupán megérti kérdésedet, hanem választ is ad rá.
+A teremtmény megrázza a fejét.
+– Akkor rossz helyen jársz!
+– Tudod, merre találom? – lelkesülsz fel.
+– A mélyben – hangzik a válasz. – S ha el akarsz jutni hozzá, akkor meg kell halnod.
+A homlokodat ráncolod. Ez nagyon baljósnak hangzott. Netán egy közelgő támadást jelez?
+Ha rárontasz a lényre, lapozz a 135-re!
+Ha megvárod, amíg befejezi, lapozz a 205-re!
+
+=== 056 ===
+Ahogy haladsz, egyre nagyobb és egyre több villám csapkod körülötted. Bízol benne, hogy nem okoznak galibát, azonban tévedsz. Hirtelen vad villámzáporban találod magad, és utána már nincs semmi. Kalandod véget ért.
+
+=== 057 ===
+Minden tudásodat latba veted, és megvizsgálod az apró, árulkodó repedéseket. Már majdnem feladod, amikor egy apró, éjfekete drágakövet pillantasz meg a sziklában, valamivel a fejed fölött. Amennyire ismered ezt a követ, mágiatárolóként szokták használni. Elképzelhető, hogy ha feltöltöd varázserővel, akkor itt egy rejtekajtó nyílik ki, de persze az is lehet, hogy tévedsz.
+Ha megpróbálod feltölteni, lapozz a 142-re!
+Ha széttöröd a drágakövet, lapozz a 253-ra!
+Ha visszatérsz a csapóajtóhoz, lapozz a 228-ra!
+
+=== 058 ===
+Jó darabig egyenesen haladsz, miközben a falakat fürkészed, melyet két oldalt, mozaikkövekből kirakott képek díszítenek. A képek törpék és manók küzdelmét mesélik el, de több információt nem adnak, hiába mereszted a szemed.
+Aztán egyszer csak megnyílik a lábad alatt a föld, és egy ferde aknában találod magad, melynek falai szerencsére már nem olyan simák, mint tervezői megálmodták, így van esélyed rá, hogy megkapaszkodj. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 82-re!
+Ha nem sikerült, lapozz a 188-ra!
+
+=== 059 ===
+Villámgyorsan lerakod a tárgyaidat a földre, még a páncélt is jobbnak látod levetni. A szikrák egyre nagyobbak, mintha valóban robbanás készülne.
+Ha csak egy varázstárgyad volt, lapozz a 6-ra!
+Ha kettő vagy három, lapozz a 132-re!
+Ha háromnál több, lapozz a 298-ra!
+
+=== 060 ===
+A különös teremtmény ellenállhatatlan energiával ront neked, és ez egy kicsit meg is rettent. Talán ennek köszönhető, hogy hiába veted be minden tudásod, valahogy rendre nem úgy sikerülnek a támadásaid, ahogyan szeretnéd, s néhány igen kritikus hibát is vétesz. Kalandod véget ért.
+
+=== 061 ===
+Egy folyosó közepén állsz. Északra fal előtted, arra nem mehetsz tovább. Balra és jobbra viszont szabad az út, mint ahogy déli irányban is. Neked mindössze döntened kell, merre folytasd az utadat ebben az őrületes labirintusban.
+Ha balra mész, lapozz a 39-re!
+Ha jobbra, lapozz a 254-re!
+Ha délre, lapozz a 175-re!
+
+=== 062 ===
+Hiába minden erőfeszítés; mielőtt sikerülne összetörnöd a tükröt, a szörnyeteg átlép a felszínén, és hátborzongatóan üvöltve neked támad. Ha nem tudnád, hogy reménytelen lenne elmenekülni előle, bizony hátat fordítanál neki, hogy sikoltozva tűnj el a sötétben. De úgyis utánad jönne, s akkor már jobb, ha itt teszed próbára a tudásod és a szerencsédet.
+Tükörszörny: életerő 45, támadási képesség 28, védettségi szint 34. A tükörszörny immúnis a mágiára, azaz hiába varázsolsz rá, nem fognak rá hatni! A szörnyeteg hatalmas karmaival támad, összesen 3-18 életerő veszteséget okozva.
+Ha győztél, lapozz a 214-re!
+Ha téged győztek le, lapozz a 180-ra!
+
+=== 063 ===
+Az utolsó pillanatban kuporodsz le, és a kezeddel véded a fejed a szilánkoktól, így megúszod a robbanást. Igaz, a dolog nem úgy sikerült, ahogyan elképzelted. Ráadásul, ha van is itt bármiféle rejtekajtó, azt már soha nem tudod kinyitni. Kénytelen vagy visszatérni a csapóajtóhoz.
+Lapozz a 228-ra!
+
+=== 064 ===
+Ezek az apróságok komoly fenyegetést jelenthetnek rád nézve, ezért sietősre veszed a lépteidet, s hamarosan messzire magad mögött hagyod őket. Bízol benne, hogy nem maradnak a nyomodban, mert akkor komoly gondoknak nézel elébe. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 46-ra!
+Ha nem sikerült, lapozz a 284-re!
+
+=== 065 ===
+A csigalépcső egy koponyákkal kirakott helyiségbe vezet. Amennyire meg tudod állapítani, valamiféle temetkezési helyre jutottál. A koponyákat egymásra pakolták, kisebb halmokba, de szemmel láthatóan minden tiszteletet megadva nekik. Körbenézel, de a helyiségből a csigalépcsőn kívül más út nem vezet kifelé.
+Ha felmész a csigalépcsőn, lapozz a 102-re!
+Ha alaposan körbenézel idelent, lapozz a 242-re!
+
+=== 066 ===
+Most, hogy sikerült megfékezni a zuhanást, könnyedén mászol lefelé. Hamarosan manóvartyogást hallasz alulról. Úgy tűnik, egyenesen néhány manó nyakába pottyantál volna. A járat utolsó méterei elég simák, így elég kockázatos rámerészkedni. Persze, ha találkozni akarsz a manókkal...
+Ha leugrasz a manók közé, lapozz a 224-re!
+Ha visszamászol, lapozz a 103-ra!
+
+=== 067 ===
+Idegen helyen könnyű elveszíteni az időérzéket, így aztán nincs semmi meglepő abban, hogy fogalmad sincs, mekkora távolságot tehettél meg. Minden idegszálad megfeszül, érzed a veszélyt, de képtelen vagy azonosítani a forrását. Aztán hirtelen meghallod a lépéseket... bár egyelőre képtelen vagy eldönteni, hogy közelednek, avagy távolodnak.
+Ha megállsz és várakozol, lapozz a 22-re!
+Ha folytatod az utad, lapozz a 162-re!
+Ha megpróbálsz elrejtőzni, lapozz a 219-re!
+
+=== 068 ===
+Arról a helyről, ahova jutottál, csak délre és balra vezet út. Nem sok választási lehetőség, de legalább ennyivel is könnyebb meghoznod a döntésed.
+Ha délre indulsz, lapozz a 141-re!
+Ha balra, lapozz a 172-re!
+
+=== 069 ===
+Agyaras óriás: életerő 90, támadási képesség 40, védettségi szint 24. Az óriás brutálisan erős, minden egyes sikeres támadása 3-18 életerő veszteséget okoz.
+Ha győztél, lapozz a 288-ra!
+Ha téged győztek le, lapozz a 12-re!
+
+=== 070 ===
+Körbejárod a környéket, de senkit nem találsz, aki esetleg képes lenne kővé változtatni bárkit. Persze, talán jobb is így. Mindenesetre visszatérsz a szoborhoz, ami nyilvánvalóan egy régebbi találkozás szomorú mementója.
+Ha tovább haladsz, lapozz a 145-re!
+Ha összetöröd a szobrot, lapozz a 216-ra!
+
+=== 071 ===
+A bal oldali mélyén fogaskerekeket tapintasz, meg valami nyálkás moszatot, melynek érintését követően irtózatosan elkezd viszketni a tenyered, s bizony már a kapaszkodás sem megy olyan könnyen. (Dobj egy kockával! Ha a dobás értéke páros, akkor sikerült legyűrnöd a viszketést, ha páratlan, akkor ujjaid elengedték a kapaszkodót!)
+Ha párost dobtál, lapozz a 93-ra!
+Ha páratlant, lapozz a 200-ra!
+
+=== 072 ===
+Amikor hangosan kimondod a megfejtést – HOLD –, a láda fedele felpattan, és bársonnyal borított belsejében egy üvegcsét, egy karpántot és egy zöldes fényben tündöklő diót pillantasz meg. (Az üvegcsében gyógyital van, ami maximumra állítja vissza az életerődet, amikor megiszod. A karpánt 5 ponttal növeli viselőjének védettségi szintjét. A zöld dió elfogyasztásával az általad kiválasztott tulajdonságod – életerő, támadási képesség, védettségi szint, varázserő, szerencse – értékét növelheted meg maradandóan 4 ponttal.)
+Mivel idelent már úgysem terem számodra több babér, felmész a csigalépcsőn.
+Lapozz a 102-re!
+
+=== 073 ===
+Megfontoltan kezded a feltöltést, nem akarsz sem túl keveset, sem túl sokat áldozni a varázserődből, ezért a középértéknél maradsz. A kő eleinte halvány sárga fényben pulzál, majd színe zöldre változik, s ezzel egyidejűleg valami kattan a falban, de nem látsz változást.
+Ha nekifeszülsz a sziklának, lapozz a 47-re!
+Ha visszamész a csapóajtóhoz, lapozz a 228-ra!
+
+=== 074 ===
+A méreg legyengít, ráadásul az okozott sebek is komolyan nehezítik a dolgodat. A pókok kihasználják természetes képességeiket, és sokszor a magasból marnak beléd, amikor a másik pókkal harcolsz éppen. Kalandod véget ért.
+
+=== 075 ===
+Agyaras óriás: életerő 90, támadási képesség 40, védettségi szint 24. Az óriás brutálisan erős, minden egyes sikeres támadása 3-18 életerő veszteséget okoz.
+Ha győztél, lapozz a 288-ra!
+Ha téged győztek le, lapozz a 140-re!
+
+=== 076 ===
+Úgy becsülöd, három nagy ugrást kell megtenned ahhoz, hogy épségben feljuss. Az persze biztos, hogy ha elvéted valamelyik ugrást, akkor csúnyán összetörheted magad, ám bízol a tudásodban és a szerencsédben. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 41-re!
+Ha nem sikerült, lapozz a 160-ra!
+
+=== 077 ===
+Miközben eljutsz a szoba túlsó oldalára, kényelmetlen érzésed tovább fokozódik, majd egyszerűen megszűnik, mintha nyoma se lett volna. A képkeret mögött valóban egy papírlap lapul, rajta mindössze két, értelmetlennek tűnő szócska olvasható: HARB DORAE.
+Lapozz előre a Rejtvények és rejtjelkulcsok című részhez, és a betűk alapján számold ki, hova kell továbblapoznod!
+
+=== 078 ===
+Könnyedén átugrasz az olajos tócsa felett, és biztosan fogsz talajt a túloldalon. Megkönnyebbülve sóhajtasz fel, immár semmi akadálya, hogy folytasd az utadat.
+Majd ötven métert gyalogolsz nyílegyenesen, amikor egy elágazáshoz érsz, amelynek mindkét ága erőteljesen lejt. Fogalmad sincs, mit rejt a mély, s melyik elágazás hova vezet, de valószínű, hogy mindkettő közelebb visz célod eléréséhez.
+Ha a bal oldalin mész tovább, lapozz a 44-re!
+Ha a jobb oldalin, lapozz a 257-re!
+
+=== 079 ===
+A kövek közötti rések elég nagynak tűnnek, ezért megpróbálsz felkapaszkodni a csapóajtóig, hogy amennyiben sikerülne megpiszkálni a szerkezetet, visszajuss a lépcsőre. A feljutás nem túl nehéz, bár azért néha megszenvedsz vele, mivel a kövek egyes helyeken elég omladékonynak bizonyulnak. Ennek ellenére eljutsz a csapóajtóig, ám hiába mereszted a szemed, nem látsz semmilyen szerkezetet, csupán két sötét nyílás ásítozik feléd. Mindkettő mágiával van elsötétítve, így hiába van varázslat a szemeden, nem látsz be a nyílásokba.
+Ha semlegesíted a nyílásokon lévő mágikus sötétséget, lapozz a 11-re!
+Ha benyúlsz a nyílásokon, bízva benne, hogy megtalálod a csapóajtó nyitószerkezetét, lapozz a 120-ra!
+Ha lemászol, lapozz a 247-re!
+
+=== 080 ===
+Egy tükörsima falú folyosóban állsz, előtted és mögötted sima falak, két oldalt azonban járat vezet. A falak sötét színűek, és semmilyen támpontot nem adnak a tájékozódásra.
+Ha balra indulsz, lapozz a 175-re!
+Ha jobbra, lapozz a 249-re!
+
+=== 081 ===
+Egészen a terem falához húzódsz, minél távolabb az óriásoktól, akik immár ügyet sem vetnek rád. Minden idegszáladdal a teremtményeket figyeled, ám háborítatlanul haladhatsz el mellettük, és nem sokkal később eléred a terem túlsó végét, ahonnan két másik folyosó is nyílik.
+Ha a bal oldalin indulsz el, lapozz a 158-ra!
+Ha a jobb oldalin, lapozz a 36-ra!
+
+=== 082 ===
+Csupán néhány lépésnyit csúszol, amikor sikerül a lábad beleakasztani egy kiszögellésbe, s ezzel egyidejűleg elkapni egy másik kiálló követ. Egy pillanatra megpihensz, majd...
+Ha mászni kezdesz lefelé, lapozz a 66-ra!
+Ha visszamész a folyosóra, lapozz a 103-ra!
+
+=== 083 ===
+Mivel úgy tűnik, a lény nem vett észre, ezért kilépsz rejtekhelyedből, és ismét kiáltasz neki. Az eredmény azonban nem egészen az, amit reméltél. A teremtmény felüvölt, és neked ront. Nagyon éhesnek tűnik...
+Kóbor zabáló: életerő 39, támadási képesség 31, védettségi szint 37, varázserő 19 (kizárólag védekezésre használja varázslatpontjait). A szörnyeteg hatalmas csapásokkal és harapással támad, összesen 6-14 életerő veszteséget okozva.
+Ha győztél, lapozz a 125-re!
+Ha téged győztek le, lapozz a 60-ra!
+
+=== 084 ===
+A feladat nem kevés ügyességet és emberfeletti összpontosítást kíván. No meg persze egy kis szerencse sem árt soha. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 154-re!
+Ha nem sikerült, lapozz a 48-ra!
+
+=== 085 ===
+A folyosó gigászi méretei lenyűgöznek. A falakon két oldalt különféle szörnyek fejei pompáznak szoborként megalkotva, elég magasan ahhoz, hogy arra a következtetésre juss, ezt a helyet nem emberméretűeknek építették. Nagyjából a folyosó közepén egy lépcsőt veszel észre, ám mielőtt felmennél rajta, úgy véled, nem árt azt is megtudni, hova vezet a folyosó.
+Nem sokkal később egy hatalmas teremhez jutsz, ahol öt különös, agyarral rendelkező óriást veszel észre, akik így, együttesen túl nagy erőt képviselnek, ezért jobbnak látod visszahúzódni.
+Ha a lépcsőt veszed szemügyre, lapozz a 166-ra!
+Ha visszamész a csigalépcsőhöz, lapozz a 276-ra!
+
+=== 086 ===
+Kiszúrsz magadnak egy viszonylag magas helyet, ahol apró sziklák nehezítik a feljutást, ráadásul egy közel egy méter széles repedésen kellene átjutnia, aki ide is követni akar téged. Amikor feljutsz ide, gyorsan meglapulsz. Éppen időben.
+A surrogás felerősödik, és a következő pillanatban a vállad felett ezer apró lényt pillantasz meg. Nem ismered a fajtájukat, de elég sokan vannak, hogy megrémítsenek bárkit. Szerencsére téged nem vesznek észre, így türelmesen megvárod, amíg elvonulnak. Így már nincs akadálya, hogy folytasd az utad.
+Hamarosan egy különös szoborhoz érsz, ami egy lovagot ábrázol. Olybá tűnik, mintha élne, ám amikor megérinted, rá kell döbbenned, hogy kőből van. Mintha valaki kővé változtatta volna.
+Ha elkezded felkutatni, ki tehette ezt, lapozz a 70-re!
+Ha gyorsan tovább haladsz, lapozz a 145-re!
+Ha összetöröd a szobrot, lapozz a 216-ra!
+
+=== 087 ===
+A tükörszörny megállíthatatlanul tör előre, és hosszú farkával rendszeresen sikerül megzavarnia támadásaidat, miközben késpengeként meredező karmai minduntalan utat találnak a védelmeden keresztül. Egy darabig még bízol benne, hogy eséllyel felveheted a harcot vele, azonban percek múltán kiderül, hogy bizony ezúttal te leszel, aki alulmaradsz. Kalandod véget ért.
+
+=== 088 ===
+Széles sziklafal állja utadat, melyen két, boltozatosan kialakított átjáró tátong. A bal oldalit sűrű pókháló fedi, míg a másik túloldalán olajos tócsa terpeszkedik.
+Ha a bal oldalin mész tovább, lapozz a 32-re!
+Ha a jobb oldalin, lapozz a 91-re!
+
+=== 089 ===
+A papír hirtelen lángra kap, a testeden pedig szörnyű fájdalom hullámzik át (veszítesz 3d6 életerőt). Valami láthatatlan, ártó mágia okozta ezt, ami előbb ártalmatlannak mutatta magát, és csak akkor lépett működésbe, amikor már nem volt visszaút. Átkozódva gondolsz arra, aki ezt kitalálta, ám utólag már nem sokat tehetsz ellene, bár az most már nagyon izgat, mi volt a papíron. Talán csak ennyi: meghalsz, ostoba.
+Visszatérsz a csigalépcsőhöz, és lemész a folyosóig.
+Lapozz a 212-re!
+
+=== 090 ===
+Egy kis akadály nem fog elrettenteni szándékodtól. Határozott léptekkel indulsz tovább felfelé, ám két újabb lépés után kénytelen vagy megállni. Csillámló tükör formázódik a semmiből előtted, amit képtelen vagy megkerülni.
+Ha megérinted a tükröt, lapozz a 138-ra!
+Ha visszamész a grádicshoz, lapozz a 206-ra!
+Ha lefelé indulsz, lapozz a 274-re!
+
+=== 091 ===
+Az olajos tócsa sajnos túl nagy, hogy megkerüld, bár talán az átugrásával megpróbálkozhatsz. Persze ez sem lesz könnyű, de erre a feladatra legalább alkalmasnak tartod magad. Van valami, ami megborzongat, amikor arra gondolsz, hogy belelépj.
+Ha átugrod a tócsát, lapozz a 37-re!
+Ha átgyalogolsz rajta, lapozz a 201-re!
+
+=== 092 ===
+A tükör az érintésedre megremeg, és érzed, ahogy egy ellenállhatatlan erő magával ragad. Sötét mélységeket látsz egy pillanatra, majd azok is eltűnnek. Fogalmad sincs, merre jársz, a mágia erről soha nem informál. Aztán hirtelen megállapodsz, a világ szinte forog veled. Egy arénába kerültél, melynek közepén egy lehajtott fejű lovag várakozik türelmesen, hatalmas pallosára támaszkodva. Az aréna túloldalán egy hatalmas kaput veszel észre. Ha el akarsz jutni odáig, alighanem meg kell vívnod a bajnokkal.
+Ha nekirontasz a lovagnak, lapozz a 165-re!
+Ha megszólítod, lapozz a 252-re!
+
+=== 093 ===
+Összeszorítod a fogad, és kizárod a tudatodból a viszketést, mely gyorsan enyhül, és nem sokára teljesen el is múlik. Ezek után már semmi akadálya, hogy működésbe hozd a szerkezetet, és kisvártatva ismét kitárul felette a csapóajtó, és visszakapaszkodhatsz a lépcsősorra, ahonnan ide zuhantál. A csapóajtó hangtalanul visszazárul, te pedig megpillantod a szobrot, mely imént az életedre tört. A szobor közben felvette eredeti helyzetét, s úgy tűnik, nem reagál a jelenlétedre.
+Alaposan megizzadtál, de úgy tűnik, túl vagy egy próbatételen. A kérdés csupán az, miféle próbán? Vajon várnak még rád ilyen meglepetések, vagy csak éppen belebotlottál az egyik ősök hagyatékába?
+Ha folytatod felfelé az utad, lapozz a 90-re!
+Ha inkább a grádicsot választod, lapozz a 206-ra!
+Ha lefelé indulsz, lapozz a 274-re!
+Ha nekiállsz összetörni a szobrokat, lapozz a 182-re!
+
+=== 094 ===
+Ismét hátrálsz egy kicsit, hogy még több helyed legyen nekifutni. Az imént kiválasztott közepes méretű szikla helyett most egy másikat, kicsit távolabbit, de nagyobbat szemelsz ki elrugaszkodásodhoz. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 154-re!
+Ha nem sikerült, lapozz a 215-re!
+
+=== 095 ===
+Ha csak a fekete kövekre lépsz rá, lapozz a 17-re!
+Ha csak a fehérekre, lapozz a 164-re!
+Ha nem foglalkozol ezzel, lapozz a 226-ra!
+
+=== 096 ===
+Hamarosan egy szabályos kör alakú terembe érsz, amelynek közepén egy sötét nyílás – egy kút – ásítozik. Nem látszik le a mélység aljára, azonban látod, hogy kötélhágcsó vezet alá; egy kicsit szakadt, viseltes darab, ami talán azért még megbírja a súlyodat.
+Ha leereszkedsz a mélybe, lapozz a 189-re!
+Ha visszafordulsz, lapozz a 282-re!
+
+=== 097 ===
+Zuhanásod hosszúnak tűnik, jóllehet, biztos vagy benne, pár méternél nem estél többet. Odalent rozsdás acélnyársak közé zuhansz, melyek még különleges páncélodat is képesek átütni, így igencsak megszenveded ezt a zuhanást (1d6 életerőt veszítesz a zuhanás miatt, és 3d6 életerőt a vasnyársak miatt), de a tárgyaid legalább sérülés nélkül vészelik át a megpróbáltatást. Sajnos, felette a csapóajtó nyomban bezáródik, így esélyed sincs arra, hogy visszakapaszkodj a lépcsőre. Mindenesetre életben vagy, s most csak ez számít. Biztos vagy benne, hogy ha körbenézel idelent, találni fogsz egy alternatív útvonalat, mely visszajuttat a katakombába, vagy pedig közelebb visz utad végcéljához.
+Annyit máris sikerül megállapítanod, hogy egy régi csapdakútba kerültél, melynek alján rozsdás vasnyársak meredeznek. Csak a szerencsédnek köszönheted, hogy mindet elkerülted. Néhány csontdarab is roppan a lábad alatt, bár abban biztos vagy, az elmúlt évtizedben te vagy az első, aki idekerültél. A kövek között elég nagy réseket látsz, amelyeken akár fel is kapaszkodhatsz. Ráadásul a levegő sem olyan száraz és áporodott, ami arra enged következtetni, hogy valamiképpen cserélődik. Talán az apró réseken.
+Ha felkapaszkodsz a csapóajtóig, lapozz a 79-re!
+Ha megpróbálsz meglazítani néhány kisebb követ, lapozz a 144-re!
+
+=== 098 ===
+Ekkora tömeggel szemben a tűz az egyetlen, amiben bízol. Ennek megfelelően kiválasztod a Tűzlehelet varázslatot (csak akkor alkalmazhatod, ha még van 9 varázserő pontod), és az apró teremtmények felé fordulva tüzet lehelsz rájuk. A lángok gyorsan végeznek az elöl haladókkal, a többiek pedig jobbnak látják, ha elmenekülnek. Ezt a problémát sikerült megoldanod.
+Nincs akadálya, hogy folytasd az utad.
+Hamarosan egy különös szoborhoz érsz, ami egy lovagot ábrázol. Olybá tűnik, mintha élne, ám amikor megérinted, rá kell döbbenned, hogy kőből van. Mintha valaki kővé változtatta volna.
+Ha elkezded felkutatni, ki tehette ezt, lapozz a 70-re!
+Ha gyorsan tovább haladsz, lapozz a 145-re!
+Ha összetöröd a szobrot, lapozz a 216-ra!
+
+=== 099 ===
+Mindent megteszel, ám ezek a lélektelen, mágiával elbűvölt pengék túltesznek minden eddigi ellenfeleden, és legyőznek. Kalandod véget ért.
+
+=== 100 ===
+Az egyik ütésed különösen erősre sikerül, és a drágakő ezer apró darabra robban szét. Megpróbálsz lekuporodni, hogy kezeddel védd a fejed a szilánkoktól, ám túl lassan reagálsz, így komoly sebeket szenvedsz (3d6 életerőpontot veszítesz). Ez nem úgy sikerült, ahogyan elképzelted. Ráadásul, ha van is itt bármiféle rejtekajtó, azt már soha nem tudod kinyitni. Kénytelen vagy visszatérni a csapóajtóhoz.
+Lapozz a 228-ra!
+
+=== 101 ===
+A folyosó egy lépcsőbe torkollik, amely lefelé vezet. Az első méterek nem is jelentenek problémát, ám utána a lépcső két oldalán legalább ötven méteres mélységgel kell számolnod. Elég egy rossz lépés, és véged.
+Ha elindulsz lefelé a lépcsőn, lapozz a 238-ra!
+Ha visszamész az elágazáshoz, lapozz a 209-re!
+
+=== 102 ===
+Nagyjából kétemeletnyit haladhatsz felfelé, amikor egy széles folyosót pillantasz meg. Ugyanakkor a csigalépcső is folytatódik felfelé.
+Ha tovább haladsz felfelé, lapozz a 184-re!
+Ha megnézed a folyosót, lapozz a 85-re!
+
+=== 103 ===
+Felküszködöd magad a folyosóra. Nem érted, hogyan zuhanhattál le, ám a folyosószinten már minden világossá válik előtted, amikor egyszerűen keresztülnyúlsz a padlón. Illúzió, amely becsapja a szemedet. Ezért zuhantál hát le, s hagytad kis híján itt a fogadat. Átkozódva mászol ki a nyílásból, ám előtte gondosan felméred, meddig terjed, nehogy másodjára is csapdába ess. Innentől kezdve lassabban haladsz, inkább óvatosan kitapogatod a lábaddal az előtted lévő területet, ám hamarosan nyilvánvalóvá válik, hogy nem kell több ilyen csapdától tartanod.
+Nem sokkal később egy furcsa helyhez érkezel. A folyosó látszólag zsákutcába fut, azonban két, faragott elefántcsont rúd mered ki a falból.
+Ha felnyomod mindkét kart, lapozz a 149-re!
+Ha lenyomod mindkettőt, lapozz a 197-re!
+Ha az egyiket fel, s a másikat le, lapozz a 227-re!
+Ha nem érinted meg a karokat, lapozz a 279-re!
+
+=== 104 ===
+Vonj le egy pontot a szerencsédből, mely most maradandóan csökken. Ennyibe kerül, hogy a Szerencse Istene hajlandó adni neked még egy esélyt.
+Dobj hatszor a kockával! A dobott értékeket add össze!
+Ha a dobások összege nagyobb, mint 24, lapozz a 9-re!
+Ha kisebb vagy egyenlő, lapozz a 278-ra!
+
+=== 105 ===
+A wyvernnek beletelik egy kis időbe, amíg észrevesz, ám akkor éles rikoltást hallatva nyomban lecsap rád. Alighanem azt hiszi, te vagy a vacsora, de ehhez persze neked is lesz egy két szavad... na meg kardcsapásod.
+Kétfejű wyvern: életerő 80, támadási képesség 35, védettségi szint 15. A szörnyeteg harapásaival (két feje van!) 1-6/1-6 életerő veszteséget okoz.
+Ha győztél, lapozz a 230-ra!
+Ha téged győztek le, lapozz a 287-re!
+
+=== 106 ===
+Erődet nem akarod már utad legelején felesleges összecsapásokra pazarolni, ezért csendben meglapulsz, és megvárod, amíg az ismeretlen teremtmény lassan arrébb cammog. Addig várakozol, amíg már egyáltalán nem hallod a lépteit. Ekkor előmerészkedsz a kövek mögül, és továbbindulsz.
+Nem mész túl gyorsan, hiszen utad arra vezet, amerre a lényt eltűnni láttad. Mintegy öt perce gyalogolsz, amikor hirtelen megelevenedik melletted a szikla, és az imént látott furcsa lény lép ki belőle, alig egy lépésnyire tőled...
+Ha megpróbálsz elmenekülni, lapozz az 50-re!
+Ha összecsapsz vele, lapozz a 283-ra!
+Ha hátralépsz és megvárod, mit tesz, lapozz a 169-re!
+
+=== 107 ===
+Ha az elágazásnál balra indulsz, lapozz az 58-ra!
+Ha jobbra, lapozz a 101-re!
+
+=== 108 ===
+Hamarosan visszaküszködöd magad a kör alakú terembe. Fogalmad sincs, vajon mekkorát kellett volna ugranod, de nem kockáztattál. Nem volt értelme.
+Ha elhagyod a termet, lapozz a 282-re!
+Ha leereszkedsz a mélybe, lapozz a 189-re!
+
+=== 109 ===
+A folyosó még jó néhány percig halad egyenesen, aztán beletorkollik egy hatalmas teremben, amiben furcsa teremtmények sürögnek-forognak. Leginkább óriásoknak tűnnek, ám az alsó állkapcsukból két agyar meredezik felfelé. Öt egyedet számlálsz meg belőlük. Együttesen túl nagy erőt képviselnek, hogysem sikerrel vedd fel velük a harcot... Persze nem mindig a harc mutatja az utat a továbbjutáshoz...
+Ha megszólítod őket, lapozz a 152-re!
+Ha csendben visszavonulsz, lapozz a 203-ra!
+Ha megpróbálsz elosonni mellettük, lapozz a 223-ra!
+
+=== 110 ===
+A démon mágikus támadásai összezilálnak, hatalmas csapásai pedig vérző sebeket ejtenek rajtad. Kicsit megkésve, de rájössz, hogy ez a kapu téged a pusztulásba visz. Kalandod véget ért.
+
+=== 111 ===
+Második ütésed ezer apró szilánkra zúzza szét a tükröt. Hátborzongató üvöltés hallatszik, és egy méregzöld kézfej esik a lábad elé; a szörnyetegből ennyi jutott át a világodba. Ezt megúsztad, hála gyors döntésednek.
+Szabad felfelé az út.
+Ha elindulsz felfelé, lapozz a 25-re!
+Ha inkább a grádicsot választod, lapozz a 206-ra!
+Ha lefelé indulsz, lapozz a 274-re!
+
+=== 112 ===
+A hely nem csak büdös, de eléggé sötét és szűkös is. Viszont itt tényleg nincsenek manók. Még csupán pár lépést teszel meg, amikor a nyílás előtt ideges manóvartyogást hallasz; nagyon úgy tűnik, a manók meghallották az iménti küzdelem zajait, de most nem mernek utánad jönni. Ez viszont nem sok jót jelent. Mégis, ha visszamész a manókhoz, az gyors és biztos halált jelent, ezt a lehetőséget tehát ki is zárhatjuk. Eltökélten haladsz előre, találomra váltogatod az egyes elágazásoknál az útvonalat. Igazából fogalmad sincs, hova kerültél, de bízol benne, hogy hamarosan kikerülsz innen. Fogalmad sincs, mennyi időt töltöttél már ezen az ocsmány helyen, amikor egy újabb elágazáshoz érsz.
+Bal kéz felől disznóröfögéshez hasonló hang hallatszik, míg jobb kéz felé kísérteties csend vár.
+Ha balra indulsz, lapozz a 163-ra!
+Ha jobbra, lapozz a 225-re!
+
+=== 113 ===
+Lovag: életerő 60, támadási képesség 32, védettségi szint 40. A lovag pallosával 6-11 életerő veszteséget okoz.
+Ha győztél, lapozz a 239-re!
+Ha téged győztek le, lapozz a 263-ra!
+
+=== 114 ===
+A manó szó kiejtése szemlátomást izgatottá teszi az óriásokat, az egyik jelentőségteljesen megsimogatja a hasát, miközben megnyalja nyáltól csöpögő ajkait. Úgy tűnik, a manók a kedvenc eledeleik közé tartoznak. Ez talán nem is haszontalan információ!
+Ha a Halálontúli Királyról érdeklődsz, lapozz a 27-re!
+Ha ott hagyod az óriásokat, lapozz a 234-re!
+Ha rájuk támadsz, lapozz a 210-re!
+
+=== 115 ===
+Életed legostobább tettét követted el, amikor szembefordultál velük. Igaz, hogy aprók, de rengetegen vannak, és a páncélod semmit nem ér velük szemben, hiszen a legkisebb réseken is képesek befurakodni. S tulajdonképpen meglepődni sem marad időd, mert ezek az apróságok tényleg átkozottul gyorsak... még csontok sem maradnak belőled, csupán egy páncél, egy fegyver és néhány, a lények számára emészthetetlen tárgy. Kalandod véget ért.
+
+=== 116 ===
+Magad sem tudod, miért, de ezúttal sokkal csábítóbb a menekülés, mint a harc, s ennek megfelelően cselekszel. Még mielőtt a lény egyáltalán végig is gondolhatná, mivel hozta őt össze a sors, megfordulsz, és teljes erőbedobással rohanni kezdesz bele a vakvilágba, bízva benne, hogy sikerül leráznod üldözőidet. (Dobj ötször a kockával! A dobott értékeket add össze!)
+Ha a dobások összege nagyobb, mint 20, lapozz a 9-re!
+Ha kisebb vagy egyenlő, lapozz a 190-re!
+
+=== 117 ===
+Egy vakmerő ugrással veted magad az ismeretlen mélységre, mely végtelennek tűnik. Arra számítasz, hogy az alján össze fogod törni magad, de vannak ennél rosszabb dolgok is... mint amikor valaki önként átlép a démoni teremtmények létsíkjára. Mert veled éppen ez történt, s arra jobb nem is gondolni, mi lesz veled a démonok között. Kalandod véget ért.
+
+=== 118 ===
+Amennyire lehet, lehasalsz a lépcsőkre, mert határozottan baljós érzéseid támadnak a surrogás hallatán. És megérzésed nem csal meg. Két mágikus penge közeledik egymás után, az egyik hosszában, a másik keresztben hasítja a levegőt, gyakorlatilag lehetetlenné téve, hogy elkerüld őket. Az utolsó pillanatban sikerül előlük kivetődni a folyosóra, ahonnan jöttél, s oda nem követnek már, sőt, ismét eltávolodnak. Nyilván visszatérnek eredeti őrpozíciójukba. Úgy tűnik, errefelé aligha mehetsz tovább.
+Balra a csigalépcső, jobbra az óriások... előtted pedig ez a rendkívül jól őrzött lépcső. Merre tovább?
+Ha a csigalépcső felé mész, lapozz a 276-ra!
+Ha az óriások felé, lapozz a 109-re!
+Ha újra nekivágsz a lépcsőnek, lapozz a 166-ra!
+
+=== 119 ===
+Az egyik varázstárgyad hirtelen felrobban, de a többinek nem esik baja (kockadobással határozd meg, hogy melyik). 2d6 életerőpontot veszítettél! Azután a szikrázás lassan abbamarad. Fogalmad sincs, miféle mágikus vihar söpört végig a területen, de viszonylag simán megúsztad. Folytathatod az utad.
+Lapozz a 96-ra!
+
+=== 120 ===
+Ha a bal oldaliba nyúlsz be, lapozz a 71-re!
+Ha a jobb oldaliba, lapozz a 256-ra!
+
+=== 121 ===
+Nem foglalkozol a kapuval, és folytatod az utad. Alig haladsz túl rajta, a kapu lassan elhalványul, és ismét eltűnik. A járat hamarosan kanyarodni kezd, és jó harminc méter után éleset fordul. Nagyjából sejted, merre járhatsz, egyszerűen becsatlakoztál az elágazás másik szárába; körbejársz tehát.
+Ha visszatérsz oda, ahol a kapu megjelent előtted, lapozz a 174-re!
+Ha folytatod utad, lapozz a 241-re!
+
+=== 122 ===
+A széles lépcsősor két oldalán háromembernyi kőszobrok állnak – fogalmad sincs, kiket ábrázolhatnak. Még két lépést sem teszel meg, amikor két dolog is történik egyszerre: az egyik szobor feléd fordul, és azzal a hatalmas pallossal lecsap rád, amire eddig támaszkodott. Ezzel egy időben a lábad alatt megnyílik a talaj... Csupán az egyik eseményre reagálhatsz, a döntés a kezedben van!
+Ha lehúzódsz a pallos elől, lapozz a 269-re!
+Ha megpróbálod elkerülni a zuhanást, lapozz a 155-re!
+
+=== 123 ===
+A pókok megizzasztottak, de szemernyi kétséged sem volt a felől, vajon ki fog kikerülni győztesen az összecsapásból. Mikor a második pókkal is végzel, egy kicsit megpihensz (a küzdelem tetszett az isteneknek, ezért azzal jutalmaznak, hogy a szerencséd visszaállt eredeti értékére).
+Folytatod az utad. A folyosó hamarosan egy teremhez ér, melynek közepén egy ősrégi, de még működőképesnek tűnő teleportáló-kör pompázik. Ahogy közelebb lépsz, a kör oldalsó szélén néhány kristály halványan világítani kezd.
+Ha belépsz a körbe, lapozz az 53-ra!
+Ha körbenézel a teremben, lapozz a 220-ra!
+
+=== 124 ===
+Abban a pillanatban, amikor megrázod a fejed, a szarvas-oroszlán feléd csap mancsával, és egy szemvillanással később ugyanaz az erő, ami ide hozott, visszalök téged a tükörszobába.
+A bal oldali tükörben egy lovag áll egy hatalmas kőtrónus előtt, míg a veled szemben lévő egy sziklaszirtre nyílik, ami felett egy kétfejű wyvern kering. A jobb oldali tükör törött. A szobából még vezet kifelé egy lépcső is.
+Ha megérinted valamelyik tükröt, lapozz a 260-ra!
+Ha lemész a lépcsőn, lapozz a 130-ra!
+
+=== 125 ===
+Hiába támad a szörnyeteg fáradhatatlanul, neki veted a hátad a sziklafalnak, és hatalmas csapásokkal válaszolsz minden mozdulatára. Néhány gyors csel, és egy szerencsés szúrás nyomán ellenfeled meginog, s te nem habozol kihasználni pillanatnyi erődet. Megkettőzöd erőfeszítéseidet, s ennek eredményeként hamarosan győztesen kerülsz ki a harcból. A szörnyeteg halott. Immár semmi nem akadályoz meg benne, hogy folytasd az utad.
+Lapozz a 240-re!
+
+=== 126 ===
+Három manó nem okozhat problémát, még akkor sem, ha történetesen az egyikük egy sámán. Igaz, a harc nem könnyű, de az összecsapásból te kerülsz ki győztesen, s csak ez számít. Gyorsan körbenézel. A lyuk, amin idekerültél, túl magasan van ahhoz, hogy visszakerülhess, így kénytelen vagy más útvonalat választani. A közelben mintha még vartyogna pár tucat manó, jó lenne eltűnni, mielőtt ideeszi őket a fene.
+A hely eléggé le van pukkanva, a manók nem sok figyelmet szentelnek a környezetüknek. Lerágott csontok, szemét, ürülék... mindenből akad egy kevés... vagy éppen sok. Mindenesetre az egyetlen továbbjutási lehetőséget számodra az a sötét nyílás jelenti, amelyből gyomorforgató bűz árad feléd... de szerencsére manóvartyogást nem hallasz onnan.
+Ha belépsz a nyíláson, lapozz a 112-re!
+Ha végiggondolod a lehetőségeidet, lapozz a 218-ra!
+
+=== 127 ===
+Ügyesen megőrzöd az egyensúlyodat, és sietős léptekkel igyekszel lefelé. A meredély elég meredek és hosszú, de az aljában mintha csillogna valami. Ereszkedés közben egy üreget is megpillantasz, ami elég nagy ahhoz, hogy akár az odafenn keringő wyvern is simán beleférjen.
+Ha folytatod az ereszkedést, lapozz a 14-re!
+Ha bemászol az üregbe, lapozz a 236-ra!
+
+=== 128 ===
+A nagy rohanás kifárasztott, s ez meg is látszik minden mozdulatodon. A különös teremtmény ellenállhatatlan energiával ront neked. Fáradságod miatt hiába veted be minden tudásod, valahogy rendre nem úgy sikerülnek a támadásaid, ahogyan szeretnéd, s néhány igen kritikus hibát is vétesz. Kalandod véget ért.
+
+=== 129 ===
+Még csupán néhány karcsapást teszel meg a vízben, amikor rádöbbensz, hogy ha át is jutsz a túlsó partra, halálosan ki leszel fáradva, mert páncélod és fegyverzeted túlságosan nehéz.
+Ha visszatérsz a partra, és leveszed a páncélodat, lapozz a 295-re!
+Ha tovább úszol, lapozz a 185-re!
+
+=== 130 ===
+Jobbnak látod, ha elhagyod a tükörszobát, s inkább visszatérsz a folyosóra. Ezúttal szerencsére már nem kell összecsapnod a mágikus ikerpengékkel, gondolod magadban. Nos, ez csak részben igaz. A lépcső közepénél ugyanis áthatolhatatlan acélfal emelkedik, amelyen alighanem egy óriás sem tudna átjutni, feltéve, hogy be tudja préselni magát erre a keskeny lépcsőfeljáróra. Úgy tűnik, innen csak felfelé, a tükörszoba felé van út.
+Lapozz a 266-ra!
+
+=== 131 ===
+Ha felnyomod mindkét kart, lapozz a 149-re!
+Ha lenyomod mindkettőt, lapozz a 197-re!
+Ha az egyiket fel, s a másikat le, lapozz a 227-re!
+Ha nem érinted meg a karokat, lapozz a 279-re!
+
+=== 132 ===
+Az egyik varázstárgyad hirtelen felrobban, de a többinek nem esik baja (kockadobással határozd meg, hogy melyik). Azután a szikrázás lassan abbamarad, és nyugodtan visszaveheted a varázstárgyaidat. Fogalmad sincs, miféle mágikus vihar söpört végig a területen, de viszonylag simán megúsztad. Folytathatod az utad.
+Lapozz a 96-ra!
+
+=== 133 ===
+Mielőtt elindulnál a mélybe, úgy véled, célszerű feltérképezni, merre is járnak a manók. Jobb elkerülni a meglepetéseket, amit esetleg néhány kíváncsi manókölyök jelenthet rád nézve. Bár, ilyen mélyre talán már ők sem merészkednek. Mindenesetre egy kis időd nem árt rászánni a felderítésre.
+A kazamaták méretéről csupán halovány elképzeléseid vannak, fogalmad sincs, miféle népség vehette a fáradságot, hogy hatalmas csarnokokat vájjon a sziklákba, melyeket hatalmas lépcsősorok kötnek össze. Minden lépés kockázatos, hiszen semmit nem tudsz erről a helyről. Csapdák éppúgy várhatnak rád, mint ahogy az enyészet is megviselte az egyes helyeket. Meglehet, épp a következő lépcsőfok lesz az, ami megadja magát az évszázadok terhének, s veled együtt aláhull a mélybe.
+Két grádics is vezet felfelé. Egy széles lépcsősor, melynek két oldalán háromembernyi kőszobrok állnak – fogalmad sincs, kiket ábrázolhatnak –, valamint egy meglehetősen romos állapotú grádics, ami csigaházként tekeregve emelkedik az ismeretlenbe.
+Ha a lépcsősoron indulsz felfelé, lapozz az 54-re!
+Ha a grádicson, lapozz a 206-ra!
+
+=== 134 ===
+Leveszed a páncélod, és némi pihenő után ismét nekivágsz a víznek. Bízol az erődben és a kitartásodban, és nálad van a kardod, bár vízben eléggé nehézkes lenne használni. (A páncélod levétele miatt a védettségi szinted 15 ponttal csökkent!)
+Hamarosan ismét látod a hullámokat, s mintha közeledne valami feléd a vízfelszín alatt.
+Ha megpróbálsz kimenekülni a partra, lapozz a 156-ra!
+Ha itt várod be, lapozz a 199-re!
+
+=== 135 ===
+Szarvas-oroszlán: életerő 42, támadási képesség 26, védettségi szint 31, varázserő 40. A szörnyeteg felváltva alkalmazza a hagyományos és a mágikus támadásokat (minden páratlan körben mágiát használ). Hagyományos módon 2-7 életerő veszteséget okoz.
+Ha győztél, lapozz a 186-ra!
+Ha téged győztek le, lapozz a 275-re!
+
+=== 136 ===
+Már a harmadik koponyánál tartasz, amikor hátborzongató csikorgást hallasz. Mint amikor néhány koponya a maradék fogait csikorgatja. Megpördülsz, és fél tucat lebegő koponyával nézel farkasszemet. Nagyon úgy tűnik, rossz néven vették, hogy megszentségtelenítetted a helyüket.
+Lebegő koponyák (6 darab, azonos értékekkel): életerő 18, támadási képesség 20, védettségi szint 20, varázserő 30. A koponyák mindig a kör végén támadnak, és 1-1 villámot lőnek beléd, ami egyenként 1-6 életerőt sebez.
+Ha győztél, lapozz a 192-re!
+Ha téged győztek le, lapozz a 24-re!
+
+=== 137 ===
+Eszedbe jut, mit is olvastál azon a papíroson: aki át akar lépni a halál kapuján, annak meg kell halnia előbb... Nos, úgy tűnik, nincs más választásod. Meg kell inni a mérget, s remélni, hogy a szöveg nem hazudott.
+Ha felhajtod az italt, lapozz a 277-re!
+Ha ivás nélkül lépsz át a kapun, lapozz a 161-re!
+
+=== 138 ===
+A tükör felszíne hideg, ám érintésed hatására a tiszta tükörkép hirtelen elfolyósodik, s a következő másodpercben egy rémisztő humanoid néz farkasszemet veled. Igazából képtelen vagy meghatározni a külsejét, mely leginkább egy óriásra emlékeztet, persze eltekintve hatalmas, hármas karomban végződő kezeiről és sárkánygyíkszerű farkáról, mellyel idegesen csapkod. Hatalmasra tátott szájából késnyi agyarak villannak elő, a fején pedig szemekben végződő szarvak meredeznek.
+Ha elhátrálsz a tükörtől, lapozz a 15-re!
+Ha megpróbálod széttörni, lapozz a 237-re!
+
+=== 139 ===
+Az utolsó pillanatban sikerül kikapaszkodnod a partra, üldöződ pedig nem merészkedik a sekélyebb régióba. Így megmenekültél, de úgy tűnik, valahogy másként kell átjutnod, mert a víz szörnyetege elpusztít, ha még egyszer a hullámok közé merészkedsz. Talán nem lenne haszontalan átvizsgálni az innenső partot, hátha eszedbe jut közben valami megoldás, vagy találsz valamit, ami segíthet az átjutásban.
+Lapozz a 251-re!
+
+=== 140 ===
+A bordarepesztő ütésekkel szemben nem találsz megfelelő ellenszert. Fürgeséged ugyan ideig-óráig előnyt nyújt, ám ha az óriás ütése eltalál, az olyan, mintha egy hatalmas követ ejtenének rád. Az utolsó ütést követően elsötétül előtted a világ. Kalandod véget ért.
+
+=== 141 ===
+Északra egy hosszabb folyosó vezet, mint ahogy déli irányban is. Nagyjából középen állsz, ráadásul jobb kéz felé szintén van egy járat.
+Ha északra indulsz, lapozz a 68-ra!
+Ha délre, lapozz a 254-re!
+Ha jobbra, lapozz a 10-re!
+
+=== 142 ===
+Ha 10 varázserőpontot áldozol a drágakő feltöltésére, lapozz a 29-re!
+Ha 20 pontot, lapozz a 73-ra!
+Ha 30 pontot, lapozz a 198-ra!
+
+=== 143 ===
+Határozottan indulsz tovább, bár sejtéseid arra engednek következtetni, hogy hamarosan ismerős helyre tévedsz majd. S ez valóban így is történik. Ismét ott állsz az elágazás előtt. Akár visszafordulsz, akár tovább mész, ugyanoda fogsz jutni, így ismét nekivágsz. Ahogy haladsz, az egyik helyen egy kapu tűnik elő a semmiből. Semmi akadálya annak, hogy belépj rajta.
+Lapozz a 204-re!
+
+=== 144 ===
+Erőfeszítésed siker koronázza, és egy kisebb területen sikerül megbontanod annyira a falat, hogy a keletkezett résen átpréselhesd magad. Nedvességben tocsogsz bokáig, de azt nem mernéd rámondani, hogy víz... Ahhoz túlságosan mocskos és büdös. De legalább a csapdából kijutottál, s amennyire meg tudod állapítani, valahol a katakombában vagy ismét. Jobbra és balra is vezet folyosó, merre indulsz?
+Ha jobbra, lapozz a 18-ra!
+Ha balra, lapozz a 291-re!
+
+=== 145 ===
+A szobor után egy rámpán mész fel, amelyre rászáradt vérfoltok bizonyítják, hogy évekkel ezelőtt itt szörnyű küzdelem folyhatott. Még néhány csontot is látsz a közelben heverni, bár fogalmad sincs, miféle fajú lények küzdöttek itt egymással. Némán törtetsz előre, igyekszel megtalálni azt az utat, amelyen eljuthatsz a Halálontúli Királyhoz. Biztos vagy benne, nem lesz könnyű, de az eljutás talán a legkönnyebb része a feladatodnak, s hogy mi lesz a találkozáskor, annak csak az istenek a megmondhatói.
+Széles sziklafal állja utadat, melyen két, boltozatosan kialakított átjáró tátong. A bal oldalit sűrű pókháló fedi, míg a másik túloldalán olajos tócsa terpeszkedik.
+Ha a bal oldalin mész tovább, lapozz a 32-re!
+Ha a jobb oldalin, lapozz a 91-re!
+
+=== 146 ===
+Úgy tűnik, ez a módszer nem vezet eredményre. Vagy megpróbálkozol a mágikus feltöltéssel, vagy pedig vissza kell bandukolnod a csapóajtóig, hogy ott próbálkozz a kijutással.
+Ha 10 varázserőpontot áldozol a drágakő feltöltésére, lapozz a 29-re!
+Ha 20 pontot, lapozz a 73-ra!
+Ha 30 pontot, lapozz a 198-ra!
+Ha visszatérsz a csapóajtóhoz, lapozz a 228-ra!
+
+=== 147 ===
+Három manó normális esetben a fél fogadra se lenne elegendő, ám a manósámán jelenléte alaposan felborítja az egyensúlyt. A manók folyamatosan támadnak, gyakran hátulról is, miközben a sámán varázslatokat szór rád. Így aztán egyáltalán nem kell csodálkozni, ha te maradsz alul. Kalandod véget ért.
+
+=== 148 ===
+Hirtelen erős szél próbál magával ragadni, az arcodba fagyó fagyos levegő egy pillanatra fullasztóvá válik, majd hirtelen minden kitisztul körülötted. A fejed fölött egy kétfejű wyvern kering a levegőben, alig néhány méter választ csak el tőle. Egy sziklaszirten állsz, egy rendkívül meredek ösvény vezet lefelé innen.
+Ha kivárod, mit tesz a wyvern, lapozz a 105-re!
+Ha megpróbálsz lejutni az ösvényen, lapozz a 271-re!
+
+=== 149 ===
+Határozott mozdulattal felnyomod mindkét kart, majd várod, hogy mi történik. Nos, ezúttal semmi sem. Valószínűleg más kombinációra van szükség...
+Ha lenyomod mindkettőt, lapozz a 197-re!
+Ha az egyiket fel, s a másikat le, lapozz a 227-re!
+Ha nem érinted meg a karokat, lapozz a 279-re!
+
+=== 150 ===
+Két nagy ugrást kell megtenned, ám itt jóval nagyobb távolságokat kell áthidalnod, mint felfelé, ennek megfelelően veszélyesebb ez a kis mutatvány. Tegyél szerencsepróbát, de a dobáshoz adj hozzá kettőt és így vedd figyelembe a végeredményt a siker megállapításánál!
+Ha sikerült a próba, lapozz a 7-re!
+Ha nem sikerült, lapozz a 231-re!
+
+=== 151 ===
+Ellenfeled rohamai megállíthatatlanok, s bár mindent megteszel, ami csak erődből kitelik, ez most kevésnek bizonyul. Ugyan sikerül bevinned néhány szép csapást, de ennél többre lett volna szükség. Kalandod véget ért.
+
+=== 152 ===
+Belépsz a terembe, s biztonságos távolságból odakiáltasz az óriásoknak. Nincs fegyver a kezedben, így legalább nem érthetik félre szándékaidat. Hangod azonban semmilyen reakciót nem vált ki az óriásokból.
+Ha közelebb mész, és még egyszer próbálkozol a megszólítással, lapozz a 294-re!
+Ha csendben visszavonulsz, lapozz a 203-ra!
+Ha megpróbálsz elosonni mellettük, lapozz a 223-ra!
+
+=== 153 ===
+HARB DORAE, vagy ahogyan a Mélység Nyelvén mondják, Utazók Oltalma. Amikor kimondod a két szót, a világ megváltozik körülötted, és egy ősrégi járatban találod magad... a levegő állagából és a mindent elborító por alapján meglehetősen mélyre. Az Utazók Oltalma jóval közelebb vitt úti célodhoz, s alighanem megspórolt számodra jó néhány kellemetlen összecsapást.
+Lapozz a 33-ra!
+
+=== 154 ===
+Kicsit hátrálsz, hogy legyen helyed nekifutni, sőt, még egy közepes méretű sziklát is kiszemelsz, amiről elrugaszkodhatsz... és sikerül megkapaszkodnod a peremben, majd némi erőfeszítéssel felküszködnöd magad. Az máris nyilvánvaló, hogy megbánni nem fogod, hogy felmásztál ide: a földön ugyanis egy csuklópánt hever. Felveszed és megvizsgálod. (Ha viseled a csuklópántot, akkor minden téged érő mágikus veszteség 2 ponttal csökken!)
+Elégedetten haladsz tovább. A rámpa, sajnos, visszafelé eléggé romos állapotban van, ám szerencsére amúgy sem akartál visszafelé indulni. Ahogy haladsz rajta, a rámpa egy idő után megszűnik, és kénytelen vagy lemászni róla. Mégis, a csuklópánt önmagában megérte a küszködést.
+Vízcsobogást hallasz? Mintha egy nagy test csapódna a vízbe... Egy barlangtóra akadtál netán? Pár percnyi gyaloglás után kiderül, hogy igen. A tó eléggé nagy kiterjedésű, és sehol nem látszik rajta hidat, sem csónakot, amin esetleg átkelhetnél. Ráadásul a víz felszíne erősen fodrozódik, ami arra utal, hogy valami lapul a mélyben.
+Ha úszva akarsz átjutni a vízen, lapozz a 129-re!
+Ha megvizsgálod az innenső partot, lapozz a 251-re!
+
+=== 155 ===
+A zuhanást az ismeretlenbe veszélyesebbnek ítéled, mint a pallos csapást, ezért nem is foglalkozol a fegyverrel. Ügyesen kitámasztod magad, és sikerül elkapnod a csapda szélét. A pallos centiméterekkel a fejed felett megáll, majd lassan felemelkedik, és a szobor visszaáll eredeti helyzetébe, így felmászhatsz.
+Alaposan megizzadtál, de úgy tűnik, túl vagy egy próbatételen. A kérdés csupán az, miféle próbán? Vajon várnak még rád ilyen meglepetések, vagy csak éppen belebotlottál az egyik ősök hagyatékába?
+Ha folytatod felfelé az utad, lapozz a 90-re!
+Ha inkább a grádicsot választod, lapozz a 206-ra!
+Ha lefelé indulsz, lapozz a 274-re!
+Ha nekiállsz összetörni a szobrokat, lapozz a 182-re!
+
+=== 156 ===
+Rájössz, hogy a vízben teljesen ki lennél szolgáltatva, ezért teljes erőbedobással úszni kezdesz. Bízol szerencsédben, ha az Istenek is úgy akarják, talán még időben kiérsz a partra. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 139-re!
+Ha nem sikerült, lapozz a 255-re!
+
+=== 157 ===
+Nem foglalkozol a baljós előjelekkel, így folytatod az utad. Igaz, igyekszel felkészülni mindenre, ám ami következik, arra nem lehet.
+Ha csak egy varázstárgyat viselsz, lapozz a 35-re!
+Ha kettőt vagy hármat, lapozz a 119-re!
+Ha háromnál többet, lapozz a 178-ra!
+
+=== 158 ===
+A bal oldalin indulsz el, és alig tíz méter után egy szappanbuborékként csillogó valami állja az utadat, aminek a túloldalán egy csigalépcsőt látsz. Ez a valami megkerülhetetlen, vagy átlépsz rajta, vagy visszafordulsz.
+Ha átlépsz rajta, lapozz az 52-re!
+Ha visszafordulsz, lapozz a 221-re!
+
+=== 159 ===
+Elég volt csupán egyetlen lépést elvétened ahhoz, hogy a bokád megbicsaklódjon, aztán máris átbucskázol a fejeden, s innentől kezdve nincs megállás. A meredély elég magas, s mire leérsz, már nem vagy eszméleteden. Rengeteg apró sérülést szenvedtél, s csontjaid között sem sok maradt épségben. Kalandod véget ért.
+
+=== 160 ===
+Hiába a nagy elszántság, már a legelső ugrást elvéted, s így még mindig jobban úszod meg, mintha magasabbról zuhannál alá. Igyekszel valamibe belekapaszkodni, de csupán egy kicsit sikerül csökkenteni a becsapódás erejét (veszítesz 2d6 életerőt). Egy biztos, a grádics már nem alkalmas arra, hogy megpróbálj rajta keresztül feljutni. Kénytelen vagy a lépcsőre hagyatkozni vagy más irányt választani.
+Ha a lépcsőn indulsz felfelé, lapozz a 122-re!
+Ha lefelé, lapozz a 274-re!
+
+=== 161 ===
+Nem hagyod magad megtéveszteni, az a papiros nyilván hazugságokat tartalmaz. Igaz, a mérget elhoztad, ám eszed ágában sincs felhajtani, e nélkül lépsz át a kapun. És azonnal rájössz, hogy tévedtél. A kapun valóban csak a holtak léphetnek át, mert az élők azonnal elpusztulnak. Kalandod véget ért.
+
+=== 162 ===
+Nem foglalkozol azzal, mi közeledik feléd. Arra próbálsz koncentrálni, mi van előtted. Az idő téged igazol, mert percekkel később már nem hallod a léptek zaját; úgy tűnik, akármi is jött mögötted, más irányban halad tovább.
+Lapozz a 240-re!
+
+=== 163 ===
+Balra mész, s nagyon figyelsz a hangokra. Akármi is röfögött az imént, biztosan fel fogsz készülni a vele való találkozásra. Legnagyobb meglepetésedre azonban senkivel nem találkozol. A bűz enyhül egy kicsit, és a talaj kezd szárazabb lenni... a környezeted majdnem elviselhetővé válik. Aztán váratlanul remegni kezd előtted a levegő, és egy díszes kapu rajzolódik ki a jobbodon a falban.
+Ha belépsz a kapun, lapozz a 204-re!
+Ha elmész mellette, lapozz a 121-re!
+
+=== 164 ===
+Könnyű léptekkel haladsz, semmi nem állja utad, az egész szoba biztonságot és nyugalmat sugall. Ám abban a pillanatban, amikor odaérsz a képkerethez, a papír hirtelen lángra kap, a testeden pedig szörnyű fájdalom hullámzik át (veszítesz 3d6 életerőt). Valami láthatatlan, ártó mágia okozta ezt, ami előbb ártalmatlannak mutatta magát, és csak akkor lépett működésbe, amikor már nem volt visszaút. Átkozódva gondolsz arra, aki ezt kitalálta, ám utólag már nem sokat tehetsz ellene, bár az most már nagyon izgat, mi volt a papíron. Talán csak ennyi: meghalsz, ostoba.
+Visszatérsz a csigalépcsőhöz, és lemész a folyosóig.
+Lapozz a 212-re!
+
+=== 165 ===
+Lovag: életerő 60, támadási képesség 32, védettségi szint 40. A lovag pallosával 6-11 életerő veszteséget okoz.
+Ha győztél, lapozz a 239-re!
+Ha téged győztek le, lapozz a 42-re!
+
+=== 166 ===
+A lépcső meglehetősen meredek, és elég keskeny, így csupán egyszerre egyvalaki fér el rajta. Már legalább harminc métert megtettél, amikor különös, surrogó hangot hallasz.
+Ha lehasalsz, lapozz a 23-ra!
+Ha rohanni kezdesz lefelé, lapozz a 118-ra!
+Ha harcra készülve várakozol, lapozz a 292-re!
+
+=== 167 ===
+Abban a pillanatban, amikor megteszed az első néhány lépést a hídon, az elkezd mögötted semmivé válni, s a folyamat megállíthatatlannak tűnik. Rohannod kell, ha időben át akarsz érni, különben a híd megszűnik, mielőtt átérnél. (4 méter előnyöd van. Dobj egy kockával, s add az előnyödhöz a dobott értéket! A hídból 3 méternyi válik semmivé egy kör alatt. Összesen 30 métert kell megtenned. Addig dobálj, amíg el nem jutsz a túlsó partra – azaz dobásaid összege eléri a 30-at; vagy a híd el nem fogy alólad.)
+Ha sikerült átjutnod, lapozz a 181-re!
+Ha nem sikerült, lapozz a 213-ra!
+
+=== 168 ===
+Kiválasztod a legszebb és legnagyobb köveket, nem akarsz az aprókkal bíbelődni. Éppen bepakolnád őket a tarisznyádba, amikor úgy érzed, mintha valami rettenetes erő beszippantana, s a következő pillanatban a világ képbe dermedt körülötted: te is egyike leszel a gyémántok foglyainak. Kalandod véget ért.
+
+=== 169 ===
+Hátrasasszézol néhány lépést, mert egyáltalán nem vagy biztos benne, hogy ez a teremtmény olyan harcias. A teremtmény szemmel láthatóan meglepődik reakciódon, s mintha gondolkozna. Aztán... Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 38-ra!
+Ha nem sikerült, lapozz a 261-re!
+
+=== 170 ===
+Ilyen reménytelen helyzetben semmi esélyed sincs. Nem csupán ellenfeleddel kell foglalkoznod, hanem azzal is, hogy a víz ne nyeljen el... úszva a kardcsapásaid sem találnak igazán. Kalandod véget ért.
+
+=== 171 ===
+Követed a teremtményt, amiről hamarosan kiderül, hogy egy magányos agyaras óriás. Lassan cammog előtted, így kis híján beéred. Váratlanul megáll és szembefordul veled.
+Ha megtámadod, lapozz a 69-re!
+Ha visszahúzódsz, lapozz a 272-re!
+
+=== 172 ===
+Észak felé egy újabb folyosó nyílik előtted. Jobbra és balra is nekivághatsz a járatoknak, remélve, hogy arra megtalálod a kijáratot, és végre közelebb kerülsz célod eléréséhez.
+Ha északra mész, lapozz a 270-re!
+Ha balra, lapozz a 19-re!
+Ha jobbra, lapozz a 68-ra!
+
+=== 173 ===
+Nagyjából a lépcsősor felénél járhatsz, amikor ismét különös hangot hallasz. Rosszallóan vonod össze a szemöldököd; úgy tűnik, a megpróbáltatásoknak csak nem akar vége szakadni. Ám ezúttal nem újabb próbatétel vár rád, hanem valami más. A lépcsők elkezdenek mozogni előtted, és az elemek önmagukat átrendezve hamarosan egy kaput formáznak, melynek túloldalán egy lefelé vezető lépcsőt pillantasz meg, melynek fokai lassan, de biztosan haladnak lefelé. Önjáró lépcső, melynek úgy juthatsz az aljára, hogy a lábad sem kell felemelni.
+Elgondolkozva meredsz magad elé. Vagy átlépsz a kapun, vagy pedig megfordulsz, és más úton próbálkozol.
+Ha átlépsz a kapun, lapozz a 43-ra!
+Ha inkább a grádicsot választod, lapozz a 206-ra!
+Ha lefelé indulsz, amerre eredetileg tervezted (tehát nem a kapun keresztül), lapozz a 274-re!
+
+=== 174 ===
+Hamarosan ismét ott állsz azon a helyen, ahol a kapu az imént megjelent előtted. Egy darabig nem történik semmi, aztán a kapu megint előtűnik a semmiből, így semmi akadálya annak, hogy belépj rajta.
+Lapozz a 204-re!
+
+=== 175 ===
+Északra hosszú folyosó vezet, amely a végénél mintha elágazna. Bal kéz felé indulhatsz még tovább, tehát nem túl sok választás van előtted.
+Ha északra indulsz, lapozz a 61-re!
+Ha jobbra, lapozz a 249-re!
+
+=== 176 ===
+Minden ügyességed összeszeded, azonban képtelen vagy elég magasra jutni, márpedig az óriás innen simán leszed, még nagyon nyújtózkodnia sem kell.
+Ha maradsz és bízol a szerencsédben, lapozz a 20-ra!
+Ha lemászol és bevárod, lapozz a 280-ra!
+
+=== 177 ===
+Ilyen reménytelen helyzetben semmi esélyed sincs. Nem csupán ellenfeleddel kell foglalkoznod, hanem azzal is, hogy a víz ne nyeljen el... úszva a kardcsapásaid sem találnak igazán. Kalandod véget ért.
+
+=== 178 ===
+Az egyik varázstárgyad hirtelen felrobban, majd láncreakciószerűen a varázstárgyaid fele (kockadobással határozd meg, hogy melyik), de a többinek nem esik baja. 6d6 életerőt veszítettél! Azután a szikrázás lassan abbamarad. Fogalmad sincs, miféle mágikus vihar söpört végig a területen, de átkozódsz miatta. Folytathatod az utad.
+Lapozz a 96-ra!
+
+=== 179 ===
+Egyenesen a tócsa közepén landolsz, és balsejtelmeid eszelős gyorsasággal igazolódnak be. Valami történik veled, de beletelik egy kis időbe, amíg rájössz, hogy mi. Akármi is ez a tócsa, az eleven káosz munkálkodik benne. (Dobj egy kockával, ennyivel csökkent a támadási képességed, de ennyivel nőtt a varázserőd. Dobj ismét, ennyivel csökkent a védettségi szinted, de ennyivel nőtt az életerőd. A szerencséd változatlan maradt.)
+Miután túltészed magad a változásokon (visszacsinálni úgysem tudod), majd' ötven métert gyalogolsz nyílegyenesen, amikor egy elágazáshoz érsz, amelynek mindkét ága erőteljesen lejt. Fogalmad sincs, mit rejt a mély, s melyik elágazás hova vezet, de valószínű, hogy mindkettő közelebb visz célod eléréséhez.
+Ha a bal oldalin mész tovább, lapozz a 44-re!
+Ha a jobb oldalin, lapozz a 257-re!
+
+=== 180 ===
+A tükörszörny megállíthatatlanul tör előre, és hosszú farkával rendszeresen sikerül megzavarnia támadásaidat, miközben késpengeként meredező karmai minduntalan utat találnak a védelmeden keresztül. Egy darabig még bízol benne, hogy eséllyel felveheted a harcot vele, azonban percek múltán kiderül, hogy bizony ezúttal te leszel, aki alulmaradsz. Kalandod véget ért.
+
+=== 181 ===
+Rohansz, ahogy csak bírsz, és sikerül még azelőtt átjutnod a túlsó partra, mielőtt az üveghíd elenyészne. Gyorsabbnak bizonyultál a mágiánál. Amikor átérsz, áttetsző szellemalakok lebegnek feléd. Felkészülsz a velük való összecsapásra, de nem foglalkoznak veled.
+A túlparton egy kaput látsz, faragásai a halált és az elmúlást idézik.
+Ha van nálad egy fekete üvegcse, lapozz a 137-re!
+Ha nincs, lapozz a 211-re!
+
+=== 182 ===
+Mivel szeretnéd elkerülni a további kellemetlen meglepetéseket, úgy döntesz, legalább az egyik forrástól megszabadulsz, azaz összetöröd a szobrokat. Úgy véled, ha lelököd őket a lépcsőn, mire leérnek, eléggé ramaty állapotban lesznek ahhoz, hogy ne jelentsenek veszélyt rád nézve. Neki is feszülsz a legközelebbi szobornak, ám valami hiba csúszhatott a számításodba, mert érintésed nyomán a szobrok – mindegyik – megelevenedik, s ennyi gólemmel még egy kisebb hadsereg sem bírna el. Kalandod véget ért.
+
+=== 183 ===
+Nem sokkal később vízcsobogást hallasz. Mintha egy nagy test csapódna a vízbe... Egy barlangtóra akadtál netán? Pár percnyi gyaloglás után kiderül, hogy igen. A tó eléggé nagy kiterjedésű, és sehol nem látszik rajta hidat, sem csónakot, amin esetleg átkelhetnél. Ráadásul a víz felszíne erősen fodrozódik, ami arra utal, hogy valami lapul a mélyben.
+Ha úszva akarsz átjutni a vízen, lapozz a 129-re!
+Ha megvizsgálod az innenső partot, lapozz a 251-re!
+
+=== 184 ===
+A csigalépcső egy kör alakú szobába vezet, ahol az egész padló sakk kockaszerűen van kirakva fekete és fehér kövekkel. A szoba túlsó oldalán egy üres képkeret lóg, azonban mintha egy félig összehajtogatott papírdarabra lenne az egyik sarka alá bedugva.
+Ha érte mész, lapozz a 95-re!
+Ha lemész a lépcsőn a folyosóig, lapozz a 212-re!
+
+=== 185 ===
+Eltökélten folytatod az utad. Nagyjából a tó közepénél jársz, amikor elfogy az erőd, ám még mielőtt feladnád, egy sötét test emelkedik ki a vízből, s rád zuhan. Minden elsötétül előtted. Kalandod véget ért.
+
+=== 186 ===
+Abban a pillanatban, amikor a szarvas-oroszlán holtan rogy össze a lábaidnál, ugyanaz az erő, ami ide hozott, most visszalök téged a tükörszobába.
+A bal oldali tükörben egy lovag áll egy hatalmas kőtrónus előtt, míg a veled szemben lévő egy sziklaszirtre nyílik, ami felett egy kétfejű wyvern kering. A jobb oldali tükör törött. A szobából még vezet kifelé egy lépcső is.
+Ha megérinted valamelyik tükröt, lapozz a 260-ra!
+Ha lemész a lépcsőn, lapozz a 130-ra!
+
+=== 187 ===
+A bal oldali nyílás mélyén fogaskerekeket pillantasz meg, melyek felszínét vékony rétegben zöld színű nyálka borítja.
+Ha letörölöd valamivel a nyálkát, lapozz az 5-re!
+Ha nem foglalkozol vele, lapozz a 264-re!
+
+=== 188 ===
+Sajnos, nem sikerül semmiben megkapaszkodnod, így aztán egyenesen három, egymással elmélyülten beszélgető manó közé zuhansz. Ez persze még nem lenne katasztrofális, ám az egyik manó szemlátomást a mágia avatott ismerője: sámán. Ez pedig jócskán megnehezíti a dolgodat.
+Első manó: életerő 19, támadási képesség 22, védettségi szint 25. A manó rövid karddal támad, 1-6 életerő veszteséget okoz.
+Második manó: életerő 22, támadási képesség 24, védettségi szint 28. A manó fogazott karddal támad, 2-7 életerő veszteséget okoz.
+Manósámán: életerő 21, támadási képesség 18, védettségi szint 27, varázserő 25. A manósámán kizárólag a varázserejét használja a harcban.
+Ha győztél, lapozz a 262-re!
+Ha téged győztek le, lapozz a 147-re!
+
+=== 189 ===
+A kötélhágcsó eléggé rossz állapotban van, s bizony kétszer is csupán a reflexeiden múlik, hogy nem zuhansz le. Már legalább két perce mászol, s tekintetbe véve a sebességedet, ez legalább harminc-negyven métert jelent. Nagyon mély üregbe ereszkedsz alá, az már biztos! És még mindig nincs vége, ráadásul a lábad alatt mintha mágikusan is összesűrűsödne a sötétség.
+Aztán egyszer csak elfogy a kötéllétra, noha az üregnek még mindig nincs vége. Nem sok választás van előtted.
+Ha elengeded a kötelet és leugrasz, lapozz a 244-re!
+Ha visszamászol, lapozz a 108-ra!
+
+=== 190 ===
+Hiába minden erőfeszítés, nem tudod lerázni az üldöződet, előnyöd lassan, de biztosan csökken. Pedig minden trükköt bevetsz, azonban üldöződ egyre közelebb ér hozzád.
+Ha szembefordulsz vele, lapozz a 31-re!
+Ha összeszeded minden erőd, és még egyszer nekirugaszkodsz, lapozz a 104-re!
+
+=== 191 ===
+Magad sem hiszed el, ami történt, de amikor a hatalmas test elmerül a mélybe, eltökélten taposni kezded a vizet, és pillanatokkal később átérsz a túlsó partra. Amikor kilépsz a partra, áttetsző szellemalakok lebegnek feléd. Felkészülsz a velük való összecsapásra, de nem foglalkoznak veled.
+A túlparton egy kaput látsz, faragásai a halált és az elmúlást idézik.
+Ha van nálad egy fekete üvegcse, lapozz a 137-re!
+Ha nincs, lapozz a 211-re!
+
+=== 192 ===
+Miután minden megelevenedett koponya darabokra törve hever a földön, végre befejezheted, amit elkezdtél. A csillogó valamiről hamarosan kiderül, hogy egy ezüstből készített nyaklánc, rajta egy sárkányt formázó medállal. Amikor a nyakadba teszed, elmédben néhány szó hangzik el, amiből megtudod, hogy a nyaklánc és a medál a tűztől véd, ennek birtokában még a mágikus tűz sem képes ártani neked.
+Ha tovább vizsgálódsz idelent, lapozz a 299-re!
+Ha felmész a csigalépcsőn, lapozz a 102-re!
+
+=== 193 ===
+Egy majdnem kereszt alakú elágazásnál állsz. Elindulhatsz észak felé, vagy akár dél felé is, ráadásul pedig bal kéz felé vezet tovább egy folyosószakasz. Három lehetséges választás, mely közül egy biztosan közelebb visz a célodhoz.
+Ha délre indulsz, lapozz a 39-re!
+Ha északra, lapozz a 19-re!
+Ha balra, lapozz a 246-ra!
+
+=== 194 ===
+Megfordulsz, és inkább elindulsz visszafelé, ezúttal a másik elágazáson haladva tovább. A folyosó itt mintha egy kicsit lejtene, ám csakhamar az is kiderül róla, hogy zsákutcába vezet. Végigtapogatod a falat, hátha találsz egy rést, amit tovább bonthatnál, azonban ez nem vezet eredményre. Kénytelen vagy visszafordulni.
+Ha inkább a másik irányba indulsz, lapozz a 18-ra!
+Ha visszatérsz a csapdához, lapozz a 228-ra!
+
+=== 195 ===
+Sybrath démon: életerő 66, támadási képesség 33, védettségi szint 40, varázserő 33. A démonfajzat felváltva használja a varázserejét (de ha mágiával támadsz, mindenképp védeni próbálja). A lény közönséges módon 7-12 életerő veszteséget okoz.
+Ha győztél, lapozz a 222-re!
+Ha téged győztek le, lapozz a 110-re!
+
+=== 196 ===
+Ismét visszatérsz a lépcsőkhöz, ahol csodálatos módon elmúlik a kényelmetlen érzés. Akármi is ez, csak odabent működik, szűröd le a megfelelő következtetést, ám nem vagy biztos, mit is kellene tenned. Menj be ismét, vagy hagyd a pokolba az egészet? Egy papírdarab bírhat-e akkora értékkel, hogy kockáztass érte? Talán csak átverés az egész.
+Ha teszel még egy próbát, lapozz a 95-re!
+Ha lemész a lépcsőn a folyosóig, lapozz a 212-re!
+
+=== 197 ===
+Egyszerre lenyomod mindkét kart, számolva rá, hogy ez kivált valami hatást. Nos, nem egészen az történik, amire vársz. A falból két áttetsző szellemdárda szökken elő, és átfúrják a testedet, noha sem vér nem csordul utánuk, sem a páncélod nem szenved sérülést. Mégis, érzel valamit... jeges érintést. (Minden főértéked értéke maradandóan csökkent 2-2 ponttal.)
+Ha felnyomod mindkét kart, lapozz a 149-re!
+Ha az egyiket fel, s a másikat le, lapozz a 227-re!
+Ha nem érinted meg a karokat, lapozz a 279-re!
+
+=== 198 ===
+A drágakő hirtelen vérvörösen kezd világítani, majd egy hatalmas robbanással ezer apró darabra esik szét, nyilván túltöltötted. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 63-ra!
+Ha nem sikerült, lapozz a 267-re!
+
+=== 199 ===
+Egy helyben taposod a vizet, miközben a közeledő testet nézed. Legalább hat méter hosszú lehet... Aztán hirtelen kiemelkedik egy kígyóforma lény a vízből, ám a szájában fogak sorakoznak, és rád veti magát.
+Vízi kígyó: életerő 50, támadási képesség 40, védettségi szint 50. A vízi kígyó körönként 15 életerő veszteséget okoz.
+Ha győztél, lapozz a 265-re!
+Ha téged győztek le, lapozz a 177-re!
+
+=== 200 ===
+A viszketés túlságosan erős, így képtelen vagy tovább kapaszkodni; ujjaid szinte maguktól engedik el a kapaszkodót, és kénytelen vagy leugrani a mélybe. Szerencsére nagyjából emlékszel, merre vannak az acélnyársak, így azokat elkerülöd, ám az esés eléggé megvisel (1d6 életerőt veszítesz). A tárgyaid nem sérülnek meg.
+Ha visszakapaszkodsz a csapóajtóig, lapozz a 79-re!
+Ha megpróbálsz meglazítani néhány kisebb követ, lapozz a 144-re!
+
+=== 201 ===
+Nem foglalkozol a tócsával, keresztülgyalogolsz rajta. Hirtelen érzed, hogy valami történik veled, de beletelik egy kis időbe, amíg rájössz, hogy mi. Akármi is ez a tócsa, az eleven káosz munkálkodik benne. (Dobj egy kockával, ennyivel csökkent a támadási képességed, de ennyivel nőtt a varázserőd. Dobj ismét, ennyivel csökkent a védettségi szinted, de ennyivel nőtt az életerőd. A szerencséd változatlan maradt.)
+Miután túltészed magad a változásokon (visszacsinálni úgysem tudod), majd' ötven métert gyalogolsz nyílegyenesen, amikor egy elágazáshoz érsz, amelynek mindkét ága erőteljesen lejt. Fogalmad sincs, mit rejt a mély, s melyik elágazás hova vezet, de valószínű, hogy mindkettő közelebb visz célod eléréséhez.
+Ha a bal oldalin mész tovább, lapozz a 44-re!
+Ha a jobb oldalin, lapozz a 257-re!
+
+=== 202 ===
+Életed legostobább tettét követted el, amikor szembefordultál velük. Igaz, hogy aprók, de rengetegen vannak, és a páncélod semmit nem ér velük szemben, hiszen a legkisebb réseken is képesek befurakodni. S tulajdonképpen meglepődni sem marad időd, mert ezek az apróságok tényleg átkozottul gyorsak... még csontok sem maradnak belőled, csupán egy páncél, egy fegyver és néhány, a lények számára emészthetetlen tárgy. Kalandod véget ért.
+
+=== 203 ===
+Óvatosan elhátrálsz az óriásoktól, akik meg sem láttak téged. Nem sokkal később a hatalmas folyosón találod magad, s pár percnyi gyaloglás után a folyosóról nyíló lépcsőnél torpansz meg.
+Ha felmész a lépcsőn, lapozz a 166-ra!
+Ha megint az óriások felé indulsz, lapozz a 109-re!
+
+=== 204 ===
+A kapun túl tömör sötétség szippant magába. Fogalmad sincs, mi történik veled, de egy ismeretlen erő ragad magával. Pár másodperc múlva ismét a magad ura vagy, és a sötétség is oszlani kezd. Egy ősrégi járatban találod magad... a levegő állagából és a mindent elborító por alapján meglehetősen mélyre... Kisebb-nagyobb sziklák között visz az utad, s amennyire meg tudod állapítani, ezek a darabok elég magasról zuhantak le ide. Amikor felnézel, valamiféle rámpát is felfedezni vélsz, ám képtelenségnek tűnik feljutni rá, mert jókora darabon leszakadt.
+Ha mégis megpróbálsz feljutni, lapozz a 84-re!
+Ha haladsz tovább, lapozz a 183-ra!
+
+=== 205 ===
+– Ha eljutsz a Halálontúli Királyhoz, akkor mielőtt belépsz hozzá, meg kell tenned valamit, ami nélkül nem jöhetsz ki onnan... – folytatja a szarvas-oroszlán. – Ahogy mondtam: csak holtan van esélyed vele szemben.
+– És hogyan jutok el hozzá?
+– Ez a hely mágiával van átitatódva. Eljuttatni a Királyig nem tudlak, de a közelébe igen. Egy elmelabirintuson kell végigmenned, s ha sikerrel jársz, akkor már nem lesz messze a végső cél. Ám ha elbuksz, annak rettenetes következményei lehetnek. Vállalod?
+Ha igennel felelsz, lapozz a 26-ra!
+Ha nemmel, lapozz a 124-re!
+
+=== 206 ===
+A grádics elég keskeny, és már koránt sincs olyan jó állapotban, mint amikor készítették. Nagyjából a közepén járhatsz, amikor az egyik lépcsőfok porrá omlik a lábad alatt, s ez egyfajta láncreakciót indít be, több lépcsőfok is semmivé lesz. Amennyire meg tudod állapítani, itt nem az idő okozta elöregedésről van szó, hanem valami rafináltan megszerkesztett csapdáról van szó. Mindenesetre épp elég lépcsőfok maradt, hogy egy kis szerencsével megpróbálkozz a feljutással. Természetesen lefelé is próbálkozhatsz, ám az jóval nagyobb kockázatot rejt magában.
+Ha felfelé indulsz, lapozz a 76-ra!
+Ha lefelé, lapozz a 150-re!
+
+=== 207 ===
+A megszilárdult víz eléggé hepehupás, hogysem gyorsan haladhatsz, ám legalább elég biztonságos. Minden lépésedet kétszer is megfontolod, miközben örökre elraktározod az emlékezetedben, hogy a vízen jártál. Talán egyszer még mesélhetsz róla a gyermekeidnek... Amikor rálépsz a túlsó partra, áttetsző szellemalakok lebegnek feléd. Felkészülsz a velük való összecsapásra, de nem foglalkoznak veled.
+A túlparton egy kaput látsz, faragásai a halált és az elmúlást idézik.
+Ha van nálad egy fekete üvegcse, lapozz a 235-re!
+Ha nincs, lapozz a 273-ra!
+
+=== 208 ===
+Sikerült hatástalanítanod a csapdát, így megnyílik felfelé az út. Sietősen vágsz neki a lépcsőknek, mivel nem tudhatod, nem lapul-e még a készítők tarsolyában néhány hasonló meglepetés. Hamarosan egy furcsa tükörszobában találod magad, ahol a lépcsősor kivételével minden falat tükör borít, amiben különféle teremtményeket látsz.
+A bal oldali tükörben egy lovag áll egy hatalmas kőtrónus előtt, a veled szemben lévő egy sziklaszirtre nyílik, ami felett egy kétfejű wyvern kering, míg a jobb oldaliban szarvas-oroszlánt látsz.
+Ha megérinted valamelyik tükröt, lapozz a 30-ra!
+Ha lemész a lépcsőn, lapozz a 130-ra!
+
+=== 209 ===
+Ha balra indulsz, lapozz az 58-ra!
+Ha jobbra, lapozz a 101-re!
+
+=== 210 ===
+Magad sem tudod, miért, de hirtelen elkap a vérszomj, és fegyvert rántva az óriásokra veted magad. Azok lomhán mozdulnak, ám amikor mind az öten ellened fordulnak, onnantól kezdve semmi esélyed. Kalandod véget ért.
+
+=== 211 ===
+Ha átlépsz a kapun, lapozz a 259-re!
+Ha visszatérsz a túlsó partra, lapozz a 293-ra!
+
+=== 212 ===
+Hamarosan ismét ott állsz a folyosón, ahonnan a csigalépcső felfelé és lefelé indul. Kicsit eltöprengsz azon, merre indulj tovább...
+Ha felfelé indulsz a csigalépcsőn, lapozz a 184-re!
+Ha lefelé, lapozz a 65-re!
+Ha nekivágsz a folyosónak, lapozz a 85-re!
+
+=== 213 ===
+Nem voltál elég gyors, vagy a híd mágiája bizonyult gyengének? Igazából nem számít. Amikor a híd elenyészik a lábaid alatt, a szilárd vízre zuhansz, ami azonban azonnal folyékonnyá válik, és elmerülsz benne. Mielőtt a felszínre bukkanhatnál, egy hatalmas teremtmény ölel körbe, s lehúz a mélybe. Kalandod véget ért.
+
+=== 214 ===
+Időbe telik, mire rájössz a megfelelő stratégiára; állandóan hátrálva pontos ellentámadásokkal gyengíted meg ellenfeledet, majd amikor az egyik ütésed nyomán megbicsaklik a lába, akkor előreugrasz, és szúrásod pontot tesz a szörnyeteg életének végére.
+Izzadtan engeded le a kardod, s ebben a pillanatban olyan hangot hallasz, mint amikor egy hatalmas tükör ezer apró darabra hasad. S ekkor a szörnyeteg eltűnik a szemed elől, mintha soha se lett volna.
+Szabad felfelé az út.
+Ha elindulsz felfelé, lapozz a 25-re!
+Ha inkább a grádicsot választod, lapozz a 206-ra!
+Ha lefelé indulsz, lapozz a 274-re!
+
+=== 215 ===
+Mindent megteszel, amit csak lehet, ám ezúttal is kudarc ér. Ujjaid elvétik a kiszemelt kapaszkodót, és jócskán összetörve magad zuhansz alá (veszítesz 3d6 életerőt). A további próbák értelmetlennek tűnnek, ezért folytatod az utad.
+Lapozz a 183-ra!
+
+=== 216 ===
+Nem szereted a meglepetéseket. Ahogy ez a lovag átváltozott kővé, úgy vissza is változhat, s talán nem lesz barátságos. Jobb elejét venni minden félreértésnek. Minden erőddel nekifeszülsz a szobornak, és sikerül is az oldalára döntened, ami azt eredményezi, hogy ezer repedés fut végig rajta, és innentől kezdve elég néhány erőteljes mozdulat, hogy az egész apró darabokra hulljon szét. Elégedett vagy magaddal. Felegyenesedsz, s már indulnál is tovább, amikor érzed, hogy tagjaid elnehezülnek... s lassan te is kővé változol. Úgy tűnik, valami furcsa és gonosz átoknak lettél szenvedő alanya. Kalandod véget ért.
+
+=== 217 ===
+Nyaktörő mozdulattal levetődsz a falról, alig centiméterekkel kerülve el az óriás kezét. Amint földet érsz, nyomban rohanni kezdesz, bízva benne, hogy ez a lomha teremtmény nem fog követni. Ez szerencsére valóban így van, így néhány percnyi rohanás után megpihenhetsz. Kis híján rajtavesztettél, legközelebb nem árt óvatosabbnak lenned.
+A folyosó csakhamar egy csigalépcsőbe fut, melyen felfelé és lefelé is haladhatsz tovább.
+Ha felfelé mész, lapozz a 184-re!
+Ha lefelé, lapozz a 65-re!
+
+=== 218 ===
+Úgy véled, kell lennie még néhány lehetőségnek a tarsolyodban, ezért megállsz, hogy számba vedd valamennyit. A késlekedés azonban végzetesnek bizonyul. A szomszédos termekből legalább másfél tucat manó érkezik lélekszakadva, valószínűleg meghallották az iménti csatazajt. Ennyi manó pedig még neked is sok. Kalandod véget ért.
+
+=== 219 ===
+A környezet elég sok rejtekhelyet kínál, te azonban olyan helyet keresel, ahol szükség esetén rajta is tudsz ütni a közeledőn... Már ha erre tart egyáltalán. Így aztán felkapaszkodsz egy kisebb meredélyen, ahol az egymás mellett lévő sziklák tökéletesen elrejtenek, és elég messzire beláthatod a terepet.
+Most már csak várnod kell.
+Lélegzetvisszafojtva hallgatod a környezet zajait, amiből egyértelműen kihallható a közeledő lépések zaja. Igen, most már biztos vagy benne, akárki is jön, erre tart. Megpróbálsz mozdulatlan maradni, nehogy elárulja magad. A léptek egyre közelednek...
+Aztán megpillantod, mi jár a katakombában: egy furcsa humanoid, aminek érdekesen hosszúkás a feje, tarkóján sörényszerű kinövés látható, hatalmas tappancsain mindössze három ujj árválkodik, s azokon akkora körmök, hogy szinte már karommal is felérnek. Az oldalán érdekes kinövések kígyóznak, mint ahogy a könyökén is van valami oda nem illő.
+Ha meglapulsz, amíg továbbmegy, lapozz a 106-ra!
+Ha megszólítod, lapozz a 286-ra!
+Ha rátámadsz, lapozz a 45-re!
+
+=== 220 ===
+Bár minden apró zugot megvizsgálsz, minden gyanús helyre benézel, nem találsz semmit, ami felkeltené az érdeklődésedet, így aztán hamarosan ismét ott állsz a teleportáló-kör szélénél, s azon gondolkozol, vajon érdemes-e kipróbálnod, hova visz.
+Ha belépsz a körbe, lapozz az 53-ra!
+Ha visszamész az átjárókig, lapozz a 88-ra!
+
+=== 221 ===
+Hamarosan ismét ott állsz abban a teremben, ahol az óriásokkal találkoztál. Elvégre innen még vezet kifelé egy másik alagút, gondolod, s ezúttal azon indulsz tovább.
+Lapozz a 36-ra!
+
+=== 222 ===
+A teremtmény holtan hever előtted. Halála meglepő jelenésekkel jár együtt; a földön egy hatalmas buborék képződik, amely hirtelen magába rogy, és egy lyukat hagy csak maga után. A mélyből döglesztő szagok áradnak felfelé. A kapu mögötti terület egyébként tökéletes zsákutcának bizonyul.
+Ha beugrasz a lyukba, lapozz a 117-re!
+Ha visszatérsz az elágazáshoz, lapozz a 107-re!
+Ha átvizsgálod a helyet, lapozz a 243-ra!
+
+=== 223 ===
+Egészen a terem falához húzódsz, minél távolabb az óriásoktól, akik immár ügyet sem vetnek rád. Minden idegszáladdal a teremtményeket figyeled, ám háborítatlanul haladhatsz el mellettük, és nem sokkal később eléred a terem túlsó végét, ahonnan két másik folyosó is nyílik.
+Ha a bal oldalin indulsz el, lapozz a 158-ra!
+Ha a jobb oldalin, lapozz a 36-ra!
+
+=== 224 ===
+Néhány manó még nem jelent gondot, véled, s leugrasz közéjük. Egyenesen három, egymással elmélyülten beszélgető manó közé érkezel. Az egyik manó szemlátomást a mágia avatott ismerője: sámán. Ez pedig jócskán megnehezíti a dolgodat.
+Első manó: életerő 19, támadási képesség 22, védettségi szint 25. A manó rövid karddal támad, 1-6 életerő veszteséget okoz.
+Második manó: életerő 22, támadási képesség 24, védettségi szint 28. A manó fogazott karddal támad, 2-7 életerő veszteséget okoz.
+Manósámán: életerő 21, támadási képesség 18, védettségi szint 27, varázserő 25. A manósámán kizárólag a varázserejét használja a harcban.
+Ha győztél, lapozz a 126-ra!
+Ha téged győztek le, lapozz a 232-re!
+
+=== 225 ===
+Ahogy haladsz előre, a járat kicsit mintha kiöblösödne, és talán a bűz is enyhül egy kicsit. Gyanúsan nagy a csend, és igazából meg sem lepődsz, amikor egy furcsa teremtmény pattan eléd a magasból, s azonnal támadásba lendül.
+Démonszöcske: életerő 35, támadási képesség 40, védettségi szint 25. Immúnis a varázslatokra. A lény 10 életerő veszteséget okoz minden támadásával.
+Ha győztél, lapozz a 289-re!
+Ha téged győztek le, lapozz a 151-re!
+
+=== 226 ===
+Nem foglalkozol azzal, milyen színű kövekre lépsz, hanem határozott léptekkel odasétálsz a képkerethez. Valóban van ott egy papírlap. Felemeled a kezed, és érte nyúlsz. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 3-ra!
+Ha nem sikerült, lapozz a 89-re!
+
+=== 227 ===
+Az egyik kart felnyomod, a másikat le. Valami kattan a falban, és egy másodperccel később egy eleddig rejtett ajtó kezd kitárulni rendkívüli lassúsággal. Gyorsan belesel a résen, és amit a túloldalt látsz, az egyáltalán nincs az ínyedre. Egy emberméretű, furcsán megnyúlt nyakú, kopasz teremtmény néz veled farkasszemet, és a tekintete nem sok jót ígér.
+Ha megpróbálod bezárni a kaput, lapozz a 297-re!
+Ha felkészülsz az összecsapásra, lapozz a 195-re!
+
+=== 228 ===
+Hamarosan ismét ott állsz a kibontott nyílásnál. Elgondolkozva vakarod az állad, nem tudod eldönteni, merre haladj tovább. Próbálj meg felkapaszkodni a csapóajtóhoz? Esetleg mégis valamelyik folyosóval kellene próbálkoznod? A döntés a kezedben van!
+Ha felkapaszkodsz a csapóajtóig, lapozz a 79-re!
+Ha a jobb oldali folyosón indulsz el, lapozz a 18-ra!
+Ha bal oldalin, lapozz a 291-re!
+
+=== 229 ===
+Nem hagyod magad megtéveszteni, az a papiros nyilván hazugságokat tartalmaz. Igaz, a mérget elhoztad, ám eszed ágában sincs felhajtani, e nélkül lépsz át a kapun. És azonnal rájössz, hogy tévedtél. A kapun valóban csak a holtak léphetnek át, mert az élők azonnal elpusztulnak. Kalandod véget ért.
+
+=== 230 ===
+Utolsó csapásod nyomán a wyvern egy kétségbeesett rikoltással még felemelkedik a levegőbe, hogy aztán eldobott kőként zuhanjon a meredély tövébe. Végre megpihenhetsz és körülnézhetsz.
+Fogalmad sincs, hova kerültél. A katakombából valami sziklás területre, a szabad ég alá. Vajon hogyan juthatsz vissza a mélybe, a Halálontúli Király felkutatásának folytatásához?
+Úgy tűnik, csak egy út vezet innen: lefelé.
+Az ösvény nagyon meredek, és azért neked a páncél súlyát is cipelned kell. Az első méterek még simán mennek, ám aztán megcsúszol, és... Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 16-ra!
+Ha nem sikerült, lapozz a 159-re!
+
+=== 231 ===
+Hiába a nagy elszántság, az egyik ugrást elvéted. Esélyed sincs belekapaszkodni valamibe, így alaposan megütöd magad (veszítesz 2d6 életerőt). Egy biztos, a grádics már nem alkalmas arra, hogy megpróbálj rajta keresztül feljutni. Kénytelen vagy a lépcsőre hagyatkozni vagy más irányt választani.
+Ha a lépcsőn indulsz felfelé, lapozz a 122-re!
+Ha lefelé, lapozz a 274-re!
+
+=== 232 ===
+Három manó normális esetben a fél fogadra se lenne elegendő, ám a manósámán jelenléte alaposan felborítja az egyensúlyt. A manók folyamatosan támadnak, gyakran hátulról is, miközben a sámán varázslatokat szór rád. Így aztán egyáltalán nem kell csodálkozni, ha te maradsz alul. Kalandod véget ért.
+
+=== 233 ===
+A világ hirtelen megfordul veled, s ami eddig bent volt, az most kint lesz, és fordítva. Te pedig belül találod magad a tükrön... sajnos, a szarvas-oroszlán társaságában, ami meglepően értelmes szemekkel néz rád. Csupán pár lépést választ el tőle...
+Ha megtámadod, lapozz a 135-re!
+Ha megszólítod, lapozz az 55-re!
+
+=== 234 ===
+Ha megpróbálsz óvatosan elmenni az óriások mellett, lapozz a 81-re!
+Ha visszafelé indulsz, lapozz a 13-ra!
+
+=== 235 ===
+Eszedbe jut, mit is olvastál azon a papíroson: aki át akar lépni a halál kapuján, annak meg kell halnia előbb... Nos, úgy tűnik, nincs más választásod. Meg kell inni a mérget, s remélni, hogy a szöveg nem hazudott.
+Ha felhajtod az italt, lapozz a 277-re!
+Ha ivás nélkül lépsz át a kapun, lapozz a 229-re!
+
+=== 236 ===
+Az üreg enyhén lejt, majd hirtelen síkossá válik, mintha üvegből lenne. Esélyed sincs megkapaszkodni, és egyre gyorsuló sebességgel száguldasz az ismeretlen felé. Nagyon úgy néz ki, hogy komolyan össze fogod törni magad. Aztán a száguldás hirtelen abbamarad, és a levegőben találod magad. A föld gyorsan közeledik feléd, s bizony eléggé kellemetlen a becsapódás, mégis viszonylag simán megúszod (1d6+4 életerőt veszítesz). Egy ősrégi járatban találod magad... a levegő állagából és a mindent elborító por alapján meglehetősen mélyre.
+Lapozz a 33-ra!
+
+=== 237 ===
+Minden erődet összeszedve felemeled kardodat, és lesújtasz a tükörbe. Inkább az ösztön, mintsem a logikus gondolkodás vezérli a kezed, ám úgy érzed, ez az egyetlen mód arra, hogy elkerüld a szörnyeteggel való összecsapást. Ütésed nyomán a tükör felszínén apró hajszálrepedések futnak végig, és döbbenten látod, hogy az egyik karmos kéz átnyúl a tükrön, és torkod felé kap. Ismét lecsapsz, bízva abban, hogy a második ütés már elegendő lesz... Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 111-re!
+Ha nem sikerült, lapozz a 62-re!
+
+=== 238 ===
+A lépcső elég széles ahhoz, hogy végigsétálj rajta, bár az igaz, hogy innen nem valami jó lenézni, és belegondolni, mi maradna belőled, ha elvétenél egy lépést is. A méterek lassan fogynak, de végre sikerül leérned. S ami odalent vár, az maga a csoda. Egy ősrégi gnóm felvonószerkezet pompázik előtted, igaz, az évek kicsit megviselték, de még mindig működőképesnek tűnik. S ami a legfontosabb, nem felfelé, hanem lefelé visz. Oda, ahol a mélyben a Halálontúli Királyt kell felkutatnod és legyőznöd.
+Egy pillanatig sem lehet kétséges, hogy ezt a felvonót a szerencse istene segítségével találtad meg. Bűn lenne, ha nem használnád, s neked ezért ez meg sem fordul a fejedben. Amikor rálépsz az erős deszkákból összeeszkábált alkotmányra, az csaknem hangtalanul ereszkedni kezd, s neked nincs semmi más dolgod, mint megvárni, hova is jutsz.
+Aztán egy éles zökkenés, és már lent is vagy. Legalább ötven métert ereszkedtél, de lehet, hogy még többet is. Aztán kiszállsz és elindulsz. Kisebb-nagyobb sziklák között visz az utad, s amennyire meg tudod állapítani, ezek a darabok elég magasról zuhantak le ide. Amikor felnézel, valamiféle rámpát is felfedezni vélsz, ám képtelenségnek tűnik feljutni rá, mert jókora darabon leszakadt.
+Ha mégis megpróbálsz feljutni, lapozz a 84-re!
+Ha haladsz tovább, lapozz a 183-ra!
+
+=== 239 ===
+Abban a pillanatban, amikor a lovag holtan hanyatlik a földre, a hatalmas kapu kinyílik, s mögötte ismét a katakomba már-már ismerősnek mondható járatait pillantod meg. Biztos vagy benne, hogy ezen akadály legyőzésével is csak közelebb jutottál végső célod eléréséhez, a Halálontúli Király felkutatásához. Sietős léptekkel indulsz a kapu felé, mert az, amint teljesen kitárult, máris kezd visszazárulni.
+Lapozz a 290-re!
+
+=== 240 ===
+Eltökélten haladsz ismeretlen célod felé. Igaz, most már teljesen mindegy számodra, felfelé vagy lefelé tartasz, csak kikeveredj innen valahogyan. Úgy tűnik, mintha egy mellékjáratba tévedtél volna, s amíg nem találsz rá a fő folyosókra, addig képtelen vagy folytatni a küldetésed. Utad eléggé kanyarog, ráadásul hamarosan egy hatalmas sziklával találod szemben magad. Nagyon úgy tűnik, hogy zsákutcába kerültél.
+Ha megpróbálsz rejtekajtót keresni, lapozz az 57-re!
+Ha visszatérsz a csapóajtóhoz, lapozz a 228-ra!
+
+=== 241 ===
+Ahogy haladsz előre, a járat kicsit mintha kiöblösödne, és talán a bűz is enyhül egy kicsit. Gyanúsan nagy a csend, és igazából meg sem lepődsz, amikor egy furcsa teremtmény pattan eléd a magasból, s azonnal támadásba lendül.
+Démonszöcske: életerő 35, támadási képesség 40, védettségi szint 25. Immúnis a varázslatokra. A lény 10 életerő veszteséget okoz minden támadásával.
+Ha győztél, lapozz a 143-ra!
+Ha téged győztek le, lapozz a 268-ra!
+
+=== 242 ===
+Az egyik koponya halom alatt valami fényesen csillogót veszel észre. Megpróbálsz hozzáférni a koponyák megbolygatása nélkül, de rá kell jönnöd, hogy ez így nem fog menni.
+Ha lepakolod a koponyákat, lapozz a 136-ra!
+Ha nem foglalkozol a fényesen csillogó tárggyal, lapozz a 40-re!
+
+=== 243 ===
+Minden tudásodat latba veted, hogy megtaláld az esetlegesen itt elrejtett átjárót, ám nem találsz semmit. Mégis, minden érzéked azt súgja, hogy a karok minden bizonnyal megnyitják előtted a továbbjutáshoz szükséges kaput. Persze néha te is tévedhetsz.
+Ha visszatérsz az elágazáshoz, lapozz a 107-re!
+Ha a karokkal kezdesz foglalkozni, lapozz a 131-re!
+
+=== 244 ===
+Nem kis bátorság és elszántság kell ahhoz, hogy valaki le merjen ugrani egy ismeretlen mélységbe, ám úgy érzed, neked most még sincs más választásod. Elengeded a kötélhágcsót, s szinte nyomban földet is érsz. Legfeljebb egy-másfél méterről ugorhattál. Ahogy földet érsz, nem látsz semmit. Tétován teszel előre egy lépést, s ebben a pillanatban elveszted az egyensúlyod, s valami sziklacsúszdán kezdesz lefelé szánkázni. Hiába kapsz kapaszkodó után, nem jársz szerencsével, és hamarosan ismét a levegőben találod magad. Aztán egy kemény puffanás (1d6+2 életerőt veszítesz), s máris egy ősrégi járatban találod magad... a levegő állagából és a mindent elborító por alapján meglehetősen mélyre.
+Lapozz a 33-ra!
+
+=== 245 ===
+Kóbor zabáló: életerő 39, támadási képesség 31, védettségi szint 37, varázserő 19 (kizárólag védekezésre használja varázslatpontjait). A szörnyeteg hatalmas csapásokkal és harapással támad, összesen 6-14 életerő veszteséget okozva.
+Ha győztél, lapozz a 125-re!
+Ha téged győztek le, lapozz a 60-ra!
+
+=== 246 ===
+Észak felé mintha egy nagyon sötét foltot látnál a folyosó végén, tehát akár arra is indulhatsz. Persze van még egy választási lehetőséged, amennyiben jobb kéz felé indulsz el, akkor is eljutsz valahova.
+Ha északra mész, lapozz a 8-ra!
+Ha jobbra, lapozz a 193-ra!
+
+=== 247 ===
+Hamarosan ismét ott állsz a csapda aljában, alig néhány centiméterre a fenyegetően meredező acélnyársaktól. Át kell gondolnod, mit is teszel, ezért megpihensz egy kicsit. (A pihenés során 1d3 életerőt visszanyersz.)
+Ha felkapaszkodsz a csapóajtóig, lapozz a 79-re!
+Ha megpróbálsz meglazítani néhány kisebb követ, lapozz a 144-re!
+
+=== 248 ===
+Utad végére értél, s szemtől szemben álltál a Halálontúli Királlyal. Ellenfeled tudása és tapasztalata azonban felülmúlta a tiédet, ám legalább abban reménykedhetsz, sikerült eléggé meggyengíteni ahhoz, hogy egy másik hős majdan legyőzhesse. Kalandod véget ért.
+
+=== 249 ===
+A folyosó északi irányban folytatódik, illetve bal kéz felé mehetsz. Jobbra és mögötted nincs semmi, csak puszta falak ásítoznak feléd.
+Ha északra mész, lapozz a 10-re!
+Ha balra, lapozz a 175-re!
+
+=== 250 ===
+Erődet nem akarod már utad legelején felesleges összecsapásokra pazarolni, ezért csendben meglapulsz, és megvárod, amíg az ismeretlen teremtmény lassan arrébb cammog. Addig várakozol, amíg már egyáltalán nem hallod a lépteit. Ekkor előmerészkedsz a kövek mögül, és továbbindulsz.
+Nem mész túl gyorsan, hiszen utad arra vezet, amerre a lényt eltűnni láttad. Mintegy öt perce gyalogolsz, amikor hirtelen megelevenedik melletted a szikla, és az imént látott furcsa lény lép ki belőle, alig egy lépésnyire tőled...
+Ha megpróbálsz elmenekülni, lapozz az 50-re!
+Ha összecsapsz vele, lapozz a 283-ra!
+Ha hátralépsz és megvárod, mit tesz, lapozz a 169-re!
+
+=== 251 ===
+Egyetlen apró üreg sem kerülheti el a figyelmedet, olyan körültekintéssel jársz el. Igaz, kezdetben semmit nem találsz, ám ez nem veszi el a kedvedet. Aztán az egyik alkarnyi mély üregben egy fekete üvegcsét és egy papírt fedezel fel. Utóbbin egyetlen mondat olvasható csupán: ...aki át akar lépni a halál kapuján, annak meg kell halnia előbb...
+Az üvegben nyilvánvalóan méreg lötyög. Abból, ha beleteszed az iszákodba, még nem származik semmi baj (nem kötelező magaddal vinni; ha viszed, írd fel a Kalandlapodra). Amikor kiveszed az üveget a helyéről, halk pendülést hallasz, és a következő másodpercben egy üveghíd jelenik meg a tó felett. A víz ráadásul megdermedni látszik, mintha valami megfagyasztotta volna.
+Ha rálépsz a hídra, lapozz a 167-re!
+Ha a megszilárdult vízen át akarsz átjutni a túlsó partra, lapozz a 207-re!
+
+=== 252 ===
+– A Halálontúli Királyt kutatom! – mondod a lovagnak. – Kérlek, igazíts útba!
+A lovag lassan felemeli a fejét. Izzóvörös szemek néznek rád, mégis, mintha szomorúság lapulna bennük. Az ismeretlen bajnok lassan megrázza a fejét.
+– Innen úgysem jutsz ki. A Kapu csak akkor nyílik ki, ha megölsz, márpedig eddig ez még senkinek sem sikerült.
+– Mindenképpen harcolnunk kell? – kérdezed.
+A lovag megrázza a fejét.
+– Tulajdonképpen nem. Akár harc nélkül is megölhetlek... Vagy ha hajlandó vagy átadni nekem az összes varázstárgyadat, beleértve különleges páncélodat is, akkor átengedlek a Kapun.
+Ha rárontasz a lovagra, lapozz a 113-ra!
+Ha elfogadod az ajánlatot, lapozz a 49-re!
+
+=== 253 ===
+Hatalmas csapásokat mérsz a beékelt drágakőre, bízva abban, hogy a megsemmisítése egyben feltárja a rejtekajtót is. (Dobj három kockával, a dobások értékét add össze!)
+Ha az összeg több 12-nél, lapozz a 100-ra!
+Ha 12 vagy kevesebb, lapozz a 146-ra!
+
+=== 254 ===
+A labirintus ezen része sem különbözik semmiben a többi részhelyszíntől. Észak felé vezet egy járat és balra indulhatsz el.
+Ha észak felé indulsz, lapozz a 141-re!
+Ha balra, lapozz a 61-re!
+
+=== 255 ===
+Hiába minden erőfeszítés, így kénytelen vagy szembefordulni üldöződdel. Legalább hat méter hosszú lehet... Egy kígyóforma lény emelkedik ki a vízből, ám a szájában fogak sorakoznak, és rád veti magát.
+Vízi kígyó: életerő 50, támadási képesség 40, védettségi szint 50. A vízi kígyó körönként 15 életerő veszteséget okoz.
+Ha győztél, lapozz a 191-re!
+Ha téged győztek le, lapozz a 170-re!
+
+=== 256 ===
+Kutató ujjaid könnyedén hatolnak át a sötétségen, és a nem túl mély nyílásban valami olyat tapintanak ki, ami leginkább egy emberi fejre emlékeztet. Egy halott fejére. Idegesen, kicsit undorodva rántod vissza a kezed, és egy darabig magad elé meredsz. Csupán sejtéseid vannak arról, mi van a mélyedésben, ám az biztos, hogy ezen a keskeny résen keresztül nem tudod kiszedni.
+Ha semlegesíted a nyílásokon lévő mágikus sötétséget, lapozz a 11-re!
+Ha benyúlsz a nyílásokon, bízva benne, hogy megtalálod a csapóajtó nyitószerkezetét, lapozz a 120-ra!
+Ha lemászol, lapozz a 247-re!
+
+=== 257 ===
+A kisebb gödrök és a lejtő meredeksége miatt meglehetősen lassan tudsz csak haladni. Valószínűleg ennek köszönhető, hogy a furmányosan elhelyezett csapda hamarabb lép működésbe, mint kellene, s az orrod előtt vágódik be egy acéltüske a szemközti falba. Innentől kezdve még óvatosabban haladsz, ám nem találkozol újabb csapdával.
+A lejtő végén újabb elágazás vár.
+Ha balra indulsz, lapozz az 58-ra!
+Ha jobbra, lapozz a 101-re!
+
+=== 258 ===
+Jó pár percnyi gyaloglás után ismét ott állsz az óriások terme előtt. A hatalmas teremtmények sürögnek-forognak, nem vesznek észre. Egyszer már szót váltottál velük, de sok érdekeset nem tudtál meg tőlük, így a beszélgetéstől inkább eltekintesz.
+Ha csendben visszavonulsz, lapozz a 203-ra!
+Ha megpróbálsz elosonni mellettük, lapozz a 223-ra!
+
+=== 259 ===
+Abban a pillanatban, amikor átlépsz a kapun, a világ megszűnik létezni a számodra. Igazából fogalmad sincs, mi történt veled, minden sötétbe borul egy szemvillanás alatt. Kalandod véget ért.
+
+=== 260 ===
+Ha a bal oldalit (lovag) érinted meg, lapozz a 92-re!
+Ha a középsőt (kétfejű wyvern), lapozz a 148-ra!
+
+=== 261 ===
+A teremtmény éhesen felbődül, és neked ront. Kivárásoddal ráadásul automatikusan elveszítetted a kezdeményezést.
+Kóbor zabáló: életerő 39, támadási képesség 31, védettségi szint 37, varázserő 19 (kizárólag védekezésre használja varázslatpontjait). A szörnyeteg hatalmas csapásokkal és harapással támad, összesen 6-14 életerő veszteséget okozva.
+Ha győztél, lapozz a 125-re!
+Ha téged győztek le, lapozz a 2-re!
+
+=== 262 ===
+Három manó nem okozhat problémát, még akkor sem, ha történetesen az egyikük egy sámán. Igaz, a harc nem könnyű, de az összecsapásból te kerülsz ki győztesen, s csak ez számít. Gyorsan körbenézel. A lyuk, amin idekerültél, túl magasan van ahhoz, hogy visszakerülhess, így kénytelen vagy más útvonalat választani. A közelben mintha még vartyogna pár tucat manó, jó lenne eltűnni, mielőtt ideeszi őket a fene.
+A hely eléggé le van pukkanva, a manók nem sok figyelmet szentelnek a környezetüknek. Lerágott csontok, szemét, ürülék... mindenből akad egy kevés... vagy éppen sok. Mindenesetre az egyetlen továbbjutási lehetőséget számodra az a sötét nyílás jelenti, amelyből gyomorforgató bűz árad feléd... de szerencsére manóvartyogást nem hallasz onnan.
+Ha belépsz a nyíláson, lapozz a 112-re!
+Ha végiggondolod a lehetőségeidet, lapozz a 281-re!
+
+=== 263 ===
+A lovag hihetetlenül könnyedén forgatja a pallosát, mintha nem is egy nehéz fegyvert, hanem egy könnyű tőrt használna. Minden mozdulatából sugárzik az erő, s szinte minden csapása vérző sebeket fakaszt testeden. Hiába minden tudás, hiába a mágikus páncél... egyszerűen képtelen vagy érdemben felvenni vele a küzdelmet. Kalandod véget ért.
+
+=== 264 ===
+Nem tartod veszélyesnek a nyálkát, ezért habozás nélkül megpróbálod működésbe hozni a csapóajtó szerkezetét. Azonban amint ujjaid érintkeznek ezzel a különös nyálkával, irtózatosan elkezd viszketni a tenyered, s bizony már a kapaszkodás sem megy olyan könnyen. (Dobj egy kockával! Ha a dobás értéke páros, akkor sikerült legyűrnöd a viszketést, ha páratlan, akkor ujjaid elengedték a kapaszkodót!)
+Ha párost dobtál, lapozz a 93-ra!
+Ha páratlant, lapozz a 200-ra!
+
+=== 265 ===
+Magad sem hiszed el, ami történt, de amikor a hatalmas test elmerül a mélybe, eltökélten taposni kezded a vizet, és pillanatokkal később átérsz a túlsó partra. Amikor kilépsz a partra, áttetsző szellemalakok lebegnek feléd. Felkészülsz a velük való összecsapásra, de nem foglalkoznak veled.
+A túlparton egy kaput látsz, faragásai a halált és az elmúlást idézik.
+Ha van nálad egy fekete üvegcse, lapozz a 137-re!
+Ha nincs, lapozz a 211-re!
+
+=== 266 ===
+A lefelé vezető út zárva van, s mivel térváltoztató varázslat nem lapul a fejedben, így az egyetlen lehetséges útvonalat választod: felfelé. Hamarosan ismét ott állsz a tükörszobában, s elgondolkozva bámulod a tükörben látszó teremtményeket.
+A bal oldali tükörben egy lovag áll egy hatalmas kőtrónus előtt, a veled szemben lévő egy sziklaszirtre nyílik, ami felett egy kétfejű wyvern kering, míg a jobb oldaliban szarvas-oroszlánt látsz.
+Akár tetszik, akár nem, úgy tűnik, a tükrök segítségével juthatsz csak ki innen, tehát valamelyiket meg kell érintened.
+Lapozz a 30-ra!
+
+=== 267 ===
+Megpróbálsz lekuporodni, hogy kezeddel védd a fejed a szilánkoktól, ám túl lassan reagálsz, így komoly sebeket szenvedsz (3d6 életerőpontot veszítesz). Ez nem úgy sikerült, ahogyan elképzelted. Ráadásul, ha van is itt bármiféle rejtekajtó, azt már soha nem tudod kinyitni. Kénytelen vagy visszatérni a csapóajtóhoz.
+Lapozz a 228-ra!
+
+=== 268 ===
+Ellenfeled rohamai megállíthatatlanok, s bár mindent megteszel, ami csak erődből kitelik, ez most kevésnek bizonyul. Ugyan sikerül bevinned néhány szép csapást, de ennél többre lett volna szükség. Kalandod véget ért.
+
+=== 269 ===
+Minden figyelmedet a lezúduló pallosnak szenteled, mivel ezt ítéled veszélyesebbnek. Így aztán arra már nincs lehetőséged, hogy valahogy elkerüld a zuhanást, és pillanatokkal később már a levegőben találod magad. Igaz, a pallos elkerül, ám az alattad megnyíló talaj kellemetlen meglepetést tartogat. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 34-re!
+Ha nem sikerült, lapozz a 97-re!
+
+=== 270 ===
+Ami azt illeti, most sincs túl sok választási lehetőséged. Elindulhatsz dél felé, valamint bal kéz irányába, ahol a folyosó végén egy rendkívül sötét foltot veszel észre.
+Ha délre indulsz, lapozz a 172-re!
+Ha balra, lapozz a 8-ra!
+
+=== 271 ===
+Az ösvény nagyon meredek, és azért neked a páncél súlyát is cipelned kell. Az első méterek még simán mennek, ám aztán megcsúszol, és... Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 127-re!
+Ha nem sikerült, lapozz az 51-re!
+
+=== 272 ===
+Úgy véled, semmi értelme egy összecsapásnak, hiszen semmit nem nyernél vele. Az óriás egyelőre nem viselkedik fenyegetően, tartása óvatosságot sugall. Elvégre te voltál, aki követted, érthető a bizalmatlanság. Lassan eltávolodsz tőle, s amikor már elég messze vagy, az óriás megfordul, s folytatja az útját. Itt az ideje, hogy te is ezt tedd.
+A folyosó csakhamar egy csigalépcsőbe fut, melyen felfelé és lefelé is haladhatsz tovább.
+Ha felfelé mész, lapozz a 184-re!
+Ha lefelé, lapozz a 65-re!
+
+=== 273 ===
+Ha átlépsz a kapun, lapozz a 259-re!
+Ha visszatérsz a túlsó partra, lapozz a 293-ra!
+
+=== 274 ===
+A lefelé vezető járat hihetetlenül nagy, egykoron bizonyára óriások közlekedtek itt. Pedig információid szerint ezt a helyet a törpék tették ilyenné. Mégis, nehéz elhinni, hogy azok az apróságok ilyen gigászi dolgokat legyenek képesek megvalósítani. Néhol hatalmas oszlopokat látsz, amit egy óriás is bajosan tudna átölelni, magassága pedig meghaladja a száz métert is. Igazi gigász. Lenyűgöző.
+Miközben ezzel foglalatoskodsz, gyanús zajokat hallasz a közelben. Apró lábak surrogó neszét... Mintha itt járnának a közelben.
+Ha nem foglalkozol vele, lapozz a 21-re!
+Ha valami jól védhető helyet keresel, lapozz a 86-ra!
+
+=== 275 ===
+A szarvas-oroszlán mágiájával megzavar, míg hagyományos támadásával vérző sebeket fakaszt rajtad. Szemmel láthatóan nagyon erős, és ezt az előnyét ki is használja. Valósággal feléd terpeszkedik, s hamarosan vert helyzetben találod magad. Kalandod véget ért.
+
+=== 276 ===
+A csigalépcső elég ódon, ám a lépcsőket nem fedi por, ami azt jelenti, hogy gyakran használják. Felfelé és lefelé is haladhatsz tovább rajta.
+Ha felfelé mész, lapozz a 184-re!
+Ha lefelé, lapozz a 65-re!
+
+=== 277 ===
+Felhajtod az italt. Nyomban gyengülni kezdesz, arra is alig marad erőd, hogy elbotorkálj a kapuig, s már halott vagy, amikor átzuhansz rajta. A kapu azonban nem véletlenül áll itt; az élőket holttá teszi, és fordítva. Így aztán, bár holtan kerültél át rajta, élőként mehetsz tovább... és nézhetsz farkasszemet egy hatalmas harcossal, aki türelmesen vár rád. A Halálontúli Királlyal nézel farkasszemet.
+Lapozz a 285-re!
+
+=== 278 ===
+Ha nem tudsz elfutni, az még nem jelenti azt, hogy vége mindennek. Egy alkalmas pillanatban megtorpansz, és fordulásból azonnal támadásba mész át. Igaz, az iménti nagy rohanás alaposan kifárasztott, s ez meg is látszik az erőnléteden (ebben, és csak ebben a küzdelemben 10-10 ponttal csökken a támadási képességed és a védettségi szinted).
+Kóbor zabáló: életerő 39, támadási képesség 31, védettségi szint 37, varázserő 19 (kizárólag védekezésre használja varázslatpontjait). A szörnyeteg hatalmas csapásokkal és harapással támad, összesen 6-14 életerő veszteséget okozva.
+Ha győztél, lapozz a 125-re!
+Ha téged győztek le, lapozz a 128-ra!
+
+=== 279 ===
+Jobbnak látod, ha nem érinted meg a karokat. Így viszont vagy visszamész az elágazásig, vagy pedig átvizsgálod ezt a helyet, hátha vezet tovább valamilyen rejtett út.
+Ha visszatérsz az elágazáshoz, lapozz a 107-re!
+Ha átvizsgálod a helyet, lapozz a 243-ra!
+
+=== 280 ===
+Nyugodtan állsz, persze azért félrehúzódsz az óriás útjából. Felkészülsz rá, hogy szükség esetén megvívj a teremtménnyel, ám az óriás egy darabig méregeti, majd továbbhalad. Úgy tűnik, tart tőled. Miután az óriás távozott, folytatod az utad. A folyosó csakhamar egy csigalépcsőbe fut, melyen felfelé és lefelé is haladhatsz tovább.
+Ha felfelé mész, lapozz a 184-re!
+Ha lefelé, lapozz a 65-re!
+
+=== 281 ===
+Úgy véled, kell lennie még néhány lehetőségnek a tarsolyodban, ezért megállsz, hogy számba vedd valamennyit. A késlekedés azonban végzetesnek bizonyul. A szomszédos termekből legalább másfél tucat manó érkezik lélekszakadva, valószínűleg meghallották az iménti csatazajt. Ennyi manó pedig még neked is sok. Kalandod véget ért.
+
+=== 282 ===
+Amíg nem vagy biztos benne, hogy csak ez az egy út vezet tovább, addig nem fogsz aláereszkedni, határozol nyomban. Első lépésben átvizsgálod a helyet, azonban sem a falak, sem a padló nem rejt rejtekajtót, a mennyezet pedig túl magasan van ahhoz, hogysem megvizsgálhasd. Amikor elindulsz visszafelé, a vörös kövek irányába, apró villámok villannak a tested körül... valami készülődik.
+Ha továbbmész, lapozz az 56-ra!
+Ha visszatérsz a kötélhágcsóhoz, lapozz a 189-re!
+
+=== 283 ===
+Kóbor zabáló: életerő 39, támadási képesség 31, védettségi szint 37, varázserő 19 (kizárólag védekezésre használja varázslatpontjait). A szörnyeteg hatalmas csapásokkal és harapással támad, összesen 6-14 életerő veszteséget okozva.
+Ha győztél, lapozz a 125-re!
+Ha téged győztek le, lapozz a 60-ra!
+
+=== 284 ===
+Az apróságok átkozottul kitartóak, mert nem sokára ismét megpillantod őket. Aligha lehet kétséges, hogy téged követnek. A szaladás nem segített, így más megoldást kell választanod.
+Ha tűzzel próbálod megfékezni őket, lapozz a 28-ra!
+Ha harcolni akarsz velük, lapozz a 115-re!
+
+=== 285 ===
+Halálontúli Király: életerő 66, támadási képesség 30, védettségi szint 38, varázserő 45. A király egy hatalmas pallossal harcol, 3-18 életerő veszteséget okoz sikeres találat esetén.
+Ha győztél, lapozz a 300-ra!
+Ha téged győztek le, lapozz a 248-ra!
+
+=== 286 ===
+Hangod hallatán a humanoid megtorpan, majd miután nem lát, mintha megvonná a vállát, és továbbindul.
+Ha megmutatod magad neki, lapozz a 83-ra!
+Ha megvárod, amíg elmegy, lapozz a 250-re!
+
+=== 287 ===
+A wyvern rettenetes fogaival egész darabokat szakít ki testedből, és ez iszonyú fájdalommal jár, ami már a koncentráló-képességed rovására megy. Mindent megteszel, ám mivel arra is ügyelned kell, nehogy elvésd a lépést és lezuhanj, ezért nem tudsz kellően a harcra összpontosítani. Így aztán nincs abban semmi különös, ha alulmaradsz. Kalandod véget ért.
+
+=== 288 ===
+Az óriás kinyuvadt, ám téged is alaposan megviselt az összecsapás. Mégis, igyekszel mielőbb összeszedni magad, mielőtt esetleg még néhány óriás tévedne erre, mert akkor hamar véget érne a küldetésed.
+A folyosó csakhamar egy csigalépcsőbe fut, melyen felfelé és lefelé is haladhatsz tovább.
+Ha felfelé mész, lapozz a 184-re!
+Ha lefelé, lapozz a 65-re!
+
+=== 289 ===
+A furcsa teremtmény teteme mellett elhaladva folytatod az utad. A járat hamarosan kanyarodni kezd, és jó harminc méter után éleset fordul. Nagyjából sejted, merre járhatsz, egyszerűen becsatlakoztál az elágazás másik szárába; körbejársz tehát. Nem sok értelmét látod a visszafordulásnak, így továbbmész. Váratlanul remegni kezd előtted a levegő, és egy díszes kapu rajzolódik ki a jobbodon a falban. Mivel tudod, hogy órákig keringhetnél itt körbe-körbe, a legjobb választásnak az tűnik, ha a kapun keresztül folytatod az utad.
+Belépsz a kapun, lapozz a 204-re!
+
+=== 290 ===
+Egy vörös kristályok borította járatba jutottál. A hely eléggé kísérteties, a papok hasonlónak festették le az Alsóbb Világokat. Őszintén reméled, hogy azért még nem ereszkedtél olyan mélyre...
+Ahogy lassan araszolsz előre, a mágikus tárgyaid kezdenek furcsán viselkedni. A páncélod körül néha apró villámok sisteregnek, a többi tárgyad pedig mintha robbanni készülne.
+Ha továbbmész, lapozz a 157-re!
+Ha megszabadulsz a varázstárgyaktól, lapozz az 59-re!
+
+=== 291 ===
+A folyosó mintha egy kicsit lejtene, és csakhamar az is kiderül róla, hogy zsákutcába vezet. Végigtapogatod a falat, hátha találsz egy rést, amit tovább bonthatnál, azonban ez nem vezet eredményre. Kénytelen vagy visszafordulni.
+Ha inkább a másik irányba indulsz, lapozz a 18-ra!
+Ha visszatérsz a csapdához, lapozz a 228-ra!
+
+=== 292 ===
+Amennyire lehet, lehasalsz a lépcsőkre, mert határozottan baljós érzéseid támadnak a surrogás hallatán. És megérzésed nem csal meg. Két mágikus penge közeledik egymás után, az egyik hosszában, a másik keresztben hasítja a levegőt, gyakorlatilag lehetetlenné téve, hogy elkerüld őket. Fogalmad sincs, hogy képes vagy-e fegyvered szembefordítani velük, de meg kell próbálnod, mert elmenekülni késő. Keményen megveted a lábad, s igyekszel mindkét pengére egyszerre koncentrálni.
+Ikerpengék: életerő 25, támadási képesség 30, védettségi szint 35. Az ikerpengék immúnisak a mágiára, azaz hiába varázsolsz rájuk, nem fognak hatni! A pengék minden sikeres támadással 1d6 életerő veszteséget okoznak (s ne feledd, hogy te egy körben csak egy pengével harcolhatsz, a másik szabadon támadhat rád).
+Ha győztél, lapozz a 208-ra!
+Ha téged győztek le, lapozz a 99-re!
+
+=== 293 ===
+Kénytelen vagy visszaúszni a túlsó partra, mert valószínűleg ott rejtőzik az üvegcse. Remélhetőleg, újabb vízi kígyótól már nem kell tartanod. Nekiveselkedsz hát, és pár perccel később kikapaszkodsz a túlparton, igaz nagyon elfáradva (3-3 ponttal csökken a támadási képességed és a védettségi szinted, a szerencséd pedig maradandóan csökkent 1 ponttal).
+Most még körültekintőbb vagy. Egyetlen apró üreg sem kerülheti el a figyelmedet, olyan körültekintéssel jársz el. Igaz, kezdetben semmit nem találsz, ám ez nem veszi el a kedvedet. Aztán az egyik alkarnyi mély üregben egy fekete üvegcsét és egy papírt fedezel fel. Utóbbin egyetlen mondat olvasható csupán: ...aki át akar lépni a halál kapuján, annak meg kell halnia előbb...
+Az üvegben nyilvánvalóan méreg lötyög. Abból, ha beleteszed az iszákodba, még nem származik semmi baj (nem kötelező magaddal vinni; ha viszed, írd fel a Kalandlapodra). Amikor kiveszed az üveget a helyéről, halk pendülést hallasz, és a következő másodpercben egy üveghíd jelenik meg a tó felett. A víz ráadásul megdermedni látszik, mintha valami megfagyasztotta volna.
+Ha rálépsz a hídra, lapozz a 167-re!
+Ha a megszilárdult vízen át akarsz átjutni a túlsó partra, lapozz a 207-re!
+
+=== 294 ===
+Olyan közel mész, amennyire csak a józan ész engedi, majd megismétled a köszönést. Az óriások meglehetősen lomhán reagálnak, de mindannyian feléd fordulnak. Aztán az egyik barátságosan – vagy fenyegetően – elmosolyodik, és int neked.
+Ha a manók felől érdeklődsz, lapozz a 114-re!
+Ha a Halálontúli Királyról, lapozz a 27-re!
+
+=== 295 ===
+Jobbnak látod visszakapaszkodni a partra, és levetni a páncélodat. Alig érsz ki, mikor mögötted nagy, fenyegető hullámok támadnak, és mintha egy hatalmas testet látnál tovasuhanni a felszín alatt.
+Ha páncél nélkül próbálsz átúszni, lapozz a 134-re!
+Ha megvizsgálod az innenső partot, lapozz a 251-re!
+
+=== 296 ===
+Igyekszel minél stabilabban kitámasztani magad, hogy az egyensúlyvesztés se akadályozhasson a varázslásban, és felidézed magadban a megfelelő szavakat. Az elmédből kiáramló esszencia egy szemvillanás alatt elsöpri a mágikus sötétséget... Bár ne tette volna! A nyílás tartalma így már látható: egy medúzafej néz veled szembe, s a hideg tekintet nyomán nyomban elkezdesz kővé dermedni. A folyamat megfordíthatatlan, s már az ujjaid sem képesek elengedni a kapaszkodókat; torz szobor válik belőled idefenn. Kalandod véget ért.
+
+=== 297 ===
+Határozott mozdulattal az eredeti helyzetükbe állítod a karokat, és a kapu nyomban záródni kezd, te pedig megkönnyebbülten felsóhajtasz. Kis híján rossz döntést hoztál, de az utolsó pillanatban sikerült korrigálnod. Egy biztos, ami a kapu túloldalán vár rád, azzal a legkevésbé sem szeretnél még egyszer farkasszemet nézni.
+Ha visszatérsz az elágazáshoz, lapozz a 107-re!
+Ha átvizsgálod a helyet, lapozz a 243-ra!
+
+=== 298 ===
+Az egyik varázstárgyad hirtelen felrobban, majd láncreakciószerűen a varázstárgyaid fele (kockadobással határozd meg, hogy melyik), de a többinek nem esik baja. Azután a szikrázás lassan abbamarad, és nyugodtan visszaveheted maradék varázstárgyaidat. Fogalmad sincs, miféle mágikus vihar söpört végig a területen, de átkozódsz miatta. Folytathatod az utad.
+Lapozz a 96-ra!
+
+=== 299 ===
+Minden szegletet átvizsgálsz, ám használható dolgot nem találsz idelent. Az egyik sarokban azonban találsz egy lelakatolt ládikát, aminek a fedelén egy találós kérdés olvasható. Úgy okoskodsz, hogy ha megfejted a kérdést, akkor a láda kinyílik.
+Mikor fekszel, ő akkor kél.
+Egyszer egész, máskor csak fél.
+Nincsen tüze, mégis lámpás,
+A vándornak szinte áldás.
+Ha tudod a kérdésre a választ, lapozz előre a Rejtvények és rejtjelkulcsok című részhez, és a betűk alapján számold ki, hova kell lapoznod!
+Ha nem tudod a választ, lapozz a 4-re!
+
+=== 300 ===
+Gratulálunk! Sikerrel teljesítetted a küldetésed! Nehéz küzdelemben sikerült diadalmaskodnod a Halálontúli Király felett, s így megdicsőülve térhetsz vissza a sajátjaid közé. Biztosan számíthatsz nem csupán kitüntetésre, de egy birtokra is királyodtól. Teljesítményed bámulatra méltó, s elismerést érdemel!

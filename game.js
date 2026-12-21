@@ -746,6 +746,13 @@ function loadSection(id) {
   state.history.push(id);
   if (data.gold_cost) deductGold(data.gold_cost);
 
+  // Per-paragraph life drains (DRAIN_START): every new numbered paragraph costs life
+  const drainTotal = Object.values(state.flags?.drains || {}).reduce((n, v) => n + v, 0);
+  if (drainTotal > 0 && state.history.length > 1) {
+    state.character.current.eletero -= drainTotal;
+    showItemToast(`Életerő −${drainTotal} (átok / méreg)`, false);
+  }
+
   // First-visit item exchanges (takes_items / gives_items)
   const firstVisit = state.history.filter(x => x === id).length === 1;
   if (firstVisit) {
@@ -790,10 +797,20 @@ function applyEvents(sectionData, timing) {
       let delta = ev.formula
         ? (ev.formula.startsWith('-') ? -rollDamage(ev.formula.slice(1)) : rollDamage(ev.formula))
         : (ev.amount || 0);
+      // set_to: the stat drops (or rises) to exactly this value
+      if (ev.set_to !== undefined) delta = ev.set_to - (player[ev.stat] || 0);
       // fraction: e.g. -0.5 loses half of the current value; mirror_stat loses the same amount of another stat
       if (ev.fraction) delta = Math.trunc((player[ev.stat] || 0) * ev.fraction);
       if (delta === 0) continue;
-      if (ev.mirror_stat) player[ev.mirror_stat] = (player[ev.mirror_stat] || 0) + delta;
+      // mirror_stat: another stat changes by the same amount (mirror_sign -1: by the opposite amount)
+      const mirrorDelta = ev.mirror_stat ? delta * (ev.mirror_sign ?? 1) : 0;
+      if (ev.mirror_stat) {
+        player[ev.mirror_stat] = (player[ev.mirror_stat] || 0) + mirrorDelta;
+        if (ev.permanent) {
+          state.character.base[ev.mirror_stat] = (state.character.base[ev.mirror_stat] || 0) + mirrorDelta;
+          state.character.max[ev.mirror_stat]  = (state.character.max[ev.mirror_stat]  || 0) + mirrorDelta;
+        }
+      }
       player[ev.stat] = (player[ev.stat] || 0) + delta;
       // Healing never goes above the maximum (permanent gains raise the maximum below)
       if (delta > 0 && !ev.permanent && state.character.max[ev.stat] !== undefined)
@@ -833,6 +850,12 @@ function applyEvents(sectionData, timing) {
       for (const stat of (ev.restores || [])) {
         if (state.character.base[stat] !== undefined) player[stat] = state.character.base[stat];
       }
+    } else if (ev.kind === 'DRAIN_START' && (ev.timing || 'on_enter') === timing) {
+      // from now on every new paragraph costs `amount` life points (cursed dagger, poison…)
+      state.flags.drains = { ...(state.flags.drains || {}), [ev.id]: ev.amount };
+      if (ev.message) showItemToast(ev.message, false);
+    } else if (ev.kind === 'DRAIN_STOP' && (ev.timing || 'on_enter') === timing) {
+      if (state.flags.drains) delete state.flags.drains[ev.id];
     } else if (ev.kind === 'FLAG_SET' && (ev.timing || 'on_enter') === timing) {
       state.flags[ev.flag] = ev.value;
       if (ev.message) showItemToast(ev.message, false);
@@ -910,6 +933,7 @@ function renderSection(data) {
   }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
   if (data.enemies?.length > 0) { renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
+  if (data.random_jump) { renderRandomJumpBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_dice_check && data.choices.length >= 2) { renderDiceCheckBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_chase    && data.choices.length >= 2) { renderChaseBlock(choicesEl, data);    wrap.classList.add('visible'); return; }
   if (data.has_luck_test && data.choices.length >= 2) { renderLuckTestBlock(choicesEl, data); wrap.classList.add('visible'); return; }
@@ -1221,6 +1245,46 @@ function renderChaseBlock(container, data) {
   `;
   container.appendChild(block);
 
+  // race: round-by-round run over a distance (chase.race = { target, lead, gap, fall_rate }):
+  //   the player starts `lead` metres on, every round both sides roll a d6; the chaser (if `gap` is set) catches the
+  //   player when its total reaches player total + gap; with `fall_rate` the ground behind the player vanishes
+  //   that many metres a round. Escape = reaching `target`. choices[escaped_idx] is the success route (default 1).
+  if (chase.race) {
+    const race = chase.race;
+    const escIdx = chase.escaped_idx ?? 1;
+    block.querySelector('#btn-chase-roll').textContent = 'Futás!';
+    block.querySelector('#btn-chase-roll').addEventListener('click', () => {
+      let pos = race.lead || 0, chaser = 0, rounds = 0, escaped = null;
+      const lines = [];
+      while (escaped === null && rounds < 100) {
+        rounds++;
+        const pr = Math.floor(Math.random() * 6) + 1;
+        pos += pr;
+        let line = `${rounds}. kör: +${pr} (${pos} m)`;
+        if (race.gap !== undefined) {
+          const cr = Math.floor(Math.random() * 6) + 1;
+          chaser += cr;
+          line += `, üldöződ +${cr} (${chaser})`;
+        }
+        lines.push(line);
+        const distance = race.lead_counts === false ? pos - (race.lead || 0) : pos;
+        if (distance >= race.target) escaped = true;
+        else if (race.gap !== undefined && chaser >= (pos - (race.lead || 0)) + race.gap) escaped = false;
+        else if (race.fall_rate && race.fall_rate * rounds >= pos) escaped = false;
+      }
+      const resultEl = block.querySelector('#chase-result');
+      resultEl.classList.remove('hidden');
+      resultEl.innerHTML = lines.map(l => `<div>${l}</div>`).join('') +
+        `<span class="roll-outcome ${escaped ? 'success' : 'failure'}">${escaped ? 'Sikerült!' : 'Nem sikerült!'}</span>`;
+      block.querySelector('#btn-chase-roll').disabled = true;
+      setTimeout(() => {
+        const target = data.choices[escaped ? escIdx : (escIdx === 0 ? 1 : 0)];
+        if (target) loadSection(target.target);
+      }, 2600);
+    });
+    return;
+  }
+
   block.querySelector('#btn-chase-roll').addEventListener('click', () => {
     let playerTotal = 0, enemyTotal = 0;
     for (let i = 0; i < pRolls; i++) playerTotal += Math.floor(Math.random() * sides) + 1;
@@ -1240,6 +1304,31 @@ function renderChaseBlock(container, data) {
       const target = escaped ? data.choices[1] : data.choices[0];
       if (target) loadSection(target.target);
     }, 1800);
+  });
+}
+
+// ── RANDOM JUMP (printed "roll 3d6: even → subtract from this paragraph, odd → add") ─────────────
+
+function renderRandomJumpBlock(container, data) {
+  const rj = data.random_jump;
+  const block = document.createElement('div');
+  block.className = 'system-block luck-block';
+  block.innerHTML = `
+    <div class="system-block-title">Kockadobás</div>
+    ${rj.description ? `<div class="system-block-desc">${rj.description}</div>` : ''}
+    <button class="btn-roll" id="btn-random-jump">Dobás (${rj.formula})</button>
+    <div class="roll-result hidden" id="random-jump-result"></div>
+  `;
+  container.appendChild(block);
+  block.querySelector('#btn-random-jump').addEventListener('click', () => {
+    const btn = block.querySelector('#btn-random-jump');
+    btn.disabled = true;
+    const sum = rollDamage(rj.formula);
+    const target = sum % 2 === 0 ? rj.base - sum : rj.base + sum;
+    const resultEl = block.querySelector('#random-jump-result');
+    resultEl.classList.remove('hidden');
+    resultEl.innerHTML = `<span class="roll-dice">${sum}</span><span class="roll-vs">${sum % 2 === 0 ? 'páros: ' + rj.base + ' − ' + sum : 'páratlan: ' + rj.base + ' + ' + sum}</span><span class="roll-outcome success">→ ${target}</span>`;
+    setTimeout(() => loadSection(target), 1800);
   });
 }
 
@@ -1341,7 +1430,9 @@ function renderCombatBlock(container, data) {
       if (rule.type === 'enemy_regenerate')  obj._regenerate = rule.amount;
       if (rule.type === 'multi_attack')      obj._multiAttack = rule.count;
       if (rule.type === 'stat_drain')        obj._statDrain = { stat: rule.stat, amount: rule.amount };
+      if (rule.type === 'mental_drain')      obj._mentalDrain = true;         // psionic strike instead of a weapon attack: d6 even = every stat but luck -1 for good
       if (rule.type === 'permanent_damage')  obj._permanentDamage = true;
+      if (rule.type === 'fixed_weapon_damage') obj._fixedWeaponDamage = rule.amount; // weapon hits always do exactly this much (spells unaffected)
       if (rule.type === 'only_magic')        obj._onlyMagic = true;           // hurt only by spells or a magic weapon
       if (rule.type === 'yield_at_hp')       obj._yieldHp = rule.hp;          // gives up at or below this many HP
       if (rule.type === 'enemy_magic')       { obj._mp = rule.mp; obj._fleeNoMp = !!rule.flee_when_empty; }
@@ -1783,6 +1874,7 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
     let dmg = calcDamage(getEquippedWeaponDamage());
     // Items with damage_bonus (e.g. a bracer) add to every weapon hit
     dmg += state.character.inventory.reduce((n, i) => n + (i.damage_bonus || 0), 0);
+    if (enemy._fixedWeaponDamage !== undefined) dmg = enemy._fixedWeaponDamage;
     if (enemy._onlyMagic) {
       const wpn = state.character.inventory.find(i => i.name === state.character.equipped?.weapon);
       if (!wpn?.magic) { dmg = 0; addCombatLog(`${enemy.name} közönséges fegyverrel nem sebezhető!`); }
@@ -1900,6 +1992,23 @@ async function resolveAllEnemiesAttack() {
         if (livingEnemies().length === 0) { combatVictory(); return; }
         continue;
       }
+    }
+
+    // mental_drain: the foe strikes the mind each round; on an even d6 every stat except luck drops by 1 permanently
+    if (enemy._mentalDrain) {
+      const mroll = 1 + Math.floor(Math.random() * 6);
+      if (mroll % 2 === 0) {
+        for (const k of ['eletero', 'tamadasi_kepesseg', 'vedettsegi_szint', 'varazserő']) {
+          player[k] = Math.max(0, (player[k] || 0) - 1);
+          if (state.character.max?.[k] !== undefined) state.character.max[k] = Math.max(0, state.character.max[k] - 1);
+        }
+        addCombatLog(`${enemy.name} mentális csapása (${mroll}): minden főértéked (a szerencse kivételével) −1, maradandóan.`);
+        renderStats(); updatePlayerHpBar();
+        if (player.eletero <= 0) { combatDeath(); return; }
+      } else {
+        addCombatLog(`${enemy.name} mentális csapása (${mroll}): nem történik semmi.`);
+      }
+      continue;
     }
 
     // multi_attack: enemy attacks N times per round
@@ -2052,7 +2161,7 @@ function combatVictory() {
   actions.innerHTML = '';
   const data = state.combat.sectionData;
   const victoryChoices = data.choices.filter(c =>
-    !c.text || !/veszít|téged győztek le/i.test(c.text));
+    !c.text || !/veszít|téged győztek le|legyőztek/i.test(c.text));
   renderChoices(actions, victoryChoices.length > 0 ? victoryChoices : data.choices);
 }
 
@@ -2060,7 +2169,7 @@ function combatDeath() {
   addCombatLog('Meghaltál. A kaland véget ért.');
   const actions = document.getElementById('combat-actions');
   // Some books print a short death passage for the defeat link ("Ha téged győztek le, lapozz a N-re!")
-  const defeat = (state.combat?.sectionData?.choices || []).find(c => /téged győztek le|veszít/i.test(c.text || ''));
+  const defeat = (state.combat?.sectionData?.choices || []).find(c => /téged győztek le|veszít|legyőztek/i.test(c.text || ""));
   actions.innerHTML = `
     <div class="choice-btn dead-end">Életerőd nullára csökkent. Kalandod véget ért.</div>
     ${defeat ? `<button class="btn-secondary" id="btn-defeat-section" style="margin-top:1rem">Olvasd el, mi történt → ${defeat.target}</button>` : ''}
