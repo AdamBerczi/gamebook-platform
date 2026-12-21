@@ -242,3 +242,9 @@ body {
   #d2-hud button.d2-hot:focus-visible { outline:2px solid Highlight; outline-offset:-2px; }
   .choice-btn,.race-card,.d2-eq,.d2-inv .hud-slot { outline:1px solid ButtonText; outline-offset:-1px; }
 }
+
+/* Keep the saved-game action prominent without making the shelf taller. */
+.book-card-actions { display:flex; flex-wrap:wrap; gap:.3rem; margin-top:auto; }
+.book-card-actions button { min-height:44px; min-width:0; margin-top:0; flex:1 1 auto; padding:.4rem .55rem; }
+.book-card-actions [hidden] { display:none !important; }
+.book-card-actions [data-new-book].btn-secondary { font-size:.87rem; }

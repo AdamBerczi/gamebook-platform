@@ -144,6 +144,7 @@ function buildBookMenu(books) {
   books.forEach(book => {
     const card = document.createElement('div');
     card.className = 'book-card';
+    card.dataset.bookId = book.id;
     card.innerHTML = `
       <div class="book-card-cover">
         <img src="${book.cover}" alt="${book.title}" loading="lazy">
@@ -153,16 +154,27 @@ function buildBookMenu(books) {
         <div class="book-card-title">${book.title}</div>
         <div class="book-card-author">${book.author}, ${book.year}</div>
         <div class="book-card-desc">${book.description}</div>
-        <button class="btn-primary book-card-btn">Kaland kezdése</button>
+        <div class="book-card-actions">
+          <button type="button" class="btn-primary book-card-btn" data-continue hidden>Folytatás</button>
+          <button type="button" class="btn-primary book-card-btn" data-new-book>Kaland kezdése</button>
+        </div>
       </div>
     `;
-    card.querySelector('.book-card-btn').addEventListener('click', () => loadBook(book));
+    card.querySelector('[data-new-book]').addEventListener('click', () => loadBook(book));
+    card.querySelector('[data-continue]').addEventListener('click', () => {
+      const slot = latestBookSave(book.id);
+      if (slot) loadBook(book, slot);
+      else refreshBookActions();
+    });
     grid.appendChild(card);
   });
+  refreshBookActions();
 }
 
-async function loadBook(book) {
-  bookMeta = book;
+let bookLoading = false;
+async function loadBook(book, slot = null) {
+  if (bookLoading) return;
+  bookLoading = true;
   showLoading(true);
   try {
     const bust = `?v=${Date.now()}`;
@@ -170,14 +182,24 @@ async function loadBook(book) {
       fetch(book.rules + bust),
       fetch(book.sections + bust),
     ]);
-    rules    = await rulesResp.json();
-    sections = await sectionsResp.json();
+    if (!rulesResp.ok || !sectionsResp.ok) throw new Error('Book request failed');
+    const [nextRules, nextSections] = await Promise.all([rulesResp.json(), sectionsResp.json()]);
+    if (!nextRules?.races || !nextSections?.sections) throw new Error('Book data missing');
+    if (slot && !nextSections.sections[String(slot.section)]) {
+      alert('Ez a mentés már nem nyitható meg ennél a könyvnél.');
+      return;
+    }
+    bookMeta = book;
+    rules = nextRules;
+    sections = nextSections;
   } catch (e) {
     alert('Hiba: nem sikerült betölteni a könyv adatait.');
-    showLoading(false);
     return;
+  } finally {
+    bookLoading = false;
+    showLoading(false);
   }
-  showLoading(false);
+  if (slot) { loadSave(slot); return; }
 
   // Update create screen labels
   document.getElementById('create-subtitle').textContent = `${book.series} · ${book.volume}. kötet`;
@@ -2304,12 +2326,37 @@ function renderSpellbookTab(tab) {
 // ── SAVE / LOAD SYSTEM ────────────────────────────────────────────────────────
 
 function getSaves() {
-  try { return JSON.parse(localStorage.getItem(SAVES_KEY) || '[]'); }
-  catch { return []; }
+  try {
+    const saves = JSON.parse(localStorage.getItem(SAVES_KEY) || '[]');
+    return Array.isArray(saves) ? saves.filter(slot => slot && typeof slot === 'object') : [];
+  } catch { return []; }
+}
+
+function latestBookSave(bookId, saves = getSaves()) {
+  return saves.reduce((latest, slot) => {
+    if (slot.bookId !== bookId || !Number.isInteger(slot.section) || slot.section < 1 ||
+        !slot.character?.current || !Array.isArray(slot.character.inventory) || !Array.isArray(slot.history)) return latest;
+    return !latest || (Number(slot.timestamp) || 0) > (Number(latest.timestamp) || 0) ? slot : latest;
+  }, null);
+}
+
+function refreshBookActions() {
+  const saves = getSaves();
+  document.querySelectorAll('#book-grid [data-book-id]').forEach(card => {
+    const hasSave = Boolean(latestBookSave(card.dataset.bookId, saves));
+    const resume = card.querySelector('[data-continue]');
+    const start = card.querySelector('[data-new-book]');
+    resume.hidden = !hasSave;
+    start.textContent = hasSave ? 'Új játék' : 'Kaland kezdése';
+    start.classList.toggle('btn-secondary', hasSave);
+    start.classList.toggle('btn-primary', !hasSave);
+    start.classList.toggle('book-card-btn', !hasSave);
+  });
 }
 
 function putSaves(saves) {
   localStorage.setItem(SAVES_KEY, JSON.stringify(saves));
+  refreshBookActions();
 }
 
 function saveGame(name) {
@@ -2324,15 +2371,15 @@ function saveGame(name) {
     history:   [...state.history],
     flags:     { ...state.flags },
   };
-  // Replace existing save with same name, otherwise prepend
-  const idx = saves.findIndex(s => s.name === name);
+  // Same save names in different books are independent.
+  const idx = saves.findIndex(s => s.bookId === slot.bookId && s.name === name);
   if (idx >= 0) saves[idx] = slot;
   else saves.unshift(slot);
   putSaves(saves.slice(0, 10)); // max 10 saves
 }
 
 function loadSave(slot) {
-  if (!rules || !sections || slot.bookId !== bookMeta?.id) {
+  if (!rules || !sections || slot.bookId !== bookMeta?.id || !sections.sections[String(slot.section)]) {
     alert('Ehhez a mentéshez először válaszd ki a megfelelő könyvet!');
     return;
   }
@@ -2346,7 +2393,15 @@ function loadSave(slot) {
   buildGameSidebar();
   closeModal('saveload-modal');
   showScreen('game');
-  loadSection(slot.section);
+  document.getElementById('sidebar-book-title').textContent = bookMeta.title;
+  document.getElementById('mobile-book-title').textContent = bookMeta.title;
+  // Resume the snapshot without charging or triggering section-entry effects again.
+  if (!state.history.length && slot.section === 1) showPrologue();
+  else renderSection(sections.sections[String(slot.section)]);
+  renderStats();
+  updateDevBackBtn();
+  document.getElementById('main').scrollTo({ top: 0 });
+  window.scrollTo({ top: 0 });
 }
 
 function showSaveLoadModal() {
@@ -2493,6 +2548,7 @@ function initDrawer() {
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(`screen-${name}`).classList.add('active');
+  if (name === 'menu') refreshBookActions();
 }
 
 function showLoading(on) {
@@ -2503,6 +2559,9 @@ function showLoading(on) {
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-new-game')?.addEventListener('click', () => showScreen('menu'));
+  window.addEventListener('storage', event => {
+    if (event.key === SAVES_KEY || event.key === null) refreshBookActions();
+  });
   initDrawer();
   initModals();
   initDevMode();
