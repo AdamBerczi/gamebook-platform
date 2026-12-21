@@ -11,11 +11,9 @@
   <meta name="apple-mobile-web-app-title" content="Harcos Képzelet">
   <link rel="manifest" href="manifest.json">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="citadel.css?v=1">
 </head>
 <body>
 
@@ -71,7 +69,7 @@
           <div class="stat-row">
             <span class="stat-label">Életerő</span>
             <div class="stat-bar-wrap"><div class="stat-bar" id="bar-eletero"></div></div>
-            <span class="stat-value" id="val-eletero">—</span>
+            <span class="health-orb" id="health-orb" role="img" aria-label="Életerő"><span class="stat-value" id="val-eletero" aria-hidden="true">—</span></span>
           </div>
           <div class="stat-row">
             <span class="stat-label">Varázserő</span>
@@ -94,6 +92,8 @@
 
         <div class="sidebar-divider"></div>
 
+        <div id="game-loadout-home"></div>
+        <div id="game-loadout">
         <div class="inventory-block">
           <h3 class="sidebar-section-label">Felszerelés</h3>
           <ul id="inventory-list" class="inventory-list"></ul>
@@ -108,6 +108,7 @@
           <span>◈</span> Mentés / Betöltés
         </button>
 
+        </div>
         <div class="sidebar-divider"></div>
 
         <div class="race-badge-wrap">
@@ -123,14 +124,14 @@
 
     <main id="main" class="main">
       <div class="mobile-topbar">
-        <button class="btn-icon" id="btn-stats-toggle">
+        <button class="btn-icon" id="btn-stats-toggle" aria-label="Karakter és felszerelés" aria-controls="mobile-drawer" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
           </svg>
         </button>
         <span class="mobile-title" id="mobile-book-title">—</span>
         <div class="mobile-topbar-right">
-          <div class="mobile-hp" id="mobile-hp">— ÉL</div>
+          <div class="mobile-hp" id="mobile-hp" role="img" aria-label="Életerő">—</div>
           <button class="btn-icon dev-mode-toggle-btn" id="btn-dev-mode-mobile" title="Dev mód">🛠</button>
         </div>
       </div>
@@ -148,9 +149,11 @@
     </main>
 
     <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
-    <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-drawer" id="mobile-drawer" inert>
       <div class="drawer-handle"></div>
+      <button type="button" class="sidebar-action-btn" id="btn-close-drawer">Bezárás</button>
       <div class="drawer-stats" id="drawer-stats"></div>
+      <div id="drawer-loadout"></div>
     </div>
 
   </div>
@@ -190,6 +193,6 @@
     <button class="dev-jump-btn" id="dev-jump-btn">Ugrás</button>
   </div>
 
-  <script src="game.js"></script>
+  <script src="game.js?v=citadel1"></script>
 </body>
 </html>

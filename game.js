@@ -381,8 +381,17 @@ function renderStats() {
     if (el) el.textContent = c[key] ?? '—';
   }
 
+  const hp = Number(c.eletero);
+  const maxHp = Number(m.eletero);
+  const hpFill = maxHp > 0 && Number.isFinite(hp) ? Math.min(100, Math.max(0, hp / maxHp * 100)) : 0;
+  const hpLabel = `Életerő: ${c.eletero ?? '—'} / ${m.eletero ?? '—'}`;
   const mobileHp = document.getElementById('mobile-hp');
-  if (mobileHp) mobileHp.textContent = `${c.eletero} ÉL`;
+  if (mobileHp) mobileHp.textContent = c.eletero ?? '—';
+  for (const display of [document.getElementById('health-orb'), mobileHp]) {
+    if (!display) continue;
+    display.style.setProperty('--health-fill', `${hpFill}%`);
+    display.setAttribute('aria-label', hpLabel);
+  }
 
   renderDrawerStats();
 }
@@ -2207,10 +2216,42 @@ function initDrawer() {
   const toggle  = document.getElementById('btn-stats-toggle');
   const overlay = document.getElementById('drawer-overlay');
   const drawer  = document.getElementById('mobile-drawer');
-  const open    = () => { overlay.classList.add('visible'); drawer.classList.add('open'); };
-  const close   = () => { overlay.classList.remove('visible'); drawer.classList.remove('open'); };
+  const loadout = document.getElementById('game-loadout');
+  const mobileSlot = document.getElementById('drawer-loadout');
+  const homeSlot = document.getElementById('game-loadout-home');
+  const mobile = matchMedia('(max-width: 720px)');
+  const closeButton = document.getElementById('btn-close-drawer');
+  const open = () => {
+    drawer.inert = false;
+    overlay.classList.add('visible');
+    drawer.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    closeButton.focus({ preventScroll: true });
+  };
+  const close = (restoreFocus = false) => {
+    drawer.inert = true;
+    overlay.classList.remove('visible');
+    drawer.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) toggle.focus({ preventScroll: true });
+  };
+  const placeLoadout = () => {
+    if (mobile.matches) mobileSlot.append(loadout);
+    else { close(); homeSlot.after(loadout); }
+  };
+  placeLoadout();
+  mobile.addEventListener('change', placeLoadout);
   toggle.addEventListener('click', open);
-  overlay.addEventListener('click', close);
+  overlay.addEventListener('click', () => close(true));
+  closeButton.addEventListener('click', () => close(true));
+  drawer.addEventListener('keydown', e => {
+    if (e.key === 'Escape') close(true);
+  });
+  for (const id of ['btn-spellbook', 'btn-save-load']) {
+    document.getElementById(id).addEventListener('click', () => {
+      if (mobile.matches) close();
+    });
+  }
 }
 
 // ── UI HELPERS ────────────────────────────────────────────────────────────────
