@@ -1213,6 +1213,49 @@ function showSectionError(id) {
   wrap.classList.add('visible');
 }
 
+// ── DICE ANIMATION ────────────────────────────────────────────────────────────
+
+// Roll "NdM(+K)" die by die so each die can be shown; anything fancier becomes one total tile.
+function rollFormulaDetailed(formula) {
+  const m = (formula || '1d6').trim().match(/^(\d*)d(\d+)\s*([+-]\s*\d+)?$/i);
+  if (!m) return { dice: [], total: rollDamage(formula || '1d6'), sides: 6 };
+  const count = parseInt(m[1] || '1'), sides = parseInt(m[2]);
+  const dice = Array.from({ length: count }, () => Math.floor(Math.random() * sides) + 1);
+  const mod = m[3] ? parseInt(m[3].replace(/\s/g, '')) : 0;
+  return { dice, mod, sides, total: dice.reduce((a, b) => a + b, 0) + mod };
+}
+
+// Shows tumbling dice in `resultEl`, settles them one after another on `tiles[i].value`, then calls done().
+// tiles: [{ value, max, label }]; max is the highest number the tile cycles through while rolling.
+function animateDice(resultEl, tiles, done) {
+  resultEl.classList.remove('hidden');
+  resultEl.classList.add('dice-tray');
+  resultEl.innerHTML = tiles.map(t =>
+    `<span class="die rolling">${t.label ? `<small>${t.label}</small>` : ''}<b>?</b></span>`).join('');
+  const els = [...resultEl.querySelectorAll('.die')];
+  const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const settle = i => { els[i].classList.remove('rolling'); els[i].querySelector('b').textContent = tiles[i].value; };
+  if (reduced) { tiles.forEach((_, i) => settle(i)); done(); return; }
+  const start = performance.now();
+  const timer = setInterval(() => {
+    const t = performance.now() - start;
+    let allDone = true;
+    tiles.forEach((tile, i) => {
+      if (!els[i].classList.contains('rolling')) return;
+      if (t >= 700 + i * 180) { settle(i); return; }
+      allDone = false;
+      els[i].querySelector('b').textContent = Math.floor(Math.random() * (tile.max || 6)) + 1;
+    });
+    if (allDone) { clearInterval(timer); done(); }
+  }, 70);
+}
+
+// Appends the short result line under the dice
+function showRollOutcome(resultEl, vs, passed, okText = 'Sikeres!', failText = 'Sikertelen') {
+  resultEl.insertAdjacentHTML('beforeend',
+    `${vs ? `<span class="roll-vs">${vs}</span>` : ''}<span class="roll-outcome ${passed ? 'success' : 'failure'}">${passed ? okText : failText}</span>`);
+}
+
 // ── LUCK TEST ─────────────────────────────────────────────────────────────────
 
 function renderLuckTestBlock(container, data) {
@@ -1220,32 +1263,30 @@ function renderLuckTestBlock(container, data) {
   block.className = 'system-block luck-block';
   block.innerHTML = `
     <div class="system-block-title">Szerencsepróba</div>
-    <div class="system-block-desc">Dobj 2 kockával! Ha az eredmény kisebb vagy egyenlő a szerencse értékeddel, sikerült a próba. Szerencséd 1 ponttal csökken.</div>
     <div class="luck-current">Jelenlegi szerencse: <strong id="luck-display">${state.character.current.szerencse}</strong></div>
     <button class="btn-roll" id="btn-luck-roll">Dobás (2d6)</button>
     <div class="roll-result hidden" id="luck-result"></div>
   `;
   container.appendChild(block);
   document.getElementById('btn-luck-roll').addEventListener('click', () => {
-    const roll   = roll2d6();
+    document.getElementById('btn-luck-roll').disabled = true;
+    const dice   = [d6(), d6()];
+    const roll   = dice[0] + dice[1];
     const luck   = state.character.current.szerencse;
     const passed = roll <= luck;
-    state.character.current.szerencse = Math.max(0, luck - 1);
-    renderStats();
     const resultEl = document.getElementById('luck-result');
-    resultEl.classList.remove('hidden');
-    resultEl.innerHTML = `
-      <span class="roll-dice">${roll}</span>
-      <span class="roll-vs">vs ${luck}</span>
-      <span class="roll-outcome ${passed ? 'success' : 'failure'}">${passed ? 'Sikeres!' : 'Sikertelen'}</span>
-    `;
-    document.getElementById('btn-luck-roll').disabled = true;
-    setTimeout(() => {
-      block.remove();
-      const target = passed ? data.choices[0] : data.choices[1];
-      if (target) loadSection(target.target);
-      else renderChoices(container, data.choices);
-    }, 1800);
+    // luck (and the choice) are only applied once the dice have settled
+    animateDice(resultEl, dice.map(v => ({ value: v, max: 6 })), () => {
+      state.character.current.szerencse = Math.max(0, luck - 1);
+      renderStats();
+      showRollOutcome(resultEl, `${roll} vs ${luck}`, passed);
+      setTimeout(() => {
+        block.remove();
+        const target = passed ? data.choices[0] : data.choices[1];
+        if (target) loadSection(target.target);
+        else renderChoices(container, data.choices);
+      }, 1300);
+    });
   });
 }
 
@@ -1262,7 +1303,6 @@ function renderChaseBlock(container, data) {
   block.className = 'system-block luck-block';
   block.innerHTML = `
     <div class="system-block-title">Menekülési próba</div>
-    ${chase.description ? `<div class="system-block-desc">${chase.description}</div>` : ''}
     <button class="btn-roll" id="btn-chase-roll">Dobás (${pRolls}d${sides})</button>
     <div class="roll-result hidden" id="chase-result"></div>
   `;
@@ -1315,18 +1355,18 @@ function renderChaseBlock(container, data) {
     const escaped = enemyTotal <= playerTotal;
 
     const resultEl = block.querySelector('#chase-result');
-    resultEl.classList.remove('hidden');
-    resultEl.innerHTML = `
-      <span class="roll-dice">${playerTotal}</span>
-      <span class="roll-vs">vs ${enemyTotal} (${enemyLabel})</span>
-      <span class="roll-outcome ${escaped ? 'success' : 'failure'}">${escaped ? 'Sikerült elmenekülnöd!' : 'Utolért!'}</span>
-    `;
     block.querySelector('#btn-chase-roll').disabled = true;
-    setTimeout(() => {
+    animateDice(resultEl, [
+      { value: playerTotal, max: pRolls * sides, label: 'te' },
+      { value: enemyTotal,  max: eRolls * sides, label: enemyLabel },
+    ], () => {
+      showRollOutcome(resultEl, '', escaped, 'Sikerült elmenekülnöd!', 'Utolért!');
       // choices[0] = caught, choices[1] = escaped
-      const target = escaped ? data.choices[1] : data.choices[0];
-      if (target) loadSection(target.target);
-    }, 1800);
+      setTimeout(() => {
+        const target = escaped ? data.choices[1] : data.choices[0];
+        if (target) loadSection(target.target);
+      }, 1300);
+    });
   });
 }
 
@@ -1338,7 +1378,6 @@ function renderRandomJumpBlock(container, data) {
   block.className = 'system-block luck-block';
   block.innerHTML = `
     <div class="system-block-title">Kockadobás</div>
-    ${rj.description ? `<div class="system-block-desc">${rj.description}</div>` : ''}
     <button class="btn-roll" id="btn-random-jump">Dobás (${rj.formula})</button>
     <div class="roll-result hidden" id="random-jump-result"></div>
   `;
@@ -1346,12 +1385,15 @@ function renderRandomJumpBlock(container, data) {
   block.querySelector('#btn-random-jump').addEventListener('click', () => {
     const btn = block.querySelector('#btn-random-jump');
     btn.disabled = true;
-    const sum = rollDamage(rj.formula);
+    const r = rollFormulaDetailed(rj.formula);
+    const sum = r.total;
     const target = sum % 2 === 0 ? rj.base - sum : rj.base + sum;
     const resultEl = block.querySelector('#random-jump-result');
-    resultEl.classList.remove('hidden');
-    resultEl.innerHTML = `<span class="roll-dice">${sum}</span><span class="roll-vs">${sum % 2 === 0 ? 'páros: ' + rj.base + ' − ' + sum : 'páratlan: ' + rj.base + ' + ' + sum}</span><span class="roll-outcome success">→ ${target}</span>`;
-    setTimeout(() => loadSection(target), 1800);
+    const tiles = r.dice.length ? r.dice.map(v => ({ value: v, max: r.sides })) : [{ value: sum, max: 18 }];
+    animateDice(resultEl, tiles, () => {
+      resultEl.insertAdjacentHTML('beforeend', `<span class="roll-vs">= ${sum}, ${sum % 2 === 0 ? 'páros: ' + rj.base + ' − ' + sum : 'páratlan: ' + rj.base + ' + ' + sum}</span><span class="roll-outcome success">→ ${target}</span>`);
+      setTimeout(() => loadSection(target), 1500);
+    });
   });
 }
 
@@ -1368,7 +1410,6 @@ function renderDiceCheckBlock(container, data) {
   block.className = 'system-block luck-block';
   block.innerHTML = `
     <div class="system-block-title">Kockadobás</div>
-    ${check.description ? `<div class="system-block-desc">${check.description}</div>` : ''}
     <button class="btn-roll" id="btn-dice-check">Dobás (${check.formula || '1d6'}${trials > 1 ? ' × ' + trials : ''})</button>
     <div class="roll-result hidden" id="dice-check-result"></div>
   `;
@@ -1394,44 +1435,50 @@ function renderDiceCheckBlock(container, data) {
   block.querySelector('#btn-dice-check').addEventListener('click', () => {
     const btn = block.querySelector('#btn-dice-check');
     const resultEl = block.querySelector('#dice-check-result');
-    resultEl.classList.remove('hidden');
     btn.disabled = true;
+    const formula = check.formula || '1d6';
+    const tileOf = r => ({ value: r.total, max: r.dice.length ? r.sides * r.dice.length + (r.mod || 0) : 18 });
 
     if (trials > 1) {
       // Several rolls, each failure costs life; the route is the same in the end
-      let html = '';
-      for (let i = 0; i < trials; i++) {
-        const r = rollDamage(check.formula || '1d6');
-        const ok = isPass(r);
-        if (!ok) hurt();
-        html += `<span class="roll-dice">${r}</span><span class="roll-outcome ${ok ? 'success' : 'failure'}">${ok ? 'Sikeres' : '−' + (check.fail_damage || 0) + ' ÉL'}</span> `;
-      }
-      resultEl.innerHTML = html;
-      setTimeout(() => {
-        if (state.character.current.eletero <= 0) { renderSection(data); return; }
-        goTo(goIdx);
-      }, 2200);
+      const rolls = Array.from({ length: trials }, () => rollFormulaDetailed(formula));
+      animateDice(resultEl, rolls.map(tileOf), () => {
+        const els = [...resultEl.querySelectorAll('.die')];
+        rolls.forEach((r, i) => {
+          const ok = isPass(r.total);
+          if (!ok) hurt();
+          els[i].classList.add(ok ? 'die-ok' : 'die-bad');
+        });
+        const fails = rolls.filter(r => !isPass(r.total)).length;
+        showRollOutcome(resultEl, '', fails === 0, 'Sikeres!', `−${fails * (check.fail_damage || 0)} ÉL`);
+        setTimeout(() => {
+          if (state.character.current.eletero <= 0) { renderSection(data); return; }
+          goTo(goIdx);
+        }, 1500);
+      });
       return;
     }
 
-    const result = rollDamage(check.formula || '1d6');
+    const r = rollFormulaDetailed(formula);
+    const result = r.total;
     const passed = isPass(result);
-    resultEl.innerHTML = `
-      <span class="roll-dice">${result}</span>
-      <span class="roll-vs">${vsLabel}</span>
-      <span class="roll-outcome ${passed ? 'success' : 'failure'}">${passed ? 'Sikeres!' : 'Sikertelen'}</span>
-    `;
-    if (!passed && check.retry) {
-      // Failed rolls cost life, but the roll may be repeated until it works or life runs out
-      hurt();
-      setTimeout(() => {
-        if (state.character.current.eletero <= 0) { goTo(failIdx); return; }
-        btn.disabled = false;
-        btn.textContent = 'Újra dobok';
-      }, 1200);
-      return;
-    }
-    setTimeout(() => goTo(passed ? goIdx : failIdx), 1800);
+    // show the individual dice, plus the total when there is more than one die or a modifier
+    const tiles = r.dice.length ? r.dice.map(v => ({ value: v, max: r.sides })) : [];
+    if (!r.dice.length || r.dice.length > 1 || r.mod) tiles.push({ value: result, max: tileOf(r).max, label: tiles.length ? 'össz.' : '' });
+    animateDice(resultEl, tiles, () => {
+      showRollOutcome(resultEl, vsLabel, passed);
+      if (!passed && check.retry) {
+        // Failed rolls cost life, but the roll may be repeated until it works or life runs out
+        hurt();
+        setTimeout(() => {
+          if (state.character.current.eletero <= 0) { goTo(failIdx); return; }
+          btn.disabled = false;
+          btn.textContent = 'Újra dobok';
+        }, 1200);
+        return;
+      }
+      setTimeout(() => goTo(passed ? goIdx : failIdx), 1400);
+    });
   });
 
   // Choices that are not the success / failure route remain normal buttons

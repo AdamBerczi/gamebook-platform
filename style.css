@@ -1931,3 +1931,28 @@ body {
 }
 
 .dev-jump-btn:hover { background: #dfa30e; }
+
+/* Animated dice (próba rolls) */
+.roll-result.dice-tray { flex-wrap: wrap; justify-content: center; gap: 14px; }
+.die {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 52px; height: 52px; padding: 0 8px; border-radius: 10px;
+  background: #f4efe2; color: #1b1712; border: 2px solid #8a7a55;
+  box-shadow: 0 3px 6px rgba(0,0,0,.45), inset 0 -3px 0 rgba(0,0,0,.15);
+  font-family: var(--font-ui, sans-serif);
+}
+.die b { font-size: 26px; font-weight: 700; line-height: 1; }
+.die small { font-size: 9px; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.die.rolling { animation: die-tumble .32s linear infinite; }
+.die:not(.rolling) { animation: die-land .25s ease-out; }
+.die.die-ok  { border-color: #4f9a4f; }
+.die.die-bad { border-color: #b24a3a; }
+@keyframes die-tumble {
+  0%   { transform: translateY(0) rotate(0deg); }
+  25%  { transform: translateY(-10px) rotate(90deg); }
+  50%  { transform: translateY(0) rotate(180deg); }
+  75%  { transform: translateY(-6px) rotate(270deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+@keyframes die-land { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .die.rolling, .die:not(.rolling) { animation: none; } }
