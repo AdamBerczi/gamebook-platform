@@ -265,3 +265,6 @@ button.d2-hot.d2-empty:hover { box-shadow: none; background: transparent; }
   .d2r-on:has(.dev-toolbar:not(.hidden)) #d2-hud { bottom: 52px; }
   .d2r-on:has(.dev-toolbar:not(.hidden)) .section-wrap { margin-bottom: calc(53vw + 60px + var(--bottom)); }
 }
+
+#btn-visited-mode { margin-inline-start: auto; width: auto; padding: .35rem .55rem; font-size: .75rem; }
+#btn-visited-mode[aria-pressed="true"] { color: #e7d4a0; border-color: #9c8450; }

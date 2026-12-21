@@ -1034,22 +1034,32 @@ function loadSectionIllustration(id) {
 // style (class .choice-visited). The mode can be switched off; it is remembered.
 function visitedModeOn() { return localStorage.getItem('hk_mark_visited') !== '0'; }
 
+function updateVisitedChoice(btn, on) {
+  btn.classList.toggle('choice-visited', on);
+  if (on) btn.title = btn.dataset.visitedTitle;
+  else btn.removeAttribute('title');
+  const marker = btn.querySelector('.visited-marker');
+  if (marker) marker.hidden = !on;
+}
+
 function markIfVisited(btn, target) {
-  if (!visitedModeOn()) return;
-  const n = state.history.filter(x => x === Number(target)).length;
+  const n = state.history.filter(x => Number(x) === Number(target)).length;
   if (n === 0) return;
-  btn.classList.add('choice-visited');
-  btn.title = n > 1 ? `Már jártál itt (${n}×)` : 'Már jártál itt';
+  btn.dataset.visitedTitle = n > 1 ? 'Már jártál itt (' + n + '×)' : 'Már jártál itt';
   const arrow = btn.querySelector('.choice-arrow');
-  if (arrow) arrow.textContent = `✓ ${arrow.textContent}`;
+  if (arrow) {
+    const marker = document.createElement('span');
+    marker.className = 'visited-marker';
+    marker.textContent = '✓ ';
+    arrow.prepend(marker);
+  }
+  updateVisitedChoice(btn, visitedModeOn());
 }
 
 function updateVisitedModeButton() {
   const on = visitedModeOn();
-  const b = document.getElementById('btn-visited-mode');
-  if (b) b.setAttribute('aria-pressed', on);
-  const l = document.getElementById('visited-mode-label');
-  if (l) l.textContent = `Látogatott jelölése: ${on ? 'be' : 'ki'}`;
+  document.getElementById('btn-visited-mode')?.setAttribute('aria-pressed', String(on));
+  document.querySelectorAll('[data-visited-title]').forEach(btn => updateVisitedChoice(btn, on));
 }
 
 function renderChoices(container, choices) {
@@ -2788,13 +2798,6 @@ function initModals() {
 
   // Save/Load
   document.getElementById('btn-save-load').addEventListener('click', showSaveLoadModal);
-  updateVisitedModeButton();
-  document.getElementById('btn-visited-mode')?.addEventListener('click', () => {
-    localStorage.setItem('hk_mark_visited', visitedModeOn() ? '0' : '1');
-    updateVisitedModeButton();
-    const cur = sections?.sections?.[String(state.currentSection)];
-    if (cur && !state.combat) renderSection(cur);
-  });
   document.getElementById('btn-close-saveload').addEventListener('click', () => closeModal('saveload-modal'));
 
   // Close modals on overlay click

@@ -65,6 +65,7 @@
       <section class="d2-inv" role="dialog" aria-modal="true" aria-labelledby="d2-inv-title">
         <header class="d2-inv-head">
           <h2 id="d2-inv-title">Leltár</h2>
+          <button type="button" class="sidebar-action-btn" id="btn-visited-mode" aria-pressed="true">Látogatott utak</button>
           <button type="button" class="d2-close" id="d2-inv-close" aria-label="Bezárás">×</button>
         </header>
         <div class="d2-inv-body">
@@ -89,6 +90,11 @@
     if (list) $('d2-bag-grid').append(list);
     if (panel) $('d2-tip').append(panel);
 
+    updateVisitedModeButton();
+    $('btn-visited-mode').addEventListener('click', () => {
+      localStorage.setItem('hk_mark_visited', visitedModeOn() ? '0' : '1');
+      updateVisitedModeButton();
+    });
     $('d2-inv-close').addEventListener('click', closeInventory);
     invOverlay.addEventListener('click', e => { if (e.target === invOverlay) closeInventory(); });
     invOverlay.addEventListener('keydown', e => { if (e.key === 'Escape') closeInventory(); });
