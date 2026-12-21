@@ -248,3 +248,31 @@ body {
 .book-card-actions button { min-height:44px; min-width:0; margin-top:0; flex:1 1 auto; padding:.4rem .55rem; }
 .book-card-actions [hidden] { display:none !important; }
 .book-card-actions [data-new-book].btn-secondary { font-size:.87rem; }
+
+/* Combat spell belt: kept below the chapter, above the fixed campaign HUD. */
+.combat-spellbar:not(.hidden) { max-width:74rem; margin:.65rem auto 1rem; padding:.78rem; box-sizing:border-box; border:1px solid #676054; background:var(--br-grain),linear-gradient(#2c2a26,#171715); color:#e7dfd1; box-shadow:inset 0 0 0 2px #111,0 6px 18px #0008; }
+.combat-spellbar h2 { font-size:1rem; color:#e2c99e; margin:0 0 .45rem; }
+.spell-quick-row { display:flex; gap:.3rem; overflow-x:auto; padding:.22rem .2rem .4rem; }
+.spell-quick-icon { flex:0 0 48px; min-height:53px; display:grid; justify-items:center; align-content:center; gap:1px; border:1px solid #696258; border-radius:2px; color:#d5c3a0; background:var(--br-brush),linear-gradient(#34302c,#171719); padding:.2rem; cursor:pointer; font:inherit; }
+.spell-quick-icon svg { width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+.spell-quick-icon span { font-size:.72rem; white-space:nowrap; }
+.spell-quick-icon:is(:hover,:focus-visible,[aria-pressed=true]) { border-color:#dbc18e; box-shadow:inset 0 0 0 1px #dac290; outline:2px solid #c9ab7a; outline-offset:1px; }
+.spell-quick-icon.unaffordable { color:#b0a698; opacity:.72; }
+.spell-quick-fire,.spell-quick-doom { color:#e4a393; }.spell-quick-frost,.spell-quick-veil { color:#a0c2d5; }.spell-quick-ward { color:#cad7b1; }
+.spell-quick-details { margin:.25rem 0 .5rem; height:4.2em; overflow-y:auto; font-size:.92rem; color:#e0d9ce; }
+.spell-quick-controls { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.4rem; }
+.spell-quick-controls button { min-height:44px; width:auto; min-width:0; margin:0; }
+.combat-turn-status { margin:.35rem 0; color:#e7bd9a; font-style:italic; }
+#screen-game.defeat-screen .main { background:radial-gradient(ellipse at 50% 13%,#471d1c70,transparent 58%),linear-gradient(180deg,#121111,#0e0c0d); }
+.defeat-screen .section-wrap { border-color:#7b4842; box-shadow:0 0 38px #591b1b38; }
+.defeat-screen .section-number { color:#e6a99b; font-size:clamp(1.35rem,4vw,2.4rem); letter-spacing:.075em; outline:none; }
+.defeat-screen .section-text { background:linear-gradient(125deg,#24181a,#161315); color:#f0dfd6; border-color:#65443e; }
+.defeat-screen #d2-hud,.defeat-screen .mobile-topbar,.defeat-screen #dev-toolbar { display:none !important; }
+.defeat-screen #btn-defeat-menu { min-height:44px; }
+@media (max-width:720px) {
+  .d2r-on #main:has(#combat-spellbar:not(.hidden)) .section-wrap { margin-bottom:.45rem; }
+  .d2r-on #combat-spellbar:not(.hidden) { margin:.45rem .35rem calc(53vw + 1rem + var(--bottom)); scroll-margin-bottom:calc(53vw + var(--bottom)); }
+  .d2r-on .defeat-screen .section-wrap { margin-bottom:1rem; }
+}
+
+.defeat-screen :is(.item-toast,.gold-toast) { visibility:hidden; }

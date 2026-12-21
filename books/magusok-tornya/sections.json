@@ -1268,13 +1268,17 @@
             "item": "Buzogány",
             "note": "3-8 veszteséget okoz",
             "price": 35,
-            "currency": "Aranypenz"
+            "currency": "Aranypenz",
+            "slot": "weapon",
+            "damage": "3-8"
           },
           {
             "item": "Pallos",
             "note": "4-9 veszteséget okoz",
             "price": 50,
-            "currency": "Aranypenz"
+            "currency": "Aranypenz",
+            "slot": "weapon",
+            "damage": "4-9"
           },
           {
             "item": "Gyógyital",
@@ -2986,7 +2990,8 @@
         },
         {
           "text": "Ha háromszor eltaláltak,",
-          "target": 227
+          "target": 227,
+          "defeat": true
         }
       ],
       "enemies": [
@@ -5267,7 +5272,8 @@
       "choices": [
         {
           "text": "Ha háromszor eltaláltak,",
-          "target": 227
+          "target": 227,
+          "defeat": true
         },
         {
           "text": "Ha nem talált el,",

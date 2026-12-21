@@ -96,7 +96,7 @@
       "quantity": 1
     },
     {
-      "item": "Varázskőnyv",
+      "item": "Varázskönyv",
       "note": "Nélküle nem tudsz varázsolni"
     },
     {
@@ -173,14 +173,6 @@
     {
       "range": "3-18",
       "formula": "d6*3"
-    },
-    {
-      "range": "1-8",
-      "formula": "d6+d6-1"
-    },
-    {
-      "range": "2-9",
-      "formula": "d6+d6"
     },
     {
       "range": "6-11",

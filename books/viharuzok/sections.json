@@ -5591,12 +5591,16 @@
             {
               "item": "Hosszúkard",
               "price": 15,
-              "note": "1-8 ÉP sebzés"
+              "note": "1-8 ÉP sebzés",
+              "slot": "weapon",
+              "damage": "1-8"
             },
             {
               "item": "Csatabárd",
               "price": 12,
-              "note": "2-7 ÉP sebzés"
+              "note": "2-7 ÉP sebzés",
+              "slot": "weapon",
+              "damage": "2-7"
             },
             {
               "item": "Gyógyital",
