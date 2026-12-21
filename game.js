@@ -925,7 +925,10 @@ function stripChoiceLines(text, choices) {
     const line = norm(lines[end - 1]);
     if (!line) { end--; continue; }
     const num = line.match(/lapozz.*?(\d+)/i);
-    const hit = num && choices.some(c => c.target === Number(num[1]) && norm(c.text) && line.startsWith(norm(c.text)));
+    // a bare "Lapozz a N-re!" belongs to a choice without its own text (its button reads "Lapozz a N. szakaszra")
+    const bare = num && /^lapozz( vissza)?( előre)? az? \d+-\p{L}+!*$/iu.test(line);
+    const hit = num && choices.some(c => c.target === Number(num[1]) &&
+      (norm(c.text) ? line.startsWith(norm(c.text)) : bare));
     if (!hit) break;
     end--;
   }
@@ -954,7 +957,8 @@ function renderSection(data) {
     return;
   }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
-  if (data.enemies?.length > 0) { renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
+  // combat: the victory/defeat buttons repeat the printed 'Ha győztél, lapozz a N-re!' lines, so hide them too
+  if (data.enemies?.length > 0) { textEl.textContent = stripChoiceLines(data.text, data.choices); renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.random_jump) { renderRandomJumpBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_dice_check && data.choices.length >= 2) { renderDiceCheckBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_chase    && data.choices.length >= 2) { renderChaseBlock(choicesEl, data);    wrap.classList.add('visible'); return; }
