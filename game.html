@@ -13,7 +13,7 @@
 
 
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="citadel.css?v=1">
+  <link rel="stylesheet" href="citadel.css?v=2">
 </head>
 <body>
 
@@ -58,70 +58,6 @@
   <!-- ── GAME SCREEN ── -->
   <div id="screen-game" class="screen">
 
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-inner">
-
-        <div class="sidebar-book">
-          <span class="sidebar-book-title" id="sidebar-book-title">—</span>
-        </div>
-
-        <div class="stat-block">
-          <div class="stat-row">
-            <span class="stat-label">Életerő</span>
-            <div class="stat-bar-wrap"><div class="stat-bar" id="bar-eletero"></div></div>
-            <span class="health-orb" id="health-orb" role="img" aria-label="Életerő"><span class="stat-value" id="val-eletero" aria-hidden="true">—</span></span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">Varázserő</span>
-            <div class="stat-bar-wrap"><div class="stat-bar magic" id="bar-varazserő"></div></div>
-            <span class="stat-value" id="val-varazserő">—</span>
-          </div>
-          <div class="stat-row-simple">
-            <span class="stat-label">Támadás</span>
-            <span class="stat-value" id="val-tamadasi_kepesseg">—</span>
-          </div>
-          <div class="stat-row-simple">
-            <span class="stat-label">Védettség</span>
-            <span class="stat-value" id="val-vedettsegi_szint">—</span>
-          </div>
-          <div class="stat-row-simple">
-            <span class="stat-label">Szerencse</span>
-            <span class="stat-value" id="val-szerencse">—</span>
-          </div>
-        </div>
-
-        <div class="sidebar-divider"></div>
-
-        <div id="game-loadout-home"></div>
-        <div id="game-loadout">
-        <div class="inventory-block">
-          <h3 class="sidebar-section-label">Felszerelés</h3>
-          <ul id="inventory-list" class="inventory-list"></ul>
-        </div>
-
-        <div class="sidebar-divider"></div>
-
-        <button class="sidebar-action-btn" id="btn-spellbook">
-          <span>✦</span> Varázskönyv
-        </button>
-        <button class="sidebar-action-btn" id="btn-save-load">
-          <span>◈</span> Mentés / Betöltés
-        </button>
-
-        </div>
-        <div class="sidebar-divider"></div>
-
-        <div class="race-badge-wrap">
-          <span class="race-badge" id="race-badge">—</span>
-        </div>
-        <button class="btn-ghost sidebar-new-game" id="btn-new-game">Új kaland</button>
-        <div class="sidebar-divider" style="margin-top:0.5rem"></div>
-        <button class="sidebar-action-btn dev-mode-toggle-btn" id="btn-dev-mode-sidebar">
-          <span>🛠</span> Dev mód
-        </button>
-      </div>
-    </aside>
-
     <main id="main" class="main">
       <div class="mobile-topbar">
         <button class="btn-icon" id="btn-stats-toggle" aria-label="Karakter és felszerelés" aria-controls="mobile-drawer" aria-expanded="false">
@@ -132,6 +68,7 @@
         <span class="mobile-title" id="mobile-book-title">—</span>
         <div class="mobile-topbar-right">
           <div class="mobile-hp" id="mobile-hp" role="img" aria-label="Életerő">—</div>
+          <div class="health-orb mana-orb" id="mobile-mana" role="img" aria-label="Varázserő">—</div>
           <button class="btn-icon dev-mode-toggle-btn" id="btn-dev-mode-mobile" title="Dev mód">🛠</button>
         </div>
       </div>
@@ -147,6 +84,42 @@
 
       <div class="loading" id="loading">Betöltés...</div>
     </main>
+
+    <aside id="sidebar" class="sidebar game-hud" aria-label="Karakter">
+      <div class="sidebar-inner hud-inner">
+        <div class="hud-vitals">
+          <div class="hud-orb-pair">
+            <div class="hud-vital"><span class="health-orb" id="health-orb" role="img" aria-label="Életerő"><span id="val-eletero" aria-hidden="true">—</span></span><span aria-hidden="true">Életerő</span></div>
+            <div class="hud-vital"><span class="health-orb mana-orb" id="mana-orb" role="img" aria-label="Varázserő"><span id="val-varazserő" aria-hidden="true">—</span></span><span aria-hidden="true">Varázserő</span></div>
+          </div>
+          <div class="hud-sheet">
+            <strong id="sidebar-book-title">—</strong>
+            <span class="race-badge" id="race-badge">—</span>
+            <div class="hud-statline">
+              <span class="hud-stat"><span aria-hidden="true">⚔</span><span class="hud-stat-label">Támadás</span> <b id="val-tamadasi_kepesseg">—</b></span>
+              <span class="hud-stat"><span aria-hidden="true">◇</span><span class="hud-stat-label">Védettség</span> <b id="val-vedettsegi_szint">—</b></span>
+              <span class="hud-stat"><span aria-hidden="true">✦</span><span class="hud-stat-label">Szerencse</span> <b id="val-szerencse">—</b></span>
+            </div>
+          </div>
+        </div>
+        <div id="game-loadout-home"></div>
+        <div id="game-loadout">
+          <div class="hud-commands" aria-label="Parancsok">
+          <button class="sidebar-action-btn hud-command" id="btn-spellbook" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span>Varázskönyv</span></button>
+          <button class="sidebar-action-btn hud-command" id="btn-save-load" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM8 5V3h8v2M4 10h16M9 10v3h6v-3"/></svg><span>Mentés / Betöltés</span></button>
+        </div>
+          <div class="inventory-block hud-inventory">
+            <h3 class="sidebar-section-label">Felszerelés</h3>
+            <ul id="inventory-list" class="inventory-list" aria-label="Tárgyak"></ul>
+            <div class="item-action-panel hidden" id="hud-item-panel"></div>
+          </div>
+        </div>
+        <div class="hud-utility" aria-label="Kaland">
+          <button class="btn-ghost sidebar-new-game" id="btn-new-game" type="button">Új kaland</button>
+          <button class="sidebar-action-btn dev-mode-toggle-btn" id="btn-dev-mode-sidebar" type="button">Dev mód</button>
+        </div>
+      </div>
+    </aside>
 
     <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
     <div class="mobile-drawer" id="mobile-drawer" inert>
@@ -193,6 +166,6 @@
     <button class="dev-jump-btn" id="dev-jump-btn">Ugrás</button>
   </div>
 
-  <script src="game.js?v=citadel1"></script>
+  <script src="game.js?v=citadel2"></script>
 </body>
 </html>

@@ -368,29 +368,24 @@ function renderStats() {
   const c = state.character.current;
   const m = state.character.max;
 
-  const setBar = (key, barId) => {
-    const pct = Math.max(0, Math.min(100, (c[key] / m[key]) * 100));
-    const el  = document.getElementById(barId);
-    if (el) el.style.width = pct + '%';
-  };
-  setBar('eletero',   'bar-eletero');
-  setBar('varazserő', 'bar-varazserő');
-
   for (const key of Object.keys(STAT_LABELS)) {
     const el = document.getElementById(`val-${key}`);
     if (el) el.textContent = c[key] ?? '—';
   }
 
-  const hp = Number(c.eletero);
-  const maxHp = Number(m.eletero);
-  const hpFill = maxHp > 0 && Number.isFinite(hp) ? Math.min(100, Math.max(0, hp / maxHp * 100)) : 0;
-  const hpLabel = `Életerő: ${c.eletero ?? '—'} / ${m.eletero ?? '—'}`;
-  const mobileHp = document.getElementById('mobile-hp');
-  if (mobileHp) mobileHp.textContent = c.eletero ?? '—';
-  for (const display of [document.getElementById('health-orb'), mobileHp]) {
-    if (!display) continue;
-    display.style.setProperty('--health-fill', `${hpFill}%`);
-    display.setAttribute('aria-label', hpLabel);
+  for (const [key, desktopId, mobileId] of [
+    ['eletero', 'health-orb', 'mobile-hp'],
+    ['varazserő', 'mana-orb', 'mobile-mana']
+  ]) {
+    const current = Number(c[key]);
+    const maximum = Number(m[key]);
+    const fill = maximum > 0 && Number.isFinite(current) ? Math.min(100, Math.max(0, current / maximum * 100)) : 0;
+    for (const display of [document.getElementById(desktopId), document.getElementById(mobileId)]) {
+      if (!display) continue;
+      if (display.id === mobileId) display.textContent = c[key] ?? '—';
+      display.style.setProperty('--health-fill', `${fill}%`);
+      display.setAttribute('aria-label', `${STAT_LABELS[key]}: ${c[key] ?? '—'} / ${m[key] ?? '—'}`);
+    }
   }
 
   renderDrawerStats();
@@ -418,43 +413,69 @@ function getItemTooltip(item) {
   return parts.join(' · ') || null;
 }
 
+// Original line icons; item data is never interpolated into SVG or HTML.
+const HUD_ITEM_PATHS = {
+  weapon: 'm14 4 6-1-1 6-9 9-4-4zm-9 9 6 6m-4-1-3 3-1-1 3-3',
+  shield: 'M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6zm0 4v9m-4-5h8',
+  armor: 'm8 4 4 3 4-3 5 4-3 5-2-1v8H8v-8l-2 1-3-5z',
+  potion: 'M9 3h6m-5 0v6l-5 7a3 3 0 0 0 2 5h10a3 3 0 0 0 2-5l-5-7V3M7 15h10',
+  food: 'M5 7c1-3 7-5 10-2l5 4c3 2 0 8-3 9l-8 2c-4 0-7-5-5-9zm4 1 3 3m1-5 3 3',
+  gold: 'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-8-4v8m-3-4h6',
+  key: 'M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm-1 3 8 8m-4-4 2-2m0 4 2-2',
+  item: 'm12 3 8 6-3 10H7L4 9zm-8 6h16M12 3l4 6-4 10L8 9z'
+};
+
 function renderInventory() {
   const list = document.getElementById('inventory-list');
-  if (!list) return;
-  list.innerHTML = '';
+  const panel = document.getElementById('hud-item-panel');
+  if (!list || !panel) return;
+  const selected = list.querySelector('[aria-expanded="true"]');
+  const restore = selected && (panel.contains(document.activeElement) || list.contains(document.activeElement));
+  list.replaceChildren();
+  panel.replaceChildren();
+  panel.classList.add('hidden');
+  delete panel.dataset.itemIndex;
+  if (!state.character.inventory.length) {
+    const empty = document.createElement('li');
+    empty.className = 'hud-inventory-empty';
+    empty.textContent = 'Nincs felszerelés';
+    list.append(empty);
+  }
 
   state.character.inventory.forEach((item, idx) => {
-    const action   = getItemAction(item);
-    const tooltip  = getItemTooltip(item);
+    const action = getItemAction(item);
     const isEquipped = item.slot && state.character.equipped?.[item.slot] === item.name;
-    const qtyStr   = item.qty > 1
-      ? `<span class="inventory-qty">×${item.qty}${item.unit ? ' ' + item.unit : ''}</span>`
-      : '';
-    let hint = '';
-    if (item.slot) {
-      hint = isEquipped
-        ? `<span class="item-hint item-equipped">✓</span>`
-        : `<span class="item-hint item-equip-available">⚔</span>`;
-    } else if (action?.hint) {
-      hint = `<span class="item-hint">${action.hint}</span>`;
-    }
-
+    const type = ['weapon', 'shield', 'armor'].includes(item.slot) ? item.slot
+      : ['potion', 'gyorsito'].includes(action?.type) ? 'potion'
+      : action?.type === 'food' || action?.type === 'eat' ? 'food'
+      : /arany|pénz/i.test(item.name) ? 'gold' : /kulcs/i.test(item.name) ? 'key' : 'item';
     const li = document.createElement('li');
-    li.className = 'inventory-item' + (action ? ' has-action' : '') + (isEquipped ? ' is-equipped' : '');
-    if (tooltip) li.dataset.tooltip = tooltip;
-    li.innerHTML = `
-      <div class="inventory-item-row" data-idx="${idx}">
-        <span>${item.name}</span>
-        <div class="inventory-item-meta">${qtyStr}${hint}</div>
-      </div>
-      ${tooltip ? `<div class="item-tooltip-box">${tooltip}</div>` : ''}
-      <div class="item-action-panel hidden" id="item-panel-${idx}"></div>
-    `;
-    if (action) {
-      li.querySelector('.inventory-item-row').addEventListener('click', () => toggleItemPanel(idx, item, action));
+    li.className = 'hud-item';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'hud-slot' + (isEquipped ? ' is-equipped' : '');
+    button.dataset.itemIndex = idx;
+    button.dataset.itemType = type;
+    button.title = item.name;
+    button.setAttribute('aria-label', item.name + (item.qty > 1 ? ` ×${item.qty}` : '') + (isEquipped ? ', felszerelve' : ''));
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', panel.id);
+    button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${HUD_ITEM_PATHS[type]}"/></svg>`;
+    if (item.qty > 1 || isEquipped) {
+      const badge = document.createElement('span');
+      badge.className = 'hud-slot-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = (isEquipped ? '✓' : '') + (item.qty > 1 ? `×${item.qty}` : '');
+      button.append(badge);
     }
-    list.appendChild(li);
+    button.addEventListener('click', () => toggleItemPanel(idx, item, action, button));
+    li.append(button);
+    list.append(li);
   });
+  if (restore) {
+    const buttons = list.querySelectorAll('button');
+    buttons[Math.min(Number(selected.dataset.itemIndex), buttons.length - 1)]?.focus({ preventScroll: true });
+  }
 }
 
 // ── INVENTORY ACTIONS ─────────────────────────────────────────────────────────
@@ -472,14 +493,31 @@ function getItemAction(item) {
   return null;
 }
 
-function toggleItemPanel(idx, item, action) {
-  const panel   = document.getElementById(`item-panel-${idx}`);
-  const wasOpen = !panel.classList.contains('hidden');
-  document.querySelectorAll('.item-action-panel').forEach(p => p.classList.add('hidden'));
-  if (!wasOpen) {
-    panel.classList.remove('hidden');
-    renderItemPanel(panel, item, action, idx);
+function toggleItemPanel(idx, item, action, button) {
+  const panel = document.getElementById('hud-item-panel');
+  const wasOpen = panel.dataset.itemIndex === String(idx);
+  document.querySelectorAll('#inventory-list button[aria-expanded="true"]').forEach(el => el.setAttribute('aria-expanded', 'false'));
+  panel.classList.toggle('hidden', wasOpen);
+  panel.replaceChildren();
+  if (wasOpen) {
+    delete panel.dataset.itemIndex;
+    return;
   }
+  panel.dataset.itemIndex = idx;
+  button.setAttribute('aria-expanded', 'true');
+  if (action) renderItemPanel(panel, item, action, idx);
+  const title = document.createElement('strong');
+  title.className = 'hud-item-title';
+  title.textContent = item.name;
+  panel.prepend(title);
+  const note = getItemTooltip(item);
+  if (note) {
+    const caption = document.createElement('span');
+    caption.className = 'item-panel-label';
+    caption.textContent = note;
+    title.after(caption);
+  }
+  if (matchMedia('(max-width: 720px)').matches) panel.scrollIntoView({ block: 'nearest' });
 }
 
 function renderItemPanel(panel, item, action, idx) {
