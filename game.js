@@ -912,6 +912,28 @@ function drainItemToastQueue() {
   }, 1800);
 }
 
+// The printed "Ha ..., lapozz a N-re!" lines at the end of a section duplicate the choice buttons.
+// Strip them at render time only (stored text stays intact). A line is removed only when it starts
+// with the text of a choice that points to the same number, so riddles, "ha nem tudod a választ"
+// lines and prose that merely mentions "lapozz" keep their information.
+function stripChoiceLines(text, choices) {
+  if (!text || !choices?.length) return text;
+  const lines = text.split('\n');
+  const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+  let end = lines.length;
+  while (end > 0) {
+    const line = norm(lines[end - 1]);
+    if (!line) { end--; continue; }
+    const num = line.match(/lapozz.*?(\d+)/i);
+    const hit = num && choices.some(c => c.target === Number(num[1]) && norm(c.text) && line.startsWith(norm(c.text)));
+    if (!hit) break;
+    end--;
+  }
+  // Sections that consist only of choice lines keep them: the bare buttons ('Ha nem,') would lose their context
+  const kept = lines.slice(0, end).join('\n').replace(/\s+$/, '');
+  return kept.trim() ? kept : text;
+}
+
 function renderSection(data) {
   const wrap      = document.getElementById('section-wrap');
   const numEl     = document.getElementById('section-number');
@@ -944,6 +966,7 @@ function renderSection(data) {
     const shopData = shopEvent ? { items: shopEvent.items } : data.shop;
     renderShopBlock(choicesEl, { ...data, shop: shopData, has_shop: true });
   }
+  textEl.textContent = stripChoiceLines(data.text, data.choices);
   renderChoices(choicesEl, data.choices);
   wrap.classList.add('visible');
 }
