@@ -784,6 +784,7 @@ function consumeItemQuantity(name, qty) {
 
 // opts.restore: re-show the current section after loading a save (no history entry, no costs, no events)
 function loadSection(id, opts = {}) {
+  if (document.getElementById('screen-game').classList.contains('defeat-screen')) return;
   const restore = !!opts.restore;
   const data = sections.sections[String(id)];
   revertCombatPenalties();
@@ -2503,6 +2504,20 @@ function combatDeath() {
   showDefeat(state.combat?.sectionData || sections.sections[String(state.currentSection)], true);
 }
 
+// Defeat may reuse a live chapter when the book has no unique death passage.
+// Keep the narration, but never show printed instructions for surviving routes.
+function defeatNarration(text) {
+  return (text || '').split('\n').map(line => line
+    .split(/(?<=[.!?…])\s+(?=\p{Lu})/u)
+    .map(sentence => {
+      const instruction = /\blapozz\b[^.!?…]*?\d/iu.exec(sentence);
+      if (!instruction) return sentence;
+      const prefix = sentence.slice(0, instruction.index);
+      return /[,;:]\s*$/.test(prefix) && !/^\s*ha\b/iu.test(prefix)
+        ? prefix.trim().replace(/[,;:]$/, '.') : '';
+    }).filter(Boolean).join(" ")).join("\n").trim();
+}
+
 function showDefeat(data, combatLoss = false) {
   resetCombatControls();
   revertCombatPenalties();
@@ -2511,7 +2526,8 @@ function showDefeat(data, combatLoss = false) {
   const choices = data?.choices || [];
   const explicit = choices.filter(c => c.requires_hp === 'dead' || c.defeat === true);
   const defeat = explicit.length ? explicit : (combatLoss ? choices.filter(isDefeatChoice) : []);
-  const target = defeat.length === 1 ? sections.sections[String(defeat[0].target)] : null;
+  const destinations = [...new Set(defeat.map(choice => String(choice.target)))];
+  const target = destinations.length === 1 ? sections.sections[destinations[0]] : null;
   const chapter = target || data;
   if (target && target.id !== state.currentSection) {
     state.currentSection = target.id;
@@ -2519,30 +2535,18 @@ function showDefeat(data, combatLoss = false) {
   }
   const screen = document.getElementById('screen-game');
   screen.classList.add('defeat-screen');
+  document.getElementById('d2-inv-close')?.click();
+  document.getElementById('btn-close-drawer')?.click();
+  closeModal('spellbook-modal');
+  closeModal('saveload-modal');
   const wrap = document.getElementById('section-wrap');
   const title = document.getElementById('section-number');
   title.textContent = 'A kaland véget ért';
   title.tabIndex = -1;
-  document.getElementById('section-text').textContent = chapter?.text || 'Életerőd elfogyott.';
+  document.getElementById('section-text').textContent = defeatNarration(chapter?.text) || 'Életerőd elfogyott.';
   loadSectionIllustration(chapter?.id);
   const actions = document.getElementById('choices');
   actions.replaceChildren();
-  if (!target && defeat.length > 1) {
-    // When the book offers multiple death passages, never pick a route arbitrarily.
-    for (const choice of defeat) {
-      const ending = sections.sections[String(choice.target)];
-      if (!ending) continue;
-      const link = document.createElement('button');
-      link.type = 'button'; link.className = 'btn-secondary';
-      link.textContent = choice.text || 'Olvasd el, mi történt';
-      link.addEventListener('click', () => {
-        state.currentSection = ending.id;
-        state.history.push(ending.id);
-        showDefeat({...ending, choices: []});
-      });
-      actions.append(link);
-    }
-  }
   const back = document.createElement('button');
   back.type = 'button'; back.id = 'btn-defeat-menu'; back.className = 'btn-secondary';
   back.textContent = 'Vissza a könyvekhez';

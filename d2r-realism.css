@@ -267,7 +267,7 @@ body {
 .defeat-screen .section-wrap { border-color:#7b4842; box-shadow:0 0 38px #591b1b38; }
 .defeat-screen .section-number { color:#e6a99b; font-size:clamp(1.35rem,4vw,2.4rem); letter-spacing:.075em; outline:none; }
 .defeat-screen .section-text { background:linear-gradient(125deg,#24181a,#161315); color:#f0dfd6; border-color:#65443e; }
-.defeat-screen #d2-hud,.defeat-screen .mobile-topbar,.defeat-screen #dev-toolbar { display:none !important; }
+.defeat-screen #d2-hud,.defeat-screen .mobile-topbar,.defeat-screen .mobile-drawer,.defeat-screen #dev-toolbar { display:none !important; }
 .defeat-screen #btn-defeat-menu { min-height:44px; }
 @media (max-width:720px) {
   .d2r-on #main:has(#combat-spellbar:not(.hidden)) .section-wrap { margin-bottom:.45rem; }
