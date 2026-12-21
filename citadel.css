@@ -271,7 +271,7 @@ input,select,textarea { min-width: 0; min-height: 44px; font-size: 16px; }
 .hud-vital .health-orb { --orb: 64px; display: block; font-size: 1.16rem; }
 .hud-vital .health-orb span { font-variant-numeric: tabular-nums; }
 .hud-commands { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; }
-.hud-command { min-height: 52px; height: 100%; margin: 0; gap: .25rem; padding: .3rem .45rem; flex-direction: column; justify-content: center; text-align: center; line-height: 1.15; font-size: .73rem; }
+.hud-command { min-height: 52px; height: 100%; margin: 0; gap: .25rem; padding: .3rem .25rem; flex-direction: column; justify-content: center; text-align: center; line-height: 1.15; font-size: .73rem; }
 .hud-command svg,.hud-slot svg { width: 23px; height: 23px; color: #e8c586; filter: drop-shadow(0 1px 2px #000); }
 .hud-commands .hud-command:first-child { background: linear-gradient(145deg,#404d55,#1a2529 68%); }
 .hud-inventory .sidebar-section-label { margin: 0 0 .36rem; }
@@ -318,7 +318,7 @@ input,select,textarea { min-width: 0; min-height: 44px; font-size: 16px; }
   .hud-statline { display: flex; flex-wrap: wrap; gap: .18rem .42rem; }
   .hud-stat { display: inline-flex; gap: .2rem; color: #e7cb9e; font-size: .74rem; }
   .hud-stat-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  #game-loadout { display: grid; grid-template-columns: minmax(105px,155px) minmax(0,1fr); align-items: start; gap: .65rem; }
+  #game-loadout { display: grid; grid-template-columns: minmax(150px,178px) minmax(0,1fr); align-items: start; gap: .65rem; }
   .hud-utility { display: grid; gap: .15rem; }
   .hud-utility button { margin: 0; min-height: 34px; font-size: .75rem; padding: .25rem .4rem; }
   #inventory-list { max-height: 100px; overflow-y: auto; scrollbar-gutter: stable; }
