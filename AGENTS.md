@@ -76,6 +76,7 @@ These are the problems that were found after earlier imports. Check each one for
 ### 5. Checks that must pass
 ```bash
 node --check game.js && node --check d2r-hud.js
+node tools/d2r/check_art.cjs
 python -m py_compile pipeline/*.py
 python -c "import json,glob; [json.load(open(f,encoding='utf-8')) for f in glob.glob('books/**/*.json', recursive=True)]"
 python pipeline/generate_section_map.py <id>      # 300/300 reachable, riddles counted
@@ -95,5 +96,6 @@ State plainly in the PR body: which books, how the text was read (scan or text l
 ## Reviewing a contributor's changes (what to look at)
 - A change to a combat, defeat or save path needs a bot run on at least two books, and one with `requires_hp: 'dead'` (Megmérgezve).
 - Defeat is terminal (`showDefeat`). Check that it still reaches the printed death section and offers a way out. Known gaps: there is no "load save" button on the defeat screen, and a non-lethal defeat link (the player survives in the target section) is cut off, because the engine treats every defeat link as death (Rémkirály 184 and 195 reproduced in the browser).
+- Whenever the HUD generator or controls change, update the matching contract in `d2r-realism.js` and run `node tools/d2r/check_art.cjs`. Verify the actual rendered `.br-art` HUD on desktop and mobile, not just working controls: an outdated contract silently displays the old artwork.
 - Visited-choice marking, spell belt and the HUD must not change game rules. If a UI PR touches `game.js`, read the diff for rule changes.
 - Known remaining items (from `audit/bug-report-2026-12-21.md` and `audit/items-and-monsters-audit-2026-12-21.md`, kept in the project files): save/load re-running entry effects, first-visit-only events on loops, text-only mechanics, the open "Éjfekete kő" question. Re-check these before assuming they are fixed.
