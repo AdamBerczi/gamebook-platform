@@ -28,6 +28,7 @@
 
   const origLoadBook = loadBook;
   loadBook = async function (book, slot = null, dm = false) {
+    if (trade) closeTrade();
     state.party = null;
     state.partySetup = (dm === 'party' && !slot) ? { heroes: [] } : null;
     document.body.classList.toggle('party-mode', !!state.partySetup);
@@ -145,7 +146,8 @@
   const SLOT_LABEL = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak', ring: 'Gyűrű', amulet: 'Amulett' };
   const STAT_NAME = { eletero: 'Életerő', tamadasi_kepesseg: 'Támadás', vedettsegi_szint: 'Védettség', szerencse: 'Szerencse', 'varazserő': 'Varázserő' };
   const COLS = 10;
-  const isGoldItem = it => /arany|pénz/i.test(it.name);
+  const isCoin = it => it.name === 'Aranypénz' || it.name === 'Ezüstpénz';
+  const coinCount = (h, name) => h.inventory.filter(it => it.name === name).reduce((sum, it) => sum + (Number(it.qty) || 0), 0);
   const keyOf = it => (window.giArtKey ? window.giArtKey(it) : 'item');
   const sizeOfItem = it => (window.giSizeOf ? window.giSizeOf(keyOf(it)) : [1, 1]);
   const artOf = it => (typeof ART === 'object' ? (ART[keyOf(it)] || ART.item || '') : '');
@@ -178,7 +180,7 @@
     const occ = new Set(), placed = [];
     const fits = (x, y, w, hh) => { if (x < 0 || y < 0 || x + w > COLS) return false; for (let j = y; j < y + hh; j++) for (let i = x; i < x + w; i++) if (occ.has(j * COLS + i)) return false; return true; };
     const take = (x, y, w, hh) => { for (let j = y; j < y + hh; j++) for (let i = x; i < x + w; i++) occ.add(j * COLS + i); };
-    const items = h.inventory.filter(i => !isGoldItem(i) && !equippedIn(h, i) && i.name !== skip);
+    const items = h.inventory.filter(i => !isCoin(i) && !equippedIn(h, i) && i.name !== skip);
     const todo = [];
     for (const it of items) {
       const [w, hh] = sizeOfItem(it), pos = h.layout[it.name];
@@ -193,19 +195,25 @@
 
   function openTrade() {
     if (!state.party || $('party-trade')) return;
-    trade = { sel: null };
+    trade = { sel: null, focus: document.activeElement };
     const ov = document.createElement('div');
     ov.id = 'party-trade'; ov.className = 'party-trade';
     document.body.appendChild(ov);
     ov.addEventListener('pointerdown', onTradePointerDown);
     ov.addEventListener('click', onTradeClick);
+    ov.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeTrade(); } });
     renderTrade();
+    ov.querySelector('[data-act=close]')?.focus({ preventScroll: true });
   }
   function closeTrade() {
+    const focus = trade?.focus;
     $('party-trade')?.remove(); trade = null;
+    focus?.focus?.({ preventScroll: true });
     state.party?.heroes && renderStats();
     renderInventory();
   }
+
+  window.partyInventory = { toggle: () => trade ? closeTrade() : openTrade() };
 
   function itemEl(h, hi, it) {
     const [w, hh] = sizeOfItem(it);
@@ -214,7 +222,10 @@
     b.className = 'gi-item' + (isMagicItem(it) ? ' is-magic' : '') + (trade.sel && trade.sel.hero === hi && trade.sel.name === it.name ? ' is-sel' : '');
     b.dataset.hero = hi; b.dataset.name = it.name;
     b.title = it.name + (it.note ? ' — ' + it.note : '');
+    b.setAttribute('aria-label', it.name + (it.qty > 1 ? ` ×${it.qty}` : '') + (equippedIn(h, it) ? ', felszerelve' : ''));
     b.innerHTML = artOf(it);
+    // Same raster atlas/classifier and SVG fallback as the solo inventory.
+    if (typeof giRaster === 'function') giRaster(giPicture(it, keyOf(it)), b.querySelector('svg'));
     if (it.qty > 1) { const q = document.createElement('span'); q.className = 'gi-q'; q.textContent = it.qty; b.append(q); }
     return b;
   }
@@ -225,7 +236,7 @@
     const heroes = state.party.heroes;
     const col = (h, hi) => {
       const { placed, rows } = bagLayout(h);
-      const gold = h.inventory.find(isGoldItem)?.qty ?? 0;
+      const gold = coinCount(h, 'Aranypénz'), silver = coinCount(h, 'Ezüstpénz');
       const c = h.current, m = h.max;
       return `<div class="gi-panel gi-main pt-col" data-hero="${hi}" style="--gi-rows:${rows}">
         <div class="gi-name">${esc(heroName(h))}<small>${esc(rules.races[h.race]?.label || '')}</small></div>
@@ -237,8 +248,9 @@
         </div>
         <h3>Hátizsák</h3>
         <div class="gi-bag" data-hero="${hi}">${Array.from({ length: rows * COLS }, (_, n) => `<div class="gi-cell" data-hero="${hi}" data-x="${n % COLS}" data-y="${Math.floor(n / COLS)}"></div>`).join('')}</div>
-        <div class="pt-gold"><span>🪙 Arany <b>${gold}</b></span>
-          <button type="button" class="pt-gbtn" data-gold="${hi}" ${gold < 1 ? 'disabled' : ''}>10 arany → ${esc(heroName(heroes[1 - hi]))}</button></div>
+        <div class="pt-gold"><span>Arany <b>${gold}</b></span>
+          <button type="button" class="pt-gbtn" data-coin="Aranypénz" data-hero="${hi}" ${gold < 1 ? 'disabled' : ''}>${Math.min(gold,10)} arany → ${esc(heroName(heroes[1 - hi]))}</button>
+          <span>Ezüst <b>${silver}</b></span><button type="button" class="pt-gbtn" data-coin="Ezüstpénz" data-hero="${hi}" ${silver < 1 ? 'disabled' : ''}>${Math.min(silver,10)} ezüst → ${esc(heroName(heroes[1 - hi]))}</button></div>
       </div>`;
     };
     let bar = '<span class="pt-hint">Húzd a tárgyat a másik hős tárhelyére (hátizsák vagy felszerelés), vagy koppints rá.</span>';
@@ -250,12 +262,13 @@
           ...Object.entries(it.stat_bonus || {}).map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${STAT_NAME[k] || k}`)].filter(Boolean);
         bar = `<b>${esc(it.name)}</b>${it.qty > 1 ? ` ×${it.qty}` : ''} <span class="pt-note">${esc([it.note, ...facts].filter(Boolean).join(' · '))}</span>
           ${it.slot ? `<button type="button" class="btn-secondary" data-act="equip">${equippedIn(h, it) ? 'Levesz' : 'Felszerel'}</button>` : ''}
+          ${!it.slot && getItemAction(it) && (!inFight() || state.character === h) ? '<button type="button" class="btn-secondary" data-act="use">Használat</button>' : ''}
           <button type="button" class="btn-primary" data-act="give">${it.qty > 1 ? '1 db ' : ''}→ ${esc(heroName(other))}</button>
           ${it.qty > 1 ? `<button type="button" class="btn-secondary" data-act="giveall">mind → ${esc(heroName(other))}</button>` : ''}`;
       }
     }
-    ov.innerHTML = `<section class="d2-inv party-inv" role="dialog" aria-label="Felszerelés csere">
-      <header class="d2-inv-head"><h2>Leltár — ${esc(heroName(heroes[0]))} és ${esc(heroName(heroes[1]))}</h2><button type="button" class="d2-close" data-act="close" aria-label="Bezárás">×</button></header>
+    ov.innerHTML = `<section class="d2-inv party-inv" role="dialog" aria-modal="true" aria-label="Két hős leltára">
+      <header class="d2-inv-head"><h2>Leltár — ${esc(heroName(heroes[0]))} és ${esc(heroName(heroes[1]))}</h2><button type="button" class="sidebar-action-btn" data-act="visited" aria-pressed="${visitedModeOn()}">Látogatott utak</button><button type="button" class="d2-close" data-act="close" aria-label="Bezárás">×</button></header>
       <div class="pt-cols">${col(heroes[0], 0)}${col(heroes[1], 1)}</div>
       <div class="pt-bar">${bar}</div></section>`;
     // items into the grid / slots
@@ -263,6 +276,7 @@
       const root = ov.querySelector(`.pt-col[data-hero="${hi}"]`);
       const { placed } = bagLayout(h);
       const bag = root.querySelector('.gi-bag');
+      if (typeof giRaster === 'function') giRaster('figure', root.querySelector('.gi-fig'), 'gi-fig gi-figure-raster');
       for (const p of placed) { const el = itemEl(h, hi, p.it); el.style.cssText = `--x:${p.x};--y:${p.y};--w:${p.w};--h:${p.h}`; bag.append(el); }
       root.querySelectorAll('.gi-slot').forEach(sl => {
         const name = h.equipped?.[sl.dataset.slot], it = name && h.inventory.find(i => i.name === name);
@@ -274,17 +288,26 @@
   function onTradeClick(e) {
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'close') return closeTrade();
+    if (act === 'visited') { $('btn-visited-mode')?.click(); return renderTrade(); }
     if (e.target === $('party-trade')) return closeTrade();
     const heroes = state.party.heroes;
     if (act && trade.sel) {
       const from = trade.sel.hero, h = heroes[from], it = h.inventory.find(i => i.name === trade.sel.name);
       if (!it) { trade.sel = null; return renderTrade(); }
+      if (act === 'use') {
+        if (inFight() && state.character !== h) return;
+        if (state.character !== h) setActiveHero(from);
+        const idx = h.inventory.indexOf(it);
+        closeTrade();
+        window.openHeroInventoryItem?.(idx);
+        return;
+      }
       if (act === 'equip') withHero(h, () => equippedIn(h, it) ? unequipItem(it.slot) : equipItem(it));
       else { const name = it.name, all = act === 'giveall'; transfer(from, 1 - from, name, all ? it.qty : 1); if (!h.inventory.some(i => i.name === name)) trade.sel = null; }
       renderStats(); return renderTrade();
     }
-    const g = e.target.closest('[data-gold]');
-    if (g) { const from = Number(g.dataset.gold); transfer(from, 1 - from, 'Aranypénz', 10); return renderTrade(); }
+    const g = e.target.closest('[data-coin]');
+    if (g) { const from = Number(g.dataset.hero); transfer(from, 1 - from, g.dataset.coin, 10); return renderTrade(); }
     if (trade.skipClick) { trade.skipClick = false; return; }
     const t = e.target.closest('.gi-item');
     if (t) { const same = trade.sel && trade.sel.hero === +t.dataset.hero && trade.sel.name === t.dataset.name; trade.sel = same ? null : { hero: +t.dataset.hero, name: t.dataset.name }; renderTrade(); }
