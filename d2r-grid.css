@@ -87,3 +87,59 @@
   .gi-slot[data-slot="ring"] { left: 20%; width: 14%; }
 }
 .gi-detail .hud-item-title + .item-panel-label { display: none; }
+
+/* Astra forge palette: original raster equipment and an iron/charcoal inventory finish.
+ * Paint-only; keep slot sizes, responsive breakpoints and drag/drop hit areas intact. */
+.gi-panel {
+  background: var(--br-grain, none), radial-gradient(ellipse at 38% 0%, #30302d, #171817 55%, #101110);
+  box-shadow: inset 0 0 0 1px #050505, inset 0 0 0 2px #625d50, inset 0 0 0 3px #292823,
+    inset 0 4px 8px #000b, inset 0 0 28px #0009;
+}
+.gi-doll {
+  background: radial-gradient(ellipse at 50% 43%, #252421, #101111 67%, #080909);
+  box-shadow: inset 0 0 0 1px #030303, inset 0 0 0 2px #49463e, inset 0 0 20px #000;
+}
+.gi-figure-raster { object-fit: contain; opacity: .76; filter: contrast(1.07) brightness(1.28); pointer-events: none; user-select: none; }
+.gi-bag {
+  background: repeating-linear-gradient(128deg,#ffffff02 0 1px, transparent 1px 4px), #0b0d0e;
+  box-shadow: 0 0 0 1px #030303, 0 0 0 2px #625d51, 0 0 0 3px #242522, inset 0 0 20px #000;
+}
+.gi-cell { box-shadow: inset 1px 1px #242524, inset -1px -1px #050606; }
+.gi-slot:not(.is-ok):not(.is-bad) {
+  background: radial-gradient(ellipse, #161817, #070808);
+  box-shadow: 0 0 0 1px #736b5b, 0 0 0 2px #080908, 0 0 0 3px #34332e, inset 0 0 12px #000;
+}
+.gi-item, .gi-slot .gi-item {
+  background: radial-gradient(ellipse, #181a19, #0a0c0d);
+  isolation: isolate;
+}
+.gi-bag .gi-item:not(.is-sel):not(.is-magic) { box-shadow: inset 0 0 0 1px #393934, inset 0 0 7px #000b; }
+.gi-item.is-magic, .gi-slot .gi-item.is-magic { background: radial-gradient(ellipse,#22283a,#0c101b); }
+.gi-item > .gi-art {
+  width: 90%; height: 90%; max-width: 90%; max-height: 90%; object-fit: contain;
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+  filter: drop-shadow(0 2px 2px #000d) drop-shadow(0 0 1px #000) contrast(1.03) brightness(1.12);
+}
+.gi-item > .gi-art[data-picture="silverkey"] { filter: grayscale(1) brightness(1.6) drop-shadow(0 2px 2px #000d); }
+.gi-item > .gi-art[data-picture="icekey"] { filter: grayscale(.85) sepia(.35) hue-rotate(155deg) saturate(1.3) brightness(1.5) drop-shadow(0 2px 2px #000d); }
+.gi-item > .gi-art[data-picture="sandkey"] { filter: sepia(.8) saturate(.8) brightness(1.35) drop-shadow(0 2px 2px #000d); }
+.gi-item:hover, .gi-item:focus-visible { filter: brightness(1.22); }
+.gi-slot em { color: #918978; text-shadow: 0 1px 2px #000; }
+@media (max-width: 720px) { .gi-figure-raster { opacity: .66; } }
+
+/* Fit the same ten logical columns inside the actual content box; previous fixed
+   minimum cell sizes cropped the rightmost columns on portrait tablets/phones. */
+.gi-main { container-type: inline-size; --gi-cell: min(44px, 10cqi); }
+@media (min-width: 900px) and (max-height: 860px) {
+  .gi-main { --gi-cell: min(40px, calc((100cqi - 1rem) / 17)); }
+}
+.gi-slot em { max-width: 100%; text-align: center; white-space: nowrap; letter-spacing: 0; }
+.gi-slot[data-slot="amulet"] em, .gi-slot[data-slot="ring"] em { font-size: .56rem; }
+@media (max-width: 720px) {
+  .gi-slot[data-slot="amulet"] em { font-size: 0; }
+  .gi-slot[data-slot="amulet"] em::after { content: 'Amul.'; font-size: .52rem; }
+  .gi-slot[data-slot="ring"] em { font-size: .52rem; }
+}
+
+/* The global 44px button minimum overlaps adjacent inventory cells. */
+.gi-item { min-width: 0; min-height: 0; }

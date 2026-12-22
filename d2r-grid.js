@@ -54,6 +54,60 @@ food:S(2,1,`<g ${L}><path d="M26 62c2-30 40-44 74-36 36-8 70 4 74 36-4 22-40 28-
 ART.key = S(1, 2, `<g ${M}><circle cx="50" cy="34" r="20" fill="none" stroke="url(#gi-gold)" stroke-width="10"/><path d="M50 54v110" stroke="url(#gi-gold)" stroke-width="10"/><path d="M50 128h20M50 150h16" stroke="url(#gi-gold)" stroke-width="9"/></g>`);
 ART.item = S(1, 1, `<g ${L}><path d="M30 34h40l10 14v34q0 12-12 12H32q-12 0-12-12V48z" fill="url(#gi-leather)" stroke="#050505" stroke-width="2.5"/></g><path d="M34 34q16 10 32 0" stroke="#000" stroke-width="3" fill="none"/><circle cx="50" cy="54" r="5" fill="url(#gi-gold)" stroke="#050505" stroke-width="1.5"/>`);
 
+// Astra-designed visual classification; artKey remains the unmodified layout
+// and tooltip classifier. Every variant keeps the original item footprint.
+function giPicture(it, key) {
+  const n = String(it.name ?? '').normalize('NFC').toLowerCase();
+  if (/puszta ?kéz|puszta ?ököl|fegyvertelen/.test(n)) return 'fist';
+  if (/arany.?kulcs/.test(n)) return 'goldkey';
+  if (/jég.?kulcs/.test(n)) return 'icekey';
+  if (/homokkő.?kulcs/.test(n)) return 'sandkey';
+  if (/ezüst.?kulcs/.test(n)) return 'silverkey';
+  if (/maszk/.test(n)) return 'mask';
+  if (/madártoll|toll(?:$|[ (])/.test(n)) return 'feather';
+  if (/fáklya/.test(n)) return 'torch';
+  if (/tekercs|pergamen/.test(n)) return 'scroll';
+  if (key === 'sword' || key === 'item') {
+    if (/tőr|kés(?:$|[ (])/.test(n)) return 'dagger';
+    if (/szably|handzsár|görbe ?kard/.test(n)) return 'saber';
+    if (/bárd|balta|fejsze|szekerce/.test(n)) return 'axe';
+    if (/buzogány|pöröly|kalapács|furkósbot/.test(n)) return 'mace';
+    if (/lándzsa|dárda|kopja|szigony/.test(n)) return 'spear';
+    if (/kard|pallos/.test(n)) return 'sword';
+  }
+  if (key === 'armor' || (key === 'item' && /páncél|vért$|sodronying|láncing/.test(n))) {
+    if (/lánc|sodrony|dróting/.test(n)) return 'mail';
+    if (/bőr|könnyű vért/.test(n)) return 'leather';
+    return 'armor';
+  }
+  if (key === 'item') {
+    if (/sisak/.test(n)) return 'helmet';
+    if (/pajzs/.test(n)) return 'shield';
+    if (/gyűrű/.test(n)) return 'ring';
+    if (/amulett|medál|nyaklánc|talizmán/.test(n)) return 'amulet';
+    if (/gyógyital|gyógyító ital|elixír/.test(n)) return 'potion';
+    if (/élelem|étel|kenyér|elemózsia/.test(n)) return 'food';
+  }
+  return key;
+}
+
+const GI_RASTER_KEYS = new Set(['sword','dagger','saber','axe','mace','spear','fist','mail','leather','armor','helmet','shield','ring','amulet','book','potion','speed','food','goldkey','key','item','figure','torch','mask','feather','scroll']);
+function giRaster(picture, fallback, className = 'gi-art') {
+  const file = ['icekey','sandkey','silverkey'].includes(picture) ? 'key' : picture;
+  if (!fallback || !GI_RASTER_KEYS.has(file)) return;
+  const image = document.createElement('img');
+  image.className = className;
+  image.alt = '';
+  image.setAttribute('aria-hidden', 'true');
+  image.dataset.picture = picture;
+  image.draggable = false;
+  // Retain original SVG on failures or slow loads. This changes presentation only.
+  const show = () => { if (image.naturalWidth > 0 && fallback.parentNode) fallback.replaceWith(image); };
+  image.addEventListener('load', show, { once: true });
+  image.src = `inventory-art/${file}.png?v=forge1`;
+  if (image.complete) show();
+}
+
 function initGridInventory() {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -156,6 +210,7 @@ function initGridInventory() {
         <div class="d2-tip gi-detail" id="gi-detail"></div>
         <div id="gi-hidden" hidden></div>
       </div>`;
+    giRaster('figure', $('gi-doll').querySelector('.gi-fig'), 'gi-fig gi-figure-raster');
     if (oldList) $('gi-hidden').append(oldList);
     if (panel) $('gi-detail').append(panel);
     tipEl = document.createElement('div'); tipEl.className = 'gi-tip'; tipEl.hidden = true; document.documentElement.append(tipEl);
@@ -173,6 +228,7 @@ function initGridInventory() {
     b.className = 'gi-item' + (isMagic(it) ? ' is-magic' : '') + (selectedIndex() === idx ? ' is-sel' : '');
     b.dataset.idx = idx;
     b.innerHTML = ART[key] || ART.item;
+    giRaster(giPicture(it, key), b.querySelector('svg'));
     if (it.qty > 1) { const q = document.createElement('span'); q.className = 'gi-q'; q.textContent = it.qty; b.append(q); }
     b.setAttribute('aria-label', it.name + (it.qty > 1 ? ` ×${it.qty}` : '') + (isEquipped(it) ? ', felszerelve' : ''));
     b.addEventListener('pointerdown', e => startDrag(e, idx, b));
