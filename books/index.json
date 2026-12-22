@@ -103,6 +103,19 @@
       "sections": "/books/a-halalontuli-kiraly/sections.json",
       "rules": "/books/a-halalontuli-kiraly/rules.json",
       "description": "Az Ordinis lovagrend ifjú beavatottjaként a Vas-hegység alatti ősi kazamatákban kell megkeresned a Halálontúli Király kriptáját, és megakadályoznod a feléledését, mielőtt a lícs Lynion Notaek elbukik."
+    },
+    {
+      "id": "a-jegmezo-harcosa",
+      "title": "A jégmező harcosa",
+      "author": "William McGregor",
+      "year": 2000,
+      "series": "Harcos Képzelet",
+      "volume": 38,
+      "cover": "/books/a-jegmezo-harcosa/images/cover.jpg",
+      "images": "/books/a-jegmezo-harcosa/images",
+      "sections": "/books/a-jegmezo-harcosa/sections.json",
+      "rules": "/books/a-jegmezo-harcosa/rules.json",
+      "description": "Hóbarbár testőrvezérként indulsz útnak a Gerondar északkeleti jégmezőin, hogy kiderítsd, miféle varázsló és kalandorai hozták a betegséget a törzsedre, és megakadályozd a kígyópapok szertartását, mielőtt a hét törzs elbukik."
     }
   ]
 }
