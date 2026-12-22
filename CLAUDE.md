@@ -326,11 +326,15 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 - Multi-enemy: target selection step inserted after confirm
 - Replaces the old random 2d6 roll mechanic
 
-### Save system
-- **No manual saves.** One save per book in `localStorage.hk_saves` (`saveGame()` overwrites it; the raw old multi-save list is kept once in `hk_saves_backup`). `autoSave()` runs on every `renderSection`, and on `pagehide` / tab hidden (not mid-fight). The HUD / sidebar "Mentés és kilépés" button (`saveAndExit()`) saves and returns to the book list, where "Folytatás" resumes.
-- `saveGame()` refuses to write after a defeat, a lost party or an ending, so a finished game never overwrites a playable save. Saves carry `dm` and `party`.
-- Starting a new game over an existing save asks for confirmation; the old save is replaced when section 1 opens. Defeat and ending screens offer "Mentés betöltése".
-- **Completed books**: reaching the final section stores the book id in `localStorage.hk_completed`; the menu card is greyed with a ✓ badge.
+### Save system (ruthless: one run per book, saved after every step)
+- **No manual saves and no retries.** The running adventure is written by `persistLive()` after every step: it is scheduled (`scheduleLive()`, a microtask, so it runs before the browser paints) from `renderStats`, `renderInventory`, `addCombatLog`, `renderSection`, `showPlayerTurn` / `showEnemyTurn` and `lockNav`. Closing or crashing the tab therefore resumes exactly there; there is no earlier point to return to. `saveGame()` and `autoSave()` are aliases of `persistLive()`.
+- Storage: one slot per book in `hk_saves` (cloud-synced through `familyStorage`) plus a synchronous per-account journal `hk_live:<account>:<book>` in the browser (`getSaves()` takes the newer one), so a tab closed before the cloud request finishes loses nothing. Slots carry `runId`, `pendingNav` and `combat`.
+- **A fight is saved and resumed as it stood**: `serializeCombat()` stores `state.combat` as plain data; `resumeCombatBlock()` rebuilds it (player turn, enemy turn, a half-finished enemy phase via `combat._attacked` / `_curRolled`, a won fight via `phase: 'ended'`). Temporary fight bonuses and penalties are kept out of the saved stats and put back on resume. Party fights restore the hero queue (`window.partyNextHero`).
+- A dice result that decides the way is stored the moment it is shown (`lockNav(target)`: luck test, chase, random jump, dice check), so a roll can never be rolled again; resuming with `pendingNav` goes straight to the target.
+- **Death is final**: `showDefeat` (not a printed `survive_defeat`) and `renderEnding` call `endRun()`, which deletes the save, the journal and the cloud slot and remembers the `runId` in `hk_dead:<account>` so an old tab or a late cloud write cannot bring it back. In party mode only the whole party falling is death. There is no load button on defeat or ending screens.
+- "Mentés és kilépés" (`saveAndExit()`, HUD bar and sidebar) writes once more and returns to the book list, where "Folytatás" resumes. Starting a new game over an existing save asks first; the old run is buried when the new run's first step is written.
+- Saves from older versions (no `runId`, no `combat`) continue at the section as before and are upgraded on the next step. `tools/qa/saves.cjs` is the regression test.
+- **Completed books**: reaching the final section stores the book id in `hk_completed`; the menu card is greyed with a ✓ badge.
 
 ### Luck test system
 - Detects `has_luck_test` sections, shows 2d6 roll UI

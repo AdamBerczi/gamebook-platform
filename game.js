@@ -20,6 +20,9 @@ let state = {
   combat: null,
   flags: {},
   party: null,   // two-player party mode (see party.js)
+  runId: null,        // identity of the running adventure (saves of dead runs never come back)
+  pendingNav: null,   // a dice result already shown: the section it leads to (resumed without rolling again)
+  resumeCombat: null, // fight snapshot to rebuild when a saved game is continued
 };
 
 // ── DICE ───────────────────────────────────────────────────────────────────
@@ -47,6 +50,7 @@ function randomDice(count, sides) {
 
 function* rollDiceG(count, sides) {
   if (count <= 0) return [];
+  if (state.combat?.phase === 'enemy') state.combat._curRolled = true;   // this foe's attack is now being decided
   const fromKids = kidsRoll;
   kidsRoll = false;
   // Party mode: only the kids' attack roll is thrown with real dice; the computer does everything else in a fight
@@ -295,6 +299,8 @@ async function loadBook(book, slot = null, dm = false) {
     showLoading(false);
   }
   setDmMode(slot ? !!slot.dm : dm);
+  state.runId = slot?.runId || null;
+  state.pendingNav = null;
   if (slot) { loadSave(slot); return; }
 
   // Update create screen labels
@@ -347,7 +353,7 @@ function chooseGameMode(book) {
     if (!mode && e.target !== overlay) return;
     overlay.remove();
     if (!mode || mode === 'cancel') return;
-    if (latestBookSave(book.id) && !confirm('Új játék indításakor a könyv meglévő mentése felülíródik, amint az első szakasz megnyílik. Folytatod?')) return;
+    if (latestBookSave(book.id) && !confirm('Új játék indításakor a könyv meglévő mentése véglegesen elvész. Folytatod?')) return;
     if (mode === 'solo') loadBook(book, null, false);
     else if (mode.startsWith('party')) loadBook(book, null, mode);
   });
@@ -554,6 +560,7 @@ function buildGameSidebar() {
 }
 
 function renderStats() {
+  scheduleLive();
   const c = state.character.current;
   const m = state.character.max;
 
@@ -620,6 +627,7 @@ const HUD_ITEM_PATHS = {
 };
 
 function renderInventory() {
+  scheduleLive();
   const list = document.getElementById('inventory-list');
   const panel = document.getElementById('hud-item-panel');
   if (!list || !panel) return;
@@ -997,6 +1005,7 @@ function loadSection(id, opts = {}) {
   state.combat = null;
   if (state.flags) state.flags.bloodBurning = false;
   if (!data) { showSectionError(id); return; }
+  state.pendingNav = null;
   state.currentSection = id;
   if (id === (rules?.final_section || FINAL_SECTION)) markBookCompleted(bookMeta?.id);
   if (!restore) state.history.push(id);
@@ -1285,6 +1294,7 @@ function combatRuleTypes(data) {
 }
 
 function renderSection(data) {
+  scheduleLive();
   // Realm codes (Őserők ura): the section stores its code, and the one printed way out is the product of
   // every code collected so far. The data lists all possible products as choices; only the right one is shown.
   if (data.realm_code) {
@@ -1304,7 +1314,6 @@ function renderSection(data) {
   textEl.textContent  = data.text;
   choicesEl.innerHTML = '';
   loadSectionIllustration(data.id);
-  autoSave();
 
   if (partyAllDown()) { showDefeat(data, Boolean(data.enemies?.length)); return; }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
@@ -1677,8 +1686,7 @@ function renderEnding(container) {
   btn.style.marginTop = '1rem';
   btn.textContent = 'Új kaland kezdése';
   btn.addEventListener('click', () => showScreen('menu'));
-  const saved = latestBookSave(bookMeta?.id);
-  if (saved) container.appendChild(loadButton(saved));
+  endRun();   // the adventure is over: the save is deleted
   container.appendChild(btn);
 }
 
@@ -1733,6 +1741,14 @@ function showRollOutcome(resultEl, vs, passed, okText = 'Sikeres!', failText = '
     `${vs ? `<span class="roll-vs">${vs}</span>` : ''}<span class="roll-outcome ${passed ? 'success' : 'failure'}">${passed ? okText : failText}</span>`);
 }
 
+// A dice result that decides where the story goes is stored the moment it is shown. Closing the tab during the
+// short pause before the page turns resumes at that destination, so a bad roll can never be rolled again.
+function lockNav(target) {
+  if (target === undefined || target === null) return;
+  state.pendingNav = target;
+  scheduleLive();
+}
+
 // ── LUCK TEST ─────────────────────────────────────────────────────────────────
 
 function renderLuckTestBlock(container, data) {
@@ -1767,11 +1783,12 @@ function renderLuckTestBlock(container, data) {
         const resultEl = document.getElementById('luck-result');
         resultEl.classList.remove('hidden');
         showRollOutcome(resultEl, cycleItem.name, auto, `${cycleItem.name}: a próba automatikusan sikerül.`, `${cycleItem.name}: a próba automatikusan balul sül el.`);
+        const autoTarget = auto ? data.choices[0] : data.choices[1];
+        lockNav(autoTarget?.target);
         setTimeout(() => {
           if (!stillCurrent()) return;
           block.remove();
-          const target = auto ? data.choices[0] : data.choices[1];
-          if (target) loadSection(target.target);
+          if (autoTarget) loadSection(autoTarget.target);
         }, 1300);
         return;
       }
@@ -1788,11 +1805,12 @@ function renderLuckTestBlock(container, data) {
       state.character.current.szerencse = Math.max(0, luck - 1);
       renderStats();
       showRollOutcome(resultEl, `${roll} vs ${luck}`, passed);
+      const luckTarget = passed ? data.choices[0] : data.choices[1];
+      lockNav(luckTarget?.target);
       setTimeout(() => {
         if (!stillCurrent()) return;
         block.remove();
-        const target = passed ? data.choices[0] : data.choices[1];
-        if (target) loadSection(target.target);
+        if (luckTarget) loadSection(luckTarget.target);
         else renderChoices(container, data.choices);
       }, 1300);
     });
@@ -1851,10 +1869,9 @@ function renderChaseBlock(container, data) {
       resultEl.innerHTML = lines.map(l => `<div>${l}</div>`).join('') +
         `<span class="roll-outcome ${escaped ? 'success' : 'failure'}">${escaped ? 'Sikerült!' : 'Nem sikerült!'}</span>`;
       block.querySelector('#btn-chase-roll').disabled = true;
-      setTimeout(() => {
-        const target = data.choices[escaped ? escIdx : (escIdx === 0 ? 1 : 0)];
-        if (target) loadSection(target.target);
-      }, 2600);
+      const raceTarget = data.choices[escaped ? escIdx : (escIdx === 0 ? 1 : 0)];
+      lockNav(raceTarget?.target);
+      setTimeout(() => { if (raceTarget) loadSection(raceTarget.target); }, 2600);
     })()));
     return;
   }
@@ -1875,10 +1892,9 @@ function renderChaseBlock(container, data) {
     ], () => {
       showRollOutcome(resultEl, '', escaped, 'Sikerült elmenekülnöd!', 'Utolért!');
       // choices[0] = caught, choices[1] = escaped
-      setTimeout(() => {
-        const target = escaped ? data.choices[1] : data.choices[0];
-        if (target) loadSection(target.target);
-      }, 1300);
+      const chaseTarget = escaped ? data.choices[1] : data.choices[0];
+      lockNav(chaseTarget?.target);
+      setTimeout(() => { if (chaseTarget) loadSection(chaseTarget.target); }, 1300);
     });
   })()));
 }
@@ -1906,6 +1922,7 @@ function renderRandomJumpBlock(container, data) {
     const tiles = r.dice.length ? r.dice.map(v => ({ value: v, max: r.sides })) : [{ value: sum, max: 18 }];
     animateDice(resultEl, tiles, () => {
       resultEl.insertAdjacentHTML('beforeend', `<span class="roll-vs">= ${sum}, ${sum % 2 === 0 ? 'páros: ' + rj.base + ' − ' + sum : 'páratlan: ' + rj.base + ' + ' + sum}</span><span class="roll-outcome success">→ ${target}</span>`);
+      lockNav(target);
       setTimeout(() => loadSection(target), 1500);
     });
   })()));
@@ -1939,6 +1956,7 @@ function renderDiceCheckBlock(container, data) {
     ? (check.parity === 'even' ? 'páros?' : 'páratlan?')
     : (check.max !== undefined ? `≤ ${check.max}` : `≥ ${check.threshold ?? 4}`);
   const goTo = idx => { const c = data.choices[idx]; if (c) loadSection(c.target); };
+  const lockTo = idx => lockNav(data.choices[idx]?.target);
   const hurt = () => {
     if (!check.fail_damage) return;
     state.character.current.eletero -= check.fail_damage;
@@ -1969,6 +1987,7 @@ function renderDiceCheckBlock(container, data) {
         });
         const fails = rolls.filter(r => !isPass(r.total)).length;
         showRollOutcome(resultEl, '', fails === 0, 'Sikeres!', `−${fails * (check.fail_damage || 0)} ÉL`);
+        if (state.character.current.eletero > 0) lockTo(goIdx);
         setTimeout(() => {
           if (state.character.current.eletero <= 0) { renderSection(data); return; }
           goTo(goIdx);
@@ -1998,6 +2017,7 @@ function renderDiceCheckBlock(container, data) {
         }, 1200);
         return;
       }
+      lockTo(passed ? goIdx : failIdx);
       setTimeout(() => goTo(passed ? goIdx : failIdx), 1400);
     });
   })()));
@@ -2009,7 +2029,52 @@ function renderDiceCheckBlock(container, data) {
 
 // ── COMBAT SYSTEM ─────────────────────────────────────────────────────────────
 
+// Rebuilds the fight of a continued game exactly as it stood (no roll is made again).
+function resumeCombatBlock(container, data, snap) {
+  const { sectionId, ownerIdx, logLines, ...rest } = snap;
+  const combat = { ...rest, logLines: [...(logLines || [])], sectionData: data, penaltyOwner: allHeroes()[ownerIdx] || state.character };
+  state.combat = combat;
+  const block = document.createElement('div');
+  block.className = 'system-block combat-block';
+  block.id = 'combat-block';
+  container.appendChild(block);
+  renderCombatUI(block);
+  const log = document.getElementById('combat-log');
+  for (const msg of combat.logLines) {
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    line.textContent = msg;
+    log?.appendChild(line);
+  }
+  if (log) log.scrollTop = log.scrollHeight;
+  renderStats();
+  const phase = combat.phase;
+  if (!phase) return;                                   // initiative not rolled yet: the fresh UI is already right
+  if (phase === 'ended') { resetCombatControls(); showVictoryChoices(); return; }
+  clearTimeout(combatTurnTimer); combatTurnTimer = null;
+  if (phase === 'player' && !combat._stunAck) {
+    if (state.party && typeof window.partyNextHero === 'function') {
+      combat.queue = [state.party.active, ...(combat.queue || []).filter(i => i !== state.party.active)];
+      window.partyNextHero();
+    } else showPlayerTurn();
+    return;
+  }
+  // the foe's turn: whatever was already rolled stays rolled, the rest of the round carries on
+  combat._stunAck = false;
+  if (phase === 'enemy' || phase === 'enemy-wait') {
+    if (phase === 'enemy') {
+      combat._resumedEnemy = true;
+      if (combat._cur != null && combat._curRolled && !(combat._attacked || []).includes(combat._cur)) (combat._attacked = combat._attacked || []).push(combat._cur);
+      combat._cur = null;
+    }
+  }
+  combat.queue = [];
+  combat.phase = 'player';
+  showEnemyTurn();
+}
+
 function renderCombatBlock(container, data) {
+  if (state.resumeCombat) { const snap = state.resumeCombat; state.resumeCombat = null; resumeCombatBlock(container, data, snap); return; }
   const combatEv = getCombatEvents(data);
   const specialRules = combatEv?.special_rules || [];
 
@@ -2256,11 +2321,13 @@ function* rollInitiativeG() {
 }
 
 function showPlayerTurn() {
+  scheduleLive();
   hideCombatSpellbar();
   state.combat.phase = 'player';
   if ((state.combat.stunRounds || 0) > 0) {
     const c = state.combat;
     c.stunRounds--;
+    c._stunAck = true;
     addCombatLog(`Nem tudsz támadni (még ${c.stunRounds} kör)…`);
     if (c.stunRounds === 0 && c.stunVsPenalty) {
       state.character.current.vedettsegi_szint += c.stunVsPenalty;
@@ -2340,6 +2407,7 @@ function resetCombatControls() {
 }
 
 function showEnemyTurn() {
+  scheduleLive();
   const combat = state.combat;
   if (!combatIsCurrent(combat) || ['enemy-wait','enemy','ended'].includes(combat.phase)) return;
   combat.phase = 'enemy-wait';
@@ -2998,13 +3066,16 @@ async function resolveAllEnemiesAttack() {
   const combat = state.combat;
   if (!combatIsCurrent(combat) || combat.phase !== 'enemy-wait') return;
   combat.phase = 'enemy';
-  combat.round = (combat.round || 0) + 1;
+  const resumed = !!combat._resumedEnemy;   // continuing an enemy phase that a closed tab interrupted: nothing is rolled twice
+  combat._resumedEnemy = false;
+  if (!resumed) { combat.round = (combat.round || 0) + 1; combat._attacked = []; combat._dotDone = false; combat._postLoop = false; combat._cur = null; }
+  combat._attacked = combat._attacked || [];
   let player = state.character.current;
   const alive  = livingEnemies();
   document.getElementById('combat-actions').innerHTML = '';
 
   // ── Ködpatkány DoT: ticks once per round before enemies attack ──
-  for (const e of alive) {
+  for (const e of (combat._dotDone ? [] : alive)) {
     const enemy = combat.enemies[e.idx];
     if ((enemy.fogRatRounds || 0) > 0) {
       await combatPause(400);
@@ -3023,11 +3094,16 @@ async function resolveAllEnemiesAttack() {
     }
   }
 
+  combat._dotDone = true;
   // Check if all died from DoT
   if (livingEnemies().length === 0) { combatVictory(); return; }
 
   // ── Each living enemy attacks (attacks_last foes come after the others) ──
-  for (const e of livingEnemies().sort((x, y) => (combat.enemies[x.idx]._attacksLast ? 1 : 0) - (combat.enemies[y.idx]._attacksLast ? 1 : 0))) {
+  const markAttacked = () => { if (combat._cur != null && !combat._attacked.includes(combat._cur)) combat._attacked.push(combat._cur); combat._cur = null; };
+  for (const e of (combat._postLoop ? [] : livingEnemies().sort((x, y) => (combat.enemies[x.idx]._attacksLast ? 1 : 0) - (combat.enemies[y.idx]._attacksLast ? 1 : 0)))) {
+    markAttacked();
+    if (combat._attacked.includes(e.idx)) continue;
+    combat._cur = e.idx; combat._curRolled = false;
     const enemy = combat.enemies[e.idx];
     await combatPause(600);
     if (!combatIsCurrent(combat)) return;
@@ -3330,6 +3406,8 @@ async function resolveAllEnemiesAttack() {
     }
   }
 
+  markAttacked();
+  combat._postLoop = true;
   // ally_damage: companions (or another monster) wound the foe every N rounds
   for (const e of livingEnemies()) {
     const enemy = combat.enemies[e.idx];
@@ -3423,6 +3501,7 @@ function updatePlayerHpBar() {
 }
 
 function addCombatLog(msg) {
+  if (state.combat) { (state.combat.logLines = state.combat.logLines || []).push(msg); if (state.combat.logLines.length > 80) state.combat.logLines.shift(); scheduleLive(); }
   const log = document.getElementById('combat-log');
   if (!log) return;
   const line = document.createElement('div');
@@ -3459,6 +3538,10 @@ function combatVictory() {
   // Temporary combat-only penalties (e.g. fighting on a tree) end with the fight
   revertCombatPenalties();
   renderStats();
+  showVictoryChoices();
+}
+
+function showVictoryChoices() {
   const actions = document.getElementById('combat-actions');
   actions.innerHTML = '';
   const data = state.combat.sectionData;
@@ -3482,14 +3565,6 @@ function defeatNarration(text) {
       return /[,;:]\s*$/.test(prefix) && !/^\s*ha\b/iu.test(prefix)
         ? prefix.trim().replace(/[,;:]$/, '.') : '';
     }).filter(Boolean).join(" ")).join("\n").trim();
-}
-
-function loadButton(slot) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'btn-primary'; b.style.marginTop = '1rem';
-  b.textContent = `Mentés betöltése (${slot.section}. szakasz)`;
-  b.addEventListener('click', () => loadSave(slot));
-  return b;
 }
 
 function showDefeat(data, combatLoss = false) {
@@ -3532,8 +3607,7 @@ function showDefeat(data, combatLoss = false) {
   back.type = 'button'; back.id = 'btn-defeat-menu'; back.className = 'btn-secondary';
   back.textContent = 'Vissza a könyvekhez';
   back.addEventListener('click', () => showScreen('menu'));
-  const saved = latestBookSave(bookMeta?.id);
-  if (saved) actions.append(loadButton(saved));
+  endRun();   // a death is final: the save is deleted
   actions.append(back);
   wrap.classList.add('visible');
   renderStats();
@@ -3615,20 +3689,50 @@ function isValidSave(slot) {
     slot.character?.current && Array.isArray(slot.character.inventory) && Array.isArray(slot.history);
 }
 
+// ── The run is saved after every step (see persistLive), so there is nothing to redo after closing the tab.
+// Per-account journal next to the cloud save: it is written synchronously, so the very last step survives
+// a tab that is closed before the cloud request finishes. Dead runs are remembered and never come back.
+const LIVE_PREFIX = 'hk_live:';
+const DEAD_PREFIX = 'hk_dead:';
+function liveAccount() { return window.familyCloud?.account || 'local'; }
+function walKey(bookId) { return `${LIVE_PREFIX}${liveAccount()}:${bookId}`; }
+function readWal(bookId) {
+  try { const w = JSON.parse(localStorage.getItem(walKey(bookId)) || 'null'); return isValidSave(w) && w.bookId === bookId ? w : null; } catch { return null; }
+}
+function writeWal(slot) { try { localStorage.setItem(walKey(slot.bookId), JSON.stringify(slot)); } catch {} }
+function removeWal(bookId) { try { localStorage.removeItem(walKey(bookId)); } catch {} }
+function deadRuns() {
+  try { const a = JSON.parse(localStorage.getItem(DEAD_PREFIX + liveAccount()) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
+}
+function buryRun(runId) {
+  if (!runId) return;
+  const a = deadRuns();
+  if (!a.includes(runId)) { a.push(runId); try { localStorage.setItem(DEAD_PREFIX + liveAccount(), JSON.stringify(a.slice(-80))); } catch {} }
+}
+function newRunId() { return (crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`); }
+
 // One save per book: when older versions left several saves for a book, only the newest is kept.
 function getSaves() {
   try {
-    const raw = JSON.parse((window.familyStorage || localStorage).getItem(SAVES_KEY) || '[]');
+    const store = window.familyStorage || localStorage;
+    const raw = JSON.parse(store.getItem(SAVES_KEY) || '[]');
     if (!Array.isArray(raw)) return [];
+    const dead = new Set(deadRuns());
     const newest = new Map();
-    for (const slot of raw) {
-      if (!isValidSave(slot) || typeof slot.bookId !== 'string') continue;
+    const consider = slot => {
+      if (!isValidSave(slot) || typeof slot.bookId !== 'string' || (slot.runId && dead.has(slot.runId))) return;
       const prev = newest.get(slot.bookId);
       if (!prev || (Number(slot.timestamp) || 0) > (Number(prev.timestamp) || 0)) newest.set(slot.bookId, slot);
+    };
+    for (const slot of raw) consider(slot);
+    const prefix = `${LIVE_PREFIX}${liveAccount()}:`;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k?.startsWith(prefix)) consider(readWal(k.slice(prefix.length)));
     }
     const saves = [...newest.values()].sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
-    if (saves.length < raw.length && !(window.familyStorage || localStorage).getItem(SAVES_KEY + '_backup'))
-      try { (window.familyStorage || localStorage).setItem(SAVES_KEY + '_backup', (window.familyStorage || localStorage).getItem(SAVES_KEY)); } catch {} // reads remain available even if backup quota is full
+    if (saves.length < raw.length && !store.getItem(SAVES_KEY + '_backup'))
+      try { store.setItem(SAVES_KEY + '_backup', store.getItem(SAVES_KEY)); } catch {} // reads remain available even if backup quota is full
     return saves;
   } catch { return []; }
 }
@@ -3681,13 +3785,35 @@ function putSaves(saves) {
   refreshBookActions();
 }
 
-// Writes the single save slot of the current book (replacing the old one).
+// ── LIVE SAVE ─────────────────────────────────────────────────────────────────
+// There is no manual save. The running adventure is written after every step (a section, a roll, a fight round,
+// an item), synchronously and before the browser paints the result, so closing or crashing the tab can never
+// bring back an earlier moment. Continuing resumes exactly there, a fight in progress included.
+// A death (or an ending) deletes the save for good; "Mentés és kilépés" just leaves after writing it once more.
+let liveQueued = false;
+let liveSuspended = false;
+function scheduleLive() {
+  if (liveQueued || liveSuspended) return;
+  liveQueued = true;
+  queueMicrotask(() => { liveQueued = false; persistLive(); });
+}
+
 function isTerminalSaveSection() {
   return document.getElementById('screen-game').classList.contains('defeat-screen') ||
     Boolean(state.history.length && sections?.sections?.[String(state.currentSection)]?.is_ending);
 }
-function saveGame() {
-  if (!state.character || !bookMeta || partyAllDown() || isTerminalSaveSection()) return false;
+function fightActive() { return !!state.combat && state.combat.phase !== 'ended'; }
+
+// Fight snapshot: plain data only (the section and the hero that carries the penalties are stored as references).
+function serializeCombat() {
+  const c = state.combat;
+  if (!c) return null;
+  const owner = Math.max(0, allHeroes().indexOf(c.penaltyOwner || state.character));
+  const { sectionData, penaltyOwner, ...rest } = c;
+  try { return { ...JSON.parse(JSON.stringify(rest)), sectionId: state.currentSection, ownerIdx: owner }; } catch { return null; }
+}
+
+function buildSlot() {
   const slot = {
     name:      'Mentés',
     bookId:    bookMeta.id,
@@ -3699,35 +3825,55 @@ function saveGame() {
     flags:     { ...state.flags },
     dm:        !!state.dm,
     party:     state.party ? JSON.parse(JSON.stringify(state.party)) : null,
+    runId:     state.runId,
+    pendingNav: state.pendingNav || null,
+    combat:    serializeCombat(),
   };
-  // A fight in progress is not saved: take its temporary penalties off again (they are re-applied when the fight restarts).
-  // In party mode the saved hero is the one that carries the penalty, and loading restores the party, not slot.character.
-  if (state.combat && state.combat.phase !== 'ended') {
-    const idx = Math.max(0, allHeroes().indexOf(state.combat.penaltyOwner || state.character));
-    const target = slot.party?.heroes?.[idx] || slot.character;
+  // Temporary fight changes are stored with the fight (not in the stats) and put back when it is resumed.
+  if (slot.combat) {
+    const target = slot.party?.heroes?.[slot.combat.ownerIdx] || slot.character;
     for (const [stat, amount] of Object.entries(state.combat.tempPenalties || {}))
       target.current[stat] = (target.current[stat] || 0) + amount;
     if (!state.party && state.combat.playerAttackBonus) target.current.tamadasi_kepesseg -= state.combat.playerAttackBonus;
     if (slot.party) slot.character = JSON.parse(JSON.stringify(slot.party.heroes[slot.party.active]));
   }
-  try {
-    putSaves([slot, ...getSaves().filter(s => s.bookId !== slot.bookId)]);
-  } catch { alert('A mentés nem sikerült (a böngésző tárhelye megtelt vagy le van tiltva).'); return false; }
-  return true;
+  return slot;
 }
 
-// There is no manual save: progress is written on every section, when the tab is hidden or closed,
-// and by "Mentés és kilépés". Finished or lost games never overwrite a playable save (see saveGame).
-function fightActive() { return !!state.combat && state.combat.phase !== 'ended'; }
+function persistLive() {
+  if (liveSuspended) return false;
+  const screen = document.getElementById('screen-game');
+  if (!screen?.classList.contains('active') || screen.classList.contains('defeat-screen')) return false;
+  if (!state.character || !bookMeta || !sections || !state.history.length || isTerminalSaveSection()) return false;
+  if (!state.runId) state.runId = newRunId();
+  if (deadRuns().includes(state.runId)) return false;
+  const saves = getSaves();
+  const previous = saves.find(s => s.bookId === bookMeta.id);
+  if (previous?.runId && previous.runId !== state.runId) buryRun(previous.runId);   // a new game replaced that run
+  const slot = buildSlot();
+  writeWal(slot);
+  try {
+    putSaves([slot, ...saves.filter(s => s.bookId !== slot.bookId)]);
+  } catch { return false; }
+  return true;
+}
+// Kept for the callers and tests that use the old names.
+function saveGame() { return persistLive(); }
+function autoSave() { return persistLive(); }
 
-function autoSave() {
-  if (!document.getElementById('screen-game').classList.contains('active') || !bookMeta || !sections) return false;
-  return saveGame();
+// The adventure is over (death or ending): the save disappears from this device and from the cloud.
+function endRun() {
+  if (!bookMeta) return;
+  buryRun(state.runId);
+  state.runId = null;
+  state.pendingNav = null;
+  removeWal(bookMeta.id);
+  try { putSaves(getSaves().filter(s => s.bookId !== bookMeta.id)); } catch {}
 }
 
 function saveAndExit() {
-  if (!document.getElementById('screen-game').classList.contains('active') || isTerminalSaveSection() || partyAllDown() ||
-      fightActive() || saveGame()) showScreen('menu');
+  persistLive();
+  showScreen('menu');
 }
 
 // Saves made before an item got a slot (helmet, ring, amulet, shield, armour): the item already counts
@@ -3757,6 +3903,9 @@ function loadSave(slot) {
     alert('Ehhez a mentéshez először válaszd ki a megfelelő könyvet!');
     return;
   }
+  liveSuspended = true;   // nothing is written while the saved state is being put back together
+  state.runId         = slot.runId || newRunId();
+  state.pendingNav    = null;
   state.character     = JSON.parse(JSON.stringify(slot.character));
   state.party         = [1, 2, 3].includes(slot.party?.heroes?.length) ? JSON.parse(JSON.stringify(slot.party)) : null;
   if (state.party) { state.party.active = state.party.heroes[state.party.active] ? state.party.active : 0; state.character = state.party.heroes[state.party.active]; }
@@ -3785,8 +3934,17 @@ function loadSave(slot) {
   if (rules.start_section && rules.start_section !== 1 && state.history.length === 1 && state.history[0] === rules.start_section && slot.section === rules.start_section && allHeroes().every(h=>!h.inventory.length) && !state.party) {
     for (const eq of rules.starting_equipment || []) addItemToInventory(eq);
   }
+  state.resumeCombat = slot.combat && sections.sections[String(slot.section)]?.enemies?.length ? slot.combat : null;
+  if (state.resumeCombat) {   // the fight's temporary changes were stored apart from the stats: put them back
+    const hero = allHeroes()[state.resumeCombat.ownerIdx] || state.character;
+    for (const [stat, amount] of Object.entries(state.resumeCombat.tempPenalties || {})) hero.current[stat] = (hero.current[stat] || 0) - amount;
+    if (!state.party && state.resumeCombat.playerAttackBonus) hero.current.tamadasi_kepesseg += state.resumeCombat.playerAttackBonus;
+  }
+  liveSuspended = false;
   if (!state.history.length && slot.section === 1) showPrologue();
+  else if (slot.pendingNav && sections.sections[String(slot.pendingNav)]) { state.resumeCombat = null; loadSection(slot.pendingNav); }   // a result was already shown: go on, never roll again
   else renderSection(sections.sections[String(slot.section)]);
+  state.resumeCombat = null;
   renderStats();
   document.getElementById('main').scrollTo({ top: 0 });
   window.scrollTo({ top: 0 });
@@ -3882,9 +4040,8 @@ function showLoading(on) {
 document.addEventListener('DOMContentLoaded', async () => {
   if (window.initFamily && !(await window.initFamily())) return;
   document.getElementById('btn-new-game')?.addEventListener('click', saveAndExit);
-  // Closing or backgrounding the tab keeps the latest state, except in the middle of a fight
-  // (the fight would restart from full foes, so the save from entering the section stands).
-  const saveOnHide = () => { if (!fightActive()) autoSave(); };
+  // Every step is already saved as it happens; this is a last safety net when the tab is hidden or closed.
+  const saveOnHide = () => { persistLive(); };
   window.addEventListener('pagehide', saveOnHide);
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveOnHide(); });
   window.addEventListener('storage', event => {
