@@ -168,6 +168,19 @@
       "sections": "/books/solyomlovag/sections.json",
       "rules": "/books/solyomlovag/rules.json",
       "description": "A király a Yvorl nevű varázskarddal Mytherónba teleportál, hogy levadássza Aspis kígyómágust. Egy idegen világban, ahol sárkányok, emlékfalók és elátkozott lovagok várnak rád, neked kell megtalálnod őt."
+    },
+    {
+      "id": "a-rettegesek-erdeje",
+      "title": "A Rettegés Erdeje",
+      "author": "Garry Hamilton",
+      "year": 2002,
+      "series": "Harcos Képzelet",
+      "volume": 45,
+      "cover": "/books/a-rettegesek-erdeje/images/cover.jpg",
+      "images": "/books/a-rettegesek-erdeje/images",
+      "sections": "/books/a-rettegesek-erdeje/sections.json",
+      "rules": "/books/a-rettegesek-erdeje/rules.json",
+      "description": "Solankhar hercege istenítéletre küld: hat trófeával kell átkelned a Rettegés Erdején, és bemutatnod Vyrlonban. Kentaurok, óriások, sárkányok és rizghírek állják az utad, az erdő úrnője pedig csak az áldozatot hálálja meg."
     }
   ]
 }
