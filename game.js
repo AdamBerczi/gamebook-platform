@@ -19,6 +19,7 @@ let state = {
   history: [],
   combat: null,
   flags: {},
+  party: null,   // two-player party mode (see party.js)
 };
 
 // ── DICE ───────────────────────────────────────────────────────────────────
@@ -29,7 +30,14 @@ let state = {
 // runDice() drives such a generator; the plain functions below (rollDice, rollDamage, ...) are for the few places
 // that cannot wait (events on entering a section, fight set-up) and ask with a browser prompt() in DM mode.
 let diceLabel = '';
+let kidsRoll = false;      // party mode: the next roll is one the kids throw with real dice (the attack roll)
+let diceAuto = 0;          // party mode: while > 0 every roll outside combat is made by the computer
 let dmInstantCancels = 0;
+
+// ── PARTY MODE helpers (the party code lives in party.js) ──
+// state.party = { heroes: [character, character], active: 0 }; state.character always points at the active hero.
+function allHeroes() { return state.party ? state.party.heroes : [state.character]; }
+function partyAllDown() { return allHeroes().every(h => (h.current?.eletero ?? 0) <= 0); }
 
 function randomDice(count, sides) {
   return Array.from({ length: count }, () => Math.floor(Math.random() * sides) + 1);
@@ -37,7 +45,11 @@ function randomDice(count, sides) {
 
 function* rollDiceG(count, sides) {
   if (count <= 0) return [];
-  if (state.dm) {
+  const fromKids = kidsRoll;
+  kidsRoll = false;
+  // Party mode: only the kids' attack roll is thrown with real dice; the computer does everything else in a fight
+  const computerRolls = (state.party || state.partySetup) && !fromKids && (state.combat || diceAuto > 0 || state.partySetup);
+  if (state.dm && !computerRolls) {
     const label = diceLabel;
     diceLabel = '';
     const typed = yield { count, sides, label };
@@ -314,6 +326,8 @@ function chooseGameMode(book) {
         <p class="dm-choice-note">A gép dobál, te döntesz.</p>
         <button type="button" class="btn-primary dm-choice" data-mode="dm">Mesélő (DM) mód gyerekekkel</button>
         <p class="dm-choice-note">Te olvasod a szöveget, ők választanak irányt. Valódi kockával dobnak, te beírod az eredményt, a játék számol. Egy gombbal 180 fokkal elfordíthatod a képernyőt, hogy lássák a karakterlapot és a tárgyakat.</p>
+        <button type="button" class="btn-primary dm-choice" data-mode="party">Két gyerek, csapatban (DM)</button>
+        <p class="dm-choice-note">Két hős, mindkettő a gyerekeké. Felváltva dobnak támadást, a többit (kezdeményezés, védekezés, sebzés) a gép számolja. Mindkettejüknek van varázskönyve és ellenvarázslata.</p>
         <button type="button" class="btn-ghost dm-choice" data-mode="cancel">Mégse</button>
       </div>
     </div>`;
@@ -323,6 +337,7 @@ function chooseGameMode(book) {
     overlay.remove();
     if (mode === 'solo') loadBook(book, null, false);
     else if (mode === 'dm') loadBook(book, null, true);
+    else if (mode === 'party') loadBook(book, null, 'party');
   });
   document.body.appendChild(overlay);
 }
@@ -960,7 +975,7 @@ function loadSection(id, opts = {}) {
   // Per-paragraph life drains (DRAIN_START): every new numbered paragraph costs life
   const drainTotal = Object.values(state.flags?.drains || {}).reduce((n, v) => n + v, 0);
   if (!restore && drainTotal > 0 && state.history.length > 1) {
-    state.character.current.eletero -= drainTotal;
+    for (const h of allHeroes()) h.current.eletero -= drainTotal;
     showItemToast(`Életerő −${drainTotal} (átok / méreg)`, false);
   }
 
@@ -1208,7 +1223,7 @@ function renderSection(data) {
   choicesEl.innerHTML = '';
   loadSectionIllustration(data.id);
 
-  if (state.character.current?.eletero <= 0) { showDefeat(data, Boolean(data.enemies?.length)); return; }
+  if (partyAllDown()) { showDefeat(data, Boolean(data.enemies?.length)); return; }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
   // combat: the victory/defeat buttons repeat the printed 'Ha győztél, lapozz a N-re!' lines, so hide them too
   if (data.enemies?.length > 0) { textEl.textContent = stripEnemyStats(stripChoiceLines(data.text, data.choices), data.enemies, (getCombatEvents(data)?.special_rules || []).flatMap(r => r.type === 'enemy_magic' && r.rounds ? [r.type, 'enemy_magic_rounds'] : [r.type])); renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
@@ -1279,7 +1294,7 @@ function renderChoices(container, choices) {
     const label = choice.text || `Lapozz a ${choice.target}. szakaszra`;
     // requires: item names, or { item, qty } when several copies are needed
     const reqs  = choice.requires ?? [];
-    const ownedQty = name => (state.character.inventory.find(i => i.name === name)?.qty ?? 0);
+    const ownedQty = name => allHeroes().reduce((n, h) => n + (h.inventory.find(i => i.name === name)?.qty ?? 0), 0);   // quest items are shared in a party
     const missing = reqs.filter(r => {
       const name = typeof r === 'string' ? r : r.item;
       const need = typeof r === 'string' ? 1 : (r.qty ?? 1);
@@ -1289,7 +1304,7 @@ function renderChoices(container, choices) {
     const anyReqs = choice.requires_any ?? [];
     if (anyReqs.length && !anyReqs.some(n => ownedQty(n) > 0)) missing.push(anyReqs.join(' / '));
     // requires_mp: needs this much Varázserő ("ha van elég varázspontod")
-    const mpNow = state.character.current?.['varazserő'] ?? 0;
+    const mpNow = Math.max(...allHeroes().map(h => h.current?.['varazserő'] ?? 0));
     if (choice.requires_mp !== undefined && mpNow < choice.requires_mp) missing.push(`${choice.requires_mp} Varázserő`);
     // requires_absent: the itemless branch ("Ha nincs ...") is only offered while the player does NOT own
     // these items. A name means "owns any"; { item, qty } means "owns at least qty".
@@ -1302,7 +1317,7 @@ function renderChoices(container, choices) {
     // requires_mp_lack: itemless twin of requires_mp, offered only while Varázserő is below the cost
     if (choice.requires_mp_lack !== undefined && mpNow >= choice.requires_mp_lack) return;
     // requires_hp: 'alive' / 'dead' — branches printed for "ha életben maradtál / ha nulla alá csökkent az életerőd"
-    const hpNow = state.character.current?.eletero ?? 1;
+    const hpNow = Math.max(...allHeroes().map(h => h.current?.eletero ?? 1));
     if (choice.requires_hp === 'alive' && hpNow <= 0) return;
     if (choice.requires_hp === 'dead' && hpNow > 0) return;
     // min_days / max_days: choices that depend on how many days have passed (poison clock)
@@ -1871,6 +1886,7 @@ function renderCombatBlock(container, data) {
     playerAttackBonus:   0,
     strongArmAttacksLeft: 0,
     speedPotion:         false,
+    penaltyOwner: state.character,
     noFlee: specialRules.some(r => r.type === 'no_flee'),
     noMagic: specialRules.some(r => r.type === 'no_magic'),
     enemyFirstRound: specialRules.some(r => r.type === 'enemy_first_round'),
@@ -1930,7 +1946,7 @@ function renderCombatBlock(container, data) {
   block.className = 'system-block combat-block';
   block.id = 'combat-block';
   container.appendChild(block);
-  if (state.character.current.eletero <= 0) { showDefeat(data, true); return; }
+  if (partyAllDown()) { showDefeat(data, true); return; }
   renderCombatUI(block);
   // Flush pre-damage messages into the combat log after UI exists
   for (const msg of (state.combat._preDamageLog || [])) addCombatLog(msg);
@@ -2527,7 +2543,7 @@ function* resolveSpellDamageG(spell, cost, targetIdx) {
       player.eletero -= back;
       addCombatLog(`${spell.name} visszaszáll rád: −${back} ÉL.`);
       renderStats(); updatePlayerHpBar();
-      if (player.eletero <= 0) { combatDeath(); return; }
+      if (player.eletero <= 0 && heroFell()) return;
       showEnemyTurn();
       return;
     }
@@ -2687,10 +2703,11 @@ function updateEnemyStatusBadges(idx) {
 
 function resolvePlayerAttackOn(targetIdx, secondAttack = false) { runDice(resolvePlayerAttackOnG(targetIdx, secondAttack)); }
 function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
-  diceLabel = 'Támadás (te)';
-  const roll   = yield* roll2d6G();
   const combat = state.combat;
   const enemy  = combat.enemies[targetIdx];
+  diceLabel = state.party ? `${state.character.name} támad: ${enemy.name} (védettség ${enemy.vedettsegi_szint})` : 'Támadás (te)';
+  kidsRoll = !!state.party;
+  const roll   = yield* roll2d6G();
   const player = state.character.current;
   const firstStrike = combat.playerAttackCount === 0 && enemy._firstRoundBonus ? enemy._firstRoundBonus : null;
   combat.playerAttackCount++;
@@ -2779,7 +2796,7 @@ async function resolveAllEnemiesAttack() {
   if (!combatIsCurrent(combat) || combat.phase !== 'enemy-wait') return;
   combat.phase = 'enemy';
   combat.round = (combat.round || 0) + 1;
-  const player = state.character.current;
+  let player = state.character.current;
   const alive  = livingEnemies();
   document.getElementById('combat-actions').innerHTML = '';
 
@@ -2811,6 +2828,8 @@ async function resolveAllEnemiesAttack() {
     const enemy = combat.enemies[e.idx];
     await new Promise(r => setTimeout(r, 600));
     if (!combatIsCurrent(combat)) return;
+
+    if (state.party) { partyPickTarget(); player = state.character.current; }
 
     // Fullasztás: skip turn
     if ((enemy.skipTurns || 0) > 0) {
@@ -2857,7 +2876,7 @@ async function resolveAllEnemiesAttack() {
           player.eletero -= dmg;
           addCombatLog(`${enemy.name} ${spell.name} varázslatot küld rád: −${dmg} ÉL (neki ${enemy._mp} VE marad).`);
           renderStats(); updatePlayerHpBar();
-          if (player.eletero <= 0) { combatDeath(); return; }
+          if (player.eletero <= 0 && heroFell()) return;
           continue;
         }
         enemy._mp = 0;
@@ -2882,7 +2901,7 @@ async function resolveAllEnemiesAttack() {
         }
         addCombatLog(`${enemy.name} mentális csapása (${mroll}): minden főértéked (a szerencse kivételével) −1, maradandóan.`);
         renderStats(); updatePlayerHpBar();
-        if (player.eletero <= 0) { combatDeath(); return; }
+        if (player.eletero <= 0 && heroFell()) return;
       } else {
         addCombatLog(`${enemy.name} mentális csapása (${mroll}): nem történik semmi.`);
       }
@@ -2894,6 +2913,7 @@ async function resolveAllEnemiesAttack() {
     if (attackCount > 1) addCombatLog(`${enemy.name} ${attackCount} csapást mér!`);
 
     for (let atk = 0; atk < attackCount; atk++) {
+      if (state.party && player.eletero <= 0) { partyPickTarget(); player = state.character.current; }
       if (livingEnemies().length === 0 || player.eletero <= 0) break;
       await new Promise(r => setTimeout(r, atk > 0 ? 500 : 0));
       if (!combatIsCurrent(combat)) return;
@@ -2963,7 +2983,7 @@ async function resolveAllEnemiesAttack() {
           diceLabel = `${enemy.name}: marás`;
           const dr = await runDiceP(roll2d6G());
           addCombatLog(`${enemy.name} marása: dobás ${dr}${dr === enemy._deathRoll ? ' — azonnali halál!' : ''}`);
-          if (dr === enemy._deathRoll) { player.eletero = 0; renderStats(); updatePlayerHpBar(); combatDeath(); return; }
+          if (dr === enemy._deathRoll) { player.eletero = 0; renderStats(); updatePlayerHpBar(); if (heroFell()) return; }
         }
         if (enemy._consecLose && enemy._hitStreak >= enemy._consecLose) {
           addCombatLog(`${enemy.name}: ${enemy._hitStreak} találat egymás után — vége.`);
@@ -2979,7 +2999,7 @@ async function resolveAllEnemiesAttack() {
         }
         renderStats();
         updatePlayerHpBar();
-        if (player.eletero <= 0) { combatDeath(); return; }
+        if (player.eletero <= 0 && heroFell()) return;
         // Empátia Pajzs: reflect half damage back to attacker
         if ((state.combat.empátiaPajzsRounds || 0) > 0) {
           const reflect = Math.floor(dmg / 2);
@@ -3020,7 +3040,7 @@ async function resolveAllEnemiesAttack() {
           addCombatLog(`${STAT_LABELS[st] || st} −${amt}, maradandóan.`);
         }
         renderStats(); updatePlayerHpBar();
-        if (player.eletero <= 0) { combatDeath(); return; }
+        if (player.eletero <= 0 && heroFell()) return;
       } else addCombatLog(`${per.name || 'A különleges támadás'} elhibázta.`);
     }
 
@@ -3125,8 +3145,9 @@ function addCombatLog(msg) {
 
 // Temporary combat-only penalties (e.g. fighting on a tree) end with the fight, however it ends
 function revertCombatPenalties() {
+  const owner = state.combat?.penaltyOwner || state.character;
   for (const [stat, amount] of Object.entries(state.combat?.tempPenalties || {}))
-    state.character.current[stat] = (state.character.current[stat] || 0) + amount;
+    owner.current[stat] = (owner.current[stat] || 0) + amount;
   if (state.combat) state.combat.tempPenalties = {};
 }
 
@@ -3182,12 +3203,12 @@ function showDefeat(data, combatLoss = false) {
   // A printed defeat that is not death (knocked out, rescued): `survive_defeat: N` continues at the target with N life points
   const survive = combatLoss ? (data?.choices || []).find(c => c.survive_defeat !== undefined) : null;
   if (survive && sections.sections[String(survive.target)]) {
-    state.character.current.eletero = Math.max(1, Number(survive.survive_defeat) || 1);
+    for (const h of allHeroes()) h.current.eletero = Math.max(1, Number(survive.survive_defeat) || 1);
     renderStats();
     loadSection(survive.target);
     return;
   }
-  state.character.current.eletero = Math.min(0, state.character.current.eletero);
+  for (const h of allHeroes()) h.current.eletero = Math.min(0, h.current.eletero);
   const choices = data?.choices || [];
   const explicit = choices.filter(c => c.requires_hp === 'dead' || c.defeat === true);
   const defeat = explicit.length ? explicit : (combatLoss ? choices.filter(isDefeatChoice) : []);
@@ -3367,7 +3388,7 @@ function putSaves(saves) {
 
 // Writes the single save slot of the current book (replacing the old one).
 function saveGame() {
-  if (!state.character || !bookMeta || state.character.current.eletero <= 0) return false;
+  if (!state.character || !bookMeta || partyAllDown()) return false;
   const slot = {
     name:      'Mentés',
     bookId:    bookMeta.id,
@@ -3378,6 +3399,7 @@ function saveGame() {
     history:   [...state.history],
     flags:     { ...state.flags },
     dm:        !!state.dm,
+    party:     state.party ? JSON.parse(JSON.stringify(state.party)) : null,
   };
   // A fight in progress is not saved: take its temporary penalties off again (they are re-applied when the fight restarts)
   for (const [stat, amount] of Object.entries(state.combat?.tempPenalties || {}))
@@ -3424,14 +3446,17 @@ function loadSave(slot) {
     return;
   }
   state.character     = JSON.parse(JSON.stringify(slot.character));
+  state.party         = slot.party?.heroes?.length === 2 ? JSON.parse(JSON.stringify(slot.party)) : null;
+  if (state.party) { state.party.active = state.party.active === 1 ? 1 : 0; state.character = state.party.heroes[state.party.active]; }
+  document.body.classList.toggle('party-mode', !!state.party);
   if (!state.character.equipped) state.character.equipped = { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null };
-  migrateItemSlots(state.character);
+  for (const h of allHeroes()) { if (!h.equipped) h.equipped = { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null }; migrateItemSlots(h); }
   state.history       = [...slot.history];
   state.currentSection = slot.section;
   state.combat        = null;
   state.flags         = { ...(slot.flags || {}) };
   // Saves made before the spelling fix call the spellbook 'Varázskőnyv'
-  for (const it of state.character.inventory) if (it.name === 'Varázskőnyv') it.name = 'Varázskönyv';
+  for (const h of allHeroes()) for (const it of h.inventory) if (it.name === 'Varázskőnyv') it.name = 'Varázskönyv';
 
   if (slot.section === (rules?.final_section || FINAL_SECTION)) markBookCompleted(bookMeta.id);
   buildGameSidebar();

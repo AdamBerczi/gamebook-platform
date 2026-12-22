@@ -106,6 +106,13 @@ Designed for personal use and as a learning project. Built step by step — ask 
 - **Dice rule for engine code:** every roll goes through the generators `rollDiceG` / `d6G` / `roll2d6G` / `rollFormulaG` / `rollDamageG` / `rollFormulaDetailedG` / `calcDamageG` (`yield*`), driven by `runDice(gen)` from a click handler or timer (`runDiceP` inside async code). Outside DM mode a generator finishes synchronously with a computer roll, so solo play is unchanged. Set `diceLabel` first to name the roll on the pad. Never add `Math.random()` dice.
 - The sync wrappers `rollDamage` / `rollFormula` / `calcDamage` / `rollDice` use a browser `prompt()` in DM mode. They are only for places that cannot wait (STAT_CHANGE formulas on entering a section, combat set-up rolls).
 
+**Party mode (Dec 2026, `party.js` + `party.css`, loaded after game.js)** — third choice in the new-book dialog: "Két gyerek, csapatban (DM)". The DM (iPad, no flipping) plays the book to two kids with their own heroes.
+- `state.party = {heroes:[char, char], active}`; `state.character` always points at the active hero, so all old code keeps working. `allHeroes()` / `partyAllDown()` live in game.js; party.js swaps `state.character` (`withHero`) and wraps globals the way d2r-hud.js does (`loadBook`, `startGame`, `applyEvents`, `loadSection`, `renderCombatUI`, `showPlayerTurn`, `showEnemyTurn`, `rollInitiativeG`, `combatVictory`, `offerDefenseSpell`, `renderStats`, `updatePlayerHpBar`...). Saved in the slot as `party` (`character` = the active hero). Solo and plain DM mode are unchanged (`state.party` is null).
+- Creation: both heroes enter a name + race, stats are rolled by the computer (`state.partySetup`, `diceAuto`). Both get the starting kit at section 1. Inventories are separate; choices with `requires` / `requires_absent` count the whole party (quest items shared); found items go to the hero whose tab is selected in the hero bar (`#party-bar`, sticky on top); stat changes / REST hit both heroes; at 0 life outside a fight a hero wakes up with 1.
+- Dice: in a party fight the computer rolls everything except the attack roll, which the DM types in on the dice pad (`kidsRoll` one-shot flag; `computerRolls` rule in `rollDiceG`). Outside fights only the book's tests (luck, dice checks, puzzles) use the pad, section-entry stat rolls are computer rolls (`diceAuto`).
+- Fight: initiative is automatic (heroes vs foes); heroes act in turn (banner `#party-turn` names who is up), then every foe attack picks one living hero with a computer d6 (`partyPickTarget`). Foe spells: the targeted hero may cast a defence spell, then the partner may too. A hero at 0 life (`heroFell`) is out until the fight ends and wakes with 1 life; the party loses (`combatDeath`) when both are down. Foe stats are as printed.
+- Simplifications: gold is per hero (events and shops use the selected hero), a few combat set-up rules (`player_combat_penalty`, `player_pre_damage`, stun) hit only the hero who was active when the fight began, section 1 events other than stat changes are given to hero 1 only.
+
 ---
 
 ## Project Structure
@@ -136,6 +143,7 @@ Designed for personal use and as a learning project. Built step by step — ask 
       sections.json, rules.json, cover.png, parse_config.json, puzzle_key.txt
   index.html       ← single-page app shell (all screens + modals)
   game.js          ← all game logic
+  party.js, party.css ← two-player party mode (wraps game.js globals)
   style.css        ← all styles
   manifest.json, icon-192.png, icon-512.png  ← PWA
   CLAUDE.md        ← this file
