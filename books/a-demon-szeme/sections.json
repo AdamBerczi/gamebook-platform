@@ -1468,7 +1468,10 @@
         },
         {
           "text": "Ha nincs,",
-          "target": 140
+          "target": 140,
+          "requires_absent": [
+            "Fekete ékköves nyaklánc"
+          ]
         }
       ],
       "enemies": [],
@@ -3197,7 +3200,10 @@
         },
         {
           "text": "Ha nincs,",
-          "target": 7
+          "target": 7,
+          "requires_absent": [
+            "Igazmondó varázsital"
+          ]
         }
       ],
       "enemies": [],
@@ -3245,11 +3251,13 @@
       "choices": [
         {
           "text": "Ha van elég varázspontod egy Semlegesítés varázslatra,",
-          "target": 171
+          "target": 171,
+          "requires_mp": 15
         },
         {
           "text": "Ha nincs,",
-          "target": 260
+          "target": 260,
+          "requires_mp_lack": 15
         }
       ],
       "enemies": [],
@@ -4428,11 +4436,13 @@
       "choices": [
         {
           "text": "Ha van elég varázspontod egy Semlegesítés varázslatra,",
-          "target": 79
+          "target": 79,
+          "requires_mp": 15
         },
         {
           "text": "Ha nincs,",
-          "target": 173
+          "target": 173,
+          "requires_mp_lack": 15
         }
       ],
       "enemies": [],

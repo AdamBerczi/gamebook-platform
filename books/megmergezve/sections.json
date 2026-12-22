@@ -4693,11 +4693,17 @@
       "choices": [
         {
           "text": "Ha van egy varangyember foglyod,",
-          "target": 161
+          "target": 161,
+          "requires": [
+            "Varangyember (fogoly)"
+          ]
         },
         {
           "text": "Ha nincs,",
-          "target": 66
+          "target": 66,
+          "requires_absent": [
+            "Varangyember (fogoly)"
+          ]
         }
       ],
       "enemies": [],

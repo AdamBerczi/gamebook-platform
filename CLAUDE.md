@@ -84,6 +84,8 @@ Designed for personal use and as a learning project. Built step by step — ask 
 - `REST` restores to base plus the bonuses of worn items (`wornStatBonus`). The sec 1 starting kit passes every item field. `calcDamage` clamps table results to the printed range.
 - The combat UI has no flee button, so `no_flee` is moot. The Élőhalott öregember / Halálhozó of A Démon Szeme and the Viharűzők casters use the book's attack-spell table (the books print no list). Printed but not simulated: Mágusok Tornya Varázsgyűrű / Karpánt / Kötél / Ló have no mechanical effect in the text either; Viharűzők sec 211 Őrdémon "nagyon gyors" has no precise rule.
 
+**Item-branch audit (Dec 2026)** — `pipeline/17_audit_item_choices.py` (idempotent, run last, after 10–16) makes the printed "Ha van nálad X / Ha nincs" branches exclusive in all books. Generic choice fields: `requires_any`, `requires_mp`, `requires_mp_lack`, and `requires_absent` entries may be `{item, qty}`. `renderChoices` hides a locked item branch when its itemless twin is printed next to it. Added items: Fekete üvegcse (A Halálontúli Király secs 251/293). Not covered: A Fekete Lovag sec 88 (horse is story state, not an item), A Halálontúli Király secs 59/157 (count of magic items), Viharűzők sec 99 (Semlegesítés is not in that book's spell list).
+
 ---
 
 ## Project Structure
