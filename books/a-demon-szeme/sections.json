@@ -1553,7 +1553,8 @@
           "items": [
             {
               "name": "Arany maszk",
-              "note": "Ha fel akarod próbálni, lapozz a 151-re (jegyezd meg, hol jársz)."
+              "note": "Ha fel akarod próbálni, lapozz a 151-re (jegyezd meg, hol jársz).",
+              "use_section": 151
             }
           ]
         }
@@ -2567,6 +2568,13 @@
           "flag": "cursedMask",
           "value": true,
           "message": "Az átkozott maszk az arcodba olvadt! Mostantól a harcokban mindig az ellenfeled támad először!"
+        },
+        {
+          "kind": "ITEM_LOSE",
+          "timing": "on_enter",
+          "items": [
+            "Arany maszk"
+          ]
         }
       ],
       "has_return": true

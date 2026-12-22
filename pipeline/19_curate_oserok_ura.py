@@ -167,6 +167,7 @@ order = {41: 0, 222: 1, 162: 2}
 s124["choices"].sort(key=lambda c: order[c["target"]])
 s124["has_luck_test"] = True
 b.requires(124, 162, req=[FEATHER])
+b.choice(124, 162)["bypass_luck"] = True
 for n in (36, 50, 115, 142, 153, 180, 229, 261, 61, 98):
     assert len(b.sec(n)["choices"]) == 2, n
 

@@ -977,6 +977,10 @@
       "text": "Amikor megérinted az ajtót, különös derengéssel felizzik egy rúna az ajtó közepén, mely cirkalmas vonásaival behálózza a zárszerkezetet.\nHa megpróbálod kinyitni, lapozz a 279-re\nHa inkább a testet kutatod át, lapozz a 98-ra!\nHa a rakrészhez mégy hátra, lapozz a 165-re!",
       "choices": [
         {
+          "text": "Ha megpróbálod kinyitni,",
+          "target": 279
+        },
+        {
           "text": "Ha inkább a testet kutatod át,",
           "target": 98
         },
@@ -1042,16 +1046,17 @@
         {
           "text": "Ha megtaláltad a tűz jelével ellátott gyűrűt, és rajtad van,",
           "target": 179,
-          "requires": [
+          "requires_equipped": [
             "Tűz gyűrűje"
           ]
         },
         {
           "text": "Ha nincs,",
           "target": 91,
-          "requires_absent": [
+          "requires_unequipped": [
             "Tűz gyűrűje"
-          ]
+          ],
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -2167,6 +2172,10 @@
         {
           "text": "Ha nem igazán akarsz közelebbi kapcsolatba kerülni vele, és inkább felfelé mászol,",
           "target": 218
+        },
+        {
+          "text": "Ha megpróbálod kinyitni,",
+          "target": 208
         }
       ],
       "enemies": [],
@@ -4351,16 +4360,17 @@
         {
           "text": "Ha megtaláltad a tűz gyűrűjét, és rajtad van,",
           "target": 170,
-          "requires": [
+          "requires_equipped": [
             "Tűz gyűrűje"
           ]
         },
         {
           "text": "Ha nincs,",
           "target": 45,
-          "requires_absent": [
+          "requires_unequipped": [
             "Tűz gyűrűje"
-          ]
+          ],
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -5631,7 +5641,8 @@
               "name": "Bagolycsőr",
               "note": "A legyőzött óriás bagoly csőre, bizonyíték a Baglyok főnökének"
             }
-          ]
+          ],
+          "optional": true
         }
       ]
     },
@@ -5706,7 +5717,8 @@
             {
               "name": "Tűz gyűrűje",
               "slot": "ring",
-              "note": "A tűz szimbólumával: megvéd a forró víztől"
+              "note": "A tűz szimbólumával: megvéd a forró víztől",
+              "no_auto_equip": true
             }
           ]
         },
@@ -5934,16 +5946,17 @@
         {
           "text": "Ha megtaláltad és felhúztad a tűz gyűrűjét,",
           "target": 179,
-          "requires": [
+          "requires_equipped": [
             "Tűz gyűrűje"
           ]
         },
         {
           "text": "Ha nincs rajtad,",
           "target": 91,
-          "requires_absent": [
+          "requires_unequipped": [
             "Tűz gyűrűje"
-          ]
+          ],
+          "keep_open": true
         }
       ],
       "enemies": [],

@@ -485,9 +485,7 @@
         {
           "text": "Ha nincs ilyesmi a birtokodban, vagy inkább későbbre tartogatod,",
           "target": 104,
-          "requires_absent": [
-            "Griff tolla"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -598,22 +596,34 @@
           "requires_any": [
             "Gyógyital",
             "Gyógyital (teljes)"
+          ],
+          "consume_any": [
+            "Gyógyital",
+            "Gyógyital (teljes)"
           ]
         },
         {
           "text": "Ha nincs nálad ilyesmi, vagy nem akarod elpocsékolni,",
           "target": 79,
-          "requires_absent": [
-            "Gyógyital",
-            "Gyógyital (teljes)"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "ITEM_GAIN",
+          "timing": "on_enter",
+          "items": [
+            {
+              "item": "Sebesült sólyom",
+              "note": "Sebesült sólyom, a vénember fia"
+            }
+          ]
+        }
+      ]
     },
     "29": {
       "id": 29,
@@ -859,6 +869,18 @@
               "note": "A harcokban minden találatnál 3 ponttal kevesebb sebet kapsz",
               "slot": "ring",
               "damage_reduction": 3
+            }
+          ]
+        },
+        {
+          "kind": "ITEM_GAIN",
+          "timing": "on_enter",
+          "items": [
+            {
+              "item": "Harcos nő kardja",
+              "slot": "weapon",
+              "damage": "3-8",
+              "note": "A harcos nő fegyvere: 3–8 ÉP sebzés."
             }
           ]
         }
@@ -1491,18 +1513,7 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": [
-        {
-          "kind": "ITEM_GAIN",
-          "timing": "on_enter",
-          "items": [
-            {
-              "item": "Sebesült sólyom",
-              "note": "Sebesült sólyom, a vénember fia"
-            }
-          ]
-        }
-      ]
+      "events": []
     },
     "69": {
       "id": 69,
@@ -1705,7 +1716,15 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "ITEM_LOSE",
+          "timing": "on_enter",
+          "items": [
+            "Sebesült sólyom"
+          ]
+        }
+      ]
     },
     "80": {
       "id": 80,
@@ -2195,9 +2214,7 @@
         {
           "text": "Ha nincs, vagy nem akarod felhasználni a tollat,",
           "target": 55,
-          "requires_absent": [
-            "Griff tolla"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -2220,9 +2237,7 @@
         {
           "text": "Ha nincs nálad ilyesmi, vagy nem akarod felhasználni,",
           "target": 149,
-          "requires_absent": [
-            "Sólyommá változtató ital"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -2247,11 +2262,12 @@
         {
           "text": "Ha nincs meg mind a három,",
           "target": 206,
-          "requires_absent": [
+          "requires_not_all": [
             "Jégkulcs",
             "Homokkőkulcs",
             "Ezüstkulcs"
-          ]
+          ],
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -3341,7 +3357,15 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "ITEM_LOSE",
+          "timing": "on_enter",
+          "items": [
+            "Sebesült sólyom"
+          ]
+        }
+      ]
     },
     "161": {
       "id": 161,
@@ -3681,11 +3705,17 @@
       "choices": [
         {
           "text": "Ha egy lóhere formájú kitűzőt ajánlasz fel,",
-          "target": 153
+          "target": 153,
+          "requires": [
+            "Lóhere kitűző"
+          ]
         },
         {
           "text": "Ha egy félig ember-, félig farkasfejet ábrázoló medált,",
-          "target": 81
+          "target": 81,
+          "requires": [
+            "Ember-farkas medál"
+          ]
         },
         {
           "text": "Ha egy kis kulacsot, amelyből soha nem fogy el a víz,",
@@ -3697,9 +3727,7 @@
         {
           "text": "Ha nincs nálad semmi ilyesmi, vagy meggondoltad magad, és mégsem adod oda egyik tárgyat sem,",
           "target": 296,
-          "requires_absent": [
-            "Gránátalma-nagyságú kulacs"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -4320,7 +4348,12 @@
       "choices": [
         {
           "text": "Ha odaadod valamelyik értékesebb varázstárgyadat,",
-          "target": 176
+          "target": 176,
+          "requires_any": [
+            "Lóhere kitűző",
+            "Ember-farkas medál",
+            "Gránátalma-nagyságú kulacs"
+          ]
         },
         {
           "text": "Ha nem adsz oda semmit,",
@@ -4331,7 +4364,15 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "ITEM_LOSE",
+          "timing": "on_enter",
+          "items": [
+            "Sebesült sólyom"
+          ]
+        }
+      ]
     },
     "204": {
       "id": 204,
@@ -4944,9 +4985,7 @@
         {
           "text": "Ha nincs, vagy még nem akarod felhasználni, vágj neki gyalog a hómezőnek, s",
           "target": 44,
-          "requires_absent": [
-            "Griff tolla"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -4973,9 +5012,7 @@
         {
           "text": "Ha nincs nálad a toll, vagy még nem akarod felhasználni,",
           "target": 105,
-          "requires_absent": [
-            "Griff tolla"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -5226,7 +5263,15 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "ITEM_LOSE",
+          "timing": "on_enter",
+          "items": [
+            "Sebesült sólyom"
+          ]
+        }
+      ]
     },
     "246": {
       "id": 246,
@@ -5261,9 +5306,7 @@
         {
           "text": "Ha nincs nálad toll, vagy még nem akarod felhasználni,",
           "target": 65,
-          "requires_absent": [
-            "Griff tolla"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -5492,15 +5535,16 @@
           "requires_any": [
             "Gyógyital",
             "Gyógyital (teljes)"
+          ],
+          "consume_any": [
+            "Gyógyital",
+            "Gyógyital (teljes)"
           ]
         },
         {
           "text": "Ha nincs, vagy nem akarod elhasználni,",
           "target": 43,
-          "requires_absent": [
-            "Gyógyital",
-            "Gyógyital (teljes)"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -5534,6 +5578,18 @@
             {
               "item": "Sebesült sólyom",
               "note": "Sebesült sólyom, a vénember fia"
+            }
+          ]
+        },
+        {
+          "kind": "ITEM_GAIN",
+          "timing": "on_enter",
+          "items": [
+            {
+              "item": "Harcos nő kardja",
+              "slot": "weapon",
+              "damage": "3-8",
+              "note": "A harcos nő fegyvere: 3–8 ÉP sebzés."
             }
           ]
         }
@@ -5727,9 +5783,7 @@
         {
           "text": "Ha nincs, vagy még nem akarod felhasználni, vágj neki gyalog a hómezőnek,",
           "target": 44,
-          "requires_absent": [
-            "Griff tolla"
-          ]
+          "keep_open": true
         }
       ],
       "enemies": [],
@@ -6121,7 +6175,15 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "ITEM_LOSE",
+          "timing": "on_enter",
+          "items": [
+            "Sebesült sólyom"
+          ]
+        }
+      ]
     },
     "290": {
       "id": 290,

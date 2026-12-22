@@ -6,7 +6,8 @@
       "description": "Fizikai állapot. Ha nullára csökken, meghaltál.",
       "roll": "4d6 + 10",
       "min": 14,
-      "max": 34
+      "max": 34,
+      "reroll_ones_first": 4
     },
     "tamadasi_kepesseg": {
       "label": "Támadási képesség",
@@ -110,7 +111,8 @@
         "vedettsegi_szint": 3,
         "szerencse": 3,
         "varazserő": 3
-      }
+      },
+      "damage_reduction": 2
     },
     {
       "item": "Étel és ital",
@@ -124,6 +126,14 @@
     {
       "item": "Aranypénz",
       "quantity": 200
+    },
+    {
+      "item": "Fáklya",
+      "quantity": 4
+    },
+    {
+      "item": "Ezüstpénz",
+      "quantity": 5
     }
   ],
   "combat": {

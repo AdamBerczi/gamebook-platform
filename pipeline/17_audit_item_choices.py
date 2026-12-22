@@ -98,7 +98,7 @@ def run(book, report):
         if not have:
             continue
         for c in ch:
-            if c in have or c.get('requires_absent') or c.get('keep_open') or not ITEMLESS.match(c.get('text') or ''):
+            if c in have or c.get('requires_absent') or c.get('requires_not_all') or c.get('requires_unequipped') or c.get('keep_open') or not ITEMLESS.match(c.get('text') or ''):
                 continue
             absent = []
             for h in have:
