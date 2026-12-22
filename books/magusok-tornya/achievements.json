@@ -1,0 +1,75 @@
+{
+ "book_id": "magusok-tornya",
+ "achievements": [
+  {
+   "id": "oriasolo",
+   "title": "Óriásölő",
+   "desc": "Győzz le egy sziklaóriást, a könyv legtöbb életerejű ellenfelét.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Sziklaóriás"
+   }
+  },
+  {
+   "id": "griffon",
+   "title": "Griffon-vadász",
+   "desc": "Győzd le a tojásaira vigyázó griffont.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Griffon"
+   }
+  },
+  {
+   "id": "kotel",
+   "title": "Felkészült utazó",
+   "desc": "Vegyél kötelet a boltban, és mássz fel vele a sziklafalon.",
+   "icon": "🧗",
+   "spoiler": false,
+   "when": {
+    "visit": 112
+   }
+  },
+  {
+   "id": "getnor",
+   "title": "Úszóbajnok",
+   "desc": "Győzd le a tengeri getnort nyílt vízen.",
+   "icon": "🌊",
+   "spoiler": true,
+   "when": {
+    "win": "Tengeri getnor"
+   }
+  },
+  {
+   "id": "kesztyu",
+   "title": "Gyengéd érintés",
+   "desc": "Szerezd meg az üvegkulcsot úgy, hogy közben nem olvasztod el.",
+   "icon": "🧤",
+   "spoiler": true,
+   "when": {
+    "visit": 142
+   }
+  },
+  {
+   "id": "kagylo",
+   "title": "Kagylóhívó",
+   "desc": "Idézd meg a szárnyas gyíkot a tengeri kagylóval.",
+   "icon": "🐚",
+   "spoiler": true,
+   "when": {
+    "visit": 158
+   }
+  },
+  {
+   "id": "vege",
+   "title": "A Láthatatlan Egyetem tagja",
+   "desc": "Teljesítsd a próbát.",
+   "icon": "🎓",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}

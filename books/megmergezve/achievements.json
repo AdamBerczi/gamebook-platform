@@ -1,0 +1,75 @@
+{
+ "book_id": "megmergezve",
+ "achievements": [
+  {
+   "id": "lics",
+   "title": "Lícs legyőzve",
+   "desc": "Győzd le a lícset.",
+   "icon": "💀",
+   "spoiler": false,
+   "when": {
+    "win": "Lícs"
+   }
+  },
+  {
+   "id": "liderc",
+   "title": "Lidérc",
+   "desc": "Győzd le a temetői lidércet.",
+   "icon": "👻",
+   "spoiler": false,
+   "when": {
+    "win": "Lidérc"
+   }
+  },
+  {
+   "id": "szarv",
+   "title": "Kétfejű sárkány szarva",
+   "desc": "Szerezd meg a kétfejű sárkány szarvát.",
+   "icon": "🦴",
+   "spoiler": false,
+   "when": {
+    "item": "Kétfejű sárkány szarva"
+   }
+  },
+  {
+   "id": "sasmedal",
+   "title": "Sasmedalion",
+   "desc": "Vedd el az orgyilkostól a sasmedaliont.",
+   "icon": "🦅",
+   "spoiler": false,
+   "when": {
+    "item": "Sasmedalion"
+   }
+  },
+  {
+   "id": "zhatar",
+   "title": "Zhatar",
+   "desc": "Találd ki a láda szavát, és szerezd meg a kardot.",
+   "icon": "🗡",
+   "spoiler": true,
+   "when": {
+    "item": "Zhatar kard"
+   }
+  },
+  {
+   "id": "aldiana",
+   "title": "Az ellenfél neve",
+   "desc": "Győzd le Aldianát.",
+   "icon": "⚔",
+   "spoiler": true,
+   "when": {
+    "win": "Aldiana"
+   }
+  },
+  {
+   "id": "vege",
+   "title": "Ellenméreg",
+   "desc": "Fejezd be a könyvet.",
+   "icon": "🧪",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}

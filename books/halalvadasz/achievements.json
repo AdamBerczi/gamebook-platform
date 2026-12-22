@@ -1,0 +1,75 @@
+{
+ "book_id": "halalvadasz",
+ "achievements": [
+  {
+   "id": "demonfatty",
+   "title": "Démoni szerzetes",
+   "desc": "Győzd le a démonfattyút.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Démonfatty"
+   }
+  },
+  {
+   "id": "golem",
+   "title": "Sziklagólem",
+   "desc": "Győzd le a sziklagólemet.",
+   "icon": "🗿",
+   "spoiler": false,
+   "when": {
+    "win": "Sziklagólem"
+   }
+  },
+  {
+   "id": "borostyan",
+   "title": "Borostyángyík",
+   "desc": "Győzd le a borostyángyíkot.",
+   "icon": "🦎",
+   "spoiler": false,
+   "when": {
+    "win": "Borostyángyík"
+   }
+  },
+  {
+   "id": "charpix",
+   "title": "Charpix és lovasa",
+   "desc": "Győzd le a charpixet és a lovasát.",
+   "icon": "🐗",
+   "spoiler": false,
+   "when": {
+    "win": "Charpix"
+   }
+  },
+  {
+   "id": "pszionata",
+   "title": "Elme a harcban",
+   "desc": "Győzd le a pszionata nőt.",
+   "icon": "🧠",
+   "spoiler": true,
+   "when": {
+    "win": "Pszionata nő"
+   }
+  },
+  {
+   "id": "zvarabdra",
+   "title": "Zvarabdra",
+   "desc": "Győzd le Zvarabdrát.",
+   "icon": "⚔",
+   "spoiler": true,
+   "when": {
+    "win": "Zvarabdra"
+   }
+  },
+  {
+   "id": "vege",
+   "title": "Halálvadász",
+   "desc": "Fejezd be a könyvet.",
+   "icon": "☠",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}

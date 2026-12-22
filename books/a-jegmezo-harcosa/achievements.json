@@ -1,0 +1,75 @@
+{
+ "book_id": "a-jegmezo-harcosa",
+ "achievements": [
+  {
+   "id": "jegsarkany",
+   "title": "Jégsárkány",
+   "desc": "Győzd le a jégsárkányt.",
+   "icon": "🐲",
+   "spoiler": false,
+   "when": {
+    "win": "Jégsárkány"
+   }
+  },
+  {
+   "id": "ettrik",
+   "title": "Ettrik",
+   "desc": "Győzd le az óriás Ettriket.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Óriás Ettrik"
+   }
+  },
+  {
+   "id": "kargor",
+   "title": "Kargor Del Monr",
+   "desc": "Győzd le Kargor Del Monrt.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Kargor Del Monr"
+   }
+  },
+  {
+   "id": "botzafir",
+   "title": "Zafír a botban",
+   "desc": "Szerezd meg a csontbotot a zafírral.",
+   "icon": "🦴",
+   "spoiler": false,
+   "when": {
+    "item": "Csontbot (zafírral)"
+   }
+  },
+  {
+   "id": "tuzgyuru",
+   "title": "Tűz gyűrűje",
+   "desc": "Szerezd meg a Tűz gyűrűjét.",
+   "icon": "🔥",
+   "spoiler": false,
+   "when": {
+    "item": "Tűz gyűrűje"
+   }
+  },
+  {
+   "id": "kigyomagus",
+   "title": "Kígyómágus",
+   "desc": "Győzd le a kígyómágust.",
+   "icon": "🐍",
+   "spoiler": true,
+   "when": {
+    "win": "Kígyómágus"
+   }
+  },
+  {
+   "id": "vege",
+   "title": "A jégmező harcosa",
+   "desc": "Fejezd be a könyvet.",
+   "icon": "❄",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}
