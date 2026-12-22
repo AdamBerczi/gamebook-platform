@@ -1,0 +1,75 @@
+{
+ "book_id": "a-halalontuli-kiraly",
+ "achievements": [
+  {
+   "id": "oriás",
+   "title": "Agyaras óriás",
+   "desc": "Győzd le a 90 életerejű agyaras óriást.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Agyaras óriás"
+   }
+  },
+  {
+   "id": "wyvern",
+   "title": "Kétfejű wyvern",
+   "desc": "Győzd le a kétfejű wyverent.",
+   "icon": "🐉",
+   "spoiler": false,
+   "when": {
+    "win": "Kétfejű wyvern"
+   }
+  },
+  {
+   "id": "koponyak",
+   "title": "Hat koponya",
+   "desc": "Győzd le a hat lebegő koponyát.",
+   "icon": "💀",
+   "spoiler": false,
+   "when": {
+    "win": "Lebegő koponya"
+   }
+  },
+  {
+   "id": "tukor",
+   "title": "Tükörszörny",
+   "desc": "Győzd le a tükörszörnyet.",
+   "icon": "🪞",
+   "spoiler": false,
+   "when": {
+    "win": "Tükörszörny"
+   }
+  },
+  {
+   "id": "lovag",
+   "title": "Lovag",
+   "desc": "Győzd le a lovagot.",
+   "icon": "🛡",
+   "spoiler": false,
+   "when": {
+    "win": "Lovag"
+   }
+  },
+  {
+   "id": "sybrath",
+   "title": "Sybrath",
+   "desc": "Győzd le a Sybrath démont.",
+   "icon": "😈",
+   "spoiler": true,
+   "when": {
+    "win": "Sybrath démon"
+   }
+  },
+  {
+   "id": "vege",
+   "title": "Halálontúli Király",
+   "desc": "Győzd le a Halálontúli Királyt.",
+   "icon": "👑",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}

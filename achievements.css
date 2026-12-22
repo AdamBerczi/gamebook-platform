@@ -1,0 +1,19 @@
+/* Achievements: toast, trophy list and the card chip. */
+#ach-toasts { position: fixed; bottom: 11rem; left: .6rem; z-index: 9000; display: grid; gap: .5rem; pointer-events: none; width: min(70vw, 20rem); }
+.ach-toast { display: flex; align-items: center; gap: .7rem; padding: .6rem .9rem; background: #14110c; border: 1px solid #b08d3c; border-radius: 4px;
+  box-shadow: 0 4px 18px #000a; color: #ecd9a4; opacity: 0; transform: translateY(14px); transition: opacity .35s, transform .35s; }
+.ach-toast.show { opacity: 1; transform: none; }
+.ach-toast-icon { font-size: 1.7rem; line-height: 1; }
+.ach-toast-kicker { display: block; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #b08d3c; }
+.ach-toast-title { font-weight: 600; font-size: 1.02rem; }
+.ach-row { display: flex; gap: .8rem; align-items: center; padding: .55rem .2rem; border-bottom: 1px solid #ffffff14; opacity: .6; }
+.ach-row.done { opacity: 1; }
+.ach-icon { font-size: 1.5rem; width: 2rem; text-align: center; flex: none; }
+.ach-name { font-weight: 600; }
+.ach-desc { font-size: .85rem; opacity: .8; }
+.ach-chip { white-space: nowrap; }
+.ach-fab { position: fixed; right: .6rem; bottom: 11rem; z-index: 800; display: none; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 1px solid #b08d3c; background: #14110ccc; font-size: 1.2rem; cursor: pointer; }
+body:has(#screen-game.active) .ach-fab { display: block; }
+#ach-modal { z-index: 9500; }
+@media (max-width: 720px) { #ach-toasts, .ach-fab { bottom: 14rem; } }

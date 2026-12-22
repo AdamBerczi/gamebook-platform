@@ -1,0 +1,80 @@
+{
+ "book_id": "a-fekete-lovag",
+ "achievements": [
+  {
+   "id": "csapos",
+   "title": "Csápos rettenet",
+   "desc": "Győzd le a 99 életerejű csápos rettenetet.",
+   "icon": "🐙",
+   "spoiler": false,
+   "when": {
+    "win": "Csápos rettenet"
+   }
+  },
+  {
+   "id": "csontvaz",
+   "title": "Csontok ura",
+   "desc": "Győzd le az óriás csontvázat.",
+   "icon": "💀",
+   "spoiler": false,
+   "when": {
+    "win": "Óriás csontváz"
+   }
+  },
+  {
+   "id": "rendhar",
+   "title": "Rendhar-harcos",
+   "desc": "Győzd le a rendhar harcost.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Rendhar harcos"
+   }
+  },
+  {
+   "id": "gargoyle",
+   "title": "Kőszörnyek",
+   "desc": "Győzd le a gargoyle párost.",
+   "icon": "🗿",
+   "spoiler": false,
+   "when": {
+    "win": "Gargoyle"
+   }
+  },
+  {
+   "id": "telekinezis",
+   "title": "Telekinézis",
+   "desc": "Szerezd meg a Telekinézis gyűrűt.",
+   "icon": "💍",
+   "spoiler": false,
+   "when": {
+    "item": "Telekinézis gyűrű"
+   }
+  },
+  {
+   "id": "kovek",
+   "title": "Két éjfekete kő",
+   "desc": "Gyűjts össze két Éjfekete követ.",
+   "icon": "⚫",
+   "spoiler": true,
+   "when": {
+    "item": [
+     {
+      "name": "Éjfekete kő",
+      "qty": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "vege",
+   "title": "A Lélekkristály",
+   "desc": "Győzd le a Fekete Lovagot.",
+   "icon": "💎",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}
