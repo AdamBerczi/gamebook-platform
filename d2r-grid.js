@@ -437,6 +437,7 @@ function initGridInventory() {
     if (typeof orig !== 'function') return;
     window[name] = function (...a) { const r = orig.apply(this, a); try { requestAnimationFrame(render); } catch (e) { console.error('[gi]', e); } return r; };
   }
+  window.giArtKey = artKey; window.giSizeOf = sizeOf;   // used by party.js (two-hero inventory screen)
   build();
   wrap('renderInventory'); wrap('renderStats');
   new MutationObserver(() => { if (!overlay.hidden) render(); else hideTip(); }).observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
