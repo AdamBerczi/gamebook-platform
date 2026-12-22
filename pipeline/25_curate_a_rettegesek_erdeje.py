@@ -237,6 +237,10 @@ b.events(217, combat({"type": "player_yield_below", "fraction": 0.5}))
 b.events(197, combat({"type": "max_attackers", "count": 4}, {"type": "win_after_kills", "count": 4}))
 b.events(254, combat({"type": "max_attackers", "count": 4}, {"type": "win_after_kills", "count": 7}))
 
+# Loop-back rule: the rizghír hordes roam the forest, so a revisit of those paths is a new fight
+for n in (197, 254):
+    b.sec(n)["repeat_combat"] = True
+
 # ── Defeat routes ────────────────────────────────────────────────────────────
 LOSE = {24: 275, 70: 296, 93: 211, 98: 248, 114: 270, 127: 42, 139: 300, 171: 292, 197: 178, 201: 180, 238: 292, 243: 275,
         254: 203, 259: 180, 263: 296, 272: 180, 288: 174, 294: 252}

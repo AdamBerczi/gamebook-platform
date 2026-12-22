@@ -185,6 +185,7 @@ for n, t in LOSE.items():
     else:
         c["defeat"] = True
 
+b.sec(5)["repeat_combat"] = True   # the printed text brings the foe back ("újra küzdened kell" / "megint")
 b.add_choice(48, "Ha megpróbálod kinyitni,", 279, index=0)
 b.add_choice(100, "Ha megpróbálod kinyitni,", 208)
 b.save()

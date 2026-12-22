@@ -1950,3 +1950,5 @@ body.dm-flipped { transform: rotate(180deg); transform-origin: center center; he
 .combat-allies { margin: .4rem 0 .6rem; padding: .4rem .6rem; border: 1px dashed rgba(120,200,120,.5); border-radius: 6px; }
 .combat-allies-title { font-size: .75rem; opacity: .8; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .2rem; }
 .combat-allies .combatant { margin: .3rem 0; }
+
+.revisit-note { margin: .6rem 0; padding: .5rem .8rem; border-left: 3px solid #8a6d3b; opacity: .9; font-style: italic; }

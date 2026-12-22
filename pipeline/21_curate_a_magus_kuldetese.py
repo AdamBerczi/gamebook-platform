@@ -288,6 +288,7 @@ for n, t in LOSE.items():
 b.choice(286, 237)["requires_absent"] = MAGIC
 
 # ── Endings ──────────────────────────────────────────────────────────────────
+b.sec(230)["repeat_combat"] = True   # the printed text brings the foe back ("újra küzdened kell" / "megint")
 b.sec(300)["is_ending"] = True
 
 b.save()

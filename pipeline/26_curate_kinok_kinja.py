@@ -245,4 +245,8 @@ for n, s in b.S.items():
         ch[1]["survive_defeat"] = SURVIVE[int(n)]
         ch[1].pop("defeat")
 
+# Loop-back rule: secs 87 / 267 send the hero back through the flower corridor ("vállalva a növények újabb támadását"),
+# so the fight of sec 167 is a new one on every visit.
+b.sec(167)["repeat_combat"] = True
+
 b.save()

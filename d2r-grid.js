@@ -12,6 +12,7 @@ const DEFS=`<svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="gi-cloth" x1="0" x2="1"><stop offset="0" stop-color="#4a1a14"/><stop offset="1" stop-color="#220a08"/></linearGradient>
 <radialGradient id="gi-red" cx=".38" cy=".38" r=".7"><stop offset="0" stop-color="#d4503f"/><stop offset=".45" stop-color="#7d1710"/><stop offset="1" stop-color="#200503"/></radialGradient>
 <radialGradient id="gi-blue" cx=".38" cy=".38" r=".7"><stop offset="0" stop-color="#6f86d8"/><stop offset=".45" stop-color="#1f2f84"/><stop offset="1" stop-color="#060824"/></radialGradient>
+<radialGradient id="gi-blackgem" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8a8a96"/><stop offset=".45" stop-color="#26262e"/><stop offset="1" stop-color="#020203"/></radialGradient>
 <radialGradient id="gi-gem" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#a9b8ff"/><stop offset=".5" stop-color="#2c3aa8"/><stop offset="1" stop-color="#080b3a"/></radialGradient>
 <filter id="gi-metal" x="-5%" y="-5%" width="110%" height="110%">
  <feTurbulence type="fractalNoise" baseFrequency=".55 .06" numOctaves="3" seed="4" result="n"/>
@@ -48,6 +49,7 @@ speed:S(1,1,`<g ${G}><path d="M42 20h16v22l17 22c8 15-3 30-19 30H44C28 94 17 79 
 book:S(2,2,`<g ${L}><path d="M34 28h132v148H34z" fill="#2c1530" stroke="#050505" stroke-width="3"/><path d="M34 28l-8 8v148l8-8z" fill="#1a0b1d" stroke="#050505" stroke-width="2"/></g><path d="M34 168h132v8H34z" fill="#c9bf9e" stroke="#050505" stroke-width="2"/><g ${M}><rect x="46" y="40" width="108" height="124" fill="none" stroke="url(#gi-gold)" stroke-width="4"/><circle cx="100" cy="102" r="28" fill="none" stroke="url(#gi-gold)" stroke-width="3.5"/><path d="M100 76l8 20 22 2-17 14 6 21-19-12-19 12 6-21-17-14 22-2z" fill="url(#gi-gold)"/><path d="M34 60h12M34 140h12M154 60h12M154 140h12" stroke="url(#gi-gold)" stroke-width="8"/></g>`),
 ring:S(1,1,`<g ${M}><circle cx="50" cy="60" r="25" fill="none" stroke="url(#gi-gold)" stroke-width="11"/><circle cx="50" cy="60" r="25" fill="none" stroke="#050505" stroke-width="1.5"/></g><g ${G}><path d="M40 30l10-15 10 15-10 9z" fill="url(#gi-gem)" stroke="#050505" stroke-width="2"/></g>`),
 amulet:S(1,2,`<path d="M16 6Q50 124 84 6" fill="none" stroke="#050505" stroke-width="6"/><path d="M16 6Q50 124 84 6" fill="none" stroke="url(#gi-gold)" stroke-width="3.5" stroke-dasharray="5 2"/><g ${M}><path d="M50 104l22 24-22 28-22-28z" fill="url(#gi-gold)" stroke="#050505" stroke-width="2.5"/></g><g ${G}><circle cx="50" cy="130" r="11" fill="url(#gi-gem)" stroke="#050505" stroke-width="2"/></g>`),
+blackamulet:S(1,2,`<path d="M16 6Q50 124 84 6" fill="none" stroke="#050505" stroke-width="6"/><path d="M16 6Q50 124 84 6" fill="none" stroke="url(#gi-gold)" stroke-width="3.5" stroke-dasharray="5 2"/><g ${M}><path d="M50 104l22 24-22 28-22-28z" fill="url(#gi-gold)" stroke="#050505" stroke-width="2.5"/></g><g ${G}><circle cx="50" cy="130" r="11" fill="url(#gi-blackgem)" stroke="#050505" stroke-width="2"/></g>`),
 food:S(2,1,`<g ${L}><path d="M26 62c2-30 40-44 74-36 36-8 70 4 74 36-4 22-40 28-74 26-38 2-72-6-74-26z" fill="#6b4a26" stroke="#050505" stroke-width="2.5"/></g><path d="M56 38l12 24m22-30l10 26m24-24l8 24m18-18l6 18" stroke="#2f1d0c" stroke-width="3.5" stroke-linecap="round"/><path d="M40 52q30-14 60-12" stroke="#c9a468" stroke-opacity=".35" stroke-width="3" fill="none"/>`)
 };
 
@@ -125,6 +127,7 @@ function initGridInventory() {
   // ── Item properties ──────────────────────────────────────────────────────
   function artKey(it) {
     if (it.slot === 'weapon') return 'sword';
+    if (/ékköves nyaklánc/i.test(it.name)) return 'blackamulet';   // the black gem of A Démon Szeme sec 268
     if (['shield', 'armor', 'helmet', 'ring', 'amulet'].includes(it.slot)) return it.slot;
     if (/könyv/i.test(it.name)) return 'book';
     if (/gyorsító|varázsital|kék/i.test(it.name)) return 'speed';
@@ -137,7 +140,7 @@ function initGridInventory() {
     if (/kulcs/i.test(it.name)) return 'key';
     return 'item';
   }
-  const SIZES = { sword: [1, 3], shield: [2, 2], armor: [2, 3], helmet: [2, 2], book: [2, 2], food: [2, 1], key: [1, 2], amulet: [1, 2], ring: [1, 1], potion: [1, 1], speed: [1, 1], item: [1, 1] };
+  const SIZES = { blackamulet: [1, 2], sword: [1, 3], shield: [2, 2], armor: [2, 3], helmet: [2, 2], book: [2, 2], food: [2, 1], key: [1, 2], amulet: [1, 2], ring: [1, 1], potion: [1, 1], speed: [1, 1], item: [1, 1] };
   const sizeOf = k => SIZES[k] || [1, 1];
   const isMagic = it => !!(it.stat_bonus || it.damage_bonus || it.damage_reduction || it.magic || it.hit_drain_enemy_tk || it.spell_halve || it.spell_negate_once);
   const isEquipped = it => !!it.slot && state.character.equipped?.[it.slot] === it.name;
