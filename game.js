@@ -235,6 +235,7 @@ async function init() {
 function buildBookMenu(books) {
   const grid = document.getElementById('book-grid');
   grid.innerHTML = '';
+  books = [...books].sort((a, b) => (a.volume || 0) - (b.volume || 0));
   books.forEach(book => {
     const card = document.createElement('div');
     card.className = 'book-card';
