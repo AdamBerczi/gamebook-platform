@@ -40,7 +40,7 @@
    setItem(k,v){if(standalone)return raw.setItem(k,v);if(!ready||!me)throw Error("Not signed in");if(k==="hk_saves_backup"){raw.setItem("hk_family_backup:"+me.id,v);return;}if(!keys.has(k))return;data[k]=jsonValue(k,v);queue();}
  };
  window.familyStorage=store;
- window.familyCloud={get active(){return !!me;},flush};
+ window.familyCloud={get active(){return !!me;},get account(){return me?me.id:null;},flush};
  function panel(){
    const header=document.querySelector(".menu-header");if(!header)return;
    const bar=document.createElement("div");bar.style.cssText="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:12px 0;color:#d9bd8f;font-size:14px";

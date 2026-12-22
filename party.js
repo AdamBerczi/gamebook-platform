@@ -605,6 +605,7 @@
     }
     return false;
   }
+  window.partyNextHero = nextHero;   // used when a saved fight is continued mid-round
   showPlayerTurn = function () {
     if (!state.party) return origShowPlayerTurn();
     state.combat.queue = livingHeroes();
