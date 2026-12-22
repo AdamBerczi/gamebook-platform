@@ -849,11 +849,19 @@
       "choices": [
         {
           "text": "Ha van nálad egy másik kulcs,",
-          "target": 101
+          "target": 101,
+          "requires_any": [
+            "Vaskulcs",
+            "Aranykulcs"
+          ]
         },
         {
           "text": "Ha nincs,",
-          "target": 20
+          "target": 20,
+          "requires_absent": [
+            "Vaskulcs",
+            "Aranykulcs"
+          ]
         }
       ],
       "enemies": [],
@@ -2269,7 +2277,12 @@
         },
         {
           "text": "Ha van nálad valamilyen kulcs,",
-          "target": 40
+          "target": 40,
+          "requires_any": [
+            "Csontkulcs",
+            "Vaskulcs",
+            "Aranykulcs"
+          ]
         }
       ],
       "enemies": [],
@@ -4021,11 +4034,19 @@
       "choices": [
         {
           "text": "Ha van nálad még kulcs,",
-          "target": 9
+          "target": 9,
+          "requires_any": [
+            "Csontkulcs",
+            "Aranykulcs"
+          ]
         },
         {
           "text": "Ha nincs,",
-          "target": 74
+          "target": 74,
+          "requires_absent": [
+            "Csontkulcs",
+            "Aranykulcs"
+          ]
         }
       ],
       "enemies": [],
@@ -4856,7 +4877,12 @@
         },
         {
           "text": "Ha van nálad valamilyen kulcs,",
-          "target": 96
+          "target": 96,
+          "requires_any": [
+            "Csontkulcs",
+            "Vaskulcs",
+            "Aranykulcs"
+          ]
         }
       ],
       "enemies": [],

@@ -1052,15 +1052,28 @@ function renderChoices(container, choices) {
     const label = choice.text || `Lapozz a ${choice.target}. szakaszra`;
     // requires: item names, or { item, qty } when several copies are needed
     const reqs  = choice.requires ?? [];
+    const ownedQty = name => (state.character.inventory.find(i => i.name === name)?.qty ?? 0);
     const missing = reqs.filter(r => {
       const name = typeof r === 'string' ? r : r.item;
       const need = typeof r === 'string' ? 1 : (r.qty ?? 1);
-      const have = state.character.inventory.find(i => i.name === name);
-      return !have || have.qty < need;
+      return ownedQty(name) < need;
     }).map(r => typeof r === 'string' ? r : (r.qty > 1 ? `${r.item} ×${r.qty}` : r.item));
-    // requires_absent: choice is only available while the player does NOT own these items
-    const blocking = (choice.requires_absent ?? []).filter(n => state.character.inventory.some(i => i.name === n));
+    // requires_any: one of the listed items is enough ("ha van nálad valamilyen kulcs")
+    const anyReqs = choice.requires_any ?? [];
+    if (anyReqs.length && !anyReqs.some(n => ownedQty(n) > 0)) missing.push(anyReqs.join(' / '));
+    // requires_mp: needs this much Varázserő ("ha van elég varázspontod")
+    const mpNow = state.character.current?.['varazserő'] ?? 0;
+    if (choice.requires_mp !== undefined && mpNow < choice.requires_mp) missing.push(`${choice.requires_mp} Varázserő`);
+    // requires_absent: the itemless branch ("Ha nincs ...") is only offered while the player does NOT own
+    // these items. A name means "owns any"; { item, qty } means "owns at least qty".
+    const blocking = (choice.requires_absent ?? []).filter(r => {
+      const name = typeof r === 'string' ? r : r.item;
+      const need = typeof r === 'string' ? 1 : (r.qty ?? 1);
+      return ownedQty(name) >= need;
+    });
     if (blocking.length > 0) return;
+    // requires_mp_lack: itemless twin of requires_mp, offered only while Varázserő is below the cost
+    if (choice.requires_mp_lack !== undefined && mpNow >= choice.requires_mp_lack) return;
     // requires_hp: 'alive' / 'dead' — branches printed for "ha életben maradtál / ha nulla alá csökkent az életerőd"
     const hpNow = state.character.current?.eletero ?? 1;
     if (choice.requires_hp === 'alive' && hpNow <= 0) return;
@@ -1069,6 +1082,12 @@ function renderChoices(container, choices) {
     const daysNow = state.flags?.days || 0;
     if (choice.min_days !== undefined && daysNow < choice.min_days) return;
     if (choice.max_days !== undefined && daysNow > choice.max_days) return;
+    // A locked "Ha van nálad X" branch is dropped when the book prints an itemless twin next to it:
+    // the player without X just sees the itemless way on.
+    if (missing.length > 0 && choices.some(o => o !== choice && (
+        (o.requires_mp_lack !== undefined && choice.requires_mp !== undefined) ||
+        (o.requires_absent ?? []).some(a => [...reqs, ...anyReqs].some(r => (typeof r === 'string' ? r : r.item) === (typeof a === 'string' ? a : a.item)))
+      ))) return;
     const locked  = missing.length > 0;
 
     btn.className = 'choice-btn' + (locked ? ' choice-locked' : '');

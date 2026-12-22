@@ -3702,11 +3702,17 @@
       "choices": [
         {
           "text": "Ha van nálad egy fekete üvegcse,",
-          "target": 137
+          "target": 137,
+          "requires": [
+            "Fekete üvegcse"
+          ]
         },
         {
           "text": "Ha nincs,",
-          "target": 211
+          "target": 211,
+          "requires_absent": [
+            "Fekete üvegcse"
+          ]
         }
       ],
       "enemies": [],
@@ -3908,11 +3914,17 @@
       "choices": [
         {
           "text": "Ha van nálad egy fekete üvegcse,",
-          "target": 137
+          "target": 137,
+          "requires": [
+            "Fekete üvegcse"
+          ]
         },
         {
           "text": "Ha nincs,",
-          "target": 211
+          "target": 211,
+          "requires_absent": [
+            "Fekete üvegcse"
+          ]
         }
       ],
       "enemies": [],
@@ -4320,11 +4332,17 @@
       "choices": [
         {
           "text": "Ha van nálad egy fekete üvegcse,",
-          "target": 235
+          "target": 235,
+          "requires": [
+            "Fekete üvegcse"
+          ]
         },
         {
           "text": "Ha nincs,",
-          "target": 273
+          "target": 273,
+          "requires_absent": [
+            "Fekete üvegcse"
+          ]
         }
       ],
       "enemies": [],
@@ -5216,7 +5234,18 @@
       "is_ending": false,
       "has_combat": false,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "ITEM_GAIN",
+          "timing": "on_enter",
+          "items": [
+            {
+              "name": "Fekete üvegcse",
+              "note": "A halál kapujához kell"
+            }
+          ]
+        }
+      ]
     },
     "252": {
       "id": 252,
@@ -5494,11 +5523,17 @@
       "choices": [
         {
           "text": "Ha van nálad egy fekete üvegcse,",
-          "target": 137
+          "target": 137,
+          "requires": [
+            "Fekete üvegcse"
+          ]
         },
         {
           "text": "Ha nincs,",
-          "target": 211
+          "target": 211,
+          "requires_absent": [
+            "Fekete üvegcse"
+          ]
         }
       ],
       "enemies": [],
@@ -6069,6 +6104,16 @@
           "timing": "on_enter",
           "amount": -3,
           "reason": "a kimerültség"
+        },
+        {
+          "kind": "ITEM_GAIN",
+          "timing": "on_enter",
+          "items": [
+            {
+              "name": "Fekete üvegcse",
+              "note": "A halál kapujához kell"
+            }
+          ]
         }
       ]
     },
