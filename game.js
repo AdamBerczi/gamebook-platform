@@ -1027,6 +1027,38 @@ function stripChoiceLines(text, choices) {
   return kept.trim() ? kept : text;
 }
 
+
+// Duplicate information is hidden at render time only (stored text stays intact):
+// - a shop's item list ("Kötél – 1 arany") lives in the shop window, not in the section text
+// - a foe's stat block ("Griffon: életerő 27, támadási képesség 24, védettségi szint 29.") and its plain damage
+//   sentence live in the combat window. Sentences that carry special rules (regeneration, poison, spells…) stay.
+function stripShopList(text, data) {
+  const shopEvent = (data.events || []).find(e => e.kind === 'SHOP');
+  const items = shopEvent ? shopEvent.items : data.shop?.items;
+  const priced = (items || []).filter(i => i.price > 0);
+  if (!text || !priced.length) return text;
+  const prices = new Set(priced.map(i => Number(i.price)));
+  const lines = text.split('\n');
+  const listLine = l => { const m = l.trim().match(/^[^\n]{2,80}?\s[–-]\s(\d+)\s+arany[.;]?$/i); return m && prices.has(Number(m[1])); };
+  const kept = lines.filter(l => !listLine(l));
+  // only strip when the list is really there (at least two lines), otherwise leave the prose alone
+  return lines.length - kept.length >= 2 ? kept.join('\n').replace(/\n{3,}/g, '\n\n').trim() : text;
+}
+
+function stripEnemyStats(text, enemies) {
+  if (!text || !enemies?.length) return text;
+  const statBlock = /(^|(?<=[.!?…»”"]\s)|(?<=\n))[A-ZÁÉÍÓÖŐÚÜŰ][^.:\n]{0,60}:\s*(?:életerő|ÉLETERŐ|Életerő)\s*\d+[^.\n]*?védett\p{L}*\s*szint\s*\d+[^.\n]*\.[ \t]*/gu;
+  const plainDamage = /^[^.\n]*?\d+(?:\s*[-–]\s*\d+)?\s+életerő\p{L}*\s+veszteség\p{L}*\s+okoz[^.\n]*\.[ \t]*/u;
+  const special = /\b(de|maradand|mágia|varázs|minden|ha |automatikus|mérgez|immún)/iu;
+  return text.replace(statBlock, (m, pre, offset, whole) => {
+    const rest = whole.slice(offset + m.length);
+    const dmg = rest.match(plainDamage);
+    // the damage sentence is removed in a second pass (marker) when it is plain
+    return (pre || '') + (dmg && !special.test(dmg[0]) ? '\u0001' : '');
+  }).replace(/\u0001[ \t]*[^.\n]*?\d+(?:\s*[-–]\s*\d+)?\s+életerő\p{L}*\s+veszteség\p{L}*\s+okoz[^.\n]*\.[ \t]*/gu, '')
+    .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function renderSection(data) {
   resetCombatControls();
   document.getElementById("screen-game").classList.remove("defeat-screen");
@@ -1043,7 +1075,7 @@ function renderSection(data) {
   if (state.character.current?.eletero <= 0) { showDefeat(data, Boolean(data.enemies?.length)); return; }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
   // combat: the victory/defeat buttons repeat the printed 'Ha győztél, lapozz a N-re!' lines, so hide them too
-  if (data.enemies?.length > 0) { textEl.textContent = stripChoiceLines(data.text, data.choices); renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
+  if (data.enemies?.length > 0) { textEl.textContent = stripEnemyStats(stripChoiceLines(data.text, data.choices), data.enemies); renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.random_jump) { renderRandomJumpBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_dice_check && data.choices.length >= 2) { renderDiceCheckBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_chase    && data.choices.length >= 2) { renderChaseBlock(choicesEl, data);    wrap.classList.add('visible'); return; }
@@ -1056,6 +1088,7 @@ function renderSection(data) {
     renderShopBlock(choicesEl, { ...data, shop: shopData, has_shop: true });
   }
   textEl.textContent = stripChoiceLines(data.text, data.choices);
+  if (data.has_shop || shopEvent) textEl.textContent = stripShopList(textEl.textContent, data);
   renderChoices(choicesEl, data.choices);
   wrap.classList.add('visible');
 }
@@ -1733,6 +1766,19 @@ function renderCombatBlock(container, data) {
   renderStats();
 }
 
+// Short list of the special rules stamped on a foe, so the combat window shows everything the text used to say
+function enemyRuleNotes(e) {
+  const n = [];
+  if (e._onlyMagic) n.push('csak varázslat vagy mágikus fegyver sebzi');
+  if (e._regenerate) n.push(`minden találat után ${e._regenerate} ÉP-t regenerál`);
+  if (e._multiAttack > 1) n.push(`körönként ${e._multiAttack}× támad`);
+  if (e._statDrain) n.push(`találata csökkenti a(z) ${STAT_LABELS[e._statDrain.stat] || e._statDrain.stat} értékedet`);
+  if (e._fixedWeaponDamage) n.push(`fegyverrel mindig ${e._fixedWeaponDamage} sebzést szenved`);
+  if (e._autoHit) n.push(`körönként biztosan sebez (${e._autoHit})`);
+  if (e._yieldHp) n.push(`${e._yieldHp} ÉP alatt megadja magát`);
+  return n.join(' · ');
+}
+
 function renderCombatUI(block) {
   const combat = state.combat;
   const player = state.character.current;
@@ -1746,7 +1792,8 @@ function renderCombatUI(block) {
         </div>
         <span id="enemy-hp-val-${i}">${Math.max(0, e.currentHp)} ÉL</span>
       </div>
-      <div class="combatant-stat" id="enemy-stat-${i}">Tám: ${e.tamadasi_kepesseg} &nbsp;|&nbsp; Véd: ${e.vedettsegi_szint}</div>
+      <div class="combatant-stat" id="enemy-stat-${i}">Tám: ${e.tamadasi_kepesseg} &nbsp;|&nbsp; Véd: ${e.vedettsegi_szint}${e.damage ? ` &nbsp;|&nbsp; Sebzés: ${e.damage}` : ''}${e._mp ? ` &nbsp;|&nbsp; Varázserő: ${e._mp}` : ''}</div>
+      ${enemyRuleNotes(e) ? `<div class="combatant-notes">${enemyRuleNotes(e)}</div>` : ''}
       <div class="enemy-status-badges" id="enemy-status-${i}"></div>
     </div>
   `).join('');

@@ -1964,3 +1964,5 @@ body {
   font-style: italic;
 }
 .choice-btn.choice-visited .choice-arrow { color: #b8a878; }
+
+.combatant-notes { font-size: .75rem; opacity: .8; font-style: italic; margin-top: .15rem; }
