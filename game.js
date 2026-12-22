@@ -1089,6 +1089,8 @@ function applyEvents(sectionData, timing) {
   for (const ev of events) {
     // unless_flag: skip the event when that flag is already set (e.g. the day was already counted)
     if (ev.unless_flag && state.flags[ev.unless_flag]) continue;
+    // unless_item: skip the event when any hero carries one of these items ("ha nincs fegyvered", "ha nincs nálad gyógyital")
+    if (ev.unless_item?.some(n => allHeroes().some(h => h.inventory.some(i => i.name === n && (i.qty ?? 1) > 0)))) continue;
     if (ev.kind === 'DAY_PASS' && (ev.timing || 'on_enter') === timing) {
       state.flags.days = (state.flags.days || 0) + 1;
       showItemToast(`Eltelt egy nap (${state.flags.days}. nap telt el)`, false);
@@ -2004,11 +2006,14 @@ function renderDiceCheckBlock(container, data) {
   const isPass = result => {
     // parity: 'even' or 'odd' passes on that parity; max: pass on result <= max; otherwise result >= threshold
     if (check.parity) return (result % 2 === 0) === (check.parity === 'even');
+    // against_stat: "harci dobás a saját védettségi szinted ellen": the roll (+ add) must beat the player's own stat
+    if (check.against_stat) return result > (state.character.current[check.against_stat] || 0);
     if (check.max !== undefined) return result <= check.max;
     return result >= (check.threshold ?? 4);
   };
   const vsLabel = check.parity
     ? (check.parity === 'even' ? 'páros?' : 'páratlan?')
+    : check.against_stat ? `> a saját ${STAT_LABELS[check.against_stat] || check.against_stat} (${state.character.current[check.against_stat] || 0})`
     : (check.max !== undefined ? `≤ ${check.max}` : `≥ ${check.threshold ?? 4}`);
   const goTo = idx => { const c = data.choices[idx]; if (c) loadSection(c.target); };
   const lockTo = idx => lockNav(data.choices[idx]?.target);
@@ -2054,7 +2059,7 @@ function renderDiceCheckBlock(container, data) {
     diceLabel = `Próba (${formula})`;
     const r = yield* rollFormulaDetailedG(formula);
     // add_stat: a "harci dobás" (attack roll against a printed defence): the player's stat is added to the roll
-    const statBonus = check.add_stat ? (state.character.current[check.add_stat] || 0) : 0;
+    const statBonus = (check.add_stat ? (state.character.current[check.add_stat] || 0) : 0) + (check.add || 0);   // add: a printed fixed bonus ("15-ös támadóérték")
     const result = r.total + statBonus;
     const passed = isPass(result);
     // show the individual dice, plus the total when there is more than one die or a modifier
@@ -2179,6 +2184,8 @@ function renderCombatBlock(container, data) {
       if (rule.type === 'foe_spell_attack')  obj._spellAttack = rule;          // its blow is a named spell: a defence spell may answer it (defense_halves: halves instead of stopping)
       if (rule.type === 'dormant')           obj._dormant = true;              // stays out of the fight until an ally turns on you
       if (rule.type === 'first_round_bonus') obj._firstRoundBonus = rule;      // your first strike on it: +roll, damage x mult
+      if (rule.type === 'first_hit_absorbed') obj._firstHitAbsorbed = true;    // your first successful hit does nothing (a magic cloak moves it out of the way)
+      if (rule.type === 'mirror_images')     obj._mirrorImages = rule.count;   // N decoys: each hit lands on one of N+1 figures (d(N+1) = 1 is the real one), a decoy bursts
       if (rule.type === 'mirror_player') {
         // The foe has the player's current stats and fights with the same weapon
         const pc = state.character.current;
@@ -2198,7 +2205,9 @@ function renderCombatBlock(container, data) {
     sectionData:         data,
     playerAttackBonus:   0,
     strongArmAttacksLeft: 0,
-    speedPotion:         false,
+    speedPotion:         specialRules.some(r => r.type === 'player_attacks_twice'),   // you strike twice a round (bare hands, book rule)
+    playerDamageRange:   specialRules.find(r => r.type === 'player_damage_range')?.range || null,   // your hits do this printed range whatever you hold
+    afterFirstPenalty:   specialRules.find(r => r.type === 'penalty_after_first_attack') || null,   // from your second attack on: stat penalty until the fight ends
     penaltyOwner: state.character,
     noFlee: specialRules.some(r => r.type === 'no_flee'),
     noMagic: specialRules.some(r => r.type === 'no_magic'),
@@ -2299,6 +2308,9 @@ function enemyRuleNotes(e) {
   if (state.combat?.gauntlet && e === state.combat.enemies[0]) n.push('miután megragadt, minden körben szerencsepróba — egy kudarc véget vet a harcnak');
   for (const sp of state.combat?.scriptedSpells || []) if (e === state.combat.enemies[0]) n.push(`${sp.caster || 'a főnök'} a(z) ${sp.round}. körben varázslatot mond rád (${sp.mp} VE)`);
   if (e.note) n.push(e.note);
+  if (state.combat?.speedPotion && state.combat.sectionData && getCombatEvents(state.combat.sectionData)?.special_rules?.some(r => r.type === 'player_attacks_twice')) n.push('te körönként kétszer támadsz');
+  if (state.combat?.playerDamageRange) n.push(`a te találataid ${state.combat.playerDamageRange} sebzést okoznak`);
+  if (state.combat?.afterFirstPenalty && !state.combat._afterFirstDone) n.push('az első támadásod után: ' + Object.entries(state.combat.afterFirstPenalty.stats || {}).map(([k, v]) => `${STAT_LABELS[k] || k} −${v}`).join(', '));
   if (state.combat?.playerDamagePenalty) n.push(`az általad okozott sebzésből ${state.combat.playerDamagePenalty} pont levonódik`);
   if (e._multiAttack > 1) n.push(`körönként ${e._multiAttack}× támad`);
   if (e._statDrain) n.push(`minden találata ${e._statDrain.amount || 1} ponttal csökkenti a(z) ${st(e._statDrain.stat)} értékedet`);
@@ -2310,9 +2322,11 @@ function enemyRuleNotes(e) {
   if (e._periodic) {
     const p = e._periodic;
     const eff = Object.entries(p.stats || {}).map(([k, v]) => `${st(k)} −${v} maradandóan`).join(', ');
-    n.push(`minden ${p.every}. körben ${p.name ? p.name + ': ' : ''}extra támadás${p.damage ? ' (' + p.damage + ')' : ''}${eff ? ', találatnál ' + eff : ''}${p.needs_hit === false ? ', automatikusan talál' : ''}`);
+    n.push(`minden ${p.every}. körben${p.parity ? ' (páros dobásnál)' : ''} ${p.name ? p.name + ': ' : ''}extra támadás${p.damage ? ' (' + p.damage + ')' : ''}${eff ? ', találatnál ' + eff : ''}${p.needs_hit === false ? ', automatikusan talál' : ''}`);
   }
   if (e._autoHit) n.push(`körönként automatikusan sebez (${e._autoHit})`);
+  if (e._firstHitAbsorbed && !e._firstHitDone) n.push('az első sikeres találatod nem sebzi: a varázsköpenye elmozdítja');
+  if (e._mirrorImages > 0) n.push(`${e._mirrorImages} tükörképe van: a találatod 1/${e._mirrorImages + 1} eséllyel éri magát a lényt, különben egy tükörkép pukkan szét`);
   if (e._firstAfterHit) n.push('ha egyszer megsebzett, mindig ő támad először');
   if (e._extraOnMax) n.push('maximális sebzésnél újra támad');
   if (e._reflectSpells) n.push('a rá mondott varázslatot 1-3 dobásnál visszaveri');
@@ -3113,6 +3127,17 @@ function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
   const firstStrike = combat.playerAttackCount === 0 && enemy._firstRoundBonus ? enemy._firstRoundBonus : null;
   combat.playerAttackCount++;
   const power  = roll + player.tamadasi_kepesseg + (firstStrike?.roll || 0);
+  // penalty_after_first_attack: after your first blow a darkness / curse falls on you (this roll is not affected)
+  if (combat.afterFirstPenalty && !combat._afterFirstDone) {
+    combat._afterFirstDone = true;
+    const pen = combat.afterFirstPenalty;
+    for (const [stat, amount] of Object.entries(pen.stats || {})) {
+      player[stat] = (player[stat] || 0) - amount;
+      combat.tempPenalties[stat] = (combat.tempPenalties[stat] || 0) + amount;
+    }
+    addCombatLog(`⚠ ${pen.reason || 'Hátrányos körülmények'}: ${Object.entries(pen.stats || {}).map(([k, v]) => `${STAT_LABELS[k] || k} −${v}`).join(', ')} a harc végéig`);
+    renderStats();
+  }
 
   addCombatLog(`Támadás ${enemy.name} ellen: ${roll} + ${player.tamadasi_kepesseg} = ${power} vs ${enemy.vedettsegi_szint}`);
   if (state.party) { partyAnnounce(`⚔ ${esc(state.character.name)} dobott: ${roll} + ${player.tamadasi_kepesseg} = <b>${power}</b> &nbsp;↔&nbsp; ${esc(enemy.name)} védettsége <b>${enemy.vedettsegi_szint}</b>`, 'hero'); yield { pause: partyBeat(1700), combat }; }
@@ -3131,11 +3156,23 @@ function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
   if (power > enemy.vedettsegi_szint) {
     if (state.party) { partyAnnounce(`🎯 ${esc(state.character.name)} <b>TALÁLT!</b> ${esc(enemy.name)} megsebesült!`, 'hit'); yield { pause: partyBeat(1200), combat }; }
     diceLabel = 'Sebzés (te)';
-    let dmg = yield* rollPlayerWeaponDamageG();
+    let dmg = combat.playerDamageRange ? yield* calcDamageG(combat.playerDamageRange) : yield* rollPlayerWeaponDamageG();
     // Items with damage_bonus (e.g. a bracer) add to every weapon hit
     dmg = Math.max(0, dmg + sumActive('damage_bonus') - (combat.playerDamagePenalty || 0));
     if (firstStrike?.damage_mult) { dmg *= firstStrike.damage_mult; addCombatLog(`Meglepett ellenfél: a találat ${firstStrike.damage_mult}-szeres!`); }
     if (enemy._fixedWeaponDamage !== undefined) dmg = enemy._fixedWeaponDamage;
+    if (enemy._firstHitAbsorbed && !enemy._firstHitDone) {
+      enemy._firstHitDone = true; dmg = 0;
+      addCombatLog(`Az első találat nem sebzi ${enemy.name}-t: a varázsköpenye elmozdítja, egy méterrel arrébb bukkan fel!`);
+    }
+    if (enemy._mirrorImages > 0 && dmg > 0) {
+      diceLabel = 'Melyik alakot találtad el?';
+      const pick = (yield* rollDiceG(1, enemy._mirrorImages + 1))[0];
+      if (pick !== 1) {
+        enemy._mirrorImages--; dmg = 0;
+        addCombatLog(`Csak egy tükörképet találtál el, az szétpukkan (marad: ${enemy._mirrorImages}).`);
+      } else addCombatLog(`Magát a lényt találtad el: ${enemy.name}!`);
+    }
     if (enemy._onlyMagic) {
       const wpn = state.character.inventory.find(i => i.name === state.character.equipped?.weapon);
       if (!wpn?.magic) { dmg = 0; addCombatLog(`${enemy.name} közönséges fegyverrel nem sebezhető!`); }
@@ -3605,6 +3642,12 @@ async function resolveAllEnemiesAttack() {
     const per = enemy._periodic;
     if (per && combat.round % (per.every || 2) === 0 && player.eletero > 0 && enemy.currentHp > 0) {
       let hits = true;
+      if (per.parity) {   // a die decides: only an even (or odd) roll triggers the effect
+        diceLabel = `${per.name || 'Különleges támadás'}`;
+        const pd = (await runDiceP(rollDiceG(1, 6)))[0];
+        hits = (pd % 2 === 0) === (per.parity === 'even');
+        addCombatLog(`${per.name || 'Különleges támadás'}: dobás ${pd} (${hits ? 'hatott' : 'nem hatott'})`);
+      }
       if (per.needs_hit) {
         diceLabel = `${per.name || 'Különleges támadás'}`;
         const pr = await runDiceP(roll2d6G());
