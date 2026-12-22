@@ -333,8 +333,6 @@ function chooseGameMode(book) {
       <div class="modal-body">
         <button type="button" class="btn-primary dm-choice" data-mode="solo">Egyedül (normál játék)</button>
         <p class="dm-choice-note">A gép dobál, te döntesz.</p>
-        <button type="button" class="btn-primary dm-choice" data-mode="dm">Mesélő (DM) mód gyerekekkel</button>
-        <p class="dm-choice-note">Te olvasod a szöveget, ők választanak irányt. Valódi kockával dobnak, te beírod az eredményt, a játék számol. Egy gombbal 180 fokkal elfordíthatod a képernyőt, hogy lássák a karakterlapot és a tárgyakat.</p>
         <p class="dm-choice-note"><b>Mesélő + gyerekek (csapat):</b> hány hős játszik? Mindenkinek saját hőse van, felváltva dobnak támadást, a többit (kezdeményezés, védekezés, sebzés) a gép számolja. Mindenkinek van varázskönyve és ellenvarázslata.</p>
         <div class="party-count-row">
           <button type="button" class="btn-primary dm-choice" data-mode="party:1">1 hős</button>
@@ -351,7 +349,6 @@ function chooseGameMode(book) {
     if (!mode || mode === 'cancel') return;
     if (latestBookSave(book.id) && !confirm('Új játék indításakor a könyv meglévő mentése felülíródik, amint az első szakasz megnyílik. Folytatod?')) return;
     if (mode === 'solo') loadBook(book, null, false);
-    else if (mode === 'dm') loadBook(book, null, true);
     else if (mode.startsWith('party')) loadBook(book, null, mode);
   });
   document.body.appendChild(overlay);
@@ -1350,7 +1347,7 @@ function loadSectionIllustration(id) {
 // ── VISITED-SECTION MARKING ──────────────────────────────────────────────────
 // Choices that lead to an already visited section get a tooltip and a dimmed
 // style (class .choice-visited). The mode can be switched off; it is remembered.
-function visitedModeOn() { return (window.familyStorage || localStorage).getItem('hk_mark_visited') !== '0'; }
+function visitedModeOn() { return true; }   // visited choices are always marked (the switch button was removed)
 
 function updateVisitedChoice(btn, on) {
   btn.classList.toggle('choice-visited', on);
@@ -1376,7 +1373,6 @@ function markIfVisited(btn, target) {
 
 function updateVisitedModeButton() {
   const on = visitedModeOn();
-  document.getElementById('btn-visited-mode')?.setAttribute('aria-pressed', String(on));
   document.querySelectorAll('[data-visited-title]').forEach(btn => updateVisitedChoice(btn, on));
 }
 

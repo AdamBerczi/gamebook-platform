@@ -271,7 +271,7 @@
       }
     }
     ov.innerHTML = `<section class="d2-inv party-inv" role="dialog" aria-modal="true" aria-label="A hősök leltára">
-      <header class="d2-inv-head"><h2>Leltár — ${esc(heroes.length > 1 ? heroes.slice(0, -1).map(heroName).join(', ') + ' és ' + heroName(heroes[heroes.length - 1]) : heroName(heroes[0]))}</h2><button type="button" class="sidebar-action-btn" data-act="visited" aria-pressed="${visitedModeOn()}">Látogatott utak</button><button type="button" class="d2-close" data-act="close" aria-label="Bezárás">×</button></header>
+      <header class="d2-inv-head"><h2>Leltár — ${esc(heroes.length > 1 ? heroes.slice(0, -1).map(heroName).join(', ') + ' és ' + heroName(heroes[heroes.length - 1]) : heroName(heroes[0]))}</h2><button type="button" class="d2-close" data-act="close" aria-label="Bezárás">×</button></header>
       <div class="pt-cols" style="--n:${heroes.length}">${heroes.map((h, i) => col(h, i)).join('')}</div>
       <div class="pt-bar">${bar}</div></section>`;
     // items into the grid / slots
@@ -291,7 +291,6 @@
   function onTradeClick(e) {
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'close') return closeTrade();
-    if (act === 'visited') { $('btn-visited-mode')?.click(); return renderTrade(); }
     if (e.target === $('party-trade')) return closeTrade();
     const heroes = state.party.heroes;
     if (act && trade.sel) {

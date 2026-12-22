@@ -343,7 +343,6 @@
       a+=rect(sx+1.8,sy+1.8,sw-3.6,sh-3.6,paint('socket'),'#615b49',.75);
       a+=rect(sx+3,sy+3,sw-6,sh-6,paint('grain'),'none',0,"opacity='.65'");
       a+=path(`M${num(sx+3)} ${num(sy+sh-3)}h${num(sw-6)}`,'none','#66604f',.65);
-      a+=text(sx+(view==='d'?8:5.7),sy+sh-4,view==='d'?12:8.5,'#aca38d',String(Number(slot.id.slice(-1))+1));
     }
     a+=bevel(`M${num(x+w/2-5)} ${y}L${num(x+w/2)} ${y-4}L${num(x+w/2+5)} ${y}Z`,paint('brass'),'#8f805f',.65);
     return a;

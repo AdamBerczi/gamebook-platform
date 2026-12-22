@@ -283,9 +283,8 @@ def belt_frames(view,x,y,w,h,n=4):
     for i in range(n):
         sx=x+i*sw+2
         t+=(f'<rect x="{sx}" y="{y+2}" width="{sw-4}" height="{h-4}" fill="#17150f" stroke="#7a6232" stroke-width="1.4"/>'
-            f'<rect x="{sx+3}" y="{y+5}" width="{sw-10}" height="{h-10}" fill="#0c0b09" stroke="#3a2e17"/>'
-            f'<text x="{sx+5}" y="{y+h-6}" font-family="Cinzel,serif" font-size="{h*.22:.0f}" fill="#bdb7a9" stroke="#000" stroke-width="2" style="paint-order:stroke">{i+1}</text>')
-        hot(view,f'belt{i}',sx,y+2,sw-4,h-4,f'Öv {i+1}')
+            f'<rect x="{sx+3}" y="{y+5}" width="{sw-10}" height="{h-10}" fill="#0c0b09" stroke="#3a2e17"/>')
+        hot(view,f'belt{i}',sx,y+2,sw-4,h-4,f'Gyorssáv {i+1}')
     t+=f'<path d="M{x+w/2-7} {y} L{x+w/2} {y-7} L{x+w/2+7} {y}Z" fill="#8a7a5a"/>'
     return t
 
