@@ -129,6 +129,19 @@
       "sections": "/books/oserok-ura/sections.json",
       "rules": "/books/oserok-ura/rules.json",
       "description": "Kukhonal Thublog varázslótanoncaként egy szfinx világába vetődsz, ahonnan a Víz, a Föld, a Levegő és a Tűz birodalmán át vezet az út haza. Varázskönyved nincs: minden varázslatot magadnak kell megszerezned."
+    },
+    {
+      "id": "a-sarkany-vere",
+      "title": "A Sárkány vére",
+      "author": "Garry Hamilton",
+      "year": 2005,
+      "series": "Harcos Képzelet",
+      "volume": 53,
+      "cover": "/books/a-sarkany-vere/images/cover.jpg",
+      "images": "/books/a-sarkany-vere/images",
+      "sections": "/books/a-sarkany-vere/sections.json",
+      "rules": "/books/a-sarkany-vere/rules.json",
+      "description": "Zsoldoskapitányként egy zhedari jós sátrában egy öreg mágus megbízást kap tőled: három különböző létsíkon kell kulcsokat szerezned, hogy megtaláld a Sárkány Vérét, az istenné válás varázsszerét."
     }
   ]
 }

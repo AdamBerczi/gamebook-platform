@@ -1,0 +1,190 @@
+{
+  "book_id": "a-sarkany-vere",
+  "stats": {
+    "eletero": {
+      "label": "Életerő",
+      "description": "Fizikai állapot. Ha nullára csökken, meghaltál.",
+      "roll": "4d6 + 10",
+      "min": 14,
+      "max": 34
+    },
+    "tamadasi_kepesseg": {
+      "label": "Támadási képesség",
+      "description": "Meghatározza, mennyire jól harcolsz.",
+      "roll": "2d6 + 6",
+      "min": 8,
+      "max": 18
+    },
+    "vedettsegi_szint": {
+      "label": "Védettségi szint",
+      "description": "Minél magasabb, annál nehezebb megsebesíteni.",
+      "roll": "2d6 + 6",
+      "min": 8,
+      "max": 18
+    },
+    "szerencse": {
+      "label": "Szerencse",
+      "description": "Szerencsepróbánál használt. Csökken minden használat után. Alváskor NEM áll vissza.",
+      "roll": "1d6 + 6",
+      "min": 7,
+      "max": 12
+    }
+  },
+  "races": {
+    "ember": {
+      "label": "Ember",
+      "description": "Kiegyensúlyozott alaptulajdonságok, nincs különleges módosító.",
+      "modifiers": {}
+    }
+  },
+  "starting_equipment": [
+    {
+      "item": "Étel és ital",
+      "quantity": 7,
+      "unit": "napi adag"
+    },
+    {
+      "item": "Gyógyital",
+      "quantity": 1,
+      "note": "12 életerőpontot gyógyít"
+    },
+    {
+      "item": "Kard",
+      "note": "1-6 veszteséget okoz",
+      "slot": "weapon",
+      "damage": "1-6"
+    },
+    {
+      "item": "Aranypénz",
+      "quantity": 15
+    },
+    {
+      "item": "Szárnyas amulett",
+      "note": "Az öreg talizmánja: háromszor visz vissza a három festmény termébe"
+    }
+  ],
+  "combat": {
+    "initiative": "Mindkét fél dob 1d6. Aki nagyobbat dobott, az támad először. Döntetlen esetben újra kell dobni.",
+    "attack_roll": "2d6 + támadási képesség. Ha az eredmény nagyobb, mint az ellenfél védettségi szintje, a támadás sikeres.",
+    "unarmed_damage": "1 életerőpont",
+    "flee": {
+      "normal": "Az ellenfélnek jár még egy ingyenes támadás, amelyhez +10 jár a támadóerejéhez.",
+      "multiple_enemies": "Minden ellenfél, aki elérheti a karaktert, jogosult az utolsó csapásra."
+    }
+  },
+  "luck_test": {
+    "roll": "2d6",
+    "success": "Dobás <= aktuális szerencse érték",
+    "effect": "Minden használat után -1 szerencse, akár sikeres volt, akár nem.",
+    "recovery": "A szerencse alváskor NEM áll vissza automatikusan."
+  },
+  "damage_table": [
+    {
+      "range": "1-2",
+      "formula": "d6/3",
+      "note": "kerekítés matematikai szabályok szerint"
+    },
+    {
+      "range": "1-3",
+      "formula": "d6/2"
+    },
+    {
+      "range": "1-6",
+      "formula": "d6"
+    },
+    {
+      "range": "2-3",
+      "formula": "d6/3+1"
+    },
+    {
+      "range": "2-4",
+      "formula": "d6/2+1"
+    },
+    {
+      "range": "2-7",
+      "formula": "d6+1"
+    },
+    {
+      "range": "3-8",
+      "formula": "d6+2"
+    },
+    {
+      "range": "4-9",
+      "formula": "d6+3"
+    },
+    {
+      "range": "2-12",
+      "formula": "d6*2"
+    },
+    {
+      "range": "3-18",
+      "formula": "d6*3"
+    },
+    {
+      "range": "4-24",
+      "formula": "d6*4"
+    },
+    {
+      "range": "5-30",
+      "formula": "d6*5"
+    },
+    {
+      "range": "6-11",
+      "formula": "d6+5"
+    },
+    {
+      "range": "6-16",
+      "formula": "2d6+2"
+    },
+    {
+      "range": "7-22",
+      "formula": "3d6+4"
+    },
+    {
+      "range": "7-27",
+      "formula": "4d6+3"
+    }
+  ],
+  "attack_spells": [],
+  "defense_spells": [],
+  "puzzle_key": {
+    "A": 10,
+    "Á": 22,
+    "B": 3,
+    "C": 18,
+    "D": 6,
+    "E": 31,
+    "É": 35,
+    "F": 16,
+    "G": 11,
+    "H": 26,
+    "I": 30,
+    "Í": 7,
+    "J": 5,
+    "K": 12,
+    "L": 23,
+    "M": 2,
+    "N": 32,
+    "O": 17,
+    "Ó": 19,
+    "Ö": 29,
+    "Ő": 13,
+    "P": 33,
+    "Q": 1,
+    "R": 25,
+    "S": 8,
+    "T": 24,
+    "U": 20,
+    "Ú": 28,
+    "Ü": 34,
+    "Ű": 14,
+    "V": 9,
+    "W": 27,
+    "X": 4,
+    "Y": 21,
+    "Z": 15
+  },
+  "prologue": "Egy hosszú hadjáratot hagytál magad mögött, melyben zsoldoskapitányként szolgáltál, és ennek fáradalmait kipihenni jöttél Zhedar városába.\n\nEgy borongós nap délutánján épp a jókora, zsúfolt piactéren nézelődsz, amikor egy hangos mennydörgést követően szakadni kezd az eső. Mindenki futva igyekszik fedezékbe húzódni az égi áldás elől. Az árusok is kapkodva szedik össze portékájukat, és te is sietősen nézel körbe valami menedék után. Elsőnek egy apró, csíkos ponyvával borított sátoron akad meg a tekinteted, melynek bejárata fölé egy kopott falapra jósgömböt mázoltak. Gondolkodás nélkül a sátorhoz futsz, és beugrasz a ponyva védelme alá.\n\nSoha nem jártál még jósnál, hiszen babonás handabandának tartod az egészet. Most mégis erőt vesz rajtad a kíváncsiság, és ha már ide vetődtél, a szűk előtérből az elválasztófüggönyt félrehúzva beóvatoskodsz a sátor belsejébe.\n\nBiztosan több réteg ponyvából áll a sátor, fut át az agyadon, hiszen kint világos nappal van, bent pedig csak egy majd' tövig égett, vastag gyertya szolgál valamicske gyér fénnyel.\n\nAlacsony asztalka áll az egyébként üres helyiség közepén, mellette pedig egy vénséges vén, kopasz, szakáll nélküli öregember üldögél ócska rongyokba öltözötten. Fogatlan ínyét kivillantva rád vigyorog, majd csontos karjával biztatóan integet feléd.\n\n– Erős vagy, és bölcs! – szólal meg váratlanul az aggastyán. Száraz, recsegő hangja csöppet sem teszi barátságosabbá. – Ülj le, barátom, és megmondom a jövődet!\n\n– Nem érdekel, mit hordasz itt össze, öreg! – válaszolsz kimérten. – Nem akarom ismerni a jövőmet.\n\nA vénember mekegésszerű hangon felnevet.\n\n– Amit ismerünk, azt az uralmunk alá is hajthatjuk, barátom! Ne félj, neked ingyen jósolok!\n\nMegcsóválod a fejed, de aztán – magad sem tudod miért – letelepedsz az öreggel szemben az asztal másik oldalára.\n\n– Remek! – húzza mosolyra száját a jós, s azzal egy kis ládikát nyújt feléd, és erőteljesen rád szól: – Nyisd ki!\n\nMagadban elmosolyodsz az akaratos hanghordozástól, de azért kinyitod a ládikát. Ebben a pillanatban arasznyi, zöld kígyó pattan ki a ládából, és tűhegyes fogait kézfejedbe mélyeszti, majd eltűnik a sátor homályában. Szemed elkerekedik a rémülettől, mert rögtön megismered ezt az alattomos hullót. A kígyó különös mérge csak egy hét múlva fejti ki hatását, addig a megmart áldozat mit sem sejtve éli világát.\n\n– Úgy látom, ismered a kígyót! – vihog az öreg. – Így azt is tudod, hogy egy hét múlva összeesel, és meghalsz.\n\nTehetetlen düh kerít a hatalmába, de elhatározod, hogy az öregembert magad elé küldöd a másvilágra. Ő azonban felemeli a karját, és így szól:\n\n– Lassan a testtel, dicső barátom! Tudok neked ellenmérget adni!\n\n– Ennek a kígyónak a mérge ellen nincs orvosság! – kiáltod haraggal.\n\n– Sokáig nem is volt, de mivel én varázsló vagyok, hosszú kutatás után megtaláltam. Ha a szolgálatomba állsz, adok belőle jó szívvel.\n\nBár fogaid csikorognak az indulattól, leengeded a kardod.\n\n– Mit kell tennem? – kérdezed.\n\n– Szerezz meg nekem egy ősi varázsszert, melynek neve: Sárkány Vére. Már évek óta kutatok utána, és már nincs messze a siker. Ám én vén vagyok, nem kelhetek útra. Egy erős harcosra van szükség, aki halált megvetően képes befejezni a kutatást.\n\n– Hol találom meg, amit kívánsz?\n\n– Menj ki a temetőbe, és a nemes d'Yr család kriptájának leghátsó termében találsz három falfestményt. Ezek dimenziókapuk, amelyeken átlépve arra a helyre jutsz, amit a festmény ábrázol. Valamelyik festmény világában található egy ajtó, amelyet három kulcs nyit. Előbb tehát a kulcsokat kell megszerezned, aztán találd meg az ajtót. Az ajtó mögött van egy edény, amely tartalmazza a Sárkány Vérét.\n\nAz öreg ekkor egy nyakéket nyújt át neked, amely egy szárnyakból font kört ábrázol.\n\n– Ezt akaszd a nyakadba, szükséged lesz rá! Ha a festmények világából vissza akarsz térni a kripta termébe, szorítsd meg ezt az amulettet, és koncentrálj a teremre! De vigyázz! Kétszer nem léphetsz be ugyanabba a festménybe, mert az amulett ereje csak három visszaútra elegendő. Ha elhozod a Sárkány Vérét, megkapod az ellenmérget, és mindazokat a dolgokat megtarthatod, amiket útközben összeszedsz.\n\n– És ha nem vállalom?\n\n– Akkor egy hét múlva meghalsz.\n\n– De előtte megölhetlek téged is!\n\n– Akkor magad is a halált választod. Így van esélyed a túlélésre, de ha én meghalok, te is biztosan, és meglehetősen dicstelenül elpusztulsz.\n\nMérgesen taszítod hüvelyébe a pengédet. Átveszed az öregtől a talizmánt, a nyakadba akasztod, és útnak indulsz.\n\n– Egy dolgot mondok neked, vénember! – fordulsz vissza az ajtóból. – Ha visszatérek, és kiderül, hogy becsaptál, azt fogod kívánni, bár meg se születtél volna.\n\nOdakinn már elállt az eső, és hét ágra süt a nap. Szállásodra térsz, és összeszeded a holmidat. Háromnapi élelmet vásárolsz, és egy nagy kulacs vizet is az iszákodba süllyesztesz. Magadhoz veszel tizenöt aranyat, bízva abban, hogy ez elég lesz az út költségeire.\n\nMár alkonyodik, mire a temetőbe érsz. Nem esik nehezedre, hogy a d'Yr család kriptáját megtaláld, mivel ez a legnagyobb ilyen épület. Körülnézel, és mivel senkit sem látsz, levered a lakatot az ajtóról, és belépsz a félhomályba.\n\nLapozz a 24-re!",
+  "start_section": 24,
+  "final_section": 157
+}

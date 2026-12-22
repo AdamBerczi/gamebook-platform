@@ -47,13 +47,17 @@ for sid_str, s in secs.items():
 # rules.puzzle_key (times puzzle_multiplier) give the section the player lands on.
 try:
     with open(f"books/{book_id}/rules.json", encoding="utf-8") as f:
-        _key = json.load(f).get("puzzle_key", {})
+        _rules = json.load(f)
+    _key = _rules.get("puzzle_key", {})
 except FileNotFoundError:
-    _key = {}
+    _rules, _key = {}, {}
 for sid_str, s in secs.items():
     ans = s.get("puzzle_answer")
     if ans and _key:
-        t = sum(_key[ch.upper()] for ch in ans) * int(s.get("puzzle_multiplier", 1))
+        if s.get("puzzle_unit_value") is not None:
+            t = len(ans) * int(s["puzzle_unit_value"]) * int(s.get("puzzle_multiplier", 1))
+        else:
+            t = sum(_key[ch.upper()] for ch in ans) * int(s.get("puzzle_multiplier", 1))
         outgoing[int(sid_str)].append(t)
         incoming[t].append(int(sid_str))
 
@@ -66,9 +70,10 @@ for sid_str, s in secs.items():
                 outgoing[int(other_str)].append(int(sid_str))
                 incoming[int(sid_str)].append(int(other_str))
 
-# ── BFS reachability from section 1 ─────────────────────────────────────────
+_start = int(_rules.get("start_section", 1))
+# ── BFS reachability from the start section ─────────────────────────────────────────
 reachable = set()
-queue = deque([1])
+queue = deque([_start])
 while queue:
     node = queue.popleft()
     if node in reachable:
