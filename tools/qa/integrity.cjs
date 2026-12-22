@@ -13,7 +13,7 @@ const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
     const p=await ctx.newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));await p.route('**/fonts.googleapis.com/**',r=>r.abort());
     async function boot(id,mode='solo'){
       await p.goto(origin+'/');await p.locator('[data-book-id="'+id+'"] [data-new-book]').click();
-      await p.locator('[data-mode='+mode+']').click();await p.locator('#btn-start').click();
+      await p.locator('[data-mode="'+(mode==='party'?'party:2':mode)+'"]').click();await p.locator('#btn-start').click();
       if(mode==='party')await p.locator('#btn-start').click();
       await p.locator('#choices .choice-btn').first().click();await p.locator('.br-art').first().waitFor({state:'attached'});
     }

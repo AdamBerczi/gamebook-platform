@@ -12,7 +12,7 @@ const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
       const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),p=await ctx.newPage();
       p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));await p.route('**/fonts.googleapis.com/**',r=>r.abort());
       await p.goto(origin+'/');await p.locator('[data-book-id="viharuzok"] [data-new-book]').click();
-      await p.locator('[data-mode=party]').click();await p.locator('#party-name').fill('Első');await p.locator('#btn-start').click();
+      await p.locator('[data-mode="party:2"]').click();await p.locator('#party-name').fill('Első');await p.locator('#btn-start').click();
       await p.locator('#party-name').fill('Második');await p.locator('#btn-start').click();await p.locator('#choices .choice-btn').first().click();
       await p.evaluate(()=>{addItemToInventory({item:'Aranykulcs'}); addItemToInventory({item:'Teszt tőr',slot:'weapon',damage:'1d6'}); state.party.heroes[0].current.eletero=Math.max(1,state.party.heroes[0].max.eletero-3);});
       const inv=p.locator('[data-hot="inv"]:visible');await inv.click();
