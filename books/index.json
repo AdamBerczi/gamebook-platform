@@ -118,6 +118,19 @@
       "description": "Hóbarbár testőrvezérként indulsz útnak a Gerondar északkeleti jégmezőin, hogy kiderítsd, miféle varázsló és kalandorai hozták a betegséget a törzsedre, és megakadályozd a kígyópapok szertartását, mielőtt a hét törzs elbukik."
     },
     {
+      "id": "oserok-ura",
+      "title": "Őserők ura",
+      "author": "Winston Northenlight",
+      "year": 2004,
+      "series": "Harcos Képzelet",
+      "volume": 52,
+      "cover": "/books/oserok-ura/images/cover.jpg",
+      "images": "/books/oserok-ura/images",
+      "sections": "/books/oserok-ura/sections.json",
+      "rules": "/books/oserok-ura/rules.json",
+      "description": "Kukhonal Thublog varázslótanoncaként egy szfinx világába vetődsz, ahonnan a Víz, a Föld, a Levegő és a Tűz birodalmán át vezet az út haza. Varázskönyved nincs: minden varázslatot magadnak kell megszerezned."
+    },
+    {
       "id": "a-sarkany-vere",
       "title": "A Sárkány vére",
       "author": "Garry Hamilton",

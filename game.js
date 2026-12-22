@@ -806,7 +806,7 @@ function revertItemStatBonus(item) {
 
 function getEquippedWeaponDamage() {
   const name = state.character.equipped?.weapon;
-  if (!name) return '1-6';
+  if (!name) return rules?.combat?.unarmed_damage_range || '1-6';  // books that print "bare hands: 1 point" set this
   const w = state.character.inventory.find(i => i.name === name);
   return w?.damage ?? '1-6';
 }
@@ -853,7 +853,7 @@ function inferItemSlot(name, slot) {
 }
 // Extra item fields beyond name/qty/note/stat_bonus/slot/damage that the engine reads
 const ITEM_EXTRA_KEYS = ['damage_reduction', 'magic', 'damage_bonus', 'hit_drain_enemy_tk',
-  'spell_halve', 'spell_negate_once', 'no_auto_equip', 'action'];
+  'spell_halve', 'spell_negate_once', 'no_auto_equip', 'action', 'spell', 'luck_cycle'];
 
 // Items whose effect is always on: everything that is not a slot item, plus slot items that are worn
 function activeItems() {
@@ -1036,6 +1036,7 @@ function applyEvents(sectionData, timing) {
       const permNote = ev.permanent ? ' – véglegesen' : '';
       showItemToast(`${statNames[ev.stat] || ev.stat} ${label}${permNote}${ev.reason ? ' (' + ev.reason + ')' : ''}`, delta > 0);
     } else if (ev.kind === 'ITEM_GAIN' && (ev.timing || 'on_enter') === timing) {
+      if (ev.optional) continue; // offered as a button instead (renderOptionalPickups)
       for (const item of (ev.items || [])) addItemToInventory(item);
     } else if (ev.kind === 'ITEM_LOSE' && (ev.timing || 'on_enter') === timing) {
       for (const entry of (ev.items || [])) {
@@ -1196,6 +1197,14 @@ function stripEnemyStats(text, enemies, ruleTypes) {
 }
 
 function renderSection(data) {
+  // Realm codes (Őserők ura): the section stores its code, and the one printed way out is the product of
+  // every code collected so far. The data lists all possible products as choices; only the right one is shown.
+  if (data.realm_code) {
+    state.flags.realms = { ...(state.flags.realms || {}), [data.id]: data.realm_code };
+    const product = Object.values(state.flags.realms).reduce((a, b) => a * b, 1);
+    const printed = (data.choices || []).find(c => c.target === product);
+    data = { ...data, choices: [{ ...(printed || {}), text: printed?.text || null, target: product }] };
+  }
   resetCombatControls();
   document.getElementById("screen-game").classList.remove("defeat-screen");
   const wrap      = document.getElementById('section-wrap');
@@ -1211,7 +1220,10 @@ function renderSection(data) {
   if (state.character.current?.eletero <= 0) { showDefeat(data, Boolean(data.enemies?.length)); return; }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
   // combat: the victory/defeat buttons repeat the printed 'Ha győztél, lapozz a N-re!' lines, so hide them too
-  if (data.enemies?.length > 0) { textEl.textContent = stripEnemyStats(stripChoiceLines(data.text, data.choices), data.enemies, (getCombatEvents(data)?.special_rules || []).flatMap(r => r.type === 'enemy_magic' && r.rounds ? [r.type, 'enemy_magic_rounds'] : [r.type])); renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
+  if (data.enemies?.length > 0) { textEl.textContent = stripEnemyStats(stripChoiceLines(data.text, data.choices), data.enemies, (getCombatEvents(data)?.special_rules || []).flatMap(r => r.type === 'enemy_magic' && r.rounds ? [r.type, 'enemy_magic_rounds'] : [r.type]));
+    // choices marked before_combat ("Ha van nálad X, ezt teszed helyette") are offered above the fight instead of after the win
+    renderChoices(choicesEl, (data.choices || []).filter(c => c.before_combat));
+    renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.random_jump) { renderRandomJumpBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_dice_check && data.choices.length >= 2) { renderDiceCheckBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_chase    && data.choices.length >= 2) { renderChaseBlock(choicesEl, data);    wrap.classList.add('visible'); return; }
@@ -1225,7 +1237,10 @@ function renderSection(data) {
   }
   textEl.textContent = stripChoiceLines(data.text, data.choices);
   if (data.has_shop || shopEvent) textEl.textContent = stripShopList(textEl.textContent, data);
-  renderChoices(choicesEl, data.choices);
+  if (!renderItemSacrifice(choicesEl, data)) {
+    renderOptionalPickups(choicesEl, data);
+    renderChoices(choicesEl, data.choices);
+  }
   wrap.classList.add('visible');
 }
 
@@ -1271,6 +1286,51 @@ function updateVisitedModeButton() {
   const on = visitedModeOn();
   document.getElementById('btn-visited-mode')?.setAttribute('aria-pressed', String(on));
   document.querySelectorAll('[data-visited-title]').forEach(btn => updateVisitedChoice(btn, on));
+}
+
+// ITEM_LOSE events with `choose_one_of: [names]` ("dobd az árokba valamelyik varázstárgyadat"): the player picks which
+// owned item to give up; the section's choices appear afterwards. Returns true while the pick is pending.
+function renderItemSacrifice(container, data) {
+  const ev = (data.events || []).find(e => e.kind === 'ITEM_LOSE' && e.choose_one_of);
+  if (!ev) return false;
+  const done = (state.flags.sacrificed = state.flags.sacrificed || {});
+  if (done[data.id]) return false;
+  const owned = ev.choose_one_of.filter(n => state.character.inventory.some(i => i.name === n));
+  if (!owned.length) return false;
+  const box = document.createElement('div');
+  box.className = 'system-block';
+  box.innerHTML = `<div class="system-block-title">${ev.prompt || 'Melyik tárgyadat adod fel?'}</div>`;
+  owned.forEach(name => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn-secondary'; btn.textContent = name;
+    btn.addEventListener('click', () => {
+      done[data.id] = true;
+      removeItemByName(name);
+      showItemToast(name, false);
+      box.remove();
+      renderChoices(container, data.choices);
+    });
+    box.appendChild(btn);
+  });
+  container.appendChild(box);
+  return true;
+}
+
+// ITEM_GAIN events with `optional: true` ("ha gondolod, elveheted") are buttons: the player may leave the item
+function renderOptionalPickups(container, data) {
+  const picked = (state.flags.pickups = state.flags.pickups || {});
+  for (const ev of (data.events || [])) {
+    if (ev.kind !== 'ITEM_GAIN' || !ev.optional) continue;
+    for (const item of (ev.items || [])) {
+      const key = `${data.id}:${item.name}`;
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn-secondary';
+      btn.textContent = picked[key] ? `${item.name} nálad van` : `Elveszem: ${item.name}`;
+      btn.disabled = !!picked[key];
+      btn.addEventListener('click', () => { picked[key] = true; addItemToInventory(item); btn.disabled = true; btn.textContent = `${item.name} nálad van`; });
+      container.appendChild(btn);
+    }
+  }
 }
 
 function renderChoices(container, choices) {
@@ -1588,8 +1648,30 @@ function renderLuckTestBlock(container, data) {
     <div class="roll-result hidden" id="luck-result"></div>
   `;
   container.appendChild(block);
+  // choices after the success / failure pair (e.g. "Ha van nálad egy madártoll, lapozz a 162-re") stay available as buttons
+  const extraLuckChoices = (data.choices || []).slice(2);
+  if (extraLuckChoices.length) renderChoices(container, extraLuckChoices);
   document.getElementById('btn-luck-roll').addEventListener('click', () => runDice((function* () {
     document.getElementById('btn-luck-roll').disabled = true;
+    // Item with luck_cycle: N (a lucky horseshoe): only every Nth test is rolled; before that the first N-3 succeed
+    // automatically and the one before the rolled test fails automatically. Auto results cost no luck.
+    const cycleItem = state.character.inventory.find(i => i.luck_cycle);
+    if (cycleItem) {
+      const step = (state.flags.luckTests || 0) % cycleItem.luck_cycle;
+      state.flags.luckTests = (state.flags.luckTests || 0) + 1;
+      if (step !== cycleItem.luck_cycle - 1) {
+        const auto = step < cycleItem.luck_cycle - 2;
+        const resultEl = document.getElementById('luck-result');
+        resultEl.classList.remove('hidden');
+        showRollOutcome(resultEl, cycleItem.name, auto, `${cycleItem.name}: a próba automatikusan sikerül.`, `${cycleItem.name}: a próba automatikusan balul sül el.`);
+        setTimeout(() => {
+          block.remove();
+          const target = auto ? data.choices[0] : data.choices[1];
+          if (target) loadSection(target.target);
+        }, 1300);
+        return;
+      }
+    }
     diceLabel = 'Szerencsepróba';
     const dice   = yield* rollDiceG(2, 6);
     const roll   = dice[0] + dice[1];
@@ -2154,7 +2236,15 @@ function showEnemyTurn() {
 
 // 'Varázskőnyv' was the old (misspelled) item name in earlier saves
 function hasSpellbook() {
+  if (rules?.learned_spells) return state.character.inventory.some(i => i.spell);
   return state.character.inventory.some(i => i.name === 'Varázskönyv' || i.name === 'Varázskőnyv');
+}
+
+// Books where spells are learned one by one (rules.learned_spells): every spell is an inventory item with
+// `spell: true` and the spell's name; only those spells can be cast. Other books know every listed spell.
+function knownSpells(list) {
+  if (!rules?.learned_spells) return list;
+  return list.filter(sp => state.character.inventory.some(i => i.spell && i.name === sp.name));
 }
 
 function canCastSpell() {
@@ -2168,7 +2258,7 @@ function canCastSpell() {
 function defenseSpellsAgainst(spell) {
   const mp = state.character.current['varazserő'];
   const incoming = spellKey(spell.name);
-  return (rules.defense_spells || []).filter(d => {
+  return knownSpells(rules.defense_spells || []).filter(d => {
     const against = spellKey(d.protects_against);
     return mp >= d.cost && (against === incoming ||
       (incoming === 'erositesgyengites' && against === 'gyengites') ||
@@ -2494,7 +2584,7 @@ function openCombatSpellbar(spells, { title, defense = false, onConfirm, onCance
 function showSpellPicker(multiTarget) {
   if (state.combat?.phase !== 'player') return;
   const spellButton = document.getElementById('btn-spell');
-  openCombatSpellbar(rules.attack_spells || [], {
+  openCombatSpellbar(knownSpells(rules.attack_spells || []), {
     title: 'Támadó varázslatok',
     onCancel: () => { hideCombatSpellbar(); spellButton?.focus({preventScroll:true}); },
     onConfirm: (spell, cost) => {
@@ -3015,6 +3105,13 @@ async function resolveAllEnemiesAttack() {
           addCombatLog(`${per.name || 'Különleges támadás'}: −${per.damage} ÉL.`);
         }
         for (const [st, amt] of Object.entries(per.stats || {})) {
+          if (per.temp) {
+            // temporary: comes back when the fight ends (revertCombatPenalties)
+            player[st] = Math.max(0, (player[st] || 0) - amt);
+            combat.tempPenalties[st] = (combat.tempPenalties[st] || 0) + amt;
+            addCombatLog(`${STAT_LABELS[st] || st} −${amt} a harc végéig.`);
+            continue;
+          }
           player[st] = Math.max(0, (player[st] || 0) - amt);
           state.character.base[st] = Math.max(0, (state.character.base[st] || 0) - amt);
           addCombatLog(`${STAT_LABELS[st] || st} −${amt}, maradandóan.`);
@@ -3145,7 +3242,7 @@ function combatVictory() {
   const actions = document.getElementById('combat-actions');
   actions.innerHTML = '';
   const data = state.combat.sectionData;
-  const victoryChoices = data.choices.filter(c => !isDefeatChoice(c));
+  const victoryChoices = data.choices.filter(c => !isDefeatChoice(c) && !c.before_combat);
   renderChoices(actions, victoryChoices.length > 0 ? victoryChoices : data.choices);
 }
 
@@ -3244,7 +3341,7 @@ function showSpellbookModal() {
 
 function renderSpellbookTab(tab) {
   const body   = document.getElementById('spellbook-body');
-  const spells = (tab === 'attack' ? rules?.attack_spells : rules?.defense_spells) || [];
+  const spells = knownSpells((tab === 'attack' ? rules?.attack_spells : rules?.defense_spells) || []);
   const mp     = state.character.current?.['varazserő'] ?? Infinity;
 
   const hint = tab === 'defense' && spells.length ? '<p class="spellbook-hint">Védekező varázslatot az ellenfél varázslatára válaszul használhatsz. A megfelelő varázslatok ekkor jelennek meg. A gyógyító varázslatok harcon kívül innen használhatók.</p>' : '';
