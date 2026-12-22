@@ -3531,13 +3531,30 @@
           "eletero": 28,
           "tamadasi_kepesseg": 16,
           "vedettsegi_szint": 14,
-          "damage": "1-1"
+          "damage": "0-0"
         }
       ],
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "random_stat_drain",
+              "target": "Szellem",
+              "stats": [
+                "eletero",
+                "tamadasi_kepesseg",
+                "vedettsegi_szint"
+              ],
+              "amount": 1,
+              "death_at_zero": true
+            }
+          ]
+        }
+      ]
     },
     "158": {
       "id": 158,
@@ -5405,13 +5422,30 @@
           "eletero": 28,
           "tamadasi_kepesseg": 16,
           "vedettsegi_szint": 14,
-          "damage": "1-1"
+          "damage": "0-0"
         }
       ],
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "random_stat_drain",
+              "target": "Szellem",
+              "stats": [
+                "eletero",
+                "tamadasi_kepesseg",
+                "vedettsegi_szint"
+              ],
+              "amount": 1,
+              "death_at_zero": true
+            }
+          ]
+        }
+      ]
     },
     "247": {
       "id": 247,
