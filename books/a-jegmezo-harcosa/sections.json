@@ -1192,7 +1192,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "max_attackers",
+              "count": 1,
+              "rotate": true
+            }
+          ]
+        }
+      ]
     },
     "59": {
       "id": 59,
@@ -1466,13 +1477,26 @@
           "eletero": 25,
           "tamadasi_kepesseg": 13,
           "vedettsegi_szint": 17,
-          "damage": "2-7"
+          "damage": "1-2"
         }
       ],
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "bonus_damage_on_hit",
+              "target": "Smaragd piton",
+              "parity": "odd",
+              "damage": "2-7",
+              "name": "Méreg"
+            }
+          ]
+        }
+      ]
     },
     "71": {
       "id": 71,
@@ -3066,7 +3090,19 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "scripted_spell",
+              "round": 2,
+              "mp": 10,
+              "caster": "A főnök"
+            }
+          ]
+        }
+      ]
     },
     "141": {
       "id": 141,
@@ -3301,14 +3337,14 @@
           "special_rules": [
             {
               "type": "multi_attack",
-              "count": 2,
-              "target": "Madárember"
+              "target": "Madárember",
+              "count": 2
             },
             {
               "type": "enemy_magic",
+              "target": "Madárember",
               "mp": 23,
-              "rounds": "even",
-              "target": "Madárember"
+              "rounds": "even"
             }
           ]
         }
@@ -3656,7 +3692,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "heal_at_half",
+              "target": "Kargor Del Monr"
+            }
+          ]
+        }
+      ]
     },
     "164": {
       "id": 164,
@@ -6099,13 +6145,26 @@
           "eletero": 25,
           "tamadasi_kepesseg": 13,
           "vedettsegi_szint": 17,
-          "damage": "2-7"
+          "damage": "1-2"
         }
       ],
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "bonus_damage_on_hit",
+              "target": "Smaragd piton",
+              "parity": "odd",
+              "damage": "2-7",
+              "name": "Méreg"
+            }
+          ]
+        }
+      ]
     },
     "280": {
       "id": 280,
