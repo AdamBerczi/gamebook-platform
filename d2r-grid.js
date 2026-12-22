@@ -63,7 +63,7 @@ function initGridInventory() {
   const SLOT_LABEL = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak', ring: 'Gyűrű', amulet: 'Amulett' };
   const STAT_SHORT = { eletero: 'Életerő', tamadasi_kepesseg: 'Támadási képesség', vedettsegi_szint: 'Védettségi szint', szerencse: 'Szerencse', 'varazserő': 'Varázserő' };
   const isGold = it => /arany|pénz/i.test(it.name);
-  let rows = MIN_ROWS, drag = null, tipEl = null, hlEl = null, busy = false;
+  let lastItemTap = 0, rows = MIN_ROWS, drag = null, tipEl = null, hlEl = null, busy = false;
 
   document.body.insertAdjacentHTML('afterbegin', DEFS);
 
@@ -143,7 +143,7 @@ function initGridInventory() {
     const oldList = $('inventory-list'), panel = $('hud-item-panel');
     body.className = 'gi-body';
     body.innerHTML = `
-      <aside class="gi-panel gi-stats" aria-label="Attribútumok"><h3>Attribútumok</h3><div id="gi-stats"></div><div class="d2-tip gi-detail" id="gi-detail"></div></aside>
+      <aside class="gi-panel gi-stats" aria-label="Attribútumok"><h3>Attribútumok</h3><div id="gi-stats"></div></aside>
       <div class="gi-panel gi-main">
         <div class="gi-doll" id="gi-doll">
           <svg class="gi-fig" viewBox="0 0 200 330" aria-hidden="true"><g fill="#2a2c30" stroke="#000" stroke-width="2"><ellipse cx="100" cy="42" rx="22" ry="28"/><path d="M55 80q45-22 90 0l10 80-20 6-8 60h-54l-8-60-20-6z"/><path d="M62 230h34l-4 90H58zM104 230h34l4 90h-34z"/></g></svg>
@@ -152,6 +152,7 @@ function initGridInventory() {
         <h3>Hátizsák</h3>
         <div class="gi-bag" id="gi-bag" role="group" aria-label="Hátizsák"></div>
         <div class="gi-hint">Húzd a tárgyat, vagy koppints rá, majd a helyére.</div>
+        <div class="d2-tip gi-detail" id="gi-detail"></div>
         <div id="gi-hidden" hidden></div>
       </div>`;
     if (oldList) $('gi-hidden').append(oldList);
@@ -295,6 +296,7 @@ function initGridInventory() {
   const rowsOK = (y, h) => y + h <= rows + 3;
 
   function dropOn(el) {
+    if (performance.now() - lastItemTap < 500) return; // the click that follows a tap on an item
     const idx = selectedIndex();
     if (idx < 0) return;
     const ok = el.dataset.slot ? moveTo(idx, { slot: el.dataset.slot }) : moveTo(idx, { x: +el.dataset.x, y: +el.dataset.y });
@@ -336,7 +338,7 @@ function initGridInventory() {
     const onUp = ev => {
       window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
       if (!started) { // a tap: select, or move the selected item here
-        if (ev.type === 'pointerup') select(idx);
+        if (ev.type === 'pointerup') { lastItemTap = performance.now(); select(idx); }
         return;
       }
       const d = drag; d.g.remove(); clearTarget(); drag = null;
@@ -378,7 +380,15 @@ function initGridInventory() {
   build();
   wrap('renderInventory'); wrap('renderStats');
   new MutationObserver(() => { if (!overlay.hidden) render(); else hideTip(); }).observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
-  new MutationObserver(() => { document.querySelectorAll('#gi-bag .gi-item,#gi-doll .gi-item').forEach(b => b.classList.toggle('is-sel', Number(b.dataset.idx) === selectedIndex())); })
+  // Tapping an item (no hover on a tablet) pins its full tooltip above the action buttons
+  function syncSelection() {
+    const sel = selectedIndex();
+    document.querySelectorAll('#gi-bag .gi-item,#gi-doll .gi-item').forEach(b => b.classList.toggle('is-sel', Number(b.dataset.idx) === sel));
+    $('gi-detail')?.querySelector('.gi-tipcard')?.remove();
+    const it = sel >= 0 ? state.character.inventory[sel] : null;
+    if (it && $('hud-item-panel')) { const card = buildTip(it); card.className = 'gi-tipcard'; $('gi-detail').prepend(card); }
+  }
+  new MutationObserver(syncSelection)
     .observe($('hud-item-panel') || overlay, { attributes: true, attributeFilter: ['class', 'data-item-index'] });
   if (!overlay.hidden) render();
 }
