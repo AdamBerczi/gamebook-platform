@@ -1225,12 +1225,12 @@ function stripShopList(text, data) {
 // Rule-type classes that the combat window shows (enemyRuleNotes). A foe-ability sentence is only hidden from
 // the text when every kind of rule it mentions is covered by a rule of that class in the section's COMBAT event.
 const ENEMY_RULE_CLASSES = [
-  [/maradand|szív(ja)? el|nem gyógyítható|csökkent/i, ['stat_drain', 'permanent_damage', 'permanent_part', 'max_hit_drain', 'periodic_attack', 'mental_drain', 'luck_on_hit']],
-  [/mági|varázs(?:lat|er|ol|lás)/i,                   ['enemy_magic', 'no_magic', 'reflect_spells', 'only_magic', 'fixed_weapon_damage', 'charged_attack', 'scripted_spell']],
+  [/maradand|szív(ja)? el|nem gyógyítható|csökkent/i, ['stat_drain', 'permanent_damage', 'permanent_part', 'max_hit_drain', 'periodic_attack', 'mental_drain', 'luck_on_hit', 'random_stat_drain']],
+  [/mági|varázs(?:lat|er|ol|lás)/i,                   ['enemy_magic', 'no_magic', 'reflect_spells', 'only_magic', 'fixed_weapon_damage', 'charged_attack', 'scripted_spell', 'foe_spell_attack', 'spell_immunity', 'ally_fighters']],
   [/regenerál|gyógyul/i,                              ['enemy_regenerate']],
-  [/második kör|automatikus|újra ő támad|kör végén|minden körben(?![^.]*(?:varázsl|mági))|kétkörönként/i, ['periodic_attack', 'extra_attack_on_max', 'auto_hit', 'multi_attack', 'enemy_magic_rounds', 'ally_damage', 'attacks_last', 'regen_round', 'attacks_every', 'luck_gauntlet', 'scripted_spell']],
+  [/második kör|automatikus|újra ő támad|kör végén|minden körben(?![^.]*(?:varázsl|mági))|kétkörönként/i, ['periodic_attack', 'extra_attack_on_max', 'auto_hit', 'multi_attack', 'enemy_magic_rounds', 'ally_damage', 'attacks_last', 'regen_round', 'attacks_every', 'luck_gauntlet', 'scripted_spell', 'foe_first_always']],
   [/minden körben[^.]*(?:varázsl|mági)/i,             ['enemy_magic']],
-  [/elsőként|először|első kör|első csap|első támad|kezdeményez|utoljára/i, ['first_after_hit', 'enemy_first_round', 'player_first_round', 'enemy_magic', 'enemy_first_attack', 'charged_attack', 'player_pre_damage', 'attacks_last']],
+  [/elsőként|először|első kör|első csap|első támad|kezdeményez|utoljára/i, ['first_after_hit', 'enemy_first_round', 'player_first_round', 'enemy_magic', 'enemy_first_attack', 'charged_attack', 'player_pre_damage', 'attacks_last', 'foe_first_always', 'skip_first_round']],
   [/meghalsz/i,                                       ['death_roll']],
   [/mérgező|mérgez|bekezdés/i,                        ['poison_on_hit']],
   [/vonj le(?![^.]*regenerál)|vonnod|sebezték|sebez rajta/i, ['player_damage_penalty', 'ally_damage']],
@@ -1241,9 +1241,16 @@ const ENEMY_RULE_CLASSES = [
   [/üvegcs|visszagyógyul|a fele életerej|kimarad/i,    ['heal_at_half']],
   [/szerencse?pr[oó]b[aá]?t? kell dobnod|védettség első értéke|25 életerőpont/i, ['luck_gauntlet']],
   [/tönkre|megszűnik a mágikus|melyik tárgyat/i,       ['destroys_magic_item']],
-  [/hatoldalú|páros|páratlan|méreg hatás/i,           ['bonus_damage_on_hit']],
+  [/hatoldalú|páros|páratlan|méreg hatás/i,           ['bonus_damage_on_hit', 'mental_drain']],
   [/főnök/i,                                          ['scripted_spell']],
   [/kire támad|társaidat/i,                           ['attacks_you_on']],
+  [/mindig először|minden körben először/i,            ['foe_first_always']],
+  [/segítségére siet|csatlakoz/i,                      ['joins_round']],
+  [/nyílvessz|nyíl\b|(?:^|\s)íj(?:\s|$)|tetejéről|kötélen/i,      ['ranged_arrows']],
+  [/nullára csökken/i,                                 ['random_stat_drain']],
+  [/immúnis|ártalmatlanul/i,                           ['spell_immunity', 'no_magic', 'only_magic']],
+  [/fagysugár|tűztükör/i,                              ['foe_spell_attack', 'spell_immunity']],
+  [/mindenképpen a|varázslót támad|ogárt támad|elbájol/i, ['targets_ally', 'ally_fighters']],
   [/kétszer|háromszor|négyszer|két feje|\d\s*,\s*\d+\s*[-–]\s*\d+|\d\s*\/\s*\d/i, ['multi_attack', 'attack_damages']],
 ];
 
@@ -1275,6 +1282,7 @@ function stripEnemyStats(text, enemies, ruleTypes) {
     String.raw`\d+(?:\s*[-–]\s*\d+)?\s+egyenként\s+életerő|főértéked[^.]*csökken|szerencsepróbát kell tenni|szédelegni`,
     String.raw`m[áa]gi[áa]j?[áa]?val (?:támad|harcol)|előbb mágiával|varázserej\p{L}* (?:fogja )?használ|varázsereje segítségével`,
     String.raw`első támadásakor|mindenképpen utoljára|kire támad|ártó kéz|varázslataikat használják|támadó dobás szükséges`,
+    String.raw`mentális csapás|minden körben először|páratlan szám, nem történik|vissza sem tud támadni|siet a segítségére|épület tetejéről|nyílvesszője|sikeres támadásával maradandóan|nullára csökken|Fagysugár jellegű|igazi haszna csak|ártalmatlanul süt|mindenképpen a varázslót|Döntsd el kockadobással|Amikor elfogy, a fickó|a pallosos alak rád fog támadni`,
     String.raw`páratlan,? akkor|méreg hatásától|egy körben csak az egyik|a másik körben a másik|nem egyedül|üvegcs|visszagyógyul|szerencse?pr[oó]b[aá]?t? kell dobnod|védettség első értéke|tönkreteszi|melyik tárgyat tette tönkre|hatoldalú kockával|a főnök[^.]*varázsl|csak minden második körben`,
   ].join('|'), 'iu');
   const playerEvent = /veszít(?:esz|ek)|vonj le magadtól|lapozz|\?/iu;
@@ -2125,7 +2133,14 @@ function renderCombatBlock(container, data) {
       if (rule.type === 'first_after_hit')   obj._firstAfterHit = true;        // once it has hurt you it strikes first
       if (rule.type === 'extra_attack_on_max') obj._extraOnMax = true;         // a maximum damage roll gives it another attack
       if (rule.type === 'reflect_spells')    obj._reflectSpells = true;        // d6 1-3: your spell hits you instead
-      if (rule.type === 'skip_first_round')  obj._skipFirstRound = true;       // does not attack in round one
+      if (rule.type === 'skip_first_round')  { obj._skipFirstRound = true; if (rule.reason) obj._skipReason = rule.reason; } // does not attack in round one
+      if (rule.type === 'joins_round')       obj._joinRound = rule.round;      // reinforcement: takes no part before this round (fights once the fighters of the earlier rounds are done)
+      if (rule.type === 'ranged_arrows')     obj._arrows = rule.arrows;        // shoots from a rooftop: cannot be reached until the arrows run out, then fights hand to hand
+      if (rule.type === 'random_stat_drain') obj._randStatDrain = rule;        // every hit permanently drains one stat chosen by a die; death_at_zero: a stat at 0 means death
+      if (rule.type === 'spell_immunity')    obj._spellImmuneExcept = rule.except || [];  // every attack spell except the listed ones is wasted on it
+      if (rule.type === 'targets_ally')      obj._targetsAlly = rule.ally;     // strikes that ally while it lives instead of you
+      if (rule.type === 'foe_spell_attack')  obj._spellAttack = rule;          // its blow is a named spell: a defence spell may answer it (defense_halves: halves instead of stopping)
+      if (rule.type === 'dormant')           obj._dormant = true;              // stays out of the fight until an ally turns on you
       if (rule.type === 'first_round_bonus') obj._firstRoundBonus = rule;      // your first strike on it: +roll, damage x mult
       if (rule.type === 'mirror_player') {
         // The foe has the player's current stats and fights with the same weapon
@@ -2151,6 +2166,9 @@ function renderCombatBlock(container, data) {
     noFlee: specialRules.some(r => r.type === 'no_flee'),
     noMagic: specialRules.some(r => r.type === 'no_magic'),
     enemyFirstRound: specialRules.some(r => r.type === 'enemy_first_round'),
+    foeFirstAlways: specialRules.some(r => r.type === 'foe_first_always'),
+    allies: (specialRules.find(r => r.type === 'ally_fighters')?.allies || []).map(a => ({ ...a, currentHp: a.eletero, _mp: a.varazsero || 0 })),
+    allyHostile: specialRules.find(r => r.type === 'ally_fighters')?.turns_hostile || null,
     maxAttackers: specialRules.find(r => r.type === 'max_attackers') || null,
     rearAttack: specialRules.find(r => r.type === 'rear_attack') || null,
     gauntlet: specialRules.find(r => r.type === 'luck_gauntlet') || null,
@@ -2262,7 +2280,15 @@ function enemyRuleNotes(e) {
   if (e._extraOnMax) n.push('maximális sebzésnél újra támad');
   if (e._reflectSpells) n.push('a rá mondott varázslatot 1-3 dobásnál visszaveri');
   if (e._poison) n.push(`mérgező: ${e._poison.message || 'bekezdésenként életerőt veszítesz'}`);
-  if (e._skipFirstRound) n.push('az első körben nem támad');
+  if (e._skipFirstRound) n.push(e._skipReason ? 'az első körben nem tud visszatámadni' : 'az első körben nem támad');
+  if (e._joinRound && !e._joined) n.push(`a(z) ${e._joinRound}. körben csatlakozik a harchoz`);
+  if (e._arrows > 0) n.push(`épület tetejéről lő, amíg van nyílvesszője (${e._arrows} db); addig nem érheted el, utána leereszkedik és kardjával harcol`);
+  if (e._randStatDrain) { const r = e._randStatDrain; n.push(`minden találata maradandóan ${r.amount || 1} ponttal csökkenti egy értékedet (d6 dönt: ${(r.stats || ['eletero', 'tamadasi_kepesseg', 'vedettsegi_szint']).map(st).join(' / ')})${r.death_at_zero ? ' — ha bármelyik nullára csökken, meghaltál' : ''}`); }
+  if (e._spellImmuneExcept) n.push(`minden támadó varázslat hatástalan rajta, kivéve: ${e._spellImmuneExcept.join(', ') || '—'}`);
+  if (e._spellAttack) n.push(`támadása ${e._spellAttack.spell} varázslat${e._spellAttack.defense_halves ? ' — a védő varázslat felezi a sebzését' : ''}`);
+  if (e._targetsAlly) n.push(`míg ${e._targetsAlly} él, őt támadja, nem téged`);
+  if (e._dormant) n.push('szövetségesből ellenséggé válik, ha a másik szövetséges elesik');
+  if (state.combat?.foeFirstAlways && e === state.combat.enemies[0]) n.push('minden körben először támad (nem a kezdeményezés dönt)');
   if (e._consecLose) n.push(`${e._consecLose} egymás utáni találata a harc elvesztését jelenti`);
   if (e._fixedWeaponDamage) n.push(`fegyverrel mindig ${e._fixedWeaponDamage} sebzést szenved`);
   if (e._yieldHp) n.push(`${e._yieldHp} ÉP alatt megadja magát`);
@@ -2273,7 +2299,7 @@ function renderCombatUI(block) {
   const combat = state.combat;
   const player = state.character.current;
   const enemyRows = combat.enemies.map((e, i) => `
-    <div class="combatant enemy-side" id="combatant-enemy-${i}">
+    <div class="combatant enemy-side" id="combatant-enemy-${i}"${e._dormant ? ' style="display:none"' : ''}>
       <div class="combatant-name ${e.currentHp <= 0 ? 'dead' : ''}">${e.name}</div>
       <div class="combatant-hp">
         <div class="combatant-hp-bar-wrap">
@@ -2290,6 +2316,7 @@ function renderCombatUI(block) {
 
   block.innerHTML = `
     <div class="system-block-title">Harc</div>
+    ${allyRowsHtml()}
     <div class="combat-layout">
       <div class="combatant player-side">
         <div class="combatant-name">Te</div>
@@ -2314,8 +2341,18 @@ function renderCombatUI(block) {
 }
 
 function livingEnemies() {
-  return state.combat.enemies.map((e, i) => ({ ...e, idx: i })).filter(e => e.currentHp > 0);
+  const c = state.combat;
+  const all = c.enemies.map((e, i) => ({ ...e, idx: i })).filter(e => e.currentHp > 0 && !e._dormant);
+  const active = all.filter(e => !e._joinRound || e._joined);
+  if (!active.length && all.length) {
+    // nobody is left of the first fighters: the reinforcements are on the spot at once
+    for (const e of all) { c.enemies[e.idx]._joined = true; addCombatLog(`${e.name} is csatlakozik a harchoz!`); }
+    return all.map(e => ({ ...c.enemies[e.idx], idx: e.idx }));
+  }
+  return active;
 }
+// Foes the player can strike now (an archer on a rooftop is out of reach while he still has arrows)
+function reachableEnemies() { return livingEnemies().filter(e => !(e._arrows > 0)); }
 
 function rollInitiative() { runDice(rollInitiativeG()); }
 function* rollInitiativeG() {
@@ -2337,8 +2374,9 @@ function* rollInitiativeG() {
     showEnemyTurn();
     return;
   }
-  if (state.flags?.cursedMask || playerRoll < enemyRoll) {
+  if (state.flags?.cursedMask || state.combat.foeFirstAlways || playerRoll < enemyRoll) {
     if (state.flags?.cursedMask) addCombatLog('Az átkozott maszk miatt az ellenfeled kezd!');
+    else if (state.combat.foeFirstAlways) addCombatLog(`${names} minden körben először támad (a könyv szerint)!`);
     else addCombatLog(`${names} támad először!`);
     state.combat.enemyStarted = true;
     showEnemyTurn();
@@ -2369,8 +2407,15 @@ function showPlayerTurn() {
     return;
   }
   const actions     = document.getElementById('combat-actions');
-  const alive       = livingEnemies();
+  const alive       = reachableEnemies();
   const multiTarget = alive.length > 1;
+  if (!alive.length && livingEnemies().length) {
+    const c = state.combat;
+    addCombatLog(`${livingEnemies().map(x => x.name).join(', ')} nem érhető el — kivárod a támadását.`);
+    actions.replaceChildren();
+    combatTurnTimer = setTimeout(() => { combatTurnTimer = null; if (combatIsCurrent(c)) showEnemyTurn(); }, 900);
+    return;
+  }
 
   if (canCastSpell()) {
     actions.innerHTML = `
@@ -2391,7 +2436,7 @@ function showPlayerTurn() {
 
 function showTargetButtons(mode) {
   const actions = document.getElementById('combat-actions');
-  const alive   = livingEnemies();
+  const alive   = reachableEnemies();
   hideCombatSpellbar();
   const label   = mode === 'spell' ? 'Kire sütsz varázslatot?' : 'Kit támadsz?';
   actions.innerHTML = `
@@ -2809,11 +2854,11 @@ function showSpellPicker(multiTarget) {
     onCancel: () => { hideCombatSpellbar(); spellButton?.focus({preventScroll:true}); },
     onConfirm: (spell, cost) => {
       hideCombatSpellbar();
-      if (multiTarget && livingEnemies().length > 1) {
+      if (multiTarget && reachableEnemies().length > 1) {
         state.combat._pendingSpell = {spell, cost};
         showTargetButtons('spell');
       } else {
-        const target = livingEnemies()[0];
+        const target = reachableEnemies()[0];
         if (target) resolveSpellDamage(spell, cost, target.idx);
       }
     }
@@ -2841,6 +2886,11 @@ function* resolveSpellDamageG(spell, cost, targetIdx) {
       showEnemyTurn();
       return;
     }
+  }
+  if (enemy._spellImmuneExcept && !enemy._spellImmuneExcept.includes(spell.name)) {
+    addCombatLog(`${spell.name}: ártalmatlanul süt el ${enemy.name} ellen (${spell.cost} VE elveszett).`);
+    showEnemyTurn();
+    return;
   }
   let dmg = 0;
   const numericDmg = parseInt(spell.damage);
@@ -3084,7 +3134,7 @@ function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
   }
 
   // Gyorsító ital: second swing this round (only once per round)
-  const stillAlive = livingEnemies();
+  const stillAlive = reachableEnemies();
   if (combat.speedPotion && !secondAttack && stillAlive.length > 0) {
     addCombatLog('⚡ Gyorsító ital: második csapás!');
     document.getElementById('combat-actions').replaceChildren();
@@ -3108,7 +3158,7 @@ async function resolveAllEnemiesAttack() {
   combat.phase = 'enemy';
   const resumed = !!combat._resumedEnemy;   // continuing an enemy phase that a closed tab interrupted: nothing is rolled twice
   combat._resumedEnemy = false;
-  if (!resumed) { combat.round = (combat.round || 0) + 1; combat._attacked = []; combat._dotDone = false; combat._postLoop = false; combat._cur = null; }
+  if (!resumed) { combat.round = (combat.round || 0) + 1; combat._attacked = []; combat._dotDone = false; combat._allyDone = false; combat._postLoop = false; combat._cur = null; }
   combat._attacked = combat._attacked || [];
   let player = state.character.current;
   const alive  = livingEnemies();
@@ -3137,6 +3187,13 @@ async function resolveAllEnemiesAttack() {
   combat._dotDone = true;
   // Check if all died from DoT
   if (livingEnemies().length === 0) { combatVictory(); return; }
+  // allies (the book's fighters at your side) strike first, then the foes answer
+  if (combat.allies?.some(a => a.currentHp > 0) && !combat._allyDone) {
+    combat._allyDone = true;   // saved with the fight: a resumed round does not let the allies strike twice
+    await allyPhase();
+    if (!combatIsCurrent(combat)) return;
+    if (livingEnemies().length === 0) { combatVictory(); return; }
+  }
 
   // ── Each living enemy attacks (attacks_last foes come after the others) ──
   if (!resumed) {   // (a resumed enemy phase already did these: nothing is rolled or drawn twice)
@@ -3183,6 +3240,12 @@ async function resolveAllEnemiesAttack() {
     await combatPause(600);
     if (!combatIsCurrent(combat)) return;
 
+    // targets_ally: while that ally lives the foe fights it, not you
+    if (enemy._targetsAlly) {
+      const al = (combat.allies || []).find(a => a.name === enemy._targetsAlly && a.currentHp > 0);
+      if (al) { await foeHitsAlly(enemy, al); if (!combatIsCurrent(combat)) return; continue; }
+    }
+
     if (state.party) { await partyPickTarget(enemy); if (!combatIsCurrent(combat)) return; player = state.character.current; }
 
     // Fullasztás: skip turn
@@ -3220,7 +3283,7 @@ async function resolveAllEnemiesAttack() {
 
     // skip_first_round: e.g. a beggar who still has to get up
     if (enemy._skipFirstRound && combat.round === 1) {
-      addCombatLog(`${enemy.name} még feltápászkodik, az első körben nem támad.`);
+      addCombatLog(enemy._skipReason || `${enemy.name} még feltápászkodik, az első körben nem támad.`);
       continue;
     }
 
@@ -3307,6 +3370,10 @@ async function resolveAllEnemiesAttack() {
       // enemy_first_attack: its opening strike has other stats; charged_attack: the first N strikes use a special damage (spells…)
       const firstAtk = enemy._firstAttack && !enemy._firstAttackUsed ? enemy._firstAttack : null;
       const atkTk = (firstAtk?.tk ?? enemy.tamadasi_kepesseg) + aeBonus + (combat.rearIdx === e.idx ? (combat.rearAttack?.tk || 0) : 0);
+      if (enemy._arrows > 0) {
+        enemy._arrows--;
+        addCombatLog(`${enemy.name} lő egy nyílvesszőt (${enemy._arrows} maradt).${enemy._arrows === 0 ? ' Ez volt az utolsó: leereszkedik, és a következő körtől rövidkarddal harcol.' : ''}`);
+      }
       const charged = enemy._charged && enemy._charged.left > 0 ? enemy._charged : null;
       if (charged) { charged.left--; addCombatLog(`${enemy.name}: ${charged.name} (${charged.left} maradt).`); }
       let roll = 0, power = 0;
@@ -3325,9 +3392,19 @@ async function resolveAllEnemiesAttack() {
       if (firstAtk) enemy._firstAttackUsed = true;
       if (power > player.vedettsegi_szint) {
         if (state.party) { partyAnnounce(`💥 ${enemy.name} <b>TALÁLT</b> — ${esc(state.character.name)} megsebesült!`, 'enemy'); await combatPause(1100); if (!combatIsCurrent(combat)) return; }
+        // foe_spell_attack: the blow is a named spell; a matching defence spell stops it (or halves it, defense_halves)
+        let spellHalved = false;
+        if (enemy._spellAttack) {
+          addCombatLog(`${enemy.name} ${enemy._spellAttack.spell} varázslatot küld rád!`);
+          const stopped = await offerDefenseSpell({ name: enemy._spellAttack.spell }, enemy);
+          if (!combatIsCurrent(combat)) return;
+          if (stopped && enemy._spellAttack.defense_halves) spellHalved = true;
+          else if (stopped) continue;
+        }
         const attackRange = charged ? charged.damage : (enemy._attackDamages?.[atk] ?? enemy.damage);
         diceLabel = `${enemy.name} sebzése`;
         let dmg = enemy._autoHit !== undefined ? enemy._autoHit : await runDiceP(calcDamageG(attackRange));
+        if (spellHalved) { dmg = Math.ceil(dmg / 2); addCombatLog('A védekező varázslat felére csökkenti a sebzést.'); }
         if (firstAtk?.damage_mult && dmg > 0) { dmg *= firstAtk.damage_mult; addCombatLog(`Első támadás: a sebzés ${firstAtk.damage_mult}-szeres!`); }
         const rawDmg = dmg;
         const rangeHi = parseInt(String(attackRange || '').replace(/[–—]/g, '-').split('-')[1]);
@@ -3423,6 +3500,18 @@ async function resolveAllEnemiesAttack() {
           player[stat] = Math.max(0, (player[stat] || 0) - amount);
           const statNames = { tamadasi_kepesseg: 'Támadási képesség', vedettsegi_szint: 'Védettségi szint', szerencse: 'Szerencse' };
           addCombatLog(`${enemy.name}: ${statNames[stat] || stat} −${amount} (marad: ${player[stat]})`);
+        }
+        // random_stat_drain: a d6 picks which stat loses a point for good; a stat at 0 means death
+        if (enemy._randStatDrain && player.eletero > 0) {
+          const rs = enemy._randStatDrain, list = rs.stats || ['eletero', 'tamadasi_kepesseg', 'vedettsegi_szint'], amt = rs.amount || 1;
+          diceLabel = `${enemy.name}: melyik érték csökken?`;
+          const sr = await runDiceP(d6G());
+          const k = list[Math.min(list.length - 1, Math.floor((sr - 1) * list.length / 6))];
+          player[k] = Math.max(0, (player[k] || 0) - amt);
+          if (state.character.max?.[k] !== undefined) state.character.max[k] = Math.max(0, state.character.max[k] - amt);
+          if (state.character.base?.[k] !== undefined) state.character.base[k] = Math.max(0, state.character.base[k] - amt);
+          addCombatLog(`${enemy.name}: ${STAT_LABELS[k] || k} −${amt}, maradandóan (marad: ${player[k]}).`);
+          if (rs.death_at_zero && player[k] <= 0) { addCombatLog(`${STAT_LABELS[k] || k} nullára csökkent — meghaltál!`); player.eletero = 0; }
         }
         renderStats();
         updatePlayerHpBar();
@@ -3555,7 +3644,104 @@ async function resolveAllEnemiesAttack() {
     showEnemyTurn();
     return;
   }
+  // joins_round: reinforcements arrive for the next round
+  for (const en of combat.enemies) {
+    if (en._joinRound && !en._joined && !en._dormant && en.currentHp > 0 && combat.round + 1 >= en._joinRound) { en._joined = true; addCombatLog(`${en.name} csatlakozik a harchoz!`); }
+  }
   showPlayerTurn();
+}
+
+// Fighters at your side (Sólyomlovag 195): they hit the foe each round with their own stats; when one dies another may turn on you
+async function allyPhase() {
+  const combat = state.combat;
+  for (const al of combat.allies) {
+    if (al.currentHp <= 0) continue;
+    const foes = livingEnemies();
+    if (!foes.length) return;
+    const foe = combat.enemies[(foes.find(f => f.name === al.attacks) || foes[0]).idx];
+    await combatPause(500);
+    if (!combatIsCurrent(combat)) return;
+    let dmg = 0, how = '';
+    if (al._mp > 0) {
+      for (let tries = 0; tries < 5 && !dmg; tries++) {
+        diceLabel = `${al.name} varázslata`;
+        const cr = await runDiceP(roll2d6G());
+        const s = (rules.attack_spells || []).find(x => x.roll === cr);
+        const cost = s && s.cost !== 'mind' ? s.cost : 99;
+        if (s && !isNaN(parseInt(s.damage)) && cost <= al._mp) { al._mp -= cost; dmg = parseInt(s.damage); how = `${s.name} (${al._mp} VE marad)`; }
+      }
+    }
+    if (dmg) {
+      addCombatLog(`${al.name} ${how}: ${foe.name} −${dmg} ÉL.`);
+    } else {
+      diceLabel = `${al.name} támadása`;
+      const r = await runDiceP(roll2d6G());
+      const power = r + al.tamadasi_kepesseg;
+      addCombatLog(`${al.name}: ${r} + ${al.tamadasi_kepesseg} = ${power} vs ${foe.vedettsegi_szint}`);
+      if (power <= foe.vedettsegi_szint) { addCombatLog(`${al.name} elvétette a csapást.`); continue; }
+      diceLabel = `${al.name} sebzése`;
+      dmg = await runDiceP(calcDamageG(al.damage));
+      addCombatLog(`${al.name} találata: ${foe.name} −${dmg} ÉL.`);
+    }
+    foe.currentHp -= dmg;
+    const fi = combat.enemies.indexOf(foe);
+    updateEnemyHpBar(fi);
+    if (foe.currentHp <= 0) { addCombatLog(`${foe.name} elesett!`); markEnemyDead(fi); if (!livingEnemies().length) return; }
+  }
+}
+
+async function foeHitsAlly(enemy, al) {
+  const combat = state.combat;
+  diceLabel = `${enemy.name} támadása (${al.name})`;
+  const r = await runDiceP(roll2d6G());
+  const power = r + enemy.tamadasi_kepesseg;
+  addCombatLog(`${enemy.name} ${al.name} ellen: ${r} + ${enemy.tamadasi_kepesseg} = ${power} vs ${al.vedettsegi_szint}`);
+  if (power <= al.vedettsegi_szint) { addCombatLog(`${al.name} kitért.`); return; }
+  diceLabel = `${enemy.name} sebzése`;
+  const dmg = await runDiceP(calcDamageG(enemy.damage));
+  al.currentHp -= dmg;
+  addCombatLog(`${enemy.name} találata: ${al.name} −${dmg} ÉL (marad: ${Math.max(0, al.currentHp)}).`);
+  updateAllyHpBar(combat.allies.indexOf(al));
+  if (al.currentHp <= 0) {
+    addCombatLog(`${al.name} elesett!`);
+    const h = combat.allyHostile;
+    if (h && h.when_dead === al.name) {
+      const idx = combat.enemies.findIndex(x => x.name === h.ally);
+      const mate = combat.allies.find(a => a.name === h.ally);
+      if (idx >= 0 && mate && mate.currentHp > 0) {
+        const hostile = combat.enemies[idx];
+        hostile._dormant = false;
+        hostile.currentHp = mate.currentHp;
+        mate.currentHp = 0;
+        updateAllyHpBar(combat.allies.indexOf(mate));
+        const row = document.getElementById(`combatant-enemy-${idx}`);
+        if (row) row.style.display = '';
+        updateEnemyHpBar(idx);
+        addCombatLog(`${hostile.name} ellened fordul, és az ogár védelmére kel!`);
+      }
+    }
+  }
+}
+
+function updateAllyHpBar(i) {
+  const a = state.combat.allies[i];
+  if (!a) return;
+  const bar = document.getElementById(`ally-hp-bar-${i}`), val = document.getElementById(`ally-hp-val-${i}`);
+  if (bar) bar.style.width = Math.max(0, a.currentHp / a.eletero * 100) + '%';
+  if (val) val.textContent = `${Math.max(0, a.currentHp)} ÉL`;
+  document.querySelector(`#combatant-ally-${i} .combatant-name`)?.classList.toggle('dead', a.currentHp <= 0);
+}
+
+function allyRowsHtml(escape = s => s) {
+  const al = state.combat.allies || [];
+  if (!al.length) return '';
+  return `<div class="combat-allies"><div class="combat-allies-title">Szövetségeseid</div>${al.map((a, i) => `
+    <div class="combatant ally-side" id="combatant-ally-${i}">
+      <div class="combatant-name ${a.currentHp <= 0 ? 'dead' : ''}">${escape(a.name)}</div>
+      <div class="combatant-hp"><div class="combatant-hp-bar-wrap"><div class="combatant-hp-bar player-bar" id="ally-hp-bar-${i}" style="width:${Math.max(0, a.currentHp / a.eletero * 100)}%"></div></div><span id="ally-hp-val-${i}">${Math.max(0, a.currentHp)} ÉL</span></div>
+      <div class="combatant-stat">Tám: ${a.tamadasi_kepesseg} &nbsp;|&nbsp; Véd: ${a.vedettsegi_szint} &nbsp;|&nbsp; Sebzés: ${escape(String(a.damage))}${a.varazsero ? ` &nbsp;|&nbsp; Varázserő: ${a.varazsero}` : ''}</div>
+      ${a.note ? `<div class="combatant-notes">${escape(a.note)}</div>` : ''}
+    </div>`).join('')}</div>`;
 }
 
 // A caster that is not one of the foes (jégmező harcosa 140: the boss) throws one random attack spell at you

@@ -499,7 +499,7 @@
     if (!state.party) return origCombatUI(block);
     const combat = state.combat;
     const enemyRows = combat.enemies.map((e, i) => `
-      <div class="combatant enemy-side" id="combatant-enemy-${i}">
+      <div class="combatant enemy-side" id="combatant-enemy-${i}"${e._dormant ? ' style="display:none"' : ''}>
         <div class="combatant-name ${e.currentHp <= 0 ? 'dead' : ''}">${esc(e.name)}</div>
         <div class="combatant-hp">
           <div class="combatant-hp-bar-wrap"><div class="combatant-hp-bar enemy-bar" id="enemy-hp-bar-${i}" style="width: ${e.currentHp <= 0 ? 0 : 100}%"></div></div>
@@ -513,6 +513,7 @@
     block.innerHTML = `
       <div class="system-block-title">Harc</div>
       <div class="party-turn" id="party-turn">Kezdeményezés…</div>
+      ${allyRowsHtml(esc)}
       <div class="combat-actions" id="combat-actions"></div>
       <div class="party-fight">
         <div class="party-heroes" id="party-heroes"></div>
@@ -576,8 +577,8 @@
       addCombatLog(`${names} első csapása biztos (a könyv szerint az első körben az övé a kezdeményezés)!`);
       showEnemyTurn(); return;
     }
-    if (state.flags?.cursedMask || heroRoll < enemyRoll) {
-      addCombatLog(`${names} támad először!`);
+    if (state.flags?.cursedMask || combat.foeFirstAlways || heroRoll < enemyRoll) {
+      addCombatLog(combat.foeFirstAlways ? `${names} minden körben először támad (a könyv szerint)!` : `${names} támad először!`);
       combat.enemyStarted = true; showEnemyTurn();
     } else { addCombatLog('A hősök támadnak először!'); showPlayerTurn(); }
   };

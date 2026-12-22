@@ -4203,6 +4203,13 @@
           "tamadasi_kepesseg": 16,
           "vedettsegi_szint": 14,
           "damage": "2-12"
+        },
+        {
+          "name": "Pallosos ember",
+          "eletero": 28,
+          "tamadasi_kepesseg": 15,
+          "vedettsegi_szint": 16,
+          "damage": "3-8"
         }
       ],
       "is_ending": false,
@@ -4213,9 +4220,40 @@
           "kind": "COMBAT",
           "special_rules": [
             {
-              "type": "multi_attack",
-              "count": 1,
-              "target": "Ogár"
+              "type": "ally_fighters",
+              "allies": [
+                {
+                  "name": "Pallosos ember",
+                  "eletero": 28,
+                  "tamadasi_kepesseg": 15,
+                  "vedettsegi_szint": 16,
+                  "damage": "3-8",
+                  "attacks": "Ogár"
+                },
+                {
+                  "name": "Varázsló",
+                  "eletero": 21,
+                  "tamadasi_kepesseg": 9,
+                  "vedettsegi_szint": 14,
+                  "damage": "2-4",
+                  "varazsero": 22,
+                  "attacks": "Ogár",
+                  "note": "varázslataival támadja az ogárt, ha elfogy a varázserő, törével harcol"
+                }
+              ],
+              "turns_hostile": {
+                "when_dead": "Varázsló",
+                "ally": "Pallosos ember"
+              }
+            },
+            {
+              "type": "targets_ally",
+              "target": "Ogár",
+              "ally": "Varázsló"
+            },
+            {
+              "type": "dormant",
+              "target": "Pallosos ember"
             }
           ]
         }

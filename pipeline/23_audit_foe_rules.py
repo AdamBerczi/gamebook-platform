@@ -54,6 +54,7 @@ def per_round_regen():
 def main():
     per_round_regen()
     printed_rules_round_two()
+    printed_rules_round_three()
     # Mágusok Tornya 179: the companions wound the demon (2d6 every round); it attacks you only on a 5 or 6
     path, d = load('magusok-tornya')
     sec = section(d, 179)
@@ -134,6 +135,57 @@ def printed_rules_round_two():
     sec = section(d, 150)
     add_rule(sec, {'type': 'multi_attack', 'target': 'Madárember', 'count': 2}, replace_types=('multi_attack',))
     add_rule(sec, {'type': 'enemy_magic', 'target': 'Madárember', 'mp': 23, 'rounds': 'even'}, replace_types=('enemy_magic',))
+    save(path, d)
+
+
+def printed_rules_round_three():
+    """Rules that needed a new mechanic: a foe that always strikes first, reinforcements, an archer out of reach,
+    a ghost that drains stats (a stat at 0 = death), spell-immune frost foe, fighters at your side."""
+    path, d = load('halalvadasz')
+    for sid in (205, 251):
+        add_rule(section(d, sid), {'type': 'foe_first_always'}, replace_types=('foe_first_always',))
+    save(path, d)
+
+    path, d = load('a-magus-kuldetese')
+    sec = section(d, 94)
+    sec['enemies'][1]['name'] = 'Első társ'
+    sec['enemies'][2]['name'] = 'Második társ'
+    add_rule(sec, {'type': 'skip_first_round', 'target': 'Kopasz fickó', 'reason': 'Kopasz fickó az első körben vissza sem tud támadni (a könyv szerint).'}, replace_types=('skip_first_round',))
+    for nm in ('Első társ', 'Második társ'):
+        add_rule(sec, {'type': 'joins_round', 'target': nm, 'round': 2}, replace_types=('joins_round',))
+    for sid in (25, 91, 191):
+        add_rule(section(d, sid), {'type': 'ranged_arrows', 'target': 'Íjász', 'arrows': 5}, replace_types=('ranged_arrows',))
+    save(path, d)
+
+    path, d = load('a-jegmezo-harcosa')
+    for sid in (157, 246):
+        sec = section(d, sid)
+        enemy(sec, 'Szellem')['damage'] = '0-0'   # a hit only drains a stat
+        add_rule(sec, {'type': 'random_stat_drain', 'target': 'Szellem', 'stats': ['eletero', 'tamadasi_kepesseg', 'vedettsegi_szint'], 'amount': 1, 'death_at_zero': True}, replace_types=('random_stat_drain',))
+    save(path, d)
+
+    path, d = load('oserok-ura')
+    sec = section(d, 251)
+    # The text says its frost spells do d6, the stat block 2-12: the stat block is used (change `damage` here to read it the other way)
+    add_rule(sec, {'type': 'spell_immunity', 'target': 'Jéglény', 'except': ['Tűzlehelet', 'Tűztükör']}, replace_types=('spell_immunity',))
+    add_rule(sec, {'type': 'foe_spell_attack', 'target': 'Jéglény', 'spell': 'Fagysugár', 'defense_halves': True}, replace_types=('foe_spell_attack',))
+    add_rule(sec, {'type': 'no_flee'}, replace_types=('no_flee',))
+    save(path, d)
+
+    path, d = load('solyomlovag')
+    sec = section(d, 195)
+    if not any(e['name'] == 'Pallosos ember' for e in sec['enemies']):
+        sec['enemies'].append({'name': 'Pallosos ember', 'eletero': 28, 'tamadasi_kepesseg': 15, 'vedettsegi_szint': 16, 'damage': '3-8'})
+    ev = next(e for e in sec['events'] if e.get('kind') == 'COMBAT')
+    ev['special_rules'] = [r for r in ev['special_rules'] if r.get('type') != 'multi_attack']
+    allies = [
+        {'name': 'Pallosos ember', 'eletero': 28, 'tamadasi_kepesseg': 15, 'vedettsegi_szint': 16, 'damage': '3-8', 'attacks': 'Ogár'},
+        {'name': 'Varázsló', 'eletero': 21, 'tamadasi_kepesseg': 9, 'vedettsegi_szint': 14, 'damage': '2-4', 'varazsero': 22, 'attacks': 'Ogár',
+         'note': 'varázslataival támadja az ogárt, ha elfogy a varázserő, törével harcol'},
+    ]
+    add_rule(sec, {'type': 'ally_fighters', 'allies': allies, 'turns_hostile': {'when_dead': 'Varázsló', 'ally': 'Pallosos ember'}}, replace_types=('ally_fighters',))
+    add_rule(sec, {'type': 'targets_ally', 'target': 'Ogár', 'ally': 'Varázsló'}, replace_types=('targets_ally',))
+    add_rule(sec, {'type': 'dormant', 'target': 'Pallosos ember'}, replace_types=('dormant',))
     save(path, d)
 
 

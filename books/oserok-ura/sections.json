@@ -5234,7 +5234,30 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "spell_immunity",
+              "target": "Jéglény",
+              "except": [
+                "Tűzlehelet",
+                "Tűztükör"
+              ]
+            },
+            {
+              "type": "foe_spell_attack",
+              "target": "Jéglény",
+              "spell": "Fagysugár",
+              "defense_halves": true
+            },
+            {
+              "type": "no_flee"
+            }
+          ]
+        }
+      ]
     },
     "252": {
       "id": 252,

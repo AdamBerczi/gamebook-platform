@@ -619,6 +619,11 @@
               "type": "enemy_first_round"
             },
             {
+              "type": "ranged_arrows",
+              "target": "Íjász",
+              "arrows": 5
+            },
+            {
               "type": "enemy_first_attack",
               "target": "Rejtőzködő alak",
               "tk": 12,
@@ -2103,7 +2108,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "ranged_arrows",
+              "target": "Íjász",
+              "arrows": 5
+            }
+          ]
+        }
+      ]
     },
     "92": {
       "id": 92,
@@ -2181,14 +2197,14 @@
           "damage": "1-6"
         },
         {
-          "name": "Társ",
+          "name": "Első társ",
           "eletero": 15,
           "tamadasi_kepesseg": 10,
           "vedettsegi_szint": 10,
           "damage": "1-6"
         },
         {
-          "name": "Társ ",
+          "name": "Második társ",
           "eletero": 15,
           "tamadasi_kepesseg": 10,
           "vedettsegi_szint": 10,
@@ -2204,6 +2220,21 @@
           "special_rules": [
             {
               "type": "player_first_round"
+            },
+            {
+              "type": "skip_first_round",
+              "target": "Kopasz fickó",
+              "reason": "Kopasz fickó az első körben vissza sem tud támadni (a könyv szerint)."
+            },
+            {
+              "type": "joins_round",
+              "target": "Első társ",
+              "round": 2
+            },
+            {
+              "type": "joins_round",
+              "target": "Második társ",
+              "round": 2
             }
           ]
         }
@@ -4503,6 +4534,11 @@
               "target": "Rejtőzködő alak",
               "roll": 4,
               "damage_mult": 2
+            },
+            {
+              "type": "ranged_arrows",
+              "target": "Íjász",
+              "arrows": 5
             }
           ]
         }

@@ -4637,6 +4637,9 @@
             },
             {
               "type": "no_magic"
+            },
+            {
+              "type": "foe_first_always"
             }
           ]
         }
@@ -5680,6 +5683,9 @@
             },
             {
               "type": "no_magic"
+            },
+            {
+              "type": "foe_first_always"
             }
           ]
         }
