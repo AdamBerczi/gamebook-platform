@@ -53,6 +53,7 @@ def per_round_regen():
 
 def main():
     per_round_regen()
+    printed_rules_round_two()
     # Mágusok Tornya 179: the companions wound the demon (2d6 every round); it attacks you only on a 5 or 6
     path, d = load('magusok-tornya')
     sec = section(d, 179)
@@ -95,6 +96,44 @@ def main():
     add_rule(sec, {'type': 'enemy_regenerate', 'target': 'Majomember', 'amount': 1, 'per_round': True}, replace_types=('enemy_regenerate',))
     add_rule(sec, {'type': 'luck_on_hit', 'target': 'Majomember', 'stat': 'tamadasi_kepesseg', 'amount': 1}, replace_types=('luck_on_hit',))
     add_rule(section(d, 197), {'type': 'attacks_last', 'target': 'A csatabárdos'}, replace_types=('attacks_last',))
+    save(path, d)
+
+
+def printed_rules_round_two():
+    """More exact printed rules: every-second-round attackers, potion at half life, magic-item destroyer, venom roll,
+    the Emlékfaló luck test, rear attacks, one attacker per round, the boss's round-2 spell."""
+    path, d = load('a-magus-kuldetese')
+    add_rule(section(d, 157), {'type': 'attacks_every', 'target': 'Lovag', 'every': 2}, replace_types=('attacks_every',))
+    add_rule(section(d, 155), {'type': 'rear_attack', 'tk': 2}, replace_types=('rear_attack',))
+    add_rule(section(d, 211), {'type': 'enemy_first_attack', 'target': 'Fekete köpenyes alak', 'damage_mult': 2}, replace_types=('enemy_first_attack',))
+    for sid in (82, 286):
+        add_rule(section(d, sid), {'type': 'destroys_magic_item', 'target': 'Légy'}, replace_types=('destroys_magic_item',))
+    save(path, d)
+
+    path, d = load('solyomlovag')
+    add_rule(section(d, 197), {'type': 'attacks_every', 'target': 'A törött orrú', 'every': 2, 'tk_bonus': 3, 'only_with_allies': True}, replace_types=('attacks_every',))
+    for sid in (97, 287):
+        sec = section(d, sid)
+        enemy(sec, 'Emlékfaló')['vedettsegi_szint'] = 15
+        add_rule(sec, {'type': 'vs_after_hit', 'target': 'Emlékfaló', 'vs': 6}, replace_types=('vs_after_hit',))
+        add_rule(sec, {'type': 'luck_gauntlet', 'fail_goto': 43}, replace_types=('luck_gauntlet',))
+        for c in sec['choices']:
+            if c['target'] == 43:
+                c['combat_fail_only'] = True
+    save(path, d)
+
+    path, d = load('a-jegmezo-harcosa')
+    add_rule(section(d, 58), {'type': 'max_attackers', 'count': 1, 'rotate': True}, replace_types=('max_attackers',))
+    add_rule(section(d, 163), {'type': 'heal_at_half', 'target': 'Kargor Del Monr'}, replace_types=('heal_at_half',))
+    for sid, name in ((70, 'Smaragd piton'), (279, None)):
+        sec = section(d, sid)
+        nm = name or sec['enemies'][0]['name']
+        enemy(sec, nm)['damage'] = '1-2'   # the bite; the venom (2-7 on an odd d6) is the bonus_damage_on_hit rule
+        add_rule(sec, {'type': 'bonus_damage_on_hit', 'target': nm, 'parity': 'odd', 'damage': '2-7', 'name': 'Méreg'}, replace_types=('bonus_damage_on_hit',))
+    add_rule(section(d, 140), {'type': 'scripted_spell', 'round': 2, 'mp': 10, 'caster': 'A főnök'}, replace_types=('scripted_spell',))
+    sec = section(d, 150)
+    add_rule(sec, {'type': 'multi_attack', 'target': 'Madárember', 'count': 2}, replace_types=('multi_attack',))
+    add_rule(sec, {'type': 'enemy_magic', 'target': 'Madárember', 'mp': 23, 'rounds': 'even'}, replace_types=('enemy_magic',))
     save(path, d)
 
 
