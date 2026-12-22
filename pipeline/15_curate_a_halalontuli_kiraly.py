@@ -40,7 +40,7 @@ b.events(1,
          stat("vedettsegi_szint", reason="az Ordinis beavatottjaként", permanent=True, formula="1d6+10"),
          stat("varazserő", reason="az Ordinis beavatottjaként", permanent=True, formula="1d6+10"),
          gain({"item": "Különleges páncél", "note": "Minden téged ért sebzésből 2 pontot elnyel",
-               "slot": "armor", "damage_reduction": 2}))
+               "slot": "armor", "damage_reduction": 2, "magic_damage_reduction": 2}))
 
 # ── Link repairs for printed links the generic parser can't read ─────────────
 b.add_choice(289, "Belépsz a kapun,", 204)

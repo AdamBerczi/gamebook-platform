@@ -64,11 +64,13 @@ function sumOf(arr) { return arr.reduce((a, b) => a + b, 0); }
 function* d6G()  { return (yield* rollDiceG(1, 6))[0]; }
 function* roll2d6G() { return sumOf(yield* rollDiceG(2, 6)); }
 
-function* rollFormulaG(formula) {
+function* rollFormulaG(formula, rerollOnesFirst = 0) {
   const m = formula.match(/(\d+)d(\d+)\s*([+-]\s*\d+)?/);
   if (!m) return 0;
   const [, count, sides, modifier] = m;
-  let total = sumOf(yield* rollDiceG(parseInt(count), parseInt(sides)));
+  const dice = yield* rollDiceG(parseInt(count), parseInt(sides));
+  for (let i=0; i<Math.min(dice.length,rerollOnesFirst); i++) if (dice[i] === 1) { diceLabel = "1-es dobás újradobása"; dice[i] = (yield* rollDiceG(1,parseInt(sides)))[0]; }
+  let total = sumOf(dice);
   if (modifier) total += parseInt(modifier.replace(/\s/g, ''));
   return total;
 }
@@ -366,9 +368,10 @@ const STAT_LABELS = {
 let rolledStats = {};
 
 function* rollStatsG() {
+  rolledStats = {};
   for (const [key, stat] of Object.entries(rules.stats)) {
     diceLabel = `Karakter: ${STAT_LABELS[key] || key} (${stat.roll})`;
-    rolledStats[key] = yield* rollFormulaG(stat.roll);
+    rolledStats[key] = yield* rollFormulaG(stat.roll, stat.reroll_ones_first || 0);
   }
 }
 
@@ -473,7 +476,7 @@ function startGame() {
   state.character.current = { ...modified };
   state.character.max     = { ...modified };
   state.character.race      = state.selectedRace;
-  state.character.inventory = [];   // filled on first visit to section 1
+  state.character.inventory = [];   // filled on first visit to the configured start
   state.character.equipped  = { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null };
 
   state.currentSection = 1;
@@ -636,7 +639,7 @@ function renderInventory() {
     const type = ['weapon', 'shield', 'armor', 'helmet', 'ring', 'amulet'].includes(item.slot) ? item.slot
       : ['potion', 'gyorsito'].includes(action?.type) ? 'potion'
       : action?.type === 'food' || action?.type === 'eat' ? 'food'
-      : /arany|pénz/i.test(item.name) ? 'gold' : /kulcs/i.test(item.name) ? 'key' : 'item';
+      : ['Aranypénz','Ezüstpénz'].includes(item.name) ? 'gold' : /kulcs/i.test(item.name) ? 'key' : 'item';
     const li = document.createElement('li');
     li.className = 'hud-item';
     const button = document.createElement('button');
@@ -669,6 +672,7 @@ function renderInventory() {
 // ── INVENTORY ACTIONS ─────────────────────────────────────────────────────────
 
 function getItemAction(item) {
+  if (item.use_section) return { type: 'section', target: item.use_section };
   if (item.slot) return { type: 'equip', slot: item.slot };
   if (item.action === 'bloodburn') return { type: 'bloodburn', hint: 'áldoz' };
   const note = item.note || '';
@@ -710,6 +714,12 @@ function toggleItemPanel(idx, item, action, button) {
 }
 
 function renderItemPanel(panel, item, action, idx) {
+  if (action.type === 'section') {
+    const btn = document.createElement('button'); btn.className = 'item-panel-btn'; btn.textContent = 'Használom';
+    btn.disabled = Boolean(state.combat && state.combat.phase !== 'ended') || !state.history.length;
+    btn.onclick = () => { if (!state.character.inventory.includes(item) || btn.disabled) return; document.getElementById('d2-inv-close')?.click(); loadSection(action.target); };
+    panel.replaceChildren(btn); return;
+  }
   if (action.type === 'equip') {
     const isEquipped = state.character.equipped?.[action.slot] === item.name;
     const slotLabel  = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak', ring: 'Gyűrű', amulet: 'Amulett' }[action.slot] ?? action.slot;
@@ -737,12 +747,16 @@ function renderItemPanel(panel, item, action, idx) {
       </button>
     `;
     document.getElementById(`item-drink-${idx}`).addEventListener('click', () => runDice((function* () {
+      const owner = state.character;
+      if (!owner.inventory.includes(item) || owner.current.eletero <= 0 || owner.current.eletero >= owner.max.eletero) return;
       diceLabel = `${item.name}: gyógyítás (${action.heal})`;
       const healAmount = action.heal === 'max' ? max
         : /d/.test(String(action.heal)) ? yield* rollDamageG(String(action.heal))
         : parseInt(action.heal);
-      state.character.current.eletero = Math.min(max, cur + healAmount);
-      consumeItem(idx);
+      if (state.character !== owner || !owner.inventory.includes(item) || owner.current.eletero <= 0) return;
+      owner.current.eletero = Math.min(owner.max.eletero, owner.current.eletero + healAmount);
+      consumeItem(owner.inventory.indexOf(item));
+      updatePlayerHpBar();
     })()));
   } else if (action.type === 'bloodburn') {
     // Vérégetés: only at 0 varázserő — each life point given buys one temporary varázserő point
@@ -846,6 +860,7 @@ function equipItem(item) {
   applyItemStatBonus(item);
   renderInventory();
   renderStats();
+  refreshWornChoices();
 }
 
 function unequipItem(slot) {
@@ -857,6 +872,12 @@ function unequipItem(slot) {
   state.character.equipped[slot] = null;
   renderInventory();
   renderStats();
+  refreshWornChoices();
+}
+
+function refreshWornChoices() {
+  const data = sections?.sections?.[state.currentSection];
+  if (state.history.length && !state.combat && data?.choices?.some(c=>c.requires_equipped || c.requires_unequipped) && !data.has_luck_test && !data.has_dice_check && !data.has_puzzle && !data.has_chase) renderSection(data);
 }
 
 // Most book data has no explicit slot: recognise wearable items by name (first match wins).
@@ -875,7 +896,7 @@ function inferItemSlot(name, slot) {
 }
 // Extra item fields beyond name/qty/note/stat_bonus/slot/damage that the engine reads
 const ITEM_EXTRA_KEYS = ['damage_reduction', 'magic', 'damage_bonus', 'hit_drain_enemy_tk',
-  'spell_halve', 'spell_negate_once', 'no_auto_equip', 'action', 'spell', 'luck_cycle'];
+  'spell_halve', 'spell_negate_once', 'no_auto_equip', 'action', 'spell', 'luck_cycle', 'use_section', 'magic_damage_reduction', 'bonus_damage_on_six'];
 
 // Items whose effect is always on: everything that is not a slot item, plus slot items that are worn
 function activeItems() {
@@ -988,8 +1009,8 @@ function loadSection(id, opts = {}) {
 
   // First-visit item exchanges (takes_items / gives_items)
   if (firstVisit) {
-    // Section 1: hand out starting equipment from rules.json
-    if (id === 1 && rules.starting_equipment?.length) {
+    // The first numbered section can differ from 1. Never grant a second kit at §1 later.
+    if (id === (rules.start_section || 1) && rules.starting_equipment?.length) {
       for (const eq of rules.starting_equipment) addItemToInventory(eq);
     }
     if (data.takes_items?.length) {
@@ -1349,7 +1370,7 @@ function renderOptionalPickups(container, data) {
       btn.type = 'button'; btn.className = 'btn-secondary';
       btn.textContent = picked[key] ? `${item.name} nálad van` : `Elveszem: ${item.name}`;
       btn.disabled = !!picked[key];
-      btn.addEventListener('click', () => { picked[key] = true; addItemToInventory(item); btn.disabled = true; btn.textContent = `${item.name} nálad van`; });
+      btn.addEventListener('click', () => { picked[key] = true; addItemToInventory(item); renderSection(data); });
       container.appendChild(btn);
     }
   }
@@ -1370,6 +1391,13 @@ function renderChoices(container, choices) {
     // requires_any: one of the listed items is enough ("ha van nálad valamilyen kulcs")
     const anyReqs = choice.requires_any ?? [];
     if (anyReqs.length && !anyReqs.some(n => ownedQty(n) > 0)) missing.push(anyReqs.join(' / '));
+    // Explicit worn-item branches and the inverse of an all-of requirement.
+    const worn = name => allHeroes().some(h => Object.values(h.equipped || {}).includes(name));
+    const wornReqs = choice.requires_equipped ?? [];
+    missing.push(...wornReqs.filter(n => !worn(n)));
+    if ((choice.requires_unequipped ?? []).some(worn)) return;
+    const lackAll = choice.requires_not_all ?? [];
+    if (lackAll.length && lackAll.every(r => ownedQty(typeof r === 'string' ? r : r.item) >= (typeof r === 'string' ? 1 : (r.qty ?? 1)))) return;
     // requires_mp: needs this much Varázserő ("ha van elég varázspontod")
     const mpNow = Math.max(...allHeroes().map(h => h.current?.['varazserő'] ?? 0));
     if (choice.requires_mp !== undefined && mpNow < choice.requires_mp) missing.push(`${choice.requires_mp} Varázserő`);
@@ -1395,7 +1423,7 @@ function renderChoices(container, choices) {
     // the player without X just sees the itemless way on.
     if (missing.length > 0 && choices.some(o => o !== choice && (
         (o.requires_mp_lack !== undefined && choice.requires_mp !== undefined) ||
-        (o.requires_absent ?? []).some(a => [...reqs, ...anyReqs].some(r => (typeof r === 'string' ? r : r.item) === (typeof a === 'string' ? a : a.item)))
+        [...(o.requires_absent ?? []), ...(o.requires_not_all ?? []), ...(o.requires_unequipped ?? [])].some(a => [...reqs, ...anyReqs, ...wornReqs].some(r => (typeof r === 'string' ? r : r.item) === (typeof a === 'string' ? a : a.item)))
       ))) return;
     const locked  = missing.length > 0;
 
@@ -1405,7 +1433,7 @@ function renderChoices(container, choices) {
       btn.innerHTML = `<span>${label}</span><span class="choice-arrow choice-lock-tag">🔒 ${missing.join(', ')}</span>`;
     } else {
       btn.innerHTML = `<span>${label}</span><span class="choice-arrow">→ ${choice.target}</span>`;
-      btn.addEventListener('click', () => loadSection(choice.target));
+      btn.addEventListener('click', () => { if (choice.consume_any?.length) { const owned = choice.consume_any.find(n => allHeroes().some(h => h.inventory.some(i => i.name === n && i.qty > 0))); if (!owned) return; consumeItemQuantity(owned, 1); } loadSection(choice.target); });
       markIfVisited(btn, choice.target);
     }
     container.appendChild(btn);
@@ -1661,6 +1689,9 @@ function showRollOutcome(resultEl, vs, passed, okText = 'Sikeres!', failText = '
 // ── LUCK TEST ─────────────────────────────────────────────────────────────────
 
 function renderLuckTestBlock(container, data) {
+  // Some printed tests are skipped entirely when the character has a bypass item.
+  const bypass = (data.choices || []).slice(2).filter(c => c.bypass_luck && (c.requires || []).every(n => allHeroes().some(h => h.inventory.some(i => i.name === n && i.qty > 0))));
+  if (bypass.length) { renderChoices(container, bypass); return; }
   const block = document.createElement('div');
   block.className = 'system-block luck-block';
   block.innerHTML = `
@@ -1671,10 +1702,13 @@ function renderLuckTestBlock(container, data) {
   `;
   container.appendChild(block);
   // choices after the success / failure pair (e.g. "Ha van nálad egy madártoll, lapozz a 162-re") stay available as buttons
-  const extraLuckChoices = (data.choices || []).slice(2);
+  const extraLuckChoices = (data.choices || []).slice(2).filter(c => !c.bypass_luck);
   if (extraLuckChoices.length) renderChoices(container, extraLuckChoices);
   document.getElementById('btn-luck-roll').addEventListener('click', () => runDice((function* () {
+    if (!block.isConnected) return;
     document.getElementById('btn-luck-roll').disabled = true;
+    container.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+    const stillCurrent = () => block.isConnected && state.currentSection === data.id && document.getElementById('screen-game').classList.contains('active');
     // Item with luck_cycle: N (a lucky horseshoe): only every Nth test is rolled; before that the first N-3 succeed
     // automatically and the one before the rolled test fails automatically. Auto results cost no luck.
     const cycleItem = state.character.inventory.find(i => i.luck_cycle);
@@ -1687,6 +1721,7 @@ function renderLuckTestBlock(container, data) {
         resultEl.classList.remove('hidden');
         showRollOutcome(resultEl, cycleItem.name, auto, `${cycleItem.name}: a próba automatikusan sikerül.`, `${cycleItem.name}: a próba automatikusan balul sül el.`);
         setTimeout(() => {
+          if (!stillCurrent()) return;
           block.remove();
           const target = auto ? data.choices[0] : data.choices[1];
           if (target) loadSection(target.target);
@@ -1702,10 +1737,12 @@ function renderLuckTestBlock(container, data) {
     const resultEl = document.getElementById('luck-result');
     // luck (and the choice) are only applied once the dice have settled
     animateDice(resultEl, dice.map(v => ({ value: v, max: 6 })), () => {
+      if (!stillCurrent()) return;
       state.character.current.szerencse = Math.max(0, luck - 1);
       renderStats();
       showRollOutcome(resultEl, `${roll} vs ${luck}`, passed);
       setTimeout(() => {
+        if (!stillCurrent()) return;
         block.remove();
         const target = passed ? data.choices[0] : data.choices[1];
         if (target) loadSection(target.target);
@@ -2828,7 +2865,7 @@ function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
   if (power > enemy.vedettsegi_szint) {
     if (state.party) { partyAnnounce(`🎯 ${esc(state.character.name)} <b>TALÁLT!</b> ${esc(enemy.name)} megsebesült!`, 'hit'); yield { pause: partyBeat(1200), combat }; }
     diceLabel = 'Sebzés (te)';
-    let dmg = yield* calcDamageG(getEquippedWeaponDamage());
+    let dmg = yield* rollPlayerWeaponDamageG();
     // Items with damage_bonus (e.g. a bracer) add to every weapon hit
     dmg = Math.max(0, dmg + sumActive('damage_bonus') - (combat.playerDamagePenalty || 0));
     if (firstStrike?.damage_mult) { dmg *= firstStrike.damage_mult; addCombatLog(`Meglepett ellenfél: a találat ${firstStrike.damage_mult}-szeres!`); }
@@ -2976,6 +3013,8 @@ async function resolveAllEnemiesAttack() {
           let dmg = parseInt(spell.damage) || 6; // special effects are simplified to a 6-point hit
           // Ékköves homlokpánt: life-draining spells do half damage (rounded up)
           if (activeItems().some(i => i.spell_halve)) { dmg = Math.ceil(dmg / 2); addCombatLog(`Ékköves homlokpánt: a varázslat hatása felére csökken.`); }
+          const spellAbsorb = sumActive('magic_damage_reduction');
+          if (spellAbsorb) { dmg = Math.max(0, dmg - spellAbsorb); addCombatLog(`Varázssebzés-csökkentés: −${spellAbsorb}.`); }
           player.eletero -= dmg;
           addCombatLog(`${enemy.name} ${spell.name} varázslatot küld rád: −${dmg} ÉL (neki ${enemy._mp} VE marad).`);
           renderStats(); updatePlayerHpBar();
@@ -3202,10 +3241,20 @@ async function resolveAllEnemiesAttack() {
   showPlayerTurn();
 }
 
+function* rollPlayerWeaponDamageG() {
+  const weapon = state.character.inventory.find(i => i.name === state.character.equipped?.weapon);
+  if (!weapon?.bonus_damage_on_six) return yield* calcDamageG(getEquippedWeaponDamage());
+  const first = yield* rollDiceG(2, 6);
+  let total = sumOf(first);
+  if (first.includes(6)) { diceLabel = 'Sebzés (bónusz)'; total += sumOf(yield* rollDiceG(2, 6)); }
+  return total;
+}
+
 function* calcDamageG(damageRange) {
-  if (!damageRange) return yield* rollDamageG('d6');
+  if (damageRange == null || damageRange === '') return yield* rollDamageG('d6');
+  if (/^\d+$/.test(String(damageRange).trim())) return Number(damageRange);
   // OCR often produces en-dash, em-dash, or box-drawing chars instead of hyphen
-  const range = damageRange.replace(/[–—─―─-╿]/g, '-').trim();
+  const range = String(damageRange).replace(/[–—─―─-╿]/g, '-').trim();
   const formula = damageFormulaForRange(range);
   if (formula) {
     // a printed N-M range never rolls outside N..M (the table's rounding can give 0 for 1-2)
@@ -3264,7 +3313,14 @@ function revertCombatPenalties() {
   const owner = state.combat?.penaltyOwner || state.character;
   for (const [stat, amount] of Object.entries(state.combat?.tempPenalties || {}))
     owner.current[stat] = (owner.current[stat] || 0) + amount;
-  if (state.combat) state.combat.tempPenalties = {};
+  if (state.combat) {
+    state.combat.tempPenalties = {};
+    if (!state.party && state.combat.playerAttackBonus) {
+      owner.current.tamadasi_kepesseg -= state.combat.playerAttackBonus;
+      state.combat.playerAttackBonus = 0;
+      state.combat.strongArmAttacksLeft = 0;
+    }
+  }
 }
 
 // Explicit metadata wins over older wording-based defeat detection.
@@ -3503,8 +3559,12 @@ function putSaves(saves) {
 }
 
 // Writes the single save slot of the current book (replacing the old one).
+function isTerminalSaveSection() {
+  return document.getElementById('screen-game').classList.contains('defeat-screen') ||
+    Boolean(state.history.length && sections?.sections?.[String(state.currentSection)]?.is_ending);
+}
 function saveGame() {
-  if (!state.character || !bookMeta || partyAllDown()) return false;
+  if (!state.character || !bookMeta || partyAllDown() || isTerminalSaveSection()) return false;
   const slot = {
     name:      'Mentés',
     bookId:    bookMeta.id,
@@ -3520,6 +3580,7 @@ function saveGame() {
   // A fight in progress is not saved: take its temporary penalties off again (they are re-applied when the fight restarts)
   for (const [stat, amount] of Object.entries(state.combat?.tempPenalties || {}))
     slot.character.current[stat] = (slot.character.current[stat] || 0) + amount;
+  if (!state.party && state.combat?.playerAttackBonus) slot.character.current.tamadasi_kepesseg -= state.combat.playerAttackBonus;
   try {
     putSaves([slot, ...getSaves().filter(s => s.bookId !== slot.bookId)]);
   } catch { alert('A mentés nem sikerült (a böngésző tárhelye megtelt vagy le van tiltva).'); return false; }
@@ -3528,7 +3589,7 @@ function saveGame() {
 
 function quickSave() {
   if (!document.getElementById('screen-game').classList.contains('active') ||
-      document.getElementById('screen-game').classList.contains('defeat-screen')) return false;
+      isTerminalSaveSection()) return false;
   const ok = saveGame();
   if (ok) showItemToast(`Mentve (${state.currentSection}. szakasz)`, true);
   return ok;
@@ -3572,7 +3633,12 @@ function loadSave(slot) {
   state.combat        = null;
   state.flags         = { ...(slot.flags || {}) };
   // Saves made before the spelling fix call the spellbook 'Varázskőnyv'
-  for (const h of allHeroes()) for (const it of h.inventory) if (it.name === 'Varázskőnyv') it.name = 'Varázskönyv';
+  const metadataItems = [...(rules.starting_equipment || []), ...Object.values(sections.sections).flatMap(s => s.events || []).filter(e => e.kind === 'ITEM_GAIN').flatMap(e => e.items || [])].filter(i => i.use_section || i.bonus_damage_on_six || i.magic_damage_reduction);
+  for (const h of allHeroes()) for (const it of h.inventory) {
+    if (it.name === 'Varázskőnyv') it.name = 'Varázskönyv';
+    const metadata = metadataItems.find(i => (i.name || i.item) === it.name);
+    if (metadata) for (const k of ['use_section','bonus_damage_on_six','magic_damage_reduction']) if (metadata[k] !== undefined && it[k] === undefined) it[k] = metadata[k];
+  }
 
   if (slot.section === (rules?.final_section || FINAL_SECTION)) markBookCompleted(bookMeta.id);
   buildGameSidebar();
@@ -3580,7 +3646,11 @@ function loadSave(slot) {
   showScreen('game');
   document.getElementById('sidebar-book-title').textContent = bookMeta.title;
   document.getElementById('mobile-book-title').textContent = bookMeta.title;
-  // Resume the snapshot without charging or triggering section-entry effects again.
+  // Resume without repeating entry effects. Repair only a demonstrably empty legacy initial save
+  // from a non-1 start; later progress must never silently receive a second kit.
+  if (rules.start_section && rules.start_section !== 1 && state.history.length === 1 && state.history[0] === rules.start_section && slot.section === rules.start_section && allHeroes().every(h=>!h.inventory.length) && !state.party) {
+    for (const eq of rules.starting_equipment || []) addItemToInventory(eq);
+  }
   if (!state.history.length && slot.section === 1) showPrologue();
   else renderSection(sections.sections[String(slot.section)]);
   renderStats();
@@ -3597,7 +3667,7 @@ function renderSaveLoadBody() {
   const body  = document.getElementById('saveload-body');
   const saves = getSaves();
   const inGame = document.getElementById('screen-game').classList.contains('active') &&
-    !document.getElementById('screen-game').classList.contains('defeat-screen');
+    !isTerminalSaveSection();
   const current = latestBookSave(bookMeta?.id, saves);
   const fmt = s => new Date(s.timestamp).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
