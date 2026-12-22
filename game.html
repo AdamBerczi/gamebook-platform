@@ -117,7 +117,6 @@
         <div id="game-loadout">
           <div class="hud-commands" aria-label="Parancsok">
           <button class="sidebar-action-btn hud-command" id="btn-spellbook" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span>Varázskönyv</span></button>
-          <button class="sidebar-action-btn hud-command" id="btn-save-load" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM8 5V3h8v2M4 10h16M9 10v3h6v-3"/></svg><span>Mentés / Betöltés</span></button>
         </div>
           <div class="inventory-block hud-inventory">
             <h3 class="sidebar-section-label">Felszerelés</h3>
@@ -126,7 +125,7 @@
           </div>
         </div>
         <div class="hud-utility" aria-label="Kaland">
-          <button class="btn-ghost sidebar-new-game" id="btn-new-game" type="button">Új kaland</button>
+          <button class="btn-ghost sidebar-new-game" id="btn-new-game" type="button">Mentés és kilépés</button>
         </div>
       </div>
     </aside>
@@ -156,25 +155,14 @@
     </div>
   </div>
 
-  <!-- ── SAVE / LOAD MODAL ── -->
-  <div class="modal-overlay hidden" id="saveload-modal">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h2 class="modal-title">Mentés / Betöltés</h2>
-        <button class="modal-close" id="btn-close-saveload">✕</button>
-      </div>
-      <div class="modal-body" id="saveload-body"></div>
-    </div>
-  </div>
-
   <button type="button" class="dm-flip" id="dm-flip" aria-pressed="false" title="Képernyő elfordítása 180 fokkal">⟲ Gyerekeknek</button>
 
   <script src="family-client.js?v=family1"></script>
-  <script src="game.js?v=family1"></script>
-  <script src="party.js?v=family1"></script>
-  <script src="d2r-art.js?v=dec22"></script>
+  <script src="game.js?v=merge1"></script>
+  <script src="party.js?v=merge1"></script>
+  <script src="d2r-art.js?v=dec22s"></script>
   <script src="d2r-realism.js?v=dec22hud2"></script>
-  <script src="d2r-hud.js?v=family1"></script>
+  <script src="d2r-hud.js?v=merge1"></script>
   <script src="d2r-grid.js?v=dec22-p4"></script>
 </body>
 </html>

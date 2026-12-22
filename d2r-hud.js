@@ -113,9 +113,7 @@
   function onHot(id, el) {
     if (id === 'inv') { if (state.party && window.partyInventory) return window.partyInventory.toggle(); return toggleInventory(); }
     if (id === 'spell' || id === 'spell2') return clickId('btn-spellbook');
-    if (id === 'save') return clickId('btn-save-load');
     if (id === 'new') return clickId('btn-new-game');
-    if (id === 'quick') return quickSave();
     if (id === 'luck') return;
     if (id.startsWith('belt')) {
       const idx = Number(el.dataset.itemIndex);
