@@ -16,3 +16,9 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local Workers state and credentials
+.dev.vars*
+.wrangler/
+family-codex.log
+family-result.txt

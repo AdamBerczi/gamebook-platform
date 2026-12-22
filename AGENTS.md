@@ -117,3 +117,50 @@ node tools/d2r/check_art.cjs
 
 ## Two-hero inventory
 The bottom HUD inventory hotspot opens both heroes' grids in party mode (side by side on desktop/tablet, stacked on narrow screens); solo mode uses its existing inventory. Both use the same forge raster artwork and classifier, including the character art and SVG fallback. Exact gold and silver currency counters never hide quest keys. Keep equip and transfer bound to the selected hero, and keep the original item-use and visited-choice controls reachable. Run `node tools/qa/party-inventory.cjs` with the same Playwright and browser settings as the integrity suite.
+
+## Family accounts (staged migration; don't remove Access prematurely)
+
+The Worker in `family-worker.mjs` must run before **all** static assets, with
+`FAMILY_DB` bound to the dedicated Gamebook D1 database. Apply
+`family-schema.sql` before deploying. Set `FAMILY_PEPPER` to an independent
+cryptographically random 32+ byte secret using Wrangler/Cloudflare secrets; never
+commit it. Do not rotate without a planned password migration. The password
+KDF is HMAC-peppered PBKDF2-SHA256 with a unique random salt and 100,000 native
+iterations (Cloudflare runtime ceiling); passwords must be 12–128 characters.
+Check the deployed KDF under the actual Workers CPU plan. Sessions are hashed
+random bearer tokens, Secure/HttpOnly/SameSite Strict and expire after 14 days;
+database guards, throttles, same-origin checks, and per-account CAS revisions
+protect the application and saves.
+
+Owner setup is only available while the existing Gamebook Cloudflare Access
+app authenticates the real owner. Set `ACCESS_TEAM` (issuer URL),
+`ACCESS_AUD` (the **Gamebook** application's exact audience), and
+`OWNER_EMAIL` in worker settings (not the repo). The setup route validates the
+signed JWT against Cloudflare's published rotating keys, issuer, audience,
+expiry, email and optional nbf; the database permits only one owner. Owner
+creates their chosen username/password in the login form. Never send a password
+in chat or accept a guessed audience. If Access verification is unavailable,
+stop the migration or use a secure, expiring, single-use enrollment code
+inserted into `invites` by the administrator (hash SHA-256, never log plaintext).
+No public self-registration. Log in with the owner password before removing the
+old Access app. Verify direct unsigned book/asset/API requests are denied by the
+Worker itself after a **staged test**; do not remove other Access apps. Test
+owner/member sign-in and logout, separate saves, stale-tab conflicts, mobile,
+and independent device reload. Preserve the existing URL to avoid orphaning
+local browser saves. Owner can explicitly import legacy local progress into an
+empty account, leaving original keys intact. No automatic transfer to other
+accounts. A conflicting cloud revision is never overwritten; local recovery
+journals can be exported and a matching-revision journal can be retried from
+the menu. An administrator may disable family access without deleting saves.
+Family invite codes expire in seven days, are single-use, and should be shared
+only with the intended family member. No email addresses or credentials are
+stored in the repository.
+
+Local QA: `node tools/qa/family-auth.cjs` (Node 26 SQLite adapter + Playwright;
+requires local Playwright and browser like integrity tests). It uses disposable
+synthetic users, no real data, checks owner JWT validation, access controls,
+invitation, CSRF, account isolation, stale revision, member disable/revoke,
+and mobile login/switch. This does not substitute for the live Worker test:
+local workerd could not start on Onyx (`spawn UNKNOWN`); verify on actual
+Cloudflare before switching off Access. Existing static QA can run on loopback.
+

@@ -94,7 +94,7 @@
 
     updateVisitedModeButton();
     $('btn-visited-mode').addEventListener('click', () => {
-      localStorage.setItem('hk_mark_visited', visitedModeOn() ? '0' : '1');
+      (window.familyStorage || localStorage).setItem('hk_mark_visited', visitedModeOn() ? '0' : '1');
       updateVisitedModeButton();
     });
     $('d2-inv-close').addEventListener('click', closeInventory);
