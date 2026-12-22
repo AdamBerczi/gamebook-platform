@@ -113,7 +113,7 @@
     if (id === 'spell' || id === 'spell2') return clickId('btn-spellbook');
     if (id === 'save') return clickId('btn-save-load');
     if (id === 'new') return clickId('btn-new-game');
-    if (id === 'dev') return clickId('btn-dev-mode-sidebar') || clickId('btn-dev-mode-mobile');
+    if (id === 'quick') return quickSave();
     if (id === 'attack') {
       const btn = ['btn-attack', 'btn-initiative', 'btn-enemy-turn'].map($).find(Boolean)
         || document.querySelector('#combat-actions .target-btn');

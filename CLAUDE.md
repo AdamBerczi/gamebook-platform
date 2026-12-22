@@ -258,6 +258,9 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 - Replaces the old random 2d6 roll mechanic
 
 ### Save / Load system
+- **One save per book** (`saveGame()` overwrites it; older multi-save lists are reduced to the newest per book on read, the raw old list is kept once in `hk_saves_backup`). HUD button `quick` (lightning icon, bottom bar) calls `quickSave()`; defeat and ending screens offer "Mentés betöltése".
+- **Completed books**: reaching section 300 stores the book id in `localStorage.hk_completed`; the menu card is greyed with a ✓ badge.
+- (older notes below)
 - Sidebar button opens modal
 - Save: type a name (pre-filled with current section), click Mentés
 - Saves stored in `localStorage` key `hk_saves` (max 10 slots, newest first)
