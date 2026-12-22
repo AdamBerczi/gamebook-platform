@@ -1,0 +1,75 @@
+{
+ "book_id": "kinok-kinja",
+ "achievements": [
+  {
+   "id": "farkasember",
+   "title": "Holdfényes rém",
+   "desc": "Győzd le a malom farkasemberét.",
+   "icon": "🐺",
+   "spoiler": false,
+   "when": {
+    "win": "Farkasember"
+   }
+  },
+  {
+   "id": "gyuru",
+   "title": "Vérszínű csíkok",
+   "desc": "Szerezd meg a törpe sárkánygyűrűjét.",
+   "icon": "💍",
+   "spoiler": false,
+   "when": {
+    "item": "Sárkánygyűrű"
+   }
+  },
+  {
+   "id": "ladika",
+   "title": "A gömb a ládikában",
+   "desc": "Vidd magaddal a különös ládikát.",
+   "icon": "📦",
+   "spoiler": false,
+   "when": {
+    "item": "Ládika"
+   }
+  },
+  {
+   "id": "ov",
+   "title": "Százéves fa tövestől",
+   "desc": "Csatold fel az óriáserőt adó övet.",
+   "icon": "🥋",
+   "spoiler": true,
+   "when": {
+    "item": "Óriáserő öve"
+   }
+  },
+  {
+   "id": "pokdemon",
+   "title": "Pókdémon",
+   "desc": "Győzd le a bárdos pókszörnyet a sötét tündék barlangjában.",
+   "icon": "🕷",
+   "spoiler": false,
+   "when": {
+    "win": "Pókdémon"
+   }
+  },
+  {
+   "id": "demonno",
+   "title": "Hat kéz, hat fegyver",
+   "desc": "Győzd le a hatkarú démon nőt a holtak birodalmában.",
+   "icon": "💀",
+   "spoiler": true,
+   "when": {
+    "win": "Démon nő"
+   }
+  },
+  {
+   "id": "vege",
+   "title": "A druidák kardja",
+   "desc": "Hozd el a jáde szobor kardját, és térj haza.",
+   "icon": "⚔",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}
