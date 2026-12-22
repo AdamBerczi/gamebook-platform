@@ -1073,6 +1073,9 @@ function loadSection(id, opts = {}) {
 
   // Process on_enter events (first-visit only for item/gold/stat changes)
   if (firstVisit) applyEvents(data, 'on_enter');
+  else if (!restore && ((data.gives_items?.length) || (data.events || []).some(e => (e.kind === 'ITEM_GAIN' || e.kind === 'GOLD_CHANGE') && !e.optional && (e.amount || 0) >= 0 && (e.timing || 'on_enter') === 'on_enter'))) {
+    showItemToast('Itt már jártál — amit lehetett, már magadhoz vetted', false);   // loop-back: nothing is given twice
+  }
 
   renderSection(data);
   renderStats();
@@ -1387,6 +1390,16 @@ function renderSection(data) {
   if (partyAllDown()) { showDefeat(data, Boolean(data.enemies?.length)); return; }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
   // combat: the victory/defeat buttons repeat the printed 'Ha győztél, lapozz a N-re!' lines, so hide them too
+  // Loop-back protection: foes already beaten in this run do not come back (data.repeat_combat: true = the printed text really means a new fight)
+  if (data.enemies?.length > 0 && state.flags.defeatedFoes?.[data.id] && !data.repeat_combat && !state.resumeCombat) {
+    textEl.textContent = stripEnemyStats(stripChoiceLines(data.text, data.choices), data.enemies, combatRuleTypes(data));
+    const note = document.createElement('div');
+    note.className = 'revisit-note';
+    note.textContent = '⚔ Az ellenségeket, akik itt várakoztak, már legyőzted — a hely most csendes és üres.';
+    choicesEl.appendChild(note);
+    const open = (data.choices || []).filter(c => !isDefeatChoice(c) && !c.before_combat && !c.combat_fail_only);
+    renderChoices(choicesEl, open.length ? open : (data.choices || []));
+    wrap.classList.add('visible'); return; }
   if (data.enemies?.length > 0) { textEl.textContent = stripEnemyStats(stripChoiceLines(data.text, data.choices), data.enemies, combatRuleTypes(data));
     // choices marked before_combat ("Ha van nálad X, ezt teszed helyette") are offered above the fight instead of after the win
     renderChoices(choicesEl, (data.choices || []).filter(c => c.before_combat));
@@ -4081,6 +4094,7 @@ function combatVictory() {
   jrEnd(state.combat);
   resetCombatControls();
   state.combat.phase = 'ended';
+  if (state.combat.sectionData?.id != null) (state.flags.defeatedFoes = state.flags.defeatedFoes || {})[state.combat.sectionData.id] = true;
   addCombatLog('Győzelem!');
   // Temporary combat-only penalties (e.g. fighting on a tree) end with the fight
   revertCombatPenalties();

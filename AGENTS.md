@@ -40,6 +40,13 @@ Write or reuse a small validator (header regex, "lapozz a/az N-re/ra" grammar, r
 
 Do not use `07_extract_events.py` (Haiku) as the final source of events. Its output was mostly hallucinated on Viharűzők. Hand-curate events from the clean text.
 
+### Loop-back rule (every book, automatic)
+Books that send the player back to an earlier section must not repeat rewards or fights. The engine already handles it generically, so intake only has to check the data:
+- Item, gold, stat and `gives_items` / `takes_items` events fire on the **first visit only** (`loadSection`); a revisit shows the toast "Itt már jártál". Optional pickups are remembered per section and item (`state.flags.pickups`). Never give items through a choice or an `optional` button without a key.
+- A won fight is remembered in `state.flags.defeatedFoes[sectionId]` (set in `combatVictory`, saved with the run). On a revisit the section shows a "legyőzted az ellenségeket" note and the printed victory choices, no fight. Fleeing is not a win.
+- If the printed text of a section really means a **new** fight on every visit, set `repeat_combat: true` on that section in the curation script. Likewise repeatable gains (shops, genie wishes) must be modelled as shops/choices, not first-visit events.
+- For every new book, list sections that can be reached twice (`generate_section_map.py` incoming edges from later sections) and read the ones with a fight or a gain. QA: `node tools/qa/revisit.cjs`.
+
 ### 4. Things to check in the printed rules and text
 These are the problems that were found after earlier imports. Check each one for every new book.
 
