@@ -2030,7 +2030,8 @@
         {
           "text": "Ha egyszer is elvétetted,",
           "target": 43,
-          "defeat": true
+          "defeat": true,
+          "combat_fail_only": true
         },
         {
           "text": "Ha nem hibáztál,",
@@ -2042,14 +2043,29 @@
           "name": "Emlékfaló",
           "eletero": 25,
           "tamadasi_kepesseg": 14,
-          "vedettsegi_szint": 10,
+          "vedettsegi_szint": 15,
           "damage": "1-1"
         }
       ],
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "vs_after_hit",
+              "target": "Emlékfaló",
+              "vs": 6
+            },
+            {
+              "type": "luck_gauntlet",
+              "fail_goto": 43
+            }
+          ]
+        }
+      ]
     },
     "98": {
       "id": 98,
@@ -4274,6 +4290,13 @@
               "target": "A nő"
             },
             {
+              "type": "attacks_every",
+              "target": "A törött orrú",
+              "every": 2,
+              "tk_bonus": 3,
+              "only_with_allies": true
+            },
+            {
               "type": "attacks_last",
               "target": "A csatabárdos"
             }
@@ -6183,7 +6206,8 @@
         {
           "text": "Ha egyszer is elvétetted,",
           "target": 43,
-          "defeat": true
+          "defeat": true,
+          "combat_fail_only": true
         },
         {
           "text": "Ha nem hibáztál,",
@@ -6195,14 +6219,29 @@
           "name": "Emlékfaló",
           "eletero": 25,
           "tamadasi_kepesseg": 14,
-          "vedettsegi_szint": 10,
+          "vedettsegi_szint": 15,
           "damage": "1-1"
         }
       ],
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "vs_after_hit",
+              "target": "Emlékfaló",
+              "vs": 6
+            },
+            {
+              "type": "luck_gauntlet",
+              "fail_goto": 43
+            }
+          ]
+        }
+      ]
     },
     "288": {
       "id": 288,

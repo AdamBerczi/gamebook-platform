@@ -1908,7 +1908,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "destroys_magic_item",
+              "target": "Légy"
+            }
+          ]
+        }
+      ]
     },
     "83": {
       "id": 83,
@@ -3559,7 +3569,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "rear_attack",
+              "tk": 2
+            }
+          ]
+        }
+      ]
     },
     "156": {
       "id": 156,
@@ -3617,7 +3637,18 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "attacks_every",
+              "target": "Lovag",
+              "every": 2
+            }
+          ]
+        }
+      ]
     },
     "158": {
       "id": 158,
@@ -5006,6 +5037,11 @@
           "special_rules": [
             {
               "type": "enemy_first_round"
+            },
+            {
+              "type": "enemy_first_attack",
+              "target": "Fekete köpenyes alak",
+              "damage_mult": 2
             }
           ]
         }
@@ -6706,7 +6742,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "destroys_magic_item",
+              "target": "Légy"
+            }
+          ]
+        }
+      ]
     },
     "287": {
       "id": 287,
