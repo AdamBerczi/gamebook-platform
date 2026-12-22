@@ -469,10 +469,6 @@
     if (live.length === 1) { set(live[0]); return Promise.resolve(); }
     return new Promise(resolve => {
       const actions = $('combat-actions');
-      banner(`👹 ${esc(enemy?.name || 'Az ellenfél')} támad — kit támad?`, 'enemy');
-      actions.innerHTML = `<div class="target-label">Kit támad: ${esc(enemy?.name || 'az ellenfél')}?</div>
-        ${live.map(i => `<button type="button" class="btn-roll target-btn" data-hero="${i}">${esc(heroName(heroes[i]))} (${Math.max(0, heroes[i].current.eletero)} ÉL)</button>`).join('')}
-        <button type="button" class="btn-roll btn-cpu" data-cpu="1">🎲 Gép dönt</button>`;
       let done = false;
       const finish = idx => {
         if (done) return; done = true;
@@ -485,9 +481,16 @@
         set(idx);
         resolve();
       };
+      const decided = jrNext('pick');   // chosen before the tab closed: not asked again
+      if (decided) { finish(decided.v); return; }
+      banner(`👹 ${esc(enemy?.name || 'Az ellenfél')} támad — kit támad?`, 'enemy');
+      actions.innerHTML = `<div class="target-label">Kit támad: ${esc(enemy?.name || 'az ellenfél')}?</div>
+        ${live.map(i => `<button type="button" class="btn-roll target-btn" data-hero="${i}">${esc(heroName(heroes[i]))} (${Math.max(0, heroes[i].current.eletero)} ÉL)</button>`).join('')}
+        <button type="button" class="btn-roll btn-cpu" data-cpu="1">🎲 Gép dönt</button>`;
       actions.onclick = e => {
         const b = e.target.closest('button'); if (!b) return;
-        if (b.dataset.cpu) finish(null); else if (b.dataset.hero !== undefined) finish(Number(b.dataset.hero));
+        if (b.dataset.cpu) { jrPush({ t: 'pick', v: null }); finish(null); }
+        else if (b.dataset.hero !== undefined) { jrPush({ t: 'pick', v: Number(b.dataset.hero) }); finish(Number(b.dataset.hero)); }
       };
       // never leave the fight hanging if it ends (or the page changes) while the buttons are up
       const watch = setInterval(() => { if (done) return clearInterval(watch); if (!combatIsCurrent(combat)) { clearInterval(watch); finish(live[0]); } }, 400);
