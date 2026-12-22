@@ -1,0 +1,89 @@
+/* Grid inventory (d2r-grid.js): dark, realistic Diablo 2 look on top of the d2r frame and stone. */
+.d2-inv:has(.gi-body) { width: min(100%, 960px); }
+.gi-body { display: grid !important; grid-template-columns: 250px minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.gi-panel { padding: .8rem; background: #0000004d; box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #575653, inset 0 0 0 3px #1d1d1d, inset 0 6px 22px #000c; }
+.gi-panel h3 { font: 500 .95rem var(--d2-cinzel); letter-spacing: .14em; color: var(--d2-gold); text-shadow: 0 1px 1px #000; text-align: center; margin: .2rem 0 .5rem; }
+.gi-main { --gi-cell: clamp(30px, calc((100vw - 110px) / 10), 44px); min-width: 0; }
+.gi-name { font: 500 1.15rem var(--d2-cinzel); text-align: center; letter-spacing: .1em; margin-bottom: .8rem; color: #dedbd5; }
+.gi-name small { display: block; font: .75rem var(--d2-label); color: var(--d2-dim); letter-spacing: 0; margin-top: 2px; }
+.gi-big { display: flex; justify-content: space-between; align-items: baseline; padding: .45rem .6rem; margin-bottom: .4rem; background: linear-gradient(90deg, #4a120eaa, #120605); box-shadow: 0 0 0 1px #000, 0 0 0 2px #4a2d2a; }
+.gi-big.mp { background: linear-gradient(90deg, #141f55aa, #06081a); box-shadow: 0 0 0 1px #000, 0 0 0 2px #2d2f55; }
+.gi-bl { font: .85rem var(--d2-label); color: #c9c6bf; }
+.gi-bv { font: .95rem var(--d2-cinzel); color: var(--d2-dim); }
+.gi-bv b { font-size: 1.4rem; color: #ecebe8; font-weight: 500; }
+.gi-rows { margin: 0; }
+.gi-rows div { display: flex; justify-content: space-between; gap: .5rem; padding: .28rem .2rem; border-bottom: 1px solid #ffffff10; }
+.gi-rows dt { font: .85rem var(--d2-label); color: #b5b0a5; }
+.gi-rows dd { margin: 0; font: .95rem var(--d2-cinzel); color: #ecebe8; }
+.gi-rows dd.up { color: #9ea0ff; }
+.gi-rows dd i { font: italic .8rem var(--d2-text); color: var(--d2-blue); }
+.gi-stats hr { border: 0; height: 2px; margin: .7rem 0; background: #000; box-shadow: 0 1px 0 #575653; }
+.gi-gold { display: flex; justify-content: space-between; align-items: baseline; font: .9rem var(--d2-label); color: var(--d2-dim); }
+.gi-gold b { font: 500 1.2rem var(--d2-cinzel); color: #f3d27a; }
+
+.gi-doll { position: relative; height: calc(var(--gi-cell) * 8.4); margin: 0 auto .6rem; width: calc(var(--gi-cell) * 10); max-width: 100%; background: radial-gradient(ellipse at 50% 55%, #e0bb6a26, transparent 62%), #0000004d; box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #3d3c3a; }
+.gi-fig { position: absolute; left: 30%; top: 2%; width: 40%; height: 96%; opacity: .55; filter: drop-shadow(0 0 14px #e0bb6a40); }
+.gi-slot { position: absolute; background: #050506e0; box-shadow: 0 0 0 1px #7b7a77, 0 0 0 2px #0b0b0b, 0 0 0 3px #3d3c3a, inset 0 0 12px #000; display: flex; align-items: center; justify-content: center; }
+.gi-slot[data-slot="helmet"] { left: 40%; top: 2%; width: 20%; height: 19%; }
+.gi-slot[data-slot="amulet"] { left: 64%; top: 5%; width: 10%; height: 16%; }
+.gi-slot[data-slot="weapon"] { left: 3%; top: 22%; width: 24%; height: 42%; }
+.gi-slot[data-slot="armor"]  { left: 36%; top: 26%; width: 28%; height: 36%; }
+.gi-slot[data-slot="shield"] { left: 73%; top: 22%; width: 24%; height: 42%; }
+.gi-slot[data-slot="ring"]   { left: 28%; top: 67%; width: 10%; height: 12%; }
+.gi-slot em { font: normal .7rem var(--d2-label); color: #6e6a63; pointer-events: none; letter-spacing: .05em; }
+.gi-slot.is-ok { box-shadow: 0 0 0 1px #6fd06f, 0 0 0 2px #0b0b0b, inset 0 0 18px #2f9a2f99; background: #0f2a0fd0; }
+.gi-slot.is-bad { box-shadow: 0 0 0 1px #d05a5a, 0 0 0 2px #0b0b0b, inset 0 0 18px #9a2f2f99; background: #2a0f0fd0; }
+
+.gi-bag { position: relative; width: calc(var(--gi-cell) * 10); max-width: 100%; height: calc(var(--gi-cell) * var(--gi-rows, 6)); margin: 0 auto; display: grid; grid-template-columns: repeat(10, var(--gi-cell)); grid-auto-rows: var(--gi-cell); background: #08080cc0; box-shadow: 0 0 0 1px #000, 0 0 0 2px #575653, 0 0 0 3px #1d1d1d, inset 0 0 20px #000; }
+.gi-cell { box-shadow: inset 0 0 0 .5px #1c1c26; }
+.gi-hl { position: absolute; left: calc(var(--x) * var(--gi-cell)); top: calc(var(--y) * var(--gi-cell)); width: calc(var(--w) * var(--gi-cell)); height: calc(var(--h) * var(--gi-cell)); pointer-events: none; z-index: 2; }
+.gi-hl.is-ok { background: #2f9a2f40; box-shadow: inset 0 0 0 1px #6fd06f; }
+.gi-hl.is-bad { background: #9a2f2f40; box-shadow: inset 0 0 0 1px #d05a5a; }
+.gi-item { position: absolute; left: calc(var(--x) * var(--gi-cell)); top: calc(var(--y) * var(--gi-cell)); width: calc(var(--w) * var(--gi-cell)); height: calc(var(--h) * var(--gi-cell)); display: flex; align-items: center; justify-content: center; padding: 0; margin: 0; border: 0; border-radius: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; background: #0a0a14b0; box-shadow: inset 0 0 0 1px #23232c; }
+.gi-item.is-magic { background: linear-gradient(#141a3acc, #080a1ccc); box-shadow: inset 0 0 0 1px #3a4278; }
+.gi-item:hover, .gi-item:focus-visible { filter: brightness(1.3); }
+.gi-item.is-sel { box-shadow: inset 0 0 0 2px #c7a76a; }
+.gi-item.is-drag { opacity: .3; }
+.gi-item svg { width: 88%; height: 88%; pointer-events: none; overflow: visible; filter: drop-shadow(0 2px 2px #000d) drop-shadow(0 0 1px #000); }
+.gi-slot .gi-item { position: static; width: 100%; height: 100%; background: #12121dcc; box-shadow: none; }
+.gi-slot .gi-item.is-magic { background: #10143099; }
+.gi-slot .gi-item.is-sel { box-shadow: inset 0 0 0 2px #c7a76a; }
+.gi-q { position: absolute; right: 3px; bottom: 1px; font: 600 .8rem var(--d2-cinzel); color: #ecebe8; text-shadow: 0 0 2px #000, 0 1px 0 #000; pointer-events: none; }
+.gi-ghost { position: fixed !important; z-index: 120; pointer-events: none; opacity: .85; left: 0; top: 0; cursor: grabbing; }
+.gi-hint { text-align: center; font: .75rem var(--d2-label); color: var(--d2-dim); margin: .5rem 0 0; }
+.gi-detail { min-height: 1px; }
+
+.gi-tip.is-flipped { rotate: 180deg; }
+.gi-tip { position: fixed; z-index: 130; min-width: 200px; max-width: 290px; padding: .5rem .8rem; background: #050505f5; box-shadow: 0 0 0 1px #000, 0 0 0 2px #38373a, 0 8px 24px #000c; text-align: center; font: 1rem/1.4 var(--d2-text); color: #c9c6bf; pointer-events: none; }
+.gi-tn { font: 500 1.05rem var(--d2-cinzel); letter-spacing: .06em; color: #ecebe8; }
+.gi-tn.is-magic { color: #8c88e8; }
+.gi-tt { color: #8f8b82; font-size: .9rem; }
+.gi-l.m { color: #8c88e8; } .gi-l.r { color: #e05c4a; } .gi-l.w { color: #fff; }
+.gi-ts { height: 1px; margin: .35rem 1.5rem; background: linear-gradient(90deg, transparent, #555, transparent); }
+
+@media (max-width: 720px) {
+  .gi-body { grid-template-columns: 1fr; }
+  .gi-stats { order: 2; }
+  .gi-fig { opacity: .45; }
+}
+
+.gi-tipcard { padding: .5rem .8rem; margin-bottom: .5rem; background: #050505f5; box-shadow: 0 0 0 1px #000, 0 0 0 2px #38373a; text-align: center; font: 1rem/1.4 var(--d2-text); color: #c9c6bf; }
+.gi-detail .hud-item-title { display: none; }
+
+/* Wide but short screens (tablet landscape): doll and bag side by side so the window fits without scrolling */
+@media (min-width: 900px) and (max-height: 860px) {
+  .d2-inv:has(.gi-body) { width: min(100%, 1100px); }
+  .gi-body { grid-template-columns: 230px minmax(0, 1fr); }
+  .gi-main { --gi-cell: clamp(28px, calc((100vw - 460px) / 17), 40px); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-content: start; justify-content: center; }
+  .gi-doll { grid-column: 1; grid-row: 1 / 6; width: calc(var(--gi-cell) * 7); height: calc(var(--gi-cell) * 8.4); margin: 0; }
+  .gi-main > h3 { grid-column: 2; grid-row: 1; }
+  .gi-bag { grid-column: 2; grid-row: 2; margin: 0; }
+  .gi-hint { grid-column: 2; grid-row: 3; }
+  .gi-detail { grid-column: 2; grid-row: 4; }
+  .gi-slot[data-slot="weapon"], .gi-slot[data-slot="shield"] { width: 27%; }
+  .gi-slot[data-slot="armor"] { left: 33%; width: 34%; }
+  .gi-slot[data-slot="helmet"] { left: 36%; width: 28%; }
+  .gi-slot[data-slot="amulet"] { left: 68%; width: 14%; }
+  .gi-slot[data-slot="ring"] { left: 20%; width: 14%; }
+}
+.gi-detail .hud-item-title + .item-panel-label { display: none; }
