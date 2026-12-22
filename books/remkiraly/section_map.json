@@ -1,6 +1,6 @@
 {
   "book_id": "remkiraly",
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "summary": {
     "total_sections": 300,
     "reachable": 300,
@@ -226,8 +226,8 @@
       ],
       "reachable": true,
       "choices": [
-        115,
-        232
+        232,
+        115
       ],
       "incoming": [
         79
@@ -1127,8 +1127,8 @@
       ],
       "reachable": true,
       "choices": [
-        9,
-        112
+        112,
+        9
       ],
       "incoming": [
         173
