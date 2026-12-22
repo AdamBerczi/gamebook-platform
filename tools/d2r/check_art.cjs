@@ -15,10 +15,10 @@ assert.equal(art.__basaltArt, true, 'Realistic artwork must be applied; the lega
 assert.equal(art.hot, original.hot, 'The art layer must retain the generator\'s hotspot geometry.');
 for (const [view, svg] of [['d', art.desktop], ['m', art.mobile]]) {
   assert.match(svg, /class='d2-hud-svg br-art'/);
-  assert.match(svg, /href='#br-icon-quick'/, 'Quicksave requires a visible glyph on each layout.');
-  assert.equal(art.hot.filter(h => h.view === view && h.id === 'quick').length, 1);
-  assert.equal(art.hot.filter(h => h.view === view && ['dev', 'attack', 'magic'].includes(h.id)).length, 0);
+  assert.match(svg, /href='#br-icon-new'/, 'Save and exit requires a visible glyph on each layout.');
+  assert.equal(art.hot.filter(h => h.view === view && h.id === 'new').length, 1);
+  assert.equal(art.hot.filter(h => h.view === view && ['dev', 'attack', 'magic', 'save', 'quick'].includes(h.id)).length, 0);
   for (const id of ['hp', 'mp']) assert.ok(svg.includes(`id='d2-${id}-${view}-txt'`));
 }
-assert.match(art.defs, /id='br-icon-quick'/);
+assert.match(art.defs, /id='br-icon-new'/);
 console.log('Realistic HUD art contract passed on desktop and mobile.');

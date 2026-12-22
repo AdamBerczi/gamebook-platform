@@ -10,7 +10,7 @@ const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
     browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||undefined,headless:true,chromiumSandbox:!(process.env.PW_NO_SANDBOX||process.getuid?.()===0),timeout:15000});
     for(const [width,height] of [[1280,800],[1024,768],[768,1024],[390,680],[320,520]]) {
       const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),p=await ctx.newPage();
-      p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+      p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.type()==='confirm' ? d.accept() : d.dismiss());await p.route('**/fonts.googleapis.com/**',r=>r.abort());
       await p.goto(origin+'/');await p.locator('[data-book-id="viharuzok"] [data-new-book]').click();
       await p.locator('[data-mode="party:2"]').click();await p.locator('#party-name').fill('Első');await p.locator('#btn-start').click();
       await p.locator('#party-name').fill('Második');await p.locator('#btn-start').click();await p.locator('#choices .choice-btn').first().click();

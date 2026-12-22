@@ -43,12 +43,12 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  const member=await post('/api/enroll',{username:'family',password:'family-test-password',code:i.code});assert.equal(member.status,200);const m=await member.json(),mc=getCookie(member);
  assert.notEqual(o.id,m.id);assert.equal((await post('/api/invites',{account:m.id,username:'other'},mc)).status,403);
  const put=(cookie,account,revision,data)=>call('/api/progress',{method:'PUT',cookie,data:{account,revision,data}});
- const data={hk_completed:['a-demon-szeme'],hk_saves:[{bookId:'a-demon-szeme',section:1,character:{current:{eletero:20},inventory:[]},history:[],timestamp:1}]};
+ const data={hk_achievements:{'a-demon-szeme':{szablya:123}},hk_completed:['a-demon-szeme'],hk_saves:[{bookId:'a-demon-szeme',section:1,character:{current:{eletero:20},inventory:[]},history:[],timestamp:1}]};
  assert.equal((await put(oc,o.id,0,data)).status,200);
  assert.equal((await put(oc,o.id,0,{hk_completed:[]})).status,409);
  assert.equal((await put(mc,o.id,1,{})).status,409);
  let other=await call('/api/progress',{cookie:mc});assert.deepEqual((await other.json()).data,{});
- assert.equal((await put(mc,m.id,0,{hk_completed:['megmergezve']})).status,200);
+ assert.equal((await put(mc,m.id,0,{hk_completed:['megmergezve'],hk_achievements:{megmergezve:{alakvaltó:456}}})).status,200);
  let original=await call('/api/progress',{cookie:oc});assert.deepEqual((await original.json()).data,data);
  assert.equal((await call('/books/index.json',{cookie:oc})).status,200);
  assert.equal((await call('/api/members',{cookie:mc})).status,403);assert.equal((await call('/api/members',{cookie:oc})).status,200);assert.equal((await post('/api/members',{account:o.id,id:m.id,disabled:true},oc)).status,200);assert.equal((await call('/api/progress',{cookie:mc})).status,401);assert.equal((await post('/api/members',{account:o.id,id:m.id,disabled:false},oc)).status,200);const relog=await post('/api/login',{username:'family',password:'family-test-password'});assert.equal(relog.status,200);assert.equal((await post('/api/logout',{account:m.id},getCookie(relog))).status,200);

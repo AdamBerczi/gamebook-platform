@@ -42,9 +42,12 @@ async function session(db,u){
 }
 function validProgress(d){
  if(!d||typeof d!=="object"||Array.isArray(d))return false;
- if(Object.keys(d).some(k=>!["hk_saves","hk_completed","hk_mark_visited","hk_party_pace"].includes(k)))return false;
+ if(Object.keys(d).some(k=>!["hk_saves","hk_completed","hk_achievements","hk_mark_visited","hk_party_pace"].includes(k)))return false;
  const saves=d.hk_saves??[],done=d.hk_completed??[];
  const book=s=>typeof s==="string"&&/^[a-z0-9][a-z0-9-]{0,80}$/.test(s);
+ const ach=d.hk_achievements??{};
+ const record=o=>o&&typeof o==="object"&&!Array.isArray(o);
+ if(!record(ach)||Object.keys(ach).length>100||!Object.entries(ach).every(([id,a])=>book(id)&&record(a)&&Object.keys(a).length<=100&&Object.entries(a).every(([key,at])=>/^[\p{L}0-9][\p{L}0-9_-]{0,80}$/u.test(key)&&Number.isSafeInteger(at)&&at>0)))return false;
  return Array.isArray(saves)&&saves.length<=100&&saves.every(s=>s&&book(s.bookId)&&Number.isInteger(s.section)&&s.section>=1&&s.section<=999&&s.character?.current&&Array.isArray(s.character.inventory)&&Array.isArray(s.history)&&s.history.length<=10000)&&Array.isArray(done)&&done.length<=100&&done.every(book)&&(!("hk_mark_visited" in d)||["0","1"].includes(d.hk_mark_visited))&&(!("hk_party_pace" in d)||["fast","slow"].includes(d.hk_party_pace));
 }
 function fromBase64Url(s){if(!/^[A-Za-z0-9_-]+$/.test(s))throw Error("jwt");return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));}
