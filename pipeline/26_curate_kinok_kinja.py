@@ -146,7 +146,7 @@ b.choice(280, 246)["requires_hp"] = "alive"
 b.events(73, stat("tamadasi_kepesseg", -2, reason="a démon elveszi az erődet", permanent=True))
 b.events(114, hp(-5, reason="az életenergiád egy része átáramlik", permanent=True))
 b.events(158, hp(-2, reason="a szellem kétszer is támadt"), hp(-2, reason="a szellem sebei maradandóak", permanent=True))
-b.dice(34, "1d6", parity="even", desc="Páros dobásnál a szimbólum hatástalan marad, páratlannál harcolnod kell")
+b.dice(34, "1d6", parity="even", desc="Páros dobásnál a szimbólum hatni kezd rajtad (150), páratlannál kitörsz belőle és harcolsz (89)")
 b.dice(109, "1d6", parity="even", desc="Páros dobás: sikerül szétfeszíteni a rácsot")
 b.dice(143, "2d6", threshold=22, add_stat="tamadasi_kepesseg", desc="Harci dobás a menekülő gnóm ellen (2d6 + támadási képesség, védettségi szint 21)")
 b.dice(229, "2d6", threshold=0, against_stat="vedettsegi_szint", add=15,
