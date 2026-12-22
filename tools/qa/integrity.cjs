@@ -28,9 +28,9 @@ const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
     await boot('a-sarkany-vere');
     const keyTest=await p.evaluate(()=>{let out=[];for(let mask=0;mask<8;mask++){state.character.inventory=[];for(let i=0;i<3;i++)if(mask&(1<<i))addItemToInventory({item:['Jégkulcs','Homokkőkulcs','Ezüstkulcs'][i]});loadSection(106);out.push([...document.querySelectorAll('#choices button:not(:disabled)')].map(b=>Number(b.innerText.match(/→\s*(\d+)/)?.[1])))}return out});
     assert.deepEqual(keyTest,Array.from({length:8},(_,m)=>[m===7?270:206]));
-    const save=await p.evaluate(()=>{loadSection(298);let a=autoSave();let before=latestBookSave(bookMeta.id).section;loadSection(17);return [a,before,autoSave(),saveGame(),latestBookSave(bookMeta.id).section]});
-    assert.deepEqual(save,[true,298,false,false,298]);
-    console.log('PASS eight key combinations and terminal save protection');
+    const save=await p.evaluate(()=>{loadSection(298);let a=autoSave();let before=latestBookSave(bookMeta.id).section;loadSection(17);return [a,before,autoSave(),saveGame(),latestBookSave(bookMeta.id)?.section??null]});
+    assert.deepEqual(save,[true,298,false,false,null]);
+    console.log('PASS eight key combinations; an ending deletes the save and nothing writes it back');
     await boot('a-sarkany-vere');
     assert.equal(await p.evaluate(()=>calcDamage('4')),4);
     const laterKit=await p.evaluate(()=>{state.character.inventory=[];loadSection(1);return state.character.inventory.length});
