@@ -1,0 +1,93 @@
+# AGENTS.md — working on the Gamebook platform
+
+Read `CLAUDE.md` first for the project background, the data schema and the per-book notes. This file is the checklist for agents (Claude, Codex or anyone else). It records how a new book gets in and what must be checked before the work is called done. Where `CLAUDE.md` and the code disagree, the code wins, and `CLAUDE.md` should be corrected in the same PR.
+
+## Ground rules
+
+- Default branch is `master`. Work on a branch and open a PR. Do not merge or deploy without Adam's go-ahead.
+- Never commit scans, PDFs, raw page images or raw OCR output (copyright). Covers are the only exception: crop the cover from the scan and save it as `books/<id>/images/cover.jpg`.
+- No build step and no test suite. The checks are listed under "Checks that must pass" below.
+- Keep engine changes generic (data fields, not book names). Do not touch styling or layout in a book-import PR.
+- `index.html` redirects to `game.html`. The real page is `game.html`, and the D2R theme lives in `d2r*.css` / `d2r*.js`. `game.js` is the engine, and the HUD files wrap its globals, so a rename in `game.js` can break `d2r-hud.js`.
+- Bump the `?v=` cache-busting strings in `game.html` when you change JS or CSS.
+
+## Book intake flow
+
+### 1. Get a readable source
+- Source PDFs are scans (no text layer, one PDF page = two book pages). Put them in the project files folder, never in git.
+- Tesseract is not good enough (2–4% word errors, lost line edges). The old Haiku page OCR merged sections. What worked is to render each spread at about 1560 px wide (`pdftoppm -r 170 -jpeg`), read it directly and type a transcript.
+- If the PDF has an embedded text layer (Megmérgezve), it can save work, but it must be spell-checked with hunspell `hu_HU`, with ő/ű and hyphenation fixed. Compare a sample against the scan. Drive's reader only gives the first 80 pages.
+- Transcript format: every section starts with its number alone on a line (`42.`), then the text, then choice lines as printed (`Ha ..., lapozz a 42-re!`). Keep the prologue ("Előzmények") in a separate file.
+- Keep transcripts and notes in the project files folder (`/mnt/project-files/<work-dir>/`) so they outlive the session.
+
+### 2. Validate the transcript before building
+Write or reuse a small validator (header regex, "lapozz a/az N-re/ra" grammar, reachability). It must show:
+- 300 headers, in order, none missing, none duplicated.
+- No grammar errors in the `lapozz` lines. The printed book has typos (for example "a 55-re"). Keep what is printed and list the oddities.
+- Reachability from section 1 (see the next section for what counts as an edge).
+- Unlinked sections, which are usually a missed header or a mis-read digit. Re-read the scan before assuming the book is wrong.
+
+### 3. Build the book
+1. Create `books/<id>/rules.json`. Copy the nearest sibling book and change `book_id`, prologue, starting equipment, race list and rolls. The format is: `stats` and `races` as objects keyed by id, the `damage_table`, `attack_spells` / `defense_spells`, and `puzzle_key` where there is a cipher.
+2. Compare the rules pages of the book with the copied `rules.json` (stat rolls, race modifiers, damage table, spell costs). Spell costs and damage tables differ between volumes, so do not assume. Record every difference.
+3. `python pipeline/10_apply_rescan.py <id> <transcript> [--apply]` rebuilds text, choices, enemies and flags and keeps hand-made data. Run it as a dry run first.
+4. Write a curation script `pipeline/NN_curate_<id>.py` (use `curate_lib.py`). It adds what a transcript cannot carry: events (stat/item/gold changes), dice checks, item requirements on choices, riddle answers (`puzzle_answer`), combat special rules and shop blocks. It must reset its own curated data first, so it can be re-run.
+5. Re-run `python pipeline/16_audit_rules.py` after the curation scripts (it is idempotent, and the curation scripts rebuild their books).
+6. `python pipeline/export_texts.py <id>` writes `books/<id>/sections_text.txt`, and `python pipeline/generate_section_map.py <id>` writes `section_map.json`. Commit both.
+7. Add the cover (`books/<id>/images/cover.jpg`) and an entry in `books/index.json` with every field (id, title, author, year, series, volume, cover, sections, rules, description).
+8. Add a short entry for the book to `CLAUDE.md` (sections, stats, races, mechanics, simplifications) and update the book list.
+
+Do not use `07_extract_events.py` (Haiku) as the final source of events. Its output was mostly hallucinated on Viharűzők. Hand-curate events from the clean text.
+
+### 4. Things to check in the printed rules and text
+These are the problems that were found after earlier imports. Check each one for every new book.
+
+**Rules**
+- Stat roll formulas, including bonus dice (A Fekete Lovag, A Halálontúli Király use extra dice on top of the base rolls).
+- Race modifiers and special flags (for example the Ork's halved VE).
+- Initiative rule, damage table (check that every range in the table is rolled correctly. Formulas such as `d6+d6-1` must parse), and the weapon damage of the starting kit.
+- Spell costs, damage and the attack/defense lists. They differ per volume. Check the spell and item names for typos (e.g. "Varázskönyv", not "Varázskőnyv").
+- Prologue gifts that replace the normal kit, and armour that absorbs damage (`damage_reduction`).
+
+**Items**
+- Every `requires`, `requires_absent`, `ITEM_GAIN` and `ITEM_LOSE` name must match an item the player can really get, spelled identically. Read the choices that say "Ha van nálad …": each needs a `requires`, or it is open to everyone.
+- Quantities (3 stones needed, 2 can be found) must add up. If the book contradicts itself, leave it as printed and flag it.
+- Weapons need a damage value and a `slot`. Items with effects (`damage_bonus`, `damage_reduction`, `magic`, charges) must carry those fields, and the sec 1 starting kit must pass every field.
+- Bonuses that come from worn items must survive `REST` and removal. Armour counts only when worn or carried as the item defines.
+
+**Monsters and combat**
+- Every combat section has a stat block (ÉP, TK, VS, damage). A missing damage value silently falls back to 1d6.
+- Read the full text of each fight for rules that the data does not carry: regeneration, multiple attacks, drain, magic immunity, first-round bonuses, "wins after N hits", poison, spell reflection. Put them in `special_rules` with a `target` that matches the enemy name exactly. If the engine cannot express a rule, say so under "Simplifications" in `CLAUDE.md`, and do not leave it silent.
+- Defeat routes: mark the printed "if you lost" choice with `defeat: true`, because wording-based detection misses many phrasings. Death outside combat uses `requires_hp: 'dead'`.
+- Defeat is terminal in the engine (`showDefeat`): any choice with `defeat: true`, `requires_hp: 'dead'` or wording like "legyőztek" / "veszít" ends the adventure and hides the target's choices. So for every combat, read where the defeat link goes. If the player survives there (knocked out and wakes up, rescued, captured), the link must not be marked as a defeat and its text must not contain those words. Script check: list every combat choice that `isDefeatChoice` matches whose target section has choices of its own. Rémkirály 15, 75, 184 and 195 currently fail it.
+
+**Links and mechanics**
+- Reachability counting riddle answers: each answer summed with `rules.puzzle_key` must land on a section that confirms it. Store it as `puzzle_answer` so `generate_section_map.py` follows it. Expect 300/300. Any exception must be explained (an orphan section that the printed book never links to).
+- Text-only references ("lapozz a 151-re" at any time) need a real choice, or the section can never be reached in the UI.
+- Random jumps, chases, dice checks (`dice_check` options), luck tests (exactly two choices, success first) and shops (`price`, `currency`, weapons with `damage` and `slot`).
+- Sections that the book wants repeated (payments, nights, poison) versus first-visit-only events. The engine runs events on the first visit only, so check loops.
+
+### 5. Checks that must pass
+```bash
+node --check game.js && node --check d2r-hud.js
+python -m py_compile pipeline/*.py
+python -c "import json,glob; [json.load(open(f,encoding='utf-8')) for f in glob.glob('books/**/*.json', recursive=True)]"
+python pipeline/generate_section_map.py <id>      # 300/300 reachable, riddles counted
+python -m http.server 8000                         # then open /game.html
+```
+Then play the new book through the real UI with a headless Chromium bot (Playwright is preinstalled in cloud sessions). Click "Kaland kezdése" on the book card, start the game and click through 200–300 random steps (combat, luck tests, dice, puzzles, deaths). It must produce no `pageerror`, no stuck screen and no console error other than the known 404 for section illustrations. Also run one older book to check nothing regressed.
+
+Finally, check by hand that:
+- the book card shows the cover, series and volume,
+- the character creation rolls and races match the rules pages,
+- section 1 and the prologue read well,
+- one combat, one luck test, one shop or dice section (if any) and a death screen work.
+
+### 6. PR notes
+State plainly in the PR body: which books, how the text was read (scan or text layer), the reachability result, the printed oddities left as printed, the open questions for Adam, and the mechanics that are simplified or text-only. Do not claim a check that was not run.
+
+## Reviewing a contributor's changes (what to look at)
+- A change to a combat, defeat or save path needs a bot run on at least two books, and one with `requires_hp: 'dead'` (Megmérgezve).
+- Defeat is terminal (`showDefeat`). Check that it still reaches the printed death section and offers a way out. Known gaps: there is no "load save" button on the defeat screen, and a non-lethal defeat link (the player survives in the target section) is cut off, because the engine treats every defeat link as death (Rémkirály 184 and 195 reproduced in the browser).
+- Visited-choice marking, spell belt and the HUD must not change game rules. If a UI PR touches `game.js`, read the diff for rule changes.
+- Known remaining items (from `audit/bug-report-2026-12-21.md` and `audit/items-and-monsters-audit-2026-12-21.md`, kept in the project files): save/load re-running entry effects, first-visit-only events on loops, text-only mechanics, the open "Éjfekete kő" question. Re-check these before assuming they are fixed.
