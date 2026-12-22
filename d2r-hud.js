@@ -116,6 +116,20 @@
     if (id === 'save') return clickId('btn-save-load');
     if (id === 'new') return clickId('btn-new-game');
     if (id === 'quick') return quickSave();
+<<<<<<< HEAD
+=======
+    if (id === 'attack') {
+      const btn = ['btn-attack', 'btn-initiative', 'btn-enemy-turn'].map($).find(Boolean)
+        || document.querySelector('#combat-actions .target-btn');
+      if (btn) btn.click(); else $('combat-block')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    if (id === 'magic') {
+      if (focusDefensePicker()) return;
+      if (!clickId('btn-spell')) $('combat-block')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+>>>>>>> pr26
     if (id === 'luck') return;
     if (id.startsWith('belt')) {
       const idx = Number(el.dataset.itemIndex);
