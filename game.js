@@ -1936,11 +1936,13 @@ function renderDiceCheckBlock(container, data) {
 
     diceLabel = `Próba (${formula})`;
     const r = yield* rollFormulaDetailedG(formula);
-    const result = r.total;
+    // add_stat: a "harci dobás" (attack roll against a printed defence): the player's stat is added to the roll
+    const statBonus = check.add_stat ? (state.character.current[check.add_stat] || 0) : 0;
+    const result = r.total + statBonus;
     const passed = isPass(result);
     // show the individual dice, plus the total when there is more than one die or a modifier
     const tiles = r.dice.length ? r.dice.map(v => ({ value: v, max: r.sides })) : [];
-    if (!r.dice.length || r.dice.length > 1 || r.mod) tiles.push({ value: result, max: tileOf(r).max, label: tiles.length ? 'össz.' : '' });
+    if (!r.dice.length || r.dice.length > 1 || r.mod || statBonus) tiles.push({ value: result, max: tileOf(r).max + statBonus, label: tiles.length ? (statBonus ? `össz. (+${statBonus})` : 'össz.') : '' });
     animateDice(resultEl, tiles, () => {
       showRollOutcome(resultEl, vsLabel, passed);
       if (!passed && check.retry) {

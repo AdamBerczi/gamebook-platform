@@ -142,6 +142,19 @@
       "sections": "/books/a-sarkany-vere/sections.json",
       "rules": "/books/a-sarkany-vere/rules.json",
       "description": "Zsoldoskapitányként egy zhedari jós sátrában egy öreg mágus megbízást kap tőled: három különböző létsíkon kell kulcsokat szerezned, hogy megtaláld a Sárkány Vérét, az istenné válás varázsszerét."
+    },
+    {
+      "id": "solyomlovag",
+      "title": "Sólyomlovag",
+      "author": "William MacGregor",
+      "year": 1999,
+      "series": "Harcos Képzelet",
+      "volume": 30,
+      "cover": "/books/solyomlovag/images/cover.jpg",
+      "images": "/books/solyomlovag/images",
+      "sections": "/books/solyomlovag/sections.json",
+      "rules": "/books/solyomlovag/rules.json",
+      "description": "A király a Yvorl nevű varázskarddal Mytherónba teleportál, hogy levadássza Aspis kígyómágust. Egy idegen világban, ahol sárkányok, emlékfalók és elátkozott lovagok várnak rád, neked kell megtalálnod őt."
     }
   ]
 }
