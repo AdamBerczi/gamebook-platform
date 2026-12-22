@@ -5,7 +5,7 @@
 //   item:  "Name" | ["A", "B"] | [{name, qty}]   every item is carried by some hero
 //   win:   "Enemy"        a fight was just won against a foe whose name contains this text
 //   finish: true          the book's final section is the current one
-// Unlocks are stored per book in localStorage (hk_achievements). Spoiler entries show as "???" until unlocked.
+// Unlocks are stored per book in account-scoped cloud storage (hk_achievements; localhost fallback). Spoiler entries show as "???" until unlocked.
 // Like party.js and d2r-hud.js this file wraps game.js globals and changes none of them.
 (function () {
   'use strict';
@@ -15,10 +15,10 @@
   const defsCache = {};            // bookId -> Promise<array>
 
   function readStore() {
-    try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return s && typeof s === 'object' ? s : {}; }
+    try { const s = JSON.parse((window.familyStorage || localStorage).getItem(KEY) || '{}'); return s && typeof s === 'object' && !Array.isArray(s) ? s : {}; }
     catch (e) { return {}; }
   }
-  function writeStore(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage full or blocked */ } }
+  function writeStore(s) { try { (window.familyStorage || localStorage).setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage full or blocked */ } }
   const unlockedFor = id => readStore()[id] || {};
 
   function loadDefs(bookId) {

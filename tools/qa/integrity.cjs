@@ -10,7 +10,7 @@ const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
   try{
     browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||undefined,headless:true,chromiumSandbox:!(process.env.PW_NO_SANDBOX||process.getuid?.()===0),timeout:15000});
     const ctx=await browser.newContext({viewport:{width:1280,height:800},reducedMotion:'reduce'});
-    const p=await ctx.newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+    const p=await ctx.newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.type()==='confirm' ? d.accept() : d.dismiss());await p.route('**/fonts.googleapis.com/**',r=>r.abort());
     async function boot(id,mode='solo'){
       await p.goto(origin+'/');await p.locator('[data-book-id="'+id+'"] [data-new-book]').click();
       await p.locator('[data-mode="'+(mode==='party'?'party:2':mode)+'"]').click();await p.locator('#btn-start').click();
@@ -28,7 +28,7 @@ const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
     await boot('a-sarkany-vere');
     const keyTest=await p.evaluate(()=>{let out=[];for(let mask=0;mask<8;mask++){state.character.inventory=[];for(let i=0;i<3;i++)if(mask&(1<<i))addItemToInventory({item:['Jégkulcs','Homokkőkulcs','Ezüstkulcs'][i]});loadSection(106);out.push([...document.querySelectorAll('#choices button:not(:disabled)')].map(b=>Number(b.innerText.match(/→\s*(\d+)/)?.[1])))}return out});
     assert.deepEqual(keyTest,Array.from({length:8},(_,m)=>[m===7?270:206]));
-    const save=await p.evaluate(()=>{loadSection(298);let a=quickSave();let before=latestBookSave(bookMeta.id).section;loadSection(17);return [a,before,quickSave(),saveGame(),latestBookSave(bookMeta.id).section]});
+    const save=await p.evaluate(()=>{loadSection(298);let a=autoSave();let before=latestBookSave(bookMeta.id).section;loadSection(17);return [a,before,autoSave(),saveGame(),latestBookSave(bookMeta.id).section]});
     assert.deepEqual(save,[true,298,false,false,298]);
     console.log('PASS eight key combinations and terminal save protection');
     await boot('a-sarkany-vere');
@@ -68,7 +68,7 @@ const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
     console.log('PASS conditional luck bypass, stale delayed navigation guarded');
     await boot('a-demon-szeme');await p.evaluate(()=>{loadSection(101);loadSection(160)});await p.locator('.d2-view-d [data-hot="inv"]:visible').click();await p.locator('#gi-bag [aria-label="Arany maszk"]').click();await p.getByRole('button',{name:'Használom'}).click();assert.equal(await p.evaluate(()=>state.currentSection),151);assert(await p.evaluate(()=>state.flags.cursedMask));assert.equal(await p.evaluate(()=>state.character.inventory.some(i=>i.name==='Arany maszk')),false);await p.locator('#choices .choice-btn').click();assert.equal(await p.evaluate(()=>state.currentSection),160);
     console.log('PASS mask use and printed return route');
-    await boot('magusok-tornya');let tmp=await p.evaluate(()=>{const base=state.character.current.tamadasi_kepesseg;state.character.current.tamadasi_kepesseg+=4;state.combat={playerAttackBonus:4,strongArmAttacksLeft:5,tempPenalties:{},penaltyOwner:state.character};quickSave();const saved=latestBookSave(bookMeta.id).character.current.tamadasi_kepesseg;revertCombatPenalties();return {base,saved,after:state.character.current.tamadasi_kepesseg}});assert.equal(tmp.base,tmp.saved);assert.equal(tmp.base,tmp.after);
+    await boot('magusok-tornya');let tmp=await p.evaluate(()=>{const base=state.character.current.tamadasi_kepesseg;state.character.current.tamadasi_kepesseg+=4;state.combat={playerAttackBonus:4,strongArmAttacksLeft:5,tempPenalties:{},penaltyOwner:state.character};autoSave();const saved=latestBookSave(bookMeta.id).character.current.tamadasi_kepesseg;revertCombatPenalties();return {base,saved,after:state.character.current.tamadasi_kepesseg}});assert.equal(tmp.base,tmp.saved);assert.equal(tmp.base,tmp.after);
     await p.evaluate(()=>{state.combat=null;state.character.max.eletero=50;state.character.current.eletero=25;});await p.locator('.d2-view-d [data-hot="inv"]:visible').click();await p.locator('#gi-bag [aria-label^="Gyógyító ital"]').click();const hp=await p.evaluate(()=>{state.character.current.eletero-=4;return state.character.current.eletero});await p.getByRole('button',{name:'Megiszom'}).click();assert.equal(await p.evaluate(()=>state.character.current.eletero),Math.min(await p.evaluate(()=>state.character.max.eletero),hp+15));await p.locator('#d2-inv-close').click();
     console.log('PASS temporary attack bonus normalization and current-HP potion');
     await boot('a-fekete-lovag');let rolls=await p.evaluate(()=>{let q=[0,0,.2,.3,0,0,.9,.9];const orig=Math.random;Math.random=()=>q.shift()??0;const actual=runDiceSync(rollFormulaG('6d6 + 10',4));Math.random=orig;return actual});assert.equal(rolls,28);

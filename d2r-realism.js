@@ -399,7 +399,7 @@
   function compatible() {
     const known=new Set(['hp','mp','prog','inv','spell','spell2','save','new','quick','luck','belt0','belt1','belt2','belt3']);
     if(!source.hot.every(h=>known.has(h.id)&&['d','m'].includes(h.view)&&['all','ex','cb','info'].includes(h.mode)&&[h.x,h.y,h.w,h.h].every(Number.isFinite))) return false;
-    return ['d','m'].every(view=>['hp','mp','inv','spell','save','new','quick','belt0','belt1','belt2','belt3',...(view==='d'?['prog','luck','spell2']:[])].every(id=>source.hot.some(h=>h.view===view&&h.id===id)));
+    return ['d','m'].every(view=>['hp','mp','inv','spell','new','belt0','belt1','belt2','belt3',...(view==='d'?['prog','luck','spell2']:[])].every(id=>source.hot.some(h=>h.view===view&&h.id===id)));
   }
   if(!compatible()) return;
   const defs=`<svg xmlns='http://www.w3.org/2000/svg' width='0' height='0' style='position:absolute;pointer-events:none' aria-hidden='true' focusable='false'><defs>${gradients}${surfaces()}${guard()}${cradle()}${architecture()}${knight()}${iconDefinitions()}</defs></svg>`;

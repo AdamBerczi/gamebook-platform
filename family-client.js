@@ -1,6 +1,6 @@
 // The adapter never exposes pre-account browser saves to family members.
 (() => {
- const raw=window.localStorage, keys=new Set(["hk_saves","hk_completed","hk_mark_visited","hk_party_pace"]);
+ const raw=window.localStorage, keys=new Set(["hk_saves","hk_completed","hk_achievements","hk_mark_visited","hk_party_pace"]);
  let me=null,revision=0,data={},pending=false,sending=false,blocked=false,standalone=false,ready=false,version=0,request=null;
  const tabId=crypto.randomUUID();
  const channel=typeof BroadcastChannel==="function"?new BroadcastChannel("hk-family-session"):null;
@@ -34,7 +34,7 @@
    return request;
  }
  function queue(){pending=true;version++;persist();notice("Mentés a felhőbe…");void flush();}
- function jsonValue(k,v){if(k==="hk_saves"||k==="hk_completed")return JSON.parse(v);return String(v);}
+ function jsonValue(k,v){if(k==="hk_saves"||k==="hk_completed"||k==="hk_achievements")return JSON.parse(v);return String(v);}
  const store={
    getItem(k){if(standalone)return raw.getItem(k);if(!ready||!me)return null;if(k==="hk_saves_backup")return raw.getItem("hk_family_backup:"+me.id);if(!keys.has(k)||!(k in data))return null;return typeof data[k]==="string"?data[k]:JSON.stringify(data[k]);},
    setItem(k,v){if(standalone)return raw.setItem(k,v);if(!ready||!me)throw Error("Not signed in");if(k==="hk_saves_backup"){raw.setItem("hk_family_backup:"+me.id,v);return;}if(!keys.has(k))return;data[k]=jsonValue(k,v);queue();}

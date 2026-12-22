@@ -6,7 +6,7 @@ Read `CLAUDE.md` first for the project background, the data schema and the per-b
 
 - Default branch is `master`. Work on a branch and open a PR. Do not merge or deploy without Adam's go-ahead.
 - Never commit scans, PDFs, raw page images or raw OCR output (copyright). Covers are the only exception: crop the cover from the scan and save it as `books/<id>/images/cover.jpg`.
-- No build step and no test suite. The checks are listed under "Checks that must pass" below.
+- No frontend build step. Run the Node/Playwright checks below and the guarded Worker deployment flow at the end.
 - Keep engine changes generic (data fields, not book names). Do not touch styling or layout in a book-import PR.
 - `index.html` redirects to `game.html`. The real page is `game.html`, and the D2R theme lives in `d2r*.css` / `d2r*.js`. `game.js` is the engine, and the HUD files wrap its globals, so a rename in `game.js` can break `d2r-hud.js`.
 - Bump the `?v=` cache-busting strings in `game.html` when you change JS or CSS.
@@ -164,3 +164,73 @@ and mobile login/switch. This does not substitute for the live Worker test:
 local workerd could not start on Onyx (`spawn UNKNOWN`); verify on actual
 Cloudflare before switching off Access. Existing static QA can run on loopback.
 
+
+## Guarded production releases (Dec 22 incident)
+Cloudflare Workers Builds used `npx wrangler deploy` for master and
+`npx wrangler versions upload` for non-production branches. Branch uploads
+without runtime secrets became the latest uploaded version; Wrangler inherits
+from that version, not necessarily the active production version. Rollback
+changes the active version but not the latest uploaded one. Merely setting
+`keep_vars` is insufficient; it preserves plain variables, not lost secret
+bindings. Non-production branch builds are now disabled for this Worker.
+Production deploy command: `node tools/deploy-gamebook.mjs` (pinned Wrangler).
+It runs the realistic HUD art contract (a regression must block release), verifies the active version, uploads without promotion, inspects the exact
+candidate for all four required secret bindings and the correct D1/ASSETS
+bindings, then promotes only that candidate. `[secrets].required` also rejects
+uploads that lack required secrets. Never run unguarded `wrangler deploy`.
+If a preview or deploy strips secrets, restore the latest good deployment
+without rotating the pepper. The supported Cloudflare Workers Version API
+can inherit secret bindings from a specific known-good version UUID without
+handling plaintext. Verify the repaired candidate before promotion; the
+existing D1 database stays intact. The four names (never values) are in
+wrangler.toml. Test the guard with `node tools/deploy-gamebook.mjs --self-test`;
+`--check-version UUID` checks an uploaded version without deploying.
+Achievements use familyStorage and cloud progress under hk_achievements,
+not shared browser localStorage. Old browser achievements remain untouched;
+do not silently import them into another account.
+## Dec 22, 2026 release log (Budapest)
+- #23, #24: fixed spellbook width and unique icons; spell detail on click/tap,
+  defensive reactions/counterspells; import/QA checklist.
+- #25–29 consolidated in #30: shop and enemy stat rules, one local save slot
+  per book with backup, corrected Rémkirály printed links, exclusive choices,
+  HUD hotspots/slots. #31 restored the original realistic Diablo-inspired HUD.
+- #32, #33, #38: added A jégmező harcosa (#38), A Sárkány vére (#53),
+  Őserők ura (#52). #34, #35, #39: DM mode with physical dice, 180-degree
+  rotation for family play, on-screen dice entry rather than browser prompts.
+- #36, #37, #43: realistic grid inventory, equipment slots, drag/drop,
+  attributes, tap-pinned tooltips, tablet sizing and original forged item
+  artwork. #40, #42, #44, #45: two-player party, independent equipment,
+  trade/currencies, DM enemy targeting, fight pace, paired Diablo II-style
+  inventory panels on desktop/mobile. #47 added three-player support.
+- #41: source-checked kit and stat rolls, rule/event/choice fixes and terminal
+  death/save protection. See the source audit above for unresolved printed
+  contradictions; do not silently invent solutions.
+- #48: invite-only account login, role-based access, D1 cloud progress,
+  per-account saves/completions, optimistic revisions and recovery journals.
+  Owner activated and confirmed able to play. Keep original origin so legacy
+  saves can be explicitly imported after sign-in. Family members each choose
+  their own username/password via a single-use invitation. The owner uses
+  Családtag meghívása / Családtagok to grant/revoke access; existing owner
+  chooses Kijelentkezés to switch. Never ask for a password or invite code
+  in an issue, PR or chat; do not commit them. Old Access remains active
+  until Adam approves the separate cutover after testing. No Home changes.
+- #53 (combined #46, #49–52): added A mágus küldetése (#25) and Sólyomlovag
+  (#30), for 13 books total; auto-saving on section traversal, finished
+  combat and exit/visibility events, Mentés és kilépés replaces manual
+  saves. Seven achievements per book, with hidden/spoiler reveal.
+- Deployment incident: two git production deployments lacked four runtime
+  secrets. Original values restored via exact-version inheritance, not
+  regeneration; original D1 database and owner/password untouched. PR 53
+  restored with the preserved bindings, Adam confirmed access. Subsequent
+  production changes must use the guarded deployment flow above.
+- Follow-up: achievement unlocks now use account-scoped cloud progress;
+  desktop/mobile art compatibility permits the new save-and-exit control
+  with no manual save/quick-save hotspot. Regression fixtures updated for
+  the new-game overwrite confirmation and autosave API.
+
+Open follow-ups: three-player/party audits identified actor-selection and
+hazard edge cases and same-target summon stacking; do not claim those are
+fixed until separately tested. Remove the old Gamebook-only Cloudflare
+Access app after Adam explicitly confirms the final cutover; verify direct
+book/API access is denied unauthenticated. The repository is public; no
+secret values, source scans or private progress belong in commits.
