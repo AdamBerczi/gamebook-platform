@@ -66,6 +66,7 @@ Designed for personal use and as a learning project. Built step by step — ask 
 **Rémkirály** (vol. 41) — Alex R. Wermin, Cherubion 2001
 - 300 numbered sections, 300/300 reachable; sec 104 is a random jump (`random_jump`: 3d6, even → 104 − sum, odd → 104 + sum); sec 96 prints no route for being caught
 - `14_curate_remkiraly.py`: cursed dagger (sec 42, `DRAIN_START`: 1 life per new paragraph), the knight's key and the Repülés ring gate choices, genie wishes (secs 13/120/200/229), spell-casting foes (`enemy_magic`), `only_magic` golems, magic-immune skeleton warriors, sand horror (`fixed_weapon_damage` 1), regenerating werewolf, sec 81 stripped state (VS set to 6, restored in sec 93)
+- Printed link errors corrected (checked on the scan): secs 15 and 75 print win/defeat the wrong way round (15: win 115, defeat 232; 75: win 9, defeat 112, where 115 and 9 are the deaths), so the targets are swapped in `14_curate_remkiraly.py`. Secs 184 and 195 print a non-lethal defeat (wake up at the gate / rescued): choice `survive_defeat: 1` continues at 269 / 168 with 1 life point instead of the defeat screen (generic engine field, used by `showDefeat`)
 - Simplifications: spider poison (secs 23/142) not simulated, the Lícs casts every round (printed: every second), genie wishes are repeatable, +3 luck is not capped at 12
 
 **A Halálontúli Király** (vol. 44) — Wallace G. Archer, Cherubion 2002
@@ -83,6 +84,8 @@ Designed for personal use and as a learning project. Built step by step — ask 
 - New item fields: `hit_drain_enemy_tk`, `spell_halve`, `spell_negate_once`, `no_auto_equip`, `action: 'bloodburn'`; `slot: 'ring'` exists. `damage_bonus` / `damage_reduction` count only for carried non-slot items and worn slot items (`activeItems()`).
 - `REST` restores to base plus the bonuses of worn items (`wornStatBonus`). The sec 1 starting kit passes every item field. `calcDamage` clamps table results to the printed range.
 - The combat UI has no flee button, so `no_flee` is moot. The Élőhalott öregember / Halálhozó of A Démon Szeme and the Viharűzők casters use the book's attack-spell table (the books print no list). Printed but not simulated: Mágusok Tornya Varázsgyűrű / Karpánt / Kötél / Ló have no mechanical effect in the text either; Viharűzők sec 211 Őrdémon "nagyon gyors" has no precise rule.
+
+**Item-branch audit (Dec 2026)** — `pipeline/17_audit_item_choices.py` (idempotent, run last, after 10–16) makes the printed "Ha van nálad X / Ha nincs" branches exclusive in all books. Generic choice fields: `requires_any`, `requires_mp`, `requires_mp_lack`, and `requires_absent` entries may be `{item, qty}`. `renderChoices` hides a locked item branch when its itemless twin is printed next to it. Added items: Fekete üvegcse (A Halálontúli Király secs 251/293). Not covered: A Fekete Lovag sec 88 (horse is story state, not an item), A Halálontúli Király secs 59/157 (count of magic items), Viharűzők sec 99 (Semlegesítés is not in that book's spell list).
 
 ---
 
@@ -243,7 +246,10 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 
 ### Combat defeat links and dev mode
 - A choice can carry `defeat: true` to mark the printed "if you lost" link; otherwise it is recognised by wording (veszít / legyőztek / téged győztek le). Marked in A Démon Szeme secs 2/187/211 and Mágusok Tornya secs 152/268.
-- Developer mode (section jump) is switched off by `DEV_MODE_ENABLED = false` at the top of the dev-mode block in `game.js`.
+- Developer mode (section jump) was removed entirely (code, buttons, CSS, HUD slot).
+
+### Equipment slots
+- Slots: weapon, shield, armor, helmet, ring, amulet (doll on the inventory screen). Most book data has no `slot`: `inferItemSlot` derives it from the item name (`SLOT_NAME_RULES`); old saves are migrated on load (`migrateItemSlots`). The item panel's Felszerel / Lerak button equips and unequips. Combat attack button shows the equipped weapon's name; the HUD bottom bar has no combat Kard / Varázslat buttons.
 
 ### Spellbook viewer
 - Sidebar button opens modal with Támadó / Védő tabs
@@ -258,6 +264,9 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 - Replaces the old random 2d6 roll mechanic
 
 ### Save / Load system
+- **One save per book** (`saveGame()` overwrites it; older multi-save lists are reduced to the newest per book on read, the raw old list is kept once in `hk_saves_backup`). HUD button `quick` (lightning icon, bottom bar) calls `quickSave()`; defeat and ending screens offer "Mentés betöltése".
+- **Completed books**: reaching section 300 stores the book id in `localStorage.hk_completed`; the menu card is greyed with a ✓ badge.
+- (older notes below)
 - Sidebar button opens modal
 - Save: type a name (pre-filled with current section), click Mentés
 - Saves stored in `localStorage` key `hk_saves` (max 10 slots, newest first)

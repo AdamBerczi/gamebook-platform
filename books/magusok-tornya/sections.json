@@ -1049,7 +1049,11 @@
         },
         {
           "text": "Ha egyik sincs nálad,",
-          "target": 220
+          "target": 220,
+          "requires_absent": [
+            "Tengeri kagyló",
+            "Varázsgyűrű"
+          ]
         }
       ],
       "enemies": [],
@@ -1308,7 +1312,7 @@
             "currency": "Aranypenz"
           },
           {
-            "item": "Bronzmajzs",
+            "item": "Bronzpajzs",
             "effect": "+5 a védettséghez",
             "price": 25,
             "currency": "Aranypenz",
@@ -3933,7 +3937,11 @@
         },
         {
           "text": "Ha egyik sincs nálad,",
-          "target": 220
+          "target": 220,
+          "requires_absent": [
+            "Tengeri kagyló",
+            "Varázsgyűrű"
+          ]
         }
       ],
       "enemies": [],
@@ -4343,7 +4351,10 @@
         },
         {
           "text": "Ha nincs,",
-          "target": 262
+          "target": 262,
+          "requires_absent": [
+            "Amulett"
+          ]
         }
       ],
       "enemies": [],
@@ -5279,7 +5290,10 @@
         },
         {
           "text": "Ha nincs,",
-          "target": 120
+          "target": 120,
+          "requires_absent": [
+            "Gyorsító ital"
+          ]
         }
       ],
       "enemies": [],
@@ -5822,11 +5836,17 @@
       "choices": [
         {
           "text": "Ha van nálad tudati fürkészéstől oltalmazó karpánt,",
-          "target": 176
+          "target": 176,
+          "requires": [
+            "Karpánt"
+          ]
         },
         {
           "text": "Ha nincs,",
-          "target": 248
+          "target": 248,
+          "requires_absent": [
+            "Karpánt"
+          ]
         }
       ],
       "enemies": [],
@@ -5935,7 +5955,11 @@
         },
         {
           "text": "Ha egyik sincs nálad,",
-          "target": 220
+          "target": 220,
+          "requires_absent": [
+            "Tengeri kagyló",
+            "Varázsgyűrű"
+          ]
         }
       ],
       "enemies": [],

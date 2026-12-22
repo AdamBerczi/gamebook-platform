@@ -1669,7 +1669,10 @@
         },
         {
           "text": "Ha nem tudsz,",
-          "target": 233
+          "target": 233,
+          "requires_absent": [
+            "Csuklóvédő"
+          ]
         }
       ],
       "enemies": [],

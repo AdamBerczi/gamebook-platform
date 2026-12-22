@@ -2832,7 +2832,13 @@
         },
         {
           "text": "Ha nincs nálad,",
-          "target": 82
+          "target": 82,
+          "requires_absent": [
+            {
+              "item": "Éjfekete kő",
+              "qty": 3
+            }
+          ]
         }
       ],
       "enemies": [],
