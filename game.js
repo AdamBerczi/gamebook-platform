@@ -969,6 +969,54 @@ function stripChoiceLines(text, choices) {
   return kept.trim() ? kept : text;
 }
 
+
+// Duplicate information is hidden at render time only (stored text stays intact):
+// - a shop's item list ("Kötél – 1 arany") lives in the shop window, not in the section text
+// - a foe's stat block ("Griffon: életerő 27, támadási képesség 24, védettségi szint 29.") and its plain damage
+//   sentence live in the combat window. Sentences that carry special rules (regeneration, poison, spells…) stay.
+function stripShopList(text, data) {
+  const shopEvent = (data.events || []).find(e => e.kind === 'SHOP');
+  const items = shopEvent ? shopEvent.items : data.shop?.items;
+  const priced = (items || []).filter(i => i.price > 0);
+  if (!text || !priced.length) return text;
+  const prices = new Set(priced.map(i => Number(i.price)));
+  const lines = text.split('\n');
+  const listLine = l => { const m = l.trim().match(/^[^\n]{2,80}?\s[–-]\s(\d+)\s+arany[.;]?$/i); return m && prices.has(Number(m[1])); };
+  const kept = lines.filter(l => !listLine(l));
+  // only strip when the list is really there (at least two lines), otherwise leave the prose alone
+  return lines.length - kept.length >= 2 ? kept.join('\n').replace(/\n{3,}/g, '\n\n').trim() : text;
+}
+
+// Rule-type classes that the combat window shows (enemyRuleNotes). A foe-ability sentence is only hidden from
+// the text when every kind of rule it mentions is covered by a rule of that class in the section's COMBAT event.
+const ENEMY_RULE_CLASSES = [
+  [/maradand|szív(ja)? el|nem gyógyítható|csökkent/i, ['stat_drain', 'permanent_damage', 'permanent_part', 'max_hit_drain', 'periodic_attack', 'mental_drain']],
+  [/mági|varázs/i,                                    ['enemy_magic', 'no_magic', 'reflect_spells', 'only_magic', 'fixed_weapon_damage']],
+  [/regenerál/i,                                      ['enemy_regenerate']],
+  [/második kör|automatikus|újra ő támad|kör végén|minden körben/i, ['periodic_attack', 'extra_attack_on_max', 'auto_hit', 'multi_attack', 'enemy_magic_rounds']],
+  [/elsőként|először támad|első kör|kezdeményez/i,    ['first_after_hit', 'enemy_first_round', 'player_first_round', 'enemy_magic']],
+  [/meghalsz/i,                                       ['death_roll']],
+  [/méreg|mérgez/i,                                   ['poison_on_hit']],
+];
+
+function stripEnemyStats(text, enemies, ruleTypes) {
+  if (!text || !enemies?.length) return text;
+  const types = new Set(ruleTypes || []);
+  const statBlock = /(^|(?<=[.!?…»”"]\s)|(?<=\n))[A-ZÁÉÍÓÖŐÚÜŰ][^.:\n]{0,60}:\s*(?:életerő|ÉLETERŐ|Életerő)\s*\d+[^.\n]*?védett\p{L}*\s*szint\s*\d+[^.\n]*\.[ \t]*/gu;
+  text = text.replace(statBlock, (m, pre) => pre || '');
+  // Foe-ability sentences (damage, regeneration, immunity, spell use…). The combat window shows the damage
+  // range and a note per rule, so these are hidden when it can show everything the sentence says.
+  const damageOk = enemies.every(e => e.damage);
+  const ability = /\d+(?:\s*[-–]\s*\d+)?\s*(?:életerő\p{L}*|ÉP)\s+(?:veszteség\p{L}*\s+)?(?:okoz|sebez|szív)|(?:okoz|sebez)\p{L}*\s+\d|regenerál|immúnis|fizikai sebzés|m[áa]gi[áa]j?[áa]?val (?:támad|harcol)|előbb mágiával|varázserej\p{L}* (?:fogja )?használ|varázsereje segítségével/iu;
+  const playerEvent = /veszít(?:esz|ek)|vonj le magadtól|szerencs|lapozz|\?/iu;
+  const out = text.replace(/\(?[^.!?\n]*?[.!?]+[)”"]?[ \t]*/gu, sent => {
+    if (!damageOk || /\.\.\.|…/.test(sent) || playerEvent.test(sent) || !ability.test(sent)) return sent;
+    const covered = ENEMY_RULE_CLASSES.every(([re, kinds]) => !re.test(sent) || kinds.some(k => types.has(k)));
+    return covered ? '' : sent;
+  });
+  return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function renderSection(data) {
   resetCombatControls();
   document.getElementById("screen-game").classList.remove("defeat-screen");
@@ -985,7 +1033,7 @@ function renderSection(data) {
   if (state.character.current?.eletero <= 0) { showDefeat(data, Boolean(data.enemies?.length)); return; }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
   // combat: the victory/defeat buttons repeat the printed 'Ha győztél, lapozz a N-re!' lines, so hide them too
-  if (data.enemies?.length > 0) { textEl.textContent = stripChoiceLines(data.text, data.choices); renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
+  if (data.enemies?.length > 0) { textEl.textContent = stripEnemyStats(stripChoiceLines(data.text, data.choices), data.enemies, (getCombatEvents(data)?.special_rules || []).flatMap(r => r.type === 'enemy_magic' && r.rounds ? [r.type, 'enemy_magic_rounds'] : [r.type])); renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.random_jump) { renderRandomJumpBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_dice_check && data.choices.length >= 2) { renderDiceCheckBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_chase    && data.choices.length >= 2) { renderChaseBlock(choicesEl, data);    wrap.classList.add('visible'); return; }
@@ -998,6 +1046,7 @@ function renderSection(data) {
     renderShopBlock(choicesEl, { ...data, shop: shopData, has_shop: true });
   }
   textEl.textContent = stripChoiceLines(data.text, data.choices);
+  if (data.has_shop || shopEvent) textEl.textContent = stripShopList(textEl.textContent, data);
   renderChoices(choicesEl, data.choices);
   wrap.classList.add('visible');
 }
@@ -1696,6 +1745,38 @@ function renderCombatBlock(container, data) {
   renderStats();
 }
 
+// Short list of the special rules stamped on a foe, so the combat window shows everything the text used to say
+function enemyRuleNotes(e) {
+  const n = [];
+  const st = k => STAT_LABELS[k] || k;
+  if (state.combat?.noMagic) n.push('mágiára immúnis');
+  if (e._onlyMagic) n.push('csak varázslat vagy mágikus fegyver sebzi');
+  if (e._mp) n.push(`varázserővel támad (${e._mp} VE)${e._magicRounds ? ' csak ' + (e._magicRounds === 'odd' ? 'páratlan' : 'páros') + ' körökben, egyébként fegyverrel' : ', amíg el nem fogy, utána fegyverrel'}${e._fleeNoMp ? ' vagy elmenekül' : ''}`);
+  if (e._regenerate) n.push(`minden találat után ${e._regenerate} ÉP-t regenerál`);
+  if (e._multiAttack > 1) n.push(`körönként ${e._multiAttack}× támad`);
+  if (e._statDrain) n.push(`minden találata ${e._statDrain.amount || 1} ponttal csökkenti a(z) ${st(e._statDrain.stat)} értékedet`);
+  if (e._permanentDamage) n.push('sebzése maradandó');
+  if (e._permanentPart) n.push(`minden seb ${e._permanentPart} pontja maradandó`);
+  if (e._maxHitDrain) n.push(`maximális sebzésnél ${e._maxHitDrain.amount} pont ${st(e._maxHitDrain.stat)} vész el maradandóan`);
+  if (e._mentalDrain) n.push('pszionikus csapás: páros dobásnál minden főértéked (a szerencse kivételével) 1-gyel csökken maradandóan');
+  if (e._deathRoll) n.push(`minden találatnál 2d6 = ${e._deathRoll} esetén azonnal meghalsz`);
+  if (e._periodic) {
+    const p = e._periodic;
+    const eff = Object.entries(p.stats || {}).map(([k, v]) => `${st(k)} −${v} maradandóan`).join(', ');
+    n.push(`minden ${p.every}. körben ${p.name ? p.name + ': ' : ''}extra támadás${p.damage ? ' (' + p.damage + ')' : ''}${eff ? ', találatnál ' + eff : ''}${p.needs_hit === false ? ', automatikusan talál' : ''}`);
+  }
+  if (e._autoHit) n.push(`körönként automatikusan sebez (${e._autoHit})`);
+  if (e._firstAfterHit) n.push('ha egyszer megsebzett, mindig ő támad először');
+  if (e._extraOnMax) n.push('maximális sebzésnél újra támad');
+  if (e._reflectSpells) n.push('a rá mondott varázslatot 1-3 dobásnál visszaveri');
+  if (e._poison) n.push(`mérgező: ${e._poison.message || 'bekezdésenként életerőt veszítesz'}`);
+  if (e._skipFirstRound) n.push('az első körben nem támad');
+  if (e._consecLose) n.push(`${e._consecLose} egymás utáni találata a harc elvesztését jelenti`);
+  if (e._fixedWeaponDamage) n.push(`fegyverrel mindig ${e._fixedWeaponDamage} sebzést szenved`);
+  if (e._yieldHp) n.push(`${e._yieldHp} ÉP alatt megadja magát`);
+  return n.join(' · ');
+}
+
 function renderCombatUI(block) {
   const combat = state.combat;
   const player = state.character.current;
@@ -1709,7 +1790,8 @@ function renderCombatUI(block) {
         </div>
         <span id="enemy-hp-val-${i}">${Math.max(0, e.currentHp)} ÉL</span>
       </div>
-      <div class="combatant-stat" id="enemy-stat-${i}">Tám: ${e.tamadasi_kepesseg} &nbsp;|&nbsp; Véd: ${e.vedettsegi_szint}</div>
+      <div class="combatant-stat" id="enemy-stat-${i}">Tám: ${e.tamadasi_kepesseg} &nbsp;|&nbsp; Véd: ${e.vedettsegi_szint}${e.damage ? ` &nbsp;|&nbsp; Sebzés: ${String(e.damage).replace(/^(\d+)\s*[-–]\s*\1$/, "$1")}` : ''}${e._mp ? ` &nbsp;|&nbsp; Varázserő: ${e._mp}` : ''}</div>
+      ${enemyRuleNotes(e) ? `<div class="combatant-notes">${enemyRuleNotes(e)}</div>` : ''}
       <div class="enemy-status-badges" id="enemy-status-${i}"></div>
     </div>
   `).join('');

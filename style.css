@@ -1893,3 +1893,4 @@ body {
 .book-card.completed .book-card-info { filter: grayscale(1); opacity: .6; }
 .book-card.completed .book-card-actions { filter: none; opacity: 1; }
 .saveload-note { color: var(--text-muted, #aaa); font-size: .85rem; margin-bottom: .6rem; }
+.combatant-notes { font-size: .75rem; opacity: .8; font-style: italic; margin-top: .15rem; }
