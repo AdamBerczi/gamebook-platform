@@ -44,3 +44,48 @@ body.party-mode .dm-flip { display: none !important; }
 @keyframes party-hurt { 0%,100% { transform: none; } 20% { transform: translateX(-6px); background: #5a1b15; } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } }
 @keyframes party-float { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-28px); } }
 @media (max-width: 720px) { .party-fight { grid-template-columns: 1fr; } .party-combat .combat-vs { display: none; } }
+
+/* beats in a fight */
+.party-combat .party-turn { min-height: 3.2rem; display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s; }
+.party-combat .party-turn.hit { border-color: #6fbf73; background: #1f3322; color: #d7f6d9; }
+.party-combat .party-turn.miss { border-color: #8c88e8; background: #23223d; color: #d6d4ff; }
+.party-combat .party-turn.dmg { border-color: #ff6a5a; background: #4a1b16; color: #ffd9d4; }
+
+/* hero bar tools */
+.party-bar { grid-template-columns: 1fr 1fr auto; }
+.party-tools { display: grid; gap: .35rem; align-content: center; }
+.party-tool { padding: .4rem .7rem; border: 1px solid #5a5854; border-radius: 6px; background: #1d1b19; color: #dcd9d2; font: inherit; font-size: .9rem; cursor: pointer; }
+
+/* two inventories */
+.party-trade { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.78); display: flex; align-items: center; justify-content: center; padding: .6rem; }
+.pt-panel { width: min(1100px, 100%); max-height: 100%; display: flex; flex-direction: column; background: #1b1917; border: 2px solid #77746f; border-radius: 10px; color: #dcd9d2; overflow: hidden; }
+.pt-head { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1rem; border-bottom: 1px solid #5a5854; }
+.pt-head h2 { margin: 0; font-family: var(--d2-cinzel, serif); color: var(--d2-gold, #c7a76a); font-size: 1.3rem; }
+.pt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; padding: .7rem; overflow: auto; }
+.pt-col { border: 2px solid #3a3835; border-radius: 8px; padding: .6rem; background: #23211f; transition: border-color .15s, background .15s; }
+.pt-col.drop { border-color: #e9c46a; background: #3a3020; }
+.pt-col h3 { margin: 0 0 .4rem; font-family: var(--d2-cinzel, serif); color: var(--d2-gold, #c7a76a); }
+.pt-col h3 small { font-size: .8rem; color: #a39e93; font-family: inherit; margin-left: .4rem; }
+.pt-zone { margin-bottom: .5rem; padding: .35rem; border: 1px dashed #4a4844; border-radius: 6px; min-height: 4.6rem; }
+.pt-zone-title { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: #8d887d; margin-bottom: .25rem; }
+.pt-grid { display: flex; flex-wrap: wrap; gap: .4rem; }
+.pt-empty { color: #6d695f; font-size: .9rem; }
+.pt-item { width: 5.2rem; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .3rem; background: #15130f; border: 1px solid #4a4844; border-radius: 6px; color: #dcd9d2; font: inherit; cursor: grab; touch-action: none; user-select: none; }
+.pt-item.worn { border-color: #8c88e8; }
+.pt-item.sel { border-color: #e9c46a; box-shadow: 0 0 0 2px #e9c46a88; }
+.pt-item.drag { opacity: .35; }
+.pt-art { width: 3rem; height: 3rem; display: block; pointer-events: none; }
+.pt-art svg { width: 100%; height: 100%; }
+.pt-name { font-size: .72rem; text-align: center; line-height: 1.1; pointer-events: none; }
+.pt-ghost { position: fixed; z-index: 3000; pointer-events: none; transform: translate(-50%, -50%) scale(1.1); opacity: .92; }
+.pt-gold { display: flex; justify-content: space-between; align-items: center; }
+.pt-gbtn { padding: .3rem .6rem; background: #1d1b19; color: #dcd9d2; border: 1px solid #5a5854; border-radius: 6px; font: inherit; }
+.pt-gbtn:disabled { opacity: .4; }
+.pt-bar { padding: .7rem 1rem; border-top: 1px solid #5a5854; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; min-height: 3.4rem; }
+.pt-hint, .pt-note { color: #a39e93; font-size: .9rem; }
+@media (max-width: 720px) { .pt-cols { grid-template-columns: 1fr; } .party-bar { grid-template-columns: 1fr 1fr; } .party-tools { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } }
+.party-combat .btn-cpu { background: #23223d; border-color: #8c88e8; color: #d6d4ff; }
+.party-combat { scroll-margin-top: 7rem; }
+.pt-bar button { width: auto; flex: none; }
+.party-combat .combat-actions { margin: 0 0 .7rem; }
+.party-combat .combat-log { max-height: 9rem; min-height: 6rem; }

@@ -37,6 +37,8 @@ let dmInstantCancels = 0;
 // ── PARTY MODE helpers (the party code lives in party.js) ──
 // state.party = { heroes: [character, character], active: 0 }; state.character always points at the active hero.
 function allHeroes() { return state.party ? state.party.heroes : [state.character]; }
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function combatPause(ms) { return new Promise(r => setTimeout(r, state.party ? partyBeat(ms) : ms)); }
 function partyAllDown() { return allHeroes().every(h => (h.current?.eletero ?? 0) <= 0); }
 
 function randomDice(count, sides) {
@@ -78,6 +80,11 @@ function runDice(gen, onDone) {
   const step = input => {
     const r = gen.next(input);
     if (r.done) { if (onDone) onDone(r.value); return; }
+    if (r.value?.pause) {   // party mode: a beat in the fight so the DM can tell what happens
+      const c = r.value.combat;
+      setTimeout(() => { if (!c || combatIsCurrent(c)) step(); }, r.value.pause);
+      return;
+    }
     openDicePad(r.value, step);
   };
   step();
@@ -87,7 +94,7 @@ function runDiceP(gen) { return new Promise(resolve => runDice(gen, resolve)); }
 // Same, but blocking: the browser prompt() asks for the dice (used where the caller cannot wait)
 function runDiceSync(gen) {
   let r = gen.next();
-  while (!r.done) r = gen.next(askPhysicalDice(r.value.count, r.value.sides, r.value.label));
+  while (!r.done) r = gen.next(r.value.pause ? undefined : askPhysicalDice(r.value.count, r.value.sides, r.value.label));
   return r.value;
 }
 
@@ -2282,7 +2289,7 @@ function showEnemyTurn() {
   combatTurnTimer = setTimeout(() => {
     combatTurnTimer = null;
     if (combatIsCurrent(combat) && combat.phase === 'enemy-wait') resolveAllEnemiesAttack();
-  }, 420);
+  }, state.party ? partyBeat(1000) : 420);
 }
 
 // ── MAGIC SYSTEM ──────────────────────────────────────────────────────────────
@@ -2687,6 +2694,7 @@ function* resolveSpellDamageG(spell, cost, targetIdx) {
 
   enemy.currentHp -= dmg;
   updateEnemyHpBar(targetIdx);
+  if (state.party) { partyAnnounce(`✨ ${esc(state.character.name)}: ${esc(spell.name)}! ${esc(enemy.name)} <b>−${dmg} életerő</b> &nbsp;(marad: ${Math.max(0, enemy.currentHp)} / ${enemy.eletero})`, 'dmg'); yield { pause: partyBeat(2200), combat: state.combat }; }
 
   if (enemy.currentHp <= 0) {
     addCombatLog(`${enemy.name} elesett!`);
@@ -2841,6 +2849,7 @@ function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
   const power  = roll + player.tamadasi_kepesseg + (firstStrike?.roll || 0);
 
   addCombatLog(`Támadás ${enemy.name} ellen: ${roll} + ${player.tamadasi_kepesseg} = ${power} vs ${enemy.vedettsegi_szint}`);
+  if (state.party) { partyAnnounce(`⚔ ${esc(state.character.name)} dobott: ${roll} + ${player.tamadasi_kepesseg} = <b>${power}</b> &nbsp;↔&nbsp; ${esc(enemy.name)} védettsége <b>${enemy.vedettsegi_szint}</b>`, 'hero'); yield { pause: partyBeat(1700), combat }; }
 
   // Consume one Erős Karok charge per attack (hit or miss)
   if (combat.strongArmAttacksLeft > 0) {
@@ -2854,6 +2863,7 @@ function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
   }
 
   if (power > enemy.vedettsegi_szint) {
+    if (state.party) { partyAnnounce(`🎯 ${esc(state.character.name)} <b>TALÁLT!</b> ${esc(enemy.name)} megsebesült!`, 'hit'); yield { pause: partyBeat(1200), combat }; }
     diceLabel = 'Sebzés (te)';
     let dmg = yield* rollPlayerWeaponDamageG();
     // Items with damage_bonus (e.g. a bracer) add to every weapon hit
@@ -2890,6 +2900,7 @@ function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
       addCombatLog(`${enemy.name} regenerálódik: +${enemy._regenerate} ÉL (marad: ${enemy.currentHp})`);
     }
     updateEnemyHpBar(targetIdx);
+    if (state.party) { partyAnnounce(`💢 ${esc(enemy.name)} <b>−${dmg} életerő</b> &nbsp;(marad: ${Math.max(0, enemy.currentHp)} / ${enemy.eletero})`, 'dmg'); yield { pause: partyBeat(2200), combat }; }
     if (enemy.currentHp <= 0) {
       addCombatLog(`${enemy.name} elesett!`);
       markEnemyDead(targetIdx);
@@ -2897,6 +2908,7 @@ function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
     }
   } else {
     addCombatLog(`Elhibáztad: ${enemy.name}.`);
+    if (state.party) { partyAnnounce(`💨 ${esc(state.character.name)} <b>elhibázta</b> — ${esc(enemy.name)} kitért!`, 'miss'); yield { pause: partyBeat(1600), combat }; }
   }
 
   // Gyorsító ital: second swing this round (only once per round)
@@ -2931,7 +2943,7 @@ async function resolveAllEnemiesAttack() {
   for (const e of alive) {
     const enemy = combat.enemies[e.idx];
     if ((enemy.fogRatRounds || 0) > 0) {
-      await new Promise(r => setTimeout(r, 400));
+      await combatPause(400);
       if (!combatIsCurrent(combat)) return;
       const dot = enemy._fogRatDmg || 3;
       enemy.currentHp -= dot;
@@ -2953,10 +2965,10 @@ async function resolveAllEnemiesAttack() {
   // ── Each living enemy attacks ──
   for (const e of livingEnemies()) {
     const enemy = combat.enemies[e.idx];
-    await new Promise(r => setTimeout(r, 600));
+    await combatPause(600);
     if (!combatIsCurrent(combat)) return;
 
-    if (state.party) { partyPickTarget(); player = state.character.current; }
+    if (state.party) { await partyPickTarget(enemy); if (!combatIsCurrent(combat)) return; player = state.character.current; }
 
     // Fullasztás: skip turn
     if ((enemy.skipTurns || 0) > 0) {
@@ -2978,7 +2990,8 @@ async function resolveAllEnemiesAttack() {
       if (enemy._mp > 0 && castNow) {
         let spell = null;
         for (let tries = 0; tries < 4 && !spell; tries++) {
-          diceLabel = `${enemy.name} varázslata`;
+          diceLabel = state.party ? `${enemy.name} varázsol ${state.character.name} ellen (2d6 a varázslat táblához)` : `${enemy.name} varázslata`;
+          kidsRoll = !!state.party;   // party mode: the DM throws the foe's dice
           const castRoll = await runDiceP(roll2d6G());
           const s = (rules.attack_spells || []).find(x => x.roll === castRoll);
           const cost = s ? (s.cost === 'mind' ? (s.cost_min ?? enemy._mp) : s.cost) : 99;
@@ -3005,6 +3018,7 @@ async function resolveAllEnemiesAttack() {
           player.eletero -= dmg;
           addCombatLog(`${enemy.name} ${spell.name} varázslatot küld rád: −${dmg} ÉL (neki ${enemy._mp} VE marad).`);
           renderStats(); updatePlayerHpBar();
+          if (state.party) { partyAnnounce(`✨ ${enemy.name} varázslata: ${esc(state.character.name)} <b>−${dmg} életerő</b> &nbsp;(marad: ${Math.max(0, player.eletero)})`, 'dmg'); await combatPause(2000); if (!combatIsCurrent(combat)) return; }
           if (player.eletero <= 0 && heroFell()) return;
           continue;
         }
@@ -3042,23 +3056,26 @@ async function resolveAllEnemiesAttack() {
     if (attackCount > 1) addCombatLog(`${enemy.name} ${attackCount} csapást mér!`);
 
     for (let atk = 0; atk < attackCount; atk++) {
-      if (state.party && player.eletero <= 0) { partyPickTarget(); player = state.character.current; }
+      if (state.party && (atk > 0 || player.eletero <= 0) && livingEnemies().length && !partyAllDown()) { await partyPickTarget(enemy); if (!combatIsCurrent(combat)) return; player = state.character.current; }
       if (livingEnemies().length === 0 || player.eletero <= 0) break;
-      await new Promise(r => setTimeout(r, atk > 0 ? 500 : 0));
+      await combatPause(atk > 0 ? 500 : 0);
       if (!combatIsCurrent(combat)) return;
 
       let roll = 0, power = 0;
       if (enemy._autoHit === undefined) {
-        diceLabel = `${enemy.name} támadása`;
+        diceLabel = state.party ? `${enemy.name} támad: ${state.character.name} (védettség ${player.vedettsegi_szint})` : `${enemy.name} támadása`;
+        kidsRoll = !!state.party;   // party mode: the DM throws the foe's attack
         roll  = await runDiceP(roll2d6G());
         power = roll + enemy.tamadasi_kepesseg;
         addCombatLog(`${enemy.name}: ${roll} + ${enemy.tamadasi_kepesseg} = ${power} vs ${player.vedettsegi_szint}`);
+        if (state.party) { partyAnnounce(`👹 ${enemy.name} dob: ${roll} + ${enemy.tamadasi_kepesseg} = <b>${power}</b> &nbsp;↔&nbsp; ${esc(state.character.name)} védettsége <b>${player.vedettsegi_szint}</b>`, 'enemy'); await combatPause(1600); if (!combatIsCurrent(combat)) return; }
       } else {
         power = Infinity;
         addCombatLog(`${enemy.name} automatikusan sebez.`);
       }
 
       if (power > player.vedettsegi_szint) {
+        if (state.party) { partyAnnounce(`💥 ${enemy.name} <b>TALÁLT</b> — ${esc(state.character.name)} megsebesült!`, 'enemy'); await combatPause(1100); if (!combatIsCurrent(combat)) return; }
         const attackRange = enemy._attackDamages?.[atk] ?? enemy.damage;
         diceLabel = `${enemy.name} sebzése`;
         let dmg = enemy._autoHit !== undefined ? enemy._autoHit : await runDiceP(calcDamageG(attackRange));
@@ -3128,6 +3145,7 @@ async function resolveAllEnemiesAttack() {
         }
         renderStats();
         updatePlayerHpBar();
+        if (state.party) { partyAnnounce(`❤ ${esc(state.character.name)} <b>−${dmg} életerő</b> &nbsp;(marad: ${Math.max(0, player.eletero)})`, 'dmg'); await combatPause(2000); if (!combatIsCurrent(combat)) return; }
         if (player.eletero <= 0 && heroFell()) return;
         // Empátia Pajzs: reflect half damage back to attacker
         if ((state.combat.empátiaPajzsRounds || 0) > 0) {
@@ -3145,6 +3163,7 @@ async function resolveAllEnemiesAttack() {
       } else {
         enemy._hitStreak = 0;
         addCombatLog(`${enemy.name} elvétette a csapást.`);
+        if (state.party) { partyAnnounce(`🛡 ${enemy.name} <b>mellé ütött</b> — ${esc(state.character.name)} kivédte!`, 'miss'); await combatPause(1500); if (!combatIsCurrent(combat)) return; }
       }
     }
 
@@ -3205,7 +3224,7 @@ async function resolveAllEnemiesAttack() {
     }
   }
 
-  await new Promise(r => setTimeout(r, 400));
+  await combatPause(400);
   if (!combatIsCurrent(combat)) return;
   if (livingEnemies().some(le => combat.enemies[le.idx]._surviveRounds && combat.round >= combat.enemies[le.idx]._surviveRounds)) {
     addCombatLog('Túlélted a harcot!');
