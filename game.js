@@ -26,13 +26,19 @@ let state = {
 // Every game dice roll goes through rollDice(). In DM mode (state.dm) the Dungeon Master types in what the
 // kids rolled with real dice (an empty answer lets the computer roll), otherwise the computer rolls.
 let diceLabel = '';
+let dmInstantCancels = 0;
 
 function askPhysicalDice(count, sides) {
   const what = diceLabel || 'Dobás';
   const hint = count === 1 ? `1 db ${sides}-oldalú kocka` : `${count} db ${sides}-oldalú kocka`;
   let note = '';
   for (;;) {
+    const t0 = performance.now();
     const answer = window.prompt(`${what}\n${note}Írd be a dobott értéket (${hint}${count > 1 ? ', pl. ' + Array.from({ length: count }, (_, i) => 1 + (i * 2) % sides).join(' ') : ''}).\nÜresen hagyva a gép dob.`, '');
+    // Safari can tick "stop showing dialogs" after a few prompts; then prompt() returns null at once and the
+    // computer would roll silently. A person needs well over 150 ms to cancel, so tell the DM.
+    if (answer === null && performance.now() - t0 < 150 && ++dmInstantCancels >= 2 && dmInstantCancels % 3 === 2)
+      showItemToast('A böngésző úgy tűnik letiltotta a felugró ablakokat, ezért a gép dob. Töltsd újra az oldalt, hogy visszatérjen a kockabeírás.', false);
     if (answer === null || answer.trim() === '') return null;
     const text = answer.trim();
     const nums = (/[^\d]/.test(text) || sides >= 10 ? text.split(/[^\d]+/).filter(Boolean) : text.split('')).map(Number);
