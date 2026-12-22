@@ -168,6 +168,19 @@
       "sections": "/books/solyomlovag/sections.json",
       "rules": "/books/solyomlovag/rules.json",
       "description": "A király a Yvorl nevű varázskarddal Mytherónba teleportál, hogy levadássza Aspis kígyómágust. Egy idegen világban, ahol sárkányok, emlékfalók és elátkozott lovagok várnak rád, neked kell megtalálnod őt."
+    },
+    {
+      "id": "kristalykoponya",
+      "title": "Kristálykoponya",
+      "author": "Alex R. Wermin",
+      "year": 2001,
+      "series": "Harcos Képzelet",
+      "volume": 39,
+      "cover": "/books/kristalykoponya/images/cover.jpg",
+      "images": "/books/kristalykoponya/images",
+      "sections": "/books/kristalykoponya/sections.json",
+      "rules": "/books/kristalykoponya/rules.json",
+      "description": "Khittara végtelen sivatagában kell megtalálnod a Kristálykoponyát, különben a börtön vár rád. A vezetőd halott, a Rémkirály találós kérdéseket tesz fel, a szentélyek pedig többet kérnek, mint amennyit adni tudsz."
     }
   ]
 }
