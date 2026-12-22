@@ -1458,6 +1458,7 @@ function renderPuzzleBlock(container, data) {
   if (data.puzzle_unit_value !== undefined) key = Object.fromEntries(Object.keys(key).map(l => [l, data.puzzle_unit_value]));
   const failTarget = data.puzzle_fail_target ?? null;
   const multiplier = data.puzzle_multiplier ?? 1;
+  const offset     = data.puzzle_offset ?? 0;      // "add 100 to the sum"
   const prevSection = state.history.length >= 2 ? state.history[state.history.length - 2] : null;
 
   const block = document.createElement('div');
@@ -1492,14 +1493,15 @@ function renderPuzzleBlock(container, data) {
 
   function refresh() {
     const rawSum = entered.reduce((s, e) => s + e.value, 0);
-    const target = rawSum * multiplier;
+    const target = entered.length ? rawSum * multiplier + offset : 0;
 
     // Show entered letters with their values
     lettersEl.innerHTML = entered.map(e =>
       `<span class="puzzle-entered-chip">${e.letter}<sub>${e.value}</sub></span>`
     ).join('');
 
-    sumEl.textContent = multiplier > 1 ? `${rawSum} × ${multiplier} = ${target}` : rawSum;
+    sumEl.textContent = multiplier > 1 ? `${rawSum} × ${multiplier}${offset ? ` + ${offset}` : ''} = ${target}`
+      : offset && entered.length ? `${rawSum} + ${offset} = ${target}` : rawSum;
     navDiv.innerHTML  = '';
 
     // Navigate button — only when target is a valid in-book section
