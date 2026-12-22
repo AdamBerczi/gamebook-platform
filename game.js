@@ -945,7 +945,7 @@ function inferItemSlot(name, slot) {
 }
 // Extra item fields beyond name/qty/note/stat_bonus/slot/damage that the engine reads
 const ITEM_EXTRA_KEYS = ['damage_reduction', 'magic', 'damage_bonus', 'hit_drain_enemy_tk',
-  'spell_halve', 'spell_negate_once', 'no_auto_equip', 'action', 'spell', 'luck_cycle', 'use_section', 'magic_damage_reduction', 'bonus_damage_on_six'];
+  'spell_halve', 'spell_negate_once', 'no_auto_equip', 'action', 'spell', 'luck_cycle', 'luck_fails', 'initiative_wins', 'initiative_bonus', 'wand', 'use_section', 'magic_damage_reduction', 'bonus_damage_on_six'];
 
 // Items whose effect is always on: everything that is not a slot item, plus slot items that are worn
 function activeItems() {
@@ -1104,6 +1104,8 @@ function applyEvents(sectionData, timing) {
       if (ev.set_to !== undefined) delta = ev.set_to - (player[ev.stat] || 0);
       // fraction: e.g. -0.5 loses half of the current value; mirror_stat loses the same amount of another stat
       if (ev.fraction) delta = Math.trunc((player[ev.stat] || 0) * ev.fraction);
+      // floor: the stat never drops below this value (e.g. Varázserő cannot go negative)
+      if (ev.floor !== undefined && delta < 0) delta = Math.max(delta, ev.floor - (player[ev.stat] || 0));
       if (delta === 0) continue;
       // mirror_stat: another stat changes by the same amount (mirror_sign -1: by the opposite amount)
       const mirrorDelta = ev.mirror_stat ? delta * (ev.mirror_sign ?? 1) : 0;
@@ -1134,6 +1136,16 @@ function applyEvents(sectionData, timing) {
       if (ev.optional) continue; // offered as a button instead (renderOptionalPickups)
       for (const item of (ev.items || [])) addItemToInventory(item);
     } else if (ev.kind === 'ITEM_LOSE' && (ev.timing || 'on_enter') === timing) {
+      // all_except: everything the hero carries vanishes but the listed items (a name keeps all of it, { name, quantity } keeps that many)
+      if (ev.all_except) {
+        const keep = ev.all_except.map(k => typeof k === 'string' ? { name: k, quantity: Infinity } : { name: k.name, quantity: k.quantity ?? Infinity });
+        for (const it of [...state.character.inventory]) {
+          const k = keep.find(x => x.name === it.name);
+          const extra = k ? (it.qty ?? 1) - k.quantity : (it.qty ?? 1);
+          if (!(extra > 0)) continue;
+          if (k) consumeItemQuantity(it.name, extra); else removeItemByName(it.name);
+        }
+      }
       for (const entry of (ev.items || [])) {
         if (typeof entry === 'string') removeItemByName(entry);
         else consumeItemQuantity(entry.name, entry.quantity ?? 1);
@@ -1383,7 +1395,7 @@ function renderSection(data) {
   if (data.has_dice_check && data.choices.length >= 2) { renderDiceCheckBlock(choicesEl, data); wrap.classList.add('visible'); return; }
   if (data.has_chase    && data.choices.length >= 2) { renderChaseBlock(choicesEl, data);    wrap.classList.add('visible'); return; }
   if (data.has_luck_test && data.choices.length >= 2) { renderLuckTestBlock(choicesEl, data); wrap.classList.add('visible'); return; }
-  if (data.has_puzzle) { renderPuzzleBlock(choicesEl, data); wrap.classList.add('visible'); return; }
+  if (data.has_puzzle) { renderPuzzleBlock(choicesEl, data); if (data.choices?.length) renderChoices(choicesEl, data.choices); wrap.classList.add('visible'); return; }
   if (data.has_return) { renderReturnBlock(choicesEl); wrap.classList.add('visible'); return; }
   const shopEvent = (data.events || []).find(e => e.kind === 'SHOP');
   if (data.has_shop || shopEvent) {
@@ -1481,7 +1493,12 @@ function renderOptionalPickups(container, data) {
       btn.type = 'button'; btn.className = 'btn-secondary';
       btn.textContent = picked[key] ? `${item.name} nálad van` : `Elveszem: ${item.name}`;
       btn.disabled = !!picked[key];
-      btn.addEventListener('click', () => { picked[key] = true; addItemToInventory(item); renderSection(data); });
+      btn.addEventListener('click', () => {
+        picked[key] = true;
+        // drops_other_weapons: the item must be the only weapon the hero owns (a cursed blade turns on its owner otherwise)
+        if (item.drops_other_weapons) for (const it of [...state.character.inventory]) if (it.slot === 'weapon' && it.name !== item.name) removeItemByName(it.name);
+        addItemToInventory(item); renderSection(data);
+      });
       container.appendChild(btn);
     }
   }
@@ -1490,6 +1507,11 @@ function renderOptionalPickups(container, data) {
 function renderChoices(container, choices) {
   choices.forEach(choice => {
     const btn   = document.createElement('button');
+    // go_back: "lapozz vissza oda, ahonnan idejöttél": the target is the section visited before this one
+    if (choice.go_back) {
+      const prev = state.history.length >= 2 ? state.history[state.history.length - 2] : choice.target;
+      choice = { ...choice, target: prev };
+    }
     const label = choice.text || `Lapozz a ${choice.target}. szakaszra`;
     // requires: item names, or { item, qty } when several copies are needed
     const reqs  = choice.requires ?? [];
@@ -1831,6 +1853,21 @@ function renderLuckTestBlock(container, data) {
     const stillCurrent = () => block.isConnected && state.currentSection === data.id && document.getElementById('screen-game').classList.contains('active');
     // Item with luck_cycle: N (a lucky horseshoe): only every Nth test is rolled; before that the first N-3 succeed
     // automatically and the one before the rolled test fails automatically. Auto results cost no luck.
+    // Item with luck_fails (a curse): every luck test is failed automatically and costs no luck.
+    const curse = state.character.inventory.find(i => i.luck_fails);
+    if (curse) {
+      const resultEl = document.getElementById('luck-result');
+      resultEl.classList.remove('hidden');
+      showRollOutcome(resultEl, curse.name, false, '', `${curse.name}: a próba automatikusan balul sül el.`);
+      const curseTarget = data.choices[1];
+      lockNav(curseTarget?.target);
+      setTimeout(() => {
+        if (!stillCurrent()) return;
+        block.remove();
+        if (curseTarget) loadSection(curseTarget.target);
+      }, 1300);
+      return;
+    }
     const cycleItem = state.character.inventory.find(i => i.luck_cycle);
     if (cycleItem) {
       const step = (state.flags.luckTests || 0) % cycleItem.luck_cycle;
@@ -2056,6 +2093,30 @@ function renderDiceCheckBlock(container, data) {
       return;
     }
 
+    if (check.match) {
+      // "match" check: roll twice, the check succeeds when both totals are equal; cost_each life points are paid before every attempt
+      if (check.cost_each) {
+        state.character.current.eletero -= check.cost_each;
+        renderStats();
+        showItemToast(`Életerő −${check.cost_each}`, false);
+      }
+      diceLabel = 'Első dobás';
+      const first = yield* rollFormulaDetailedG(formula);
+      diceLabel = 'Második dobás';
+      const second = yield* rollFormulaDetailedG(formula);
+      const hit = first.total === second.total;
+      animateDice(resultEl, [{ value: first.total, max: tileOf(first).max, label: '1.' }, { value: second.total, max: tileOf(second).max, label: '2.' }], () => {
+        showRollOutcome(resultEl, `${first.total} / ${second.total}`, hit, check.hit_text || 'Egyezik!', check.miss_text || 'Nem egyezik.');
+        if (hit && state.character.current.eletero > 0) { lockTo(goIdx); setTimeout(() => goTo(goIdx), 1400); return; }
+        setTimeout(() => {
+          if (state.character.current.eletero <= 0) { renderSection(data); return; }
+          btn.disabled = false;
+          btn.textContent = 'Újra dobok';
+        }, 1200);
+      });
+      return;
+    }
+
     diceLabel = `Próba (${formula})`;
     const r = yield* rollFormulaDetailedG(formula);
     // add_stat: a "harci dobás" (attack roll against a printed defence): the player's stat is added to the roll
@@ -2242,7 +2303,9 @@ function renderCombatBlock(container, data) {
   // player_combat_penalty: temporary stat penalties that last until the combat ends
   for (const rule of specialRules) {
     // player_stat_penalty { stat, amount } is the single-stat spelling of player_combat_penalty (amount may be written negative)
-    const penaltyStats = rule.type === 'player_stat_penalty' ? { [rule.stat]: Math.abs(rule.amount || 0) } : rule.stats;
+    let penaltyStats = rule.type === 'player_stat_penalty' ? { [rule.stat]: Math.abs(rule.amount || 0) } : rule.stats;
+    // halve: stats that are cut to half (rounded down loss) for the fight, e.g. a spell that halves the defence
+    if (rule.halve) penaltyStats = { ...(penaltyStats || {}), ...Object.fromEntries(rule.halve.map(st => [st, Math.ceil((state.character.current[st] || 0) / 2)])) };
     if (rule.type === 'player_combat_penalty' || rule.type === 'player_stat_penalty') {
       for (const [stat, amount] of Object.entries(penaltyStats || {})) {
         state.character.current[stat] = (state.character.current[stat] || 0) - amount;
@@ -2406,6 +2469,18 @@ function livingEnemies() {
 function reachableEnemies() { return livingEnemies().filter(e => !(e._arrows > 0)); }
 
 function rollInitiative() { runDice(rollInitiativeG()); }
+// Items that bend the initiative roll: initiative_wins (a blade that always strikes first) and initiative_bonus (+N to the roll).
+// They count while carried, or while worn for items with a slot.
+function initiativeEdge(heroes) {
+  const out = { wins: false, bonus: 0 };
+  for (const h of heroes) for (const i of h.inventory || []) {
+    if (!i.initiative_wins && !i.initiative_bonus) continue;
+    if (i.slot && (h.equipped || {})[i.slot] !== i.name) continue;
+    if (i.initiative_wins) out.wins = true;
+    out.bonus += i.initiative_bonus || 0;
+  }
+  return out;
+}
 function* rollInitiativeG() {
   diceLabel = 'Kezdeményezés (te, ellenfél)';
   const [playerRoll, enemyRoll] = yield* rollDiceG(2, 6);
@@ -2425,14 +2500,15 @@ function* rollInitiativeG() {
     showEnemyTurn();
     return;
   }
-  if (state.flags?.cursedMask || state.combat.foeFirstAlways || playerRoll < enemyRoll) {
+  const edge = initiativeEdge([state.character]);
+  if (state.flags?.cursedMask || state.combat.foeFirstAlways || (!edge.wins && playerRoll + edge.bonus < enemyRoll)) {
     if (state.flags?.cursedMask) addCombatLog('Az átkozott maszk miatt az ellenfeled kezd!');
     else if (state.combat.foeFirstAlways) addCombatLog(`${names} minden körben először támad (a könyv szerint)!`);
     else addCombatLog(`${names} támad először!`);
     state.combat.enemyStarted = true;
     showEnemyTurn();
   } else {
-    addCombatLog('Te támadsz először!');
+    addCombatLog(edge.wins ? 'A varázsfegyver miatt te támadsz először!' : 'Te támadsz először!');
     showPlayerTurn();
   }
 }
@@ -2468,13 +2544,18 @@ function showPlayerTurn() {
     return;
   }
 
-  if (canCastSpell()) {
+  // A wand (item field wand: { name, damage }, quantity = charges) fires a fixed-damage spell without costing Varázserő or an attack roll
+  const wand = state.character.inventory.find(i => i.wand && i.qty > 0);
+  if (canCastSpell() || wand) {
     actions.innerHTML = `
       <div class="combat-action-row">
         <button class="btn-roll" id="btn-attack"></button>
-        <button class="btn-roll btn-magic" id="btn-spell">✦ Varázslat</button>
+        ${canCastSpell() ? '<button class="btn-roll btn-magic" id="btn-spell">✦ Varázslat</button>' : ''}
+        ${wand ? `<button class="btn-roll btn-magic" id="btn-wand">🔥 ${wand.wand.name || wand.name} (${wand.qty})</button>` : ''}
       </div>`;
-    document.getElementById('btn-spell').addEventListener('click', () => showSpellPicker(multiTarget));
+    document.getElementById('btn-spell')?.addEventListener('click', () => showSpellPicker(multiTarget));
+    document.getElementById('btn-wand')?.addEventListener('click', () =>
+      multiTarget ? showTargetButtons('wand') : resolveWandShot(alive[0].idx));
   } else {
     actions.innerHTML = `<button class="btn-roll" id="btn-attack"></button>`;
   }
@@ -2489,7 +2570,7 @@ function showTargetButtons(mode) {
   const actions = document.getElementById('combat-actions');
   const alive   = reachableEnemies();
   hideCombatSpellbar();
-  const label   = mode === 'spell' ? 'Kire sütsz varázslatot?' : 'Kit támadsz?';
+  const label   = mode === 'spell' ? 'Kire sütsz varázslatot?' : mode === 'wand' ? 'Kire lősz?' : 'Kit támadsz?';
   actions.innerHTML = `
     <div class="target-label">${label}</div>
     ${alive.map(e => `
@@ -2499,7 +2580,9 @@ function showTargetButtons(mode) {
   actions.querySelectorAll('.target-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const idx = parseInt(btn.dataset.idx);
-      if (mode === 'spell') {
+      if (mode === 'wand') {
+        resolveWandShot(idx);
+      } else if (mode === 'spell') {
         const { spell, cost } = state.combat._pendingSpell;
         delete state.combat._pendingSpell;
         resolveSpellDamage(spell, cost, idx);
@@ -2936,6 +3019,14 @@ function showSpellPicker(multiTarget) {
 }
 
 function resolveSpellDamage(spell, cost, targetIdx) { runDice(resolveSpellDamageG(spell, cost, targetIdx)); }
+// One charge of a wand: the item's quantity counts the charges and it vanishes when the last one is used
+function resolveWandShot(targetIdx) {
+  const wand = state.character.inventory.find(i => i.wand && i.qty > 0);
+  if (!wand) return;
+  const shot = { name: wand.wand.name || wand.name, damage: wand.wand.damage, cost: 0 };
+  consumeItemQuantity(wand.name, 1);
+  runDice(resolveSpellDamageG(shot, 0, targetIdx));
+}
 function* resolveSpellDamageG(spell, cost, targetIdx) {
   document.getElementById('combat-actions').replaceChildren();
   const enemy  = state.combat.enemies[targetIdx];
@@ -3656,8 +3747,11 @@ async function resolveAllEnemiesAttack() {
       }
       if (hits) {
         if (per.damage) {
-          player.eletero -= per.damage;
-          addCombatLog(`${per.name || 'Különleges támadás'}: −${per.damage} ÉL.`);
+          // damage is a number, or a printed range ("2-12") that is rolled on the damage table
+          diceLabel = `${per.name || 'Különleges támadás'}: sebzés`;
+          const pdmg = typeof per.damage === 'string' ? await runDiceP(calcDamageG(per.damage)) : per.damage;
+          player.eletero -= pdmg;
+          addCombatLog(`${per.name || 'Különleges támadás'}: −${pdmg} ÉL.`);
         }
         for (const [st, amt] of Object.entries(per.stats || {})) {
           if (per.temp) {

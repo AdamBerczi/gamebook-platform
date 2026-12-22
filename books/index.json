@@ -181,6 +181,19 @@
       "sections": "/books/kinok-kinja/sections.json",
       "rules": "/books/kinok-kinja/rules.json",
       "description": "Druida tanoncként kiszabadítottad társadat a fekete lovag fogságából, aki most bosszút esküdött. Hogy szembeszállhass vele, a Jidor-szigetekre hajózol Le Fleuer legendás kardjáért — de már a kikötőben orgyilkosok, vérfarkasok és sötét tündék várnak rád."
+    },
+    {
+      "id": "kristalykoponya",
+      "title": "Kristálykoponya",
+      "author": "Alex R. Wermin",
+      "year": 2001,
+      "series": "Harcos Képzelet",
+      "volume": 39,
+      "cover": "/books/kristalykoponya/images/cover.jpg",
+      "images": "/books/kristalykoponya/images",
+      "sections": "/books/kristalykoponya/sections.json",
+      "rules": "/books/kristalykoponya/rules.json",
+      "description": "Khittara végtelen sivatagában kell megtalálnod a Kristálykoponyát, különben a börtön vár rád. A vezetőd halott, a Rémkirály találós kérdéseket tesz fel, a szentélyek pedig többet kérnek, mint amennyit adni tudsz."
     }
   ]
 }
