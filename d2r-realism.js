@@ -280,7 +280,7 @@
       spell:'M2.5 5Q7 3 12 6Q17 3 21.5 5V19Q17 17 12 20Q7 17 2.5 19Z M12 6V20M5.5 8Q8 7 10 9M5.5 11Q8 10 10 12M14 9Q16 7 19 8M14 12Q16 10 19 11',
       save:'M3 9Q3 4 7 4H17Q21 4 21 9V20H3Z M3 10H21M6 5V10M18 5V10M10 9H14V14H10ZM6 13V19M18 13V19',
       new:'M6 3H18Q22 3 20 7H17V18Q17 21 14 21H5Q2 21 3 17H13Q12 21 15 21M6 3Q3 3 4 7H7V17M9 8H15M9 11H14M9 14H13',
-      dev:'M12 2L15 5 19 5 19 9 22 12 19 15 19 19 15 19 12 22 9 19 5 19 5 15 2 12 5 9 5 5 9 5Z M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8Z',
+      quick:'M14 2L4 13H11L9 22 20 9H13Z',
       luck:'M2 12Q6 5 12 5T22 12Q18 19 12 19T2 12Z M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8Z M12 10V14M10 12H14',
       attack:'M20 2L19 7 10 16 7 13 16 4Z M18 5L9 14M5 11L13 19M7 16L3 20 4 21 8 17M3 19L5 21',
       magic:'M13 2L5 13H11L9 22 19 10H13Z M5 3V7M3 5H7M19 16V20M17 18H21'
@@ -397,9 +397,9 @@
   /* Validate the local artwork contract before publishing the replacement.
      Hot zones, labels, modes and viewBox arrays are shared unchanged. */
   function compatible() {
-    const known=new Set(['hp','mp','prog','inv','spell','spell2','save','new','dev','luck','attack','magic','belt0','belt1','belt2','belt3']);
+    const known=new Set(['hp','mp','prog','inv','spell','spell2','save','new','quick','luck','belt0','belt1','belt2','belt3']);
     if(!source.hot.every(h=>known.has(h.id)&&['d','m'].includes(h.view)&&['all','ex','cb','info'].includes(h.mode)&&[h.x,h.y,h.w,h.h].every(Number.isFinite))) return false;
-    return ['d','m'].every(view=>['hp','mp','inv','spell','save','new','dev','attack','magic','belt0','belt1','belt2','belt3'].every(id=>source.hot.some(h=>h.view===view&&h.id===id)));
+    return ['d','m'].every(view=>['hp','mp','inv','spell','save','new','quick','belt0','belt1','belt2','belt3',...(view==='d'?['prog','luck','spell2']:[])].every(id=>source.hot.some(h=>h.view===view&&h.id===id)));
   }
   if(!compatible()) return;
   const defs=`<svg xmlns='http://www.w3.org/2000/svg' width='0' height='0' style='position:absolute;pointer-events:none' aria-hidden='true' focusable='false'><defs>${gradients}${surfaces()}${guard()}${cradle()}${architecture()}${knight()}${iconDefinitions()}</defs></svg>`;
