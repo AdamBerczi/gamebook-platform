@@ -53,14 +53,16 @@ except FileNotFoundError:
     _rules, _key = {}, {}
 for sid_str, s in secs.items():
     ans = s.get("puzzle_answer")
-    if ans and _key:
-        if s.get("puzzle_unit_value") is not None:
-            t = len(ans) * int(s["puzzle_unit_value"]) * int(s.get("puzzle_multiplier", 1))
-        else:
-            t = sum(_key[ch.upper()] for ch in ans) * int(s.get("puzzle_multiplier", 1))
-        t += int(s.get("puzzle_offset", 0))
-        outgoing[int(sid_str)].append(t)
-        incoming[t].append(int(sid_str))
+    # puzzle_answer may be a list when one section asks several riddles (Kristálykoponya sec 130 / 206)
+    for a in ([ans] if isinstance(ans, str) else (ans or [])):
+        if _key:
+            if s.get("puzzle_unit_value") is not None:
+                t = len(a) * int(s["puzzle_unit_value"]) * int(s.get("puzzle_multiplier", 1))
+            else:
+                t = sum(_key[ch.upper()] for ch in a) * int(s.get("puzzle_multiplier", 1))
+            t += int(s.get("puzzle_offset", 0))
+            outgoing[int(sid_str)].append(t)
+            incoming[t].append(int(sid_str))
 
 # Return-style side sections (has_return, e.g. a cursed mask the player may try on at any
 # time) are entered by an in-text "lapozz a N-re" hint, not a choice. Count that as an edge.

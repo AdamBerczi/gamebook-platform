@@ -1,11 +1,11 @@
 """
-24_curate_a_rettegesek_erdeje.py
+25_curate_a_rettegesek_erdeje.py
 
 Hand-curated game data for "A Rettegés Erdeje" (Harcos Képzelet #45, Garry Hamilton, Cherubion 2002).
 Run AFTER 10_apply_rescan.py has rebuilt text / choices from the transcript:
 
     python pipeline/10_apply_rescan.py a-rettegesek-erdeje transcript.txt --apply
-    python pipeline/24_curate_a_rettegesek_erdeje.py
+    python pipeline/25_curate_a_rettegesek_erdeje.py
     python pipeline/16_audit_rules.py
     python pipeline/23_audit_foe_rules.py
     python pipeline/17_audit_item_choices.py

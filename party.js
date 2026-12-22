@@ -580,7 +580,8 @@
       addCombatLog(`${names} első csapása biztos (a könyv szerint az első körben az övé a kezdeményezés)!`);
       showEnemyTurn(); return;
     }
-    if (state.flags?.cursedMask || combat.foeFirstAlways || heroRoll < enemyRoll) {
+    const edge = initiativeEdge(allHeroes());
+    if (state.flags?.cursedMask || combat.foeFirstAlways || (!edge.wins && heroRoll + edge.bonus < enemyRoll)) {
       addCombatLog(combat.foeFirstAlways ? `${names} minden körben először támad (a könyv szerint)!` : `${names} támad először!`);
       combat.enemyStarted = true; showEnemyTurn();
     } else { addCombatLog('A hősök támadnak először!'); showPlayerTurn(); }
