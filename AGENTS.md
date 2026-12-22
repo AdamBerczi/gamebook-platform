@@ -59,6 +59,7 @@ These are the problems that were found after earlier imports. Check each one for
 - Every combat section has a stat block (ÉP, TK, VS, damage). A missing damage value silently falls back to 1d6.
 - Read the full text of each fight for rules that the data does not carry: regeneration, multiple attacks, drain, magic immunity, first-round bonuses, "wins after N hits", poison, spell reflection. Put them in `special_rules` with a `target` that matches the enemy name exactly. If the engine cannot express a rule, say so under "Simplifications" in `CLAUDE.md`, and do not leave it silent.
 - Defeat routes: mark the printed "if you lost" choice with `defeat: true`, because wording-based detection misses many phrasings. Death outside combat uses `requires_hp: 'dead'`.
+- Defeat is terminal in the engine (`showDefeat`): any choice with `defeat: true`, `requires_hp: 'dead'` or wording like "legyőztek" / "veszít" ends the adventure and hides the target's choices. So for every combat, read where the defeat link goes. If the player survives there (knocked out and wakes up, rescued, captured), the link must not be marked as a defeat and its text must not contain those words. Script check: list every combat choice that `isDefeatChoice` matches whose target section has choices of its own. Rémkirály 15, 75, 184 and 195 currently fail it.
 
 **Links and mechanics**
 - Reachability counting riddle answers: each answer summed with `rules.puzzle_key` must land on a section that confirms it. Store it as `puzzle_answer` so `generate_section_map.py` follows it. Expect 300/300. Any exception must be explained (an orphan section that the printed book never links to).
@@ -87,6 +88,6 @@ State plainly in the PR body: which books, how the text was read (scan or text l
 
 ## Reviewing a contributor's changes (what to look at)
 - A change to a combat, defeat or save path needs a bot run on at least two books, and one with `requires_hp: 'dead'` (Megmérgezve).
-- Defeat is terminal (`showDefeat`). Check that it still reaches the printed death section and offers a way out. Known gap: there is no "load save" button on the defeat screen.
+- Defeat is terminal (`showDefeat`). Check that it still reaches the printed death section and offers a way out. Known gaps: there is no "load save" button on the defeat screen, and a non-lethal defeat link (the player survives in the target section) is cut off, because the engine treats every defeat link as death (Rémkirály 184 and 195 reproduced in the browser).
 - Visited-choice marking, spell belt and the HUD must not change game rules. If a UI PR touches `game.js`, read the diff for rule changes.
 - Known remaining items (from `audit/bug-report-2026-12-21.md` and `audit/items-and-monsters-audit-2026-12-21.md`, kept in the project files): save/load re-running entry effects, first-visit-only events on loops, text-only mechanics, the open "Éjfekete kő" question. Re-check these before assuming they are fixed.
