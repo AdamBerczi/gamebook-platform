@@ -3158,7 +3158,7 @@ async function resolveAllEnemiesAttack() {
   combat.phase = 'enemy';
   const resumed = !!combat._resumedEnemy;   // continuing an enemy phase that a closed tab interrupted: nothing is rolled twice
   combat._resumedEnemy = false;
-  if (!resumed) { combat.round = (combat.round || 0) + 1; combat._attacked = []; combat._dotDone = false; combat._postLoop = false; combat._cur = null; }
+  if (!resumed) { combat.round = (combat.round || 0) + 1; combat._attacked = []; combat._dotDone = false; combat._allyDone = false; combat._postLoop = false; combat._cur = null; }
   combat._attacked = combat._attacked || [];
   let player = state.character.current;
   const alive  = livingEnemies();
@@ -3188,7 +3188,8 @@ async function resolveAllEnemiesAttack() {
   // Check if all died from DoT
   if (livingEnemies().length === 0) { combatVictory(); return; }
   // allies (the book's fighters at your side) strike first, then the foes answer
-  if (combat.allies?.some(a => a.currentHp > 0)) {
+  if (combat.allies?.some(a => a.currentHp > 0) && !combat._allyDone) {
+    combat._allyDone = true;   // saved with the fight: a resumed round does not let the allies strike twice
     await allyPhase();
     if (!combatIsCurrent(combat)) return;
     if (livingEnemies().length === 0) { combatVictory(); return; }
