@@ -30,9 +30,10 @@
   loadBook = async function (book, slot = null, dm = false) {
     if (trade) closeTrade();
     state.party = null;
-    state.partySetup = (dm === 'party' && !slot) ? { heroes: [] } : null;
+    const wanted = typeof dm === 'string' && /^party/.test(dm) ? Math.min(3, Math.max(1, parseInt(dm.split(':')[1]) || 2)) : 0;   // 'party:N' = N heroes
+    state.partySetup = (wanted && !slot) ? { heroes: [], count: wanted } : null;
     document.body.classList.toggle('party-mode', !!state.partySetup);
-    const r = await origLoadBook(book, slot, dm === 'party' ? true : dm);
+    const r = await origLoadBook(book, slot, wanted ? true : dm);
     if (state.partySetup && $('screen-create').classList.contains('active')) injectCreateHead();
     return r;
   };
@@ -42,12 +43,13 @@
     const head = document.createElement('section');
     head.id = 'party-create-head';
     head.className = 'create-section party-create-head';
-    head.innerHTML = `<h2 id="party-create-title">1. gyerek hőse</h2>
+    const total = state.partySetup?.count || 2;
+    head.innerHTML = `<h2 id="party-create-title">1. gyerek hőse${total > 1 ? ` (${total}-ből)` : ''}</h2>
       <label class="party-name-label">A hős neve
         <input id="party-name" type="text" maxlength="20" placeholder="pl. Panni" autocomplete="off"></label>
-      <p class="party-create-note">A tulajdonságokat a gép dobja. Válasszatok fajt, utána jön a másik gyerek.</p>`;
+      <p class="party-create-note">A tulajdonságokat a gép dobja. Válassz fajt${total > 1 ? ', utána jön a következő gyerek' : ''}.</p>`;
     document.querySelector('.create-wrapper').insertBefore(head, document.querySelector('.create-races'));
-    $('btn-start').textContent = '1. hős kész →';
+    $('btn-start').textContent = total > 1 ? '1. hős kész →' : 'Kaland kezdése';
   }
 
   const origStartGame = startGame;
@@ -61,11 +63,12 @@
       name, base: { ...m }, current: { ...m }, max: { ...m },
       race: state.selectedRace, inventory: [], equipped: EMPTY_SLOTS(),
     });
-    if (setup.heroes.length < 2) {
+    if (setup.heroes.length < setup.count) {
+      const next = setup.heroes.length + 1;
       state.selectedRace = Object.keys(rules.races)[0];
       $('party-name').value = '';
-      $('party-create-title').textContent = '2. gyerek hőse';
-      $('btn-start').textContent = 'Kaland kezdése';
+      $('party-create-title').textContent = `${next}. gyerek hőse (${setup.count}-ből)`;
+      $('btn-start').textContent = next < setup.count ? `${next}. hős kész →` : 'Kaland kezdése';
       runDice(rollStatsG(), () => { buildRaceGrid(); renderStatRolls(); $('screen-create').scrollTo?.({ top: 0 }); document.querySelector('.create-scroll')?.scrollTo({ top: 0 }); });
       return;
     }
@@ -115,6 +118,7 @@
     }
     const fight = inFight();
     bar.classList.toggle('locked', fight);
+    bar.style.setProperty('--n', state.party.heroes.length);
     bar.innerHTML = state.party.heroes.map((h, i) => {
       const hp = Math.max(0, h.current.eletero), max = h.max.eletero || 1;
       const act = fight ? state.party.active === i && state.combat.phase === 'player' : state.party.active === i;
@@ -126,7 +130,7 @@
       </button>`;
     }).join('');
     bar.insertAdjacentHTML('beforeend', `<div class="party-tools">
-      <button type="button" class="party-tool" id="party-trade-btn">⇄ Leltár (mindkét hős)</button>
+      <button type="button" class="party-tool" id="party-trade-btn">⇄ Leltár${state.party.heroes.length > 1 ? " (mindenki)" : ""}</button>
       <button type="button" class="party-tool" id="party-pace-btn" title="A harc tempója">⏱ ${localStorage.getItem('hk_party_pace') === 'fast' ? 'gyors harc' : 'lassú harc'}</button>
     </div>`);
     const badge = $('race-badge');
@@ -249,27 +253,26 @@
         <h3>Hátizsák</h3>
         <div class="gi-bag" data-hero="${hi}">${Array.from({ length: rows * COLS }, (_, n) => `<div class="gi-cell" data-hero="${hi}" data-x="${n % COLS}" data-y="${Math.floor(n / COLS)}"></div>`).join('')}</div>
         <div class="pt-gold"><span>Arany <b>${gold}</b></span>
-          <button type="button" class="pt-gbtn" data-coin="Aranypénz" data-hero="${hi}" ${gold < 1 ? 'disabled' : ''}>${Math.min(gold,10)} arany → ${esc(heroName(heroes[1 - hi]))}</button>
-          <span>Ezüst <b>${silver}</b></span><button type="button" class="pt-gbtn" data-coin="Ezüstpénz" data-hero="${hi}" ${silver < 1 ? 'disabled' : ''}>${Math.min(silver,10)} ezüst → ${esc(heroName(heroes[1 - hi]))}</button></div>
+          ${heroes.map((o, oi) => oi === hi ? '' : `<button type="button" class="pt-gbtn" data-coin="Aranypénz" data-hero="${hi}" data-to="${oi}" ${gold < 1 ? 'disabled' : ''}>${Math.min(gold,10)} arany → ${esc(heroName(o))}</button>`).join('')}
+          <span>Ezüst <b>${silver}</b></span>${heroes.map((o, oi) => oi === hi ? '' : `<button type="button" class="pt-gbtn" data-coin="Ezüstpénz" data-hero="${hi}" data-to="${oi}" ${silver < 1 ? 'disabled' : ''}>${Math.min(silver,10)} ezüst → ${esc(heroName(o))}</button>`).join('')}</div>
       </div>`;
     };
-    let bar = '<span class="pt-hint">Húzd a tárgyat a másik hős tárhelyére (hátizsák vagy felszerelés), vagy koppints rá.</span>';
+    let bar = `<span class="pt-hint">${heroes.length > 1 ? 'Húzd a tárgyat egy másik hős tárhelyére (hátizsák vagy felszerelés), vagy koppints rá.' : 'Koppints egy tárgyra, vagy húzd a helyére.'}</span>`;
     if (trade.sel) {
       const h = heroes[trade.sel.hero], it = h.inventory.find(i => i.name === trade.sel.name);
       if (it) {
-        const other = heroes[1 - trade.sel.hero];
         const facts = [it.damage && `Sebzés ${it.damage}`, it.damage_reduction && `Sebzés-csökkentés ${it.damage_reduction}`, it.damage_bonus && `Sebzés +${it.damage_bonus}`,
           ...Object.entries(it.stat_bonus || {}).map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${STAT_NAME[k] || k}`)].filter(Boolean);
         bar = `<b>${esc(it.name)}</b>${it.qty > 1 ? ` ×${it.qty}` : ''} <span class="pt-note">${esc([it.note, ...facts].filter(Boolean).join(' · '))}</span>
           ${it.slot ? `<button type="button" class="btn-secondary" data-act="equip">${equippedIn(h, it) ? 'Levesz' : 'Felszerel'}</button>` : ''}
           ${!it.slot && getItemAction(it) && (!inFight() || state.character === h) ? '<button type="button" class="btn-secondary" data-act="use">Használat</button>' : ''}
-          <button type="button" class="btn-primary" data-act="give">${it.qty > 1 ? '1 db ' : ''}→ ${esc(heroName(other))}</button>
-          ${it.qty > 1 ? `<button type="button" class="btn-secondary" data-act="giveall">mind → ${esc(heroName(other))}</button>` : ''}`;
+          ${heroes.map((o, oi) => oi === trade.sel.hero ? '' : `<button type="button" class="btn-primary" data-act="give" data-to="${oi}">${it.qty > 1 ? '1 db ' : ''}→ ${esc(heroName(o))}</button>
+            ${it.qty > 1 ? `<button type="button" class="btn-secondary" data-act="giveall" data-to="${oi}">mind → ${esc(heroName(o))}</button>` : ''}`).join('')}`;
       }
     }
-    ov.innerHTML = `<section class="d2-inv party-inv" role="dialog" aria-modal="true" aria-label="Két hős leltára">
-      <header class="d2-inv-head"><h2>Leltár — ${esc(heroName(heroes[0]))} és ${esc(heroName(heroes[1]))}</h2><button type="button" class="sidebar-action-btn" data-act="visited" aria-pressed="${visitedModeOn()}">Látogatott utak</button><button type="button" class="d2-close" data-act="close" aria-label="Bezárás">×</button></header>
-      <div class="pt-cols">${col(heroes[0], 0)}${col(heroes[1], 1)}</div>
+    ov.innerHTML = `<section class="d2-inv party-inv" role="dialog" aria-modal="true" aria-label="A hősök leltára">
+      <header class="d2-inv-head"><h2>Leltár — ${esc(heroes.length > 1 ? heroes.slice(0, -1).map(heroName).join(', ') + ' és ' + heroName(heroes[heroes.length - 1]) : heroName(heroes[0]))}</h2><button type="button" class="sidebar-action-btn" data-act="visited" aria-pressed="${visitedModeOn()}">Látogatott utak</button><button type="button" class="d2-close" data-act="close" aria-label="Bezárás">×</button></header>
+      <div class="pt-cols" style="--n:${heroes.length}">${heroes.map((h, i) => col(h, i)).join('')}</div>
       <div class="pt-bar">${bar}</div></section>`;
     // items into the grid / slots
     heroes.forEach((h, hi) => {
@@ -303,11 +306,11 @@
         return;
       }
       if (act === 'equip') withHero(h, () => equippedIn(h, it) ? unequipItem(it.slot) : equipItem(it));
-      else { const name = it.name, all = act === 'giveall'; transfer(from, 1 - from, name, all ? it.qty : 1); if (!h.inventory.some(i => i.name === name)) trade.sel = null; }
+      else { const name = it.name, all = act === 'giveall', to = Number(e.target.closest('[data-to]')?.dataset.to); transfer(from, to, name, all ? it.qty : 1); if (!h.inventory.some(i => i.name === name)) trade.sel = null; }
       renderStats(); return renderTrade();
     }
     const g = e.target.closest('[data-coin]');
-    if (g) { const from = Number(g.dataset.hero); transfer(from, 1 - from, g.dataset.coin, 10); return renderTrade(); }
+    if (g) { transfer(Number(g.dataset.hero), Number(g.dataset.to), g.dataset.coin, 10); return renderTrade(); }
     if (trade.skipClick) { trade.skipClick = false; return; }
     const t = e.target.closest('.gi-item');
     if (t) { const same = trade.sel && trade.sel.hero === +t.dataset.hero && trade.sel.name === t.dataset.name; trade.sel = same ? null : { hero: +t.dataset.hero, name: t.dataset.name }; renderTrade(); }
@@ -477,7 +480,7 @@
         actions.onclick = null;
         actions.replaceChildren();
         if (idx === null) {
-          idx = runDiceSync(d6G()) % 2 === 1 ? live[0] : live[live.length - 1];
+          idx = live[(runDiceSync(d6G()) - 1) % live.length];
           addCombatLog(`A gép döntött: ${heroName(heroes[idx])} lesz a célpont.`);
         } else addCombatLog(`${enemy?.name || 'Az ellenfél'} célpontja: ${heroName(heroes[idx])}.`);
         set(idx);

@@ -335,8 +335,12 @@ function chooseGameMode(book) {
         <p class="dm-choice-note">A gép dobál, te döntesz.</p>
         <button type="button" class="btn-primary dm-choice" data-mode="dm">Mesélő (DM) mód gyerekekkel</button>
         <p class="dm-choice-note">Te olvasod a szöveget, ők választanak irányt. Valódi kockával dobnak, te beírod az eredményt, a játék számol. Egy gombbal 180 fokkal elfordíthatod a képernyőt, hogy lássák a karakterlapot és a tárgyakat.</p>
-        <button type="button" class="btn-primary dm-choice" data-mode="party">Két gyerek, csapatban (DM)</button>
-        <p class="dm-choice-note">Két hős, mindkettő a gyerekeké. Felváltva dobnak támadást, a többit (kezdeményezés, védekezés, sebzés) a gép számolja. Mindkettejüknek van varázskönyve és ellenvarázslata.</p>
+        <p class="dm-choice-note"><b>Mesélő + gyerekek (csapat):</b> hány hős játszik? Mindenkinek saját hőse van, felváltva dobnak támadást, a többit (kezdeményezés, védekezés, sebzés) a gép számolja. Mindenkinek van varázskönyve és ellenvarázslata.</p>
+        <div class="party-count-row">
+          <button type="button" class="btn-primary dm-choice" data-mode="party:1">1 hős</button>
+          <button type="button" class="btn-primary dm-choice" data-mode="party:2">2 hős</button>
+          <button type="button" class="btn-primary dm-choice" data-mode="party:3">3 hős</button>
+        </div>
         <button type="button" class="btn-ghost dm-choice" data-mode="cancel">Mégse</button>
       </div>
     </div>`;
@@ -346,7 +350,7 @@ function chooseGameMode(book) {
     overlay.remove();
     if (mode === 'solo') loadBook(book, null, false);
     else if (mode === 'dm') loadBook(book, null, true);
-    else if (mode === 'party') loadBook(book, null, 'party');
+    else if (mode.startsWith('party')) loadBook(book, null, mode);
   });
   document.body.appendChild(overlay);
 }
@@ -3623,8 +3627,8 @@ function loadSave(slot) {
     return;
   }
   state.character     = JSON.parse(JSON.stringify(slot.character));
-  state.party         = slot.party?.heroes?.length === 2 ? JSON.parse(JSON.stringify(slot.party)) : null;
-  if (state.party) { state.party.active = state.party.active === 1 ? 1 : 0; state.character = state.party.heroes[state.party.active]; }
+  state.party         = [1, 2, 3].includes(slot.party?.heroes?.length) ? JSON.parse(JSON.stringify(slot.party)) : null;
+  if (state.party) { state.party.active = state.party.heroes[state.party.active] ? state.party.active : 0; state.character = state.party.heroes[state.party.active]; }
   document.body.classList.toggle('party-mode', !!state.party);
   if (!state.character.equipped) state.character.equipped = { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null };
   for (const h of allHeroes()) { if (!h.equipped) h.equipped = { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null }; migrateItemSlots(h); }
