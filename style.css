@@ -1894,3 +1894,16 @@ body {
 .book-card.completed .book-card-actions { filter: none; opacity: 1; }
 .saveload-note { color: var(--text-muted, #aaa); font-size: .85rem; margin-bottom: .6rem; }
 .combatant-notes { font-size: .75rem; opacity: .8; font-style: italic; margin-top: .15rem; }
+
+/* ── DM mode (reader + kids sitting opposite) ── */
+.dm-flip { display: none; }
+body.dm-mode .dm-flip {
+  display: block; position: fixed; left: 12px; bottom: 12px; z-index: 9999;
+  padding: .7rem 1rem; font: 600 1rem/1 inherit; color: #f4e6c4; background: rgba(30,24,16,.92);
+  border: 1px solid #8a6d3b; border-radius: 10px; cursor: pointer; touch-action: manipulation;
+}
+body.dm-mode .dm-flip[aria-pressed="true"] { background: #6b4a1e; }
+body.dm-flipped { transform: rotate(180deg); transform-origin: center center; height: 100dvh; width: 100%; overflow: hidden; }
+.dm-choice { display: block; width: 100%; margin: .4rem 0; padding: .9rem 1rem; }
+.dm-choice-note { margin: 0 0 .8rem; opacity: .8; font-size: .9rem; }
+.dm-choose { z-index: 10000; }
