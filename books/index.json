@@ -116,6 +116,19 @@
       "sections": "/books/a-jegmezo-harcosa/sections.json",
       "rules": "/books/a-jegmezo-harcosa/rules.json",
       "description": "Hóbarbár testőrvezérként indulsz útnak a Gerondar északkeleti jégmezőin, hogy kiderítsd, miféle varázsló és kalandorai hozták a betegséget a törzsedre, és megakadályozd a kígyópapok szertartását, mielőtt a hét törzs elbukik."
+    },
+    {
+      "id": "a-sarkany-vere",
+      "title": "A Sárkány vére",
+      "author": "Garry Hamilton",
+      "year": 2005,
+      "series": "Harcos Képzelet",
+      "volume": 53,
+      "cover": "/books/a-sarkany-vere/images/cover.jpg",
+      "images": "/books/a-sarkany-vere/images",
+      "sections": "/books/a-sarkany-vere/sections.json",
+      "rules": "/books/a-sarkany-vere/rules.json",
+      "description": "Zsoldoskapitányként egy zhedari jós sátrában egy öreg mágus megbízást kap tőled: három különböző létsíkon kell kulcsokat szerezned, hogy megtaláld a Sárkány Vérét, az istenné válás varázsszerét."
     }
   ]
 }
