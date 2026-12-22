@@ -383,6 +383,12 @@ Combat rule application:
 - The inventory window moves `#inventory-list` and `#hud-item-panel` into a framed dialog; game.js still renders them by id. Belt slots show the first four potions
 - To turn the theme off, remove the five `d2r` lines from game.html
 
+### Grid inventory (Dec 2026, `d2r-grid.js` + `d2r-grid.css`)
+- Replaces the body of the D2R inventory window (the old doll/list markup is rebuilt on load; game.js is untouched). Attributes panel (stats with worn-item bonus, damage, damage reduction, gold), paper doll with the six equipment slots, 10-column grid backpack (rows grow as needed) with multi-cell items (sword 1×3, armor 2×3, shield/helmet/book 2×2, food 2×1, amulet/key 1×2, everything else 1×1). Item art is inline SVG (`ART`, ids prefixed `gi-`), picked from slot / name / `getItemAction`.
+- Item positions live in `state.character.layout` (`{itemName: [x, y]}`, saved with the character, auto-placed when missing). Equipped items show only in their slot; gold shows only as a number. Dropping on a slot calls `equipItem`, dragging out of a slot calls `unequipItem`; `#inventory-list` stays (hidden) as the source of item actions and `#hud-item-panel` is the detail/action panel in the attributes column.
+- Input: mouse drag, touch drag, tap an item then tap a cell/slot, right click = equip/unequip, hover tooltip (D2 colors, blue = item has a bonus). Works with `body.dm-flipped`: drag ghost and tooltip live under `<html>` and are rotated by hand, targets are found with `elementsFromPoint`.
+- Not in the grid window: the belt (the HUD already shows the first four potions), a second ring slot (`equipped.ring` is a single slot).
+
 ### Mobile layout fix (Session 10)
 - `#screen-menu` and `#screen-create` changed from `min-height: 100dvh` to `height: 100dvh; overflow-y: auto` — screens scroll internally as fixed-height viewports
 - `#btn-start` (character creation "Kaland kezdése") gets `position: sticky; bottom: 1rem` on mobile (≤720px) — always visible regardless of scroll position
