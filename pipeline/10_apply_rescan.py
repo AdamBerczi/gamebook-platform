@@ -45,7 +45,7 @@ _spec.loader.exec_module(_parse03)
 extract_enemies = _parse03.extract_enemies
 
 HEADER_RE = re.compile(r"^(\d{1,3})\.$")
-CHOICE_RE = re.compile(r"^(Ha\s.*?|)\s*[Ll]apozz\s+(?:vissza\s+)?az?\s+(\d{1,3})-r[ae][!.]?(\s*\(.*\))?$")
+CHOICE_RE = re.compile(r"^(Ha\s.*?|)\s*[Ll]apozz\s+(?:vissza\s+)?(?:az?\s+)?(\d{1,3})-r[ae][!.]?(\s*\(.*\))?$")
 PUZZLE_MARK = "Rejtvények és rejtjelkulcsok"
 PUZZLE_FAIL_RE = re.compile(r"^Ha nem tudod a választ")
 

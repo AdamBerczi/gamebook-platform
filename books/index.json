@@ -142,6 +142,19 @@
       "sections": "/books/a-sarkany-vere/sections.json",
       "rules": "/books/a-sarkany-vere/rules.json",
       "description": "Zsoldoskapitányként egy zhedari jós sátrában egy öreg mágus megbízást kap tőled: három különböző létsíkon kell kulcsokat szerezned, hogy megtaláld a Sárkány Vérét, az istenné válás varázsszerét."
+    },
+    {
+      "id": "a-magus-kuldetese",
+      "title": "A mágus küldetése",
+      "author": "William MacGregor",
+      "year": 1998,
+      "series": "Harcos Képzelet",
+      "volume": 25,
+      "cover": "/books/a-magus-kuldetese/images/cover.jpg",
+      "images": "/books/a-magus-kuldetese/images",
+      "sections": "/books/a-magus-kuldetese/sections.json",
+      "rules": "/books/a-magus-kuldetese/rules.json",
+      "description": "Elmérna, a Holdfénytáncosok mágusnövendéke az erdőben kirabolják, és ellopják a mesterének szánt küldeményt. Gonddrog városában és egy ősi démonimádó szekta barlangjaiban kell a nyomra bukkannod, mielőtt a Koponya-rend újra lecsap."
     }
   ]
 }

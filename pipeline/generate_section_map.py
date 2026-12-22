@@ -58,6 +58,7 @@ for sid_str, s in secs.items():
             t = len(ans) * int(s["puzzle_unit_value"]) * int(s.get("puzzle_multiplier", 1))
         else:
             t = sum(_key[ch.upper()] for ch in ans) * int(s.get("puzzle_multiplier", 1))
+        t += int(s.get("puzzle_offset", 0))
         outgoing[int(sid_str)].append(t)
         incoming[t].append(int(sid_str))
 
