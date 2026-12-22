@@ -118,6 +118,8 @@
   // Quickbar: one tap drinks the potion / eats the ration through the item's own panel button.
   // If the item cannot be used right now (full life, speed potion outside a fight) the inventory opens on it instead.
   function useBeltItem(idx) {
+    // party fights switch the active hero without redrawing the bag: make sure the list belongs to the hero on the belt
+    if (typeof renderInventory === 'function') renderInventory();
     const btn = document.querySelector(`#inventory-list button[data-item-index="${idx}"]`);
     if (!btn) return;
     if (btn.getAttribute('aria-expanded') !== 'true') btn.click();
