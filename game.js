@@ -48,8 +48,45 @@ function randomDice(count, sides) {
   return Array.from({ length: count }, () => Math.floor(Math.random() * sides) + 1);
 }
 
+// ── FOE-TURN JOURNAL ──────────────────────────────────────────────────────────
+// While a foe acts, the save is the state from before its action plus a log of every input made since (dice,
+// the DM's target pick, the defence decision, random picks). Resuming replays that log, so a closed tab can
+// neither dodge a hit that was already rolled nor re-roll it.
+function jrNext(type) {
+  const jr = state.combat?._jr;
+  if (!jr || !jr.replay.length || jr.replay[0].t !== type) return undefined;
+  const e = jr.replay.shift();
+  jr.log.push(e);
+  return e;
+}
+function jrPush(entry) {
+  const jr = state.combat?._jr;
+  if (jr) { jr.replay.length = 0; jr.log.push(entry); }
+}
+function jrandom(n) {
+  const rep = jrNext('r');
+  if (rep) return rep.v;
+  const v = Math.floor(Math.random() * n);
+  jrPush({ t: 'r', v });
+  return v;
+}
+function jrBegin(combat) {
+  combat._jr = null;
+  const snap = JSON.parse(JSON.stringify(buildSlot()));
+  combat._jr = { snap, log: [], replay: combat._jrReplay || [] };
+  combat._jrReplay = null;
+}
+function jrEnd(combat) { if (combat) combat._jr = null; }
+
 function* rollDiceG(count, sides) {
   if (count <= 0) return [];
+  const rep = jrNext('d');
+  if (rep) { kidsRoll = false; diceLabel = ''; return [...rep.v]; }
+  const dice = yield* rollDiceRawG(count, sides);
+  jrPush({ t: 'd', v: [...dice] });
+  return dice;
+}
+function* rollDiceRawG(count, sides) {
   if (state.combat?.phase === 'enemy') state.combat._curRolled = true;   // this foe's attack is now being decided
   const fromKids = kidsRoll;
   kidsRoll = false;
@@ -2544,11 +2581,34 @@ function* castDefenseSpellG(def) {
 }
 
 // Asks the player whether to answer an enemy spell with a defense spell. Resolves true when the spell was stopped.
+function* defenseCastG(def, spell, combat) {
+  const result = yield* castDefenseSpellG(def);
+  addCombatLog(def.name + ': ' + result.roll + ' / ' + result.limit + ' · ' +
+    (result.ok ? 'a varázslat hatástalan!' : 'nem sikerült.'));
+  if (result.ok && def.heal && spell.name === 'Halálvarázs') {
+    const player = state.character.current;
+    player.eletero = Math.min(state.character.max.eletero, player.eletero + 5);
+    addCombatLog('Élet Vize: +5 életerő.');
+    renderStats(); updatePlayerHpBar();
+  }
+  return result.ok;
+}
+
 function offerDefenseSpell(spell, enemy) {
   if (!hasSpellbook() || state.combat?.noMagic) return Promise.resolve(false);
   const options = defenseSpellsAgainst(spell);
   if (!options.length) return Promise.resolve(false);
   const combat = state.combat;
+  // a decision that was already made before the tab closed is not asked (or rolled) again
+  const decided = jrNext('def');
+  if (decided) return Promise.resolve(decided.v);
+  const cast = jrNext('cast');
+  const castDef = cast && options.find(o => o.name === cast.name);
+  if (castDef) return runDiceP((function* () {
+    const ok = yield* defenseCastG(castDef, spell, combat);
+    if (!jrNext('def')) jrPush({ t: 'def', v: ok });
+    return ok;
+  })());
   const actions = document.getElementById('combat-actions');
   return new Promise(resolve => {
     const finish = ok => {
@@ -2570,20 +2630,16 @@ function offerDefenseSpell(spell, enemy) {
       title: enemy.name + ': ' + spell.name + '!',
       defense: true,
       cancelLabel: 'Nem védekezem',
-      onCancel: () => finish(false),
-      onConfirm: def => runDice((function* () {
-        if (!combatIsCurrent(combat)) { finish(false); return; }
-        const result = yield* castDefenseSpellG(def);
-        addCombatLog(def.name + ': ' + result.roll + ' / ' + result.limit + ' · ' +
-          (result.ok ? 'a varázslat hatástalan!' : 'nem sikerült.'));
-        if (result.ok && def.heal && spell.name === 'Halálvarázs') {
-          const player = state.character.current;
-          player.eletero = Math.min(state.character.max.eletero, player.eletero + 5);
-          addCombatLog('Élet Vize: +5 életerő.');
-          renderStats(); updatePlayerHpBar();
-        }
-        finish(result.ok);
-      })())
+      onCancel: () => { jrPush({ t: 'def', v: false }); finish(false); },
+      onConfirm: def => {
+        jrPush({ t: 'cast', name: def.name });   // the choice is stored before the dice are thrown
+        runDice((function* () {
+          if (!combatIsCurrent(combat)) { finish(false); return; }
+          const ok = yield* defenseCastG(def, spell, combat);
+          jrPush({ t: 'def', v: ok });
+          finish(ok);
+        })());
+      }
     });
   });
 }
@@ -3230,13 +3286,14 @@ async function resolveAllEnemiesAttack() {
     attackers = Array.from({ length: n }, (_, k) => attackers[(start + k) % attackers.length]);
     addCombatLog(`Egyszerre csak ${n} ellenfél fér hozzád: ${attackers.map(a => a.name).join(', ')}.`);
   }
-  const markAttacked = () => { if (combat._cur != null && !combat._attacked.includes(combat._cur)) combat._attacked.push(combat._cur); combat._cur = null; };
+  const markAttacked = () => { if (combat._cur != null && !combat._attacked.includes(combat._cur)) combat._attacked.push(combat._cur); combat._cur = null; jrEnd(combat); };
   for (const e of (combat._postLoop ? [] : attackers)) {
     markAttacked();
     if (combat._attacked.includes(e.idx)) continue;
     combat._cur = e.idx; combat._curRolled = false;
     const enemy = combat.enemies[e.idx];
     if (enemy.currentHp <= 0) continue;
+    jrBegin(combat);   // from here the save is this moment plus whatever gets decided
     await combatPause(600);
     if (!combatIsCurrent(combat)) return;
 
@@ -3777,7 +3834,7 @@ function destroyRandomMagicItem(enemy) {
   const magical = i => !i.spent_magic && (i.magic || i.damage_bonus || i.damage_reduction || i.stat_bonus || /varázs|mágikus/i.test(`${i.name} ${i.note || ''}`));
   const cand = inv.filter(magical);
   if (!cand.length) { addCombatLog(`${enemy.name}: nincs már mágikus tárgyad, amit tönkretehetne.`); return; }
-  const item = cand[Math.floor(Math.random() * cand.length)];
+  const item = cand[jrandom(cand.length)];
   if (item.stat_bonus) { revertItemStatBonus(item); item.stat_bonus = null; }
   item.magic = false; item.damage_bonus = 0; item.damage_reduction = 0; item.spent_magic = true;
   item.note = `${item.note ? item.note + ' ' : ''}(a mágikus ereje megszűnt)`;
@@ -3884,6 +3941,7 @@ function isDefeatChoice(c) {
 }
 
 function combatVictory() {
+  jrEnd(state.combat);
   resetCombatControls();
   state.combat.phase = 'ended';
   addCombatLog('Győzelem!');
@@ -4161,11 +4219,13 @@ function serializeCombat() {
   const c = state.combat;
   if (!c) return null;
   const owner = Math.max(0, allHeroes().indexOf(c.penaltyOwner || state.character));
-  const { sectionData, penaltyOwner, ...rest } = c;
+  const { sectionData, penaltyOwner, _jr, _jrReplay, ...rest } = c;
   try { return { ...JSON.parse(JSON.stringify(rest)), sectionId: state.currentSection, ownerIdx: owner }; } catch { return null; }
 }
 
 function buildSlot() {
+  const jr = state.combat?._jr;
+  if (jr) return { ...JSON.parse(JSON.stringify(jr.snap)), timestamp: Date.now(), foeLog: JSON.parse(JSON.stringify(jr.log)) };
   const slot = {
     name:      'Mentés',
     bookId:    bookMeta.id,
@@ -4287,6 +4347,7 @@ function loadSave(slot) {
     for (const eq of rules.starting_equipment || []) addItemToInventory(eq);
   }
   state.resumeCombat = slot.combat && sections.sections[String(slot.section)]?.enemies?.length ? slot.combat : null;
+  if (state.resumeCombat && slot.foeLog?.length) state.resumeCombat._jrReplay = slot.foeLog;   // a foe's action that was under way is replayed, not re-rolled
   if (state.resumeCombat) {   // the fight's temporary changes were stored apart from the stats: put them back
     const hero = allHeroes()[state.resumeCombat.ownerIdx] || state.character;
     for (const [stat, amount] of Object.entries(state.resumeCombat.tempPenalties || {})) hero.current[stat] = (hero.current[stat] || 0) - amount;
