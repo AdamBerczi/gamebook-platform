@@ -1,0 +1,1660 @@
+=== 000 ELŐZMÉNYEK ===
+Előzmények
+
+Az egykori zsoldosból máira nagy királlyá váltál, méltó apád hírnevéhez, kinek nevére még a mai napig szívesen emlékezik az egyszerű nép.
+Néhány napja azonban mintha a pokol kapui nyíltak volna meg, és minden gonoszság az országodra zúdult. A leghívebb tanácsadód elárult, és a szomszédos királyság, kinek uralkodóját, a zsarnokot több mint tíz éve legyőzted, újra lerohanta az országodat. Seregeik rabolnak, fosztogatnak és állatok módjára kínozzák a lakosságot. Beépített kémed jelentése szerint, akinek a napokban nyoma veszett, Lemborg király valami démon szállhatta meg, vagy legalábbis valami idegen hatalom uralma alá került. Lemborg, aki a szomszéd királyság uralkodója, a régi gyűlölt ellenséged leszármazottja.
+Az utóbbi években sikerült megszilárdítanod a békét, és megnyerni az ifjú király bizalmát. Ezért mindaddig nem érted, miért is történtek ezek a szörnyűségek, ameddig fel nem bukkan az udvarodban a kém, akit Lemborg megfigyelésére utasítottál és eltűntnek hittél. A kém meglehetősen rossz állapotban van. Számos sebből vérzik, ám a végkimerültség határán sem hagy magának egy pillanatnyi pihenőt sem, mindenképpen beszélni akar veled. Miután hozzád sietsz, elmondja azt a borzalmat, amit látott és át kellett élnie.
+– Királyom! – szól hozzád, miközben vért köhög fel tüdejéből. Fejét próbálja megemelni, hogy fekve is láthasson. – A népedet rabláncra fűzik, és otthonaikból egy hatalmas barlangba hurcolják. Aki oda belépett, azok közül még senki sem tért haza. A katonák Lemborg király parancsait követik, azonban a királyt egy gonosz varázsló nagyhatalmú lénye tartja uralma alatt. Ez a lény az udvari varázsló testét vette birtokba, miután elpusztította annak lelkét. Kihallgattam a lény beszélgetését a varázslóval, amikor beszámolt a hadjáratról, és megtudtam, hogy a barlangon keresztül egy másik létsíkra hurcolják el a foglyokat, ahol valamiféle idézőmágia áldozataivá válnak. Minél több foglyot kell ejteniük, és azokat épségben átjutatni. Ezt a másik létsíkot a Káosz Világának hívják, és ennek a kardnak a segítségével juthatsz oda.
+Egy rongyokba csavart, kétélű hosszúkardot nyújt át neked. Csodálatos míves fegyver, melyet szarvasbőr tokkal csatolhatsz az oldaladra.
+– Csak fogd a kezedbe, és koncentrálj erősen! Mondd ki a parancsszavát és azt a helyet, ahová el kívánsz jutni! A fegyver parancsszava Yvorl, és az ország neve, ahová el kell jutnod, Miterónia vagy Mytherón. Ebben sajnos, nem vagyok biztos, hogy melyiket is hallottam. A mágus neve, Aspis, de csak Kígyónak nevezik. Ne kérdezd, királyom, hogyan jutottam ezekhez az információkhoz, ez hosszú történet!
+Megveregeted a vállát hűséges emberednek, és magára hagyod gyógyító álmával.
+Fanfrirrt, udvari varázslódat hívatod magadhoz, hogy megkonzultáld vele az eddigi információkat.
+A bölcs öreg azt tanácsolja, magad nézz utána ennek a zavaros históriának, de legyél nagyon óvatos! Az itthoni dolgokat nyugodtan rábízhatod, és legalább egy hetet van addig, ameddig újabb katonai akciót kell szervezned.
+Úgy határozol tehát, hogy elindulsz megkeresni az Aspis nevezetű varázslót, és leszámolsz vele.
+Kalandod során társak szegődhetnek melléd. Akár vannak veled társak, akár nincsenek, a szöveg mindig úgy van megfogalmazva, mintha egyedül lennél. Ettől függetlenül, ha valaki melléd szegődik, mindig veled van, kiveszi a részét a csatákból, oldaladon harcolva.
+
+=== 001 ===
+Magadra öltöd a páncélodat és felcsatolod a kardot az oldaladra. Mielőtt nekiindulsz, megbizonyosodsz arról, hogy minden rendben lesz a távolléted alatt. Aztán előhúzod a kardot a tokból, és magad elé tartod. Megköszörülöd a torkodat, barátaid, szolgáid aggódó arccal figyelnek.
+– Yvorl! – ejted ki a varázsszót!
+Kezedben felragyog a kard, és egy ismeretlen szimbólum izzik fel a pengéjén, ami eddig láthatatlan volt.
+Ha ezek után a Miteróniát mondod ki, lapozz a 220-ra!
+Ha pedig Mytherónt, lapozz a 110-re!
+
+=== 002 ===
+– Itt fogsz elrohadni, és én teszek róla, hogy senki se találjon meg! – fenyegeti meg a gonosz teremtményt. A démon gonoszul rád vicsorog.
+– Megjegyeztelek! Nekem van időm, halandó!
+Nem foglalkozol vele, elhagyod ezt a helyiséget.
+Ha fent alaposabban szétnézel, lapozz a 46-ra!
+Ha elhagyod a völgyet, lapozz a 155-re!
+
+=== 003 ===
+Elhagyod a várost. A kapuőrök még annyi figyelmet sem fordítanak rád, mint amikor megérkeztél. Hosszú, kanyargós kereskedő út vezet a hegyek felé.
+Ha veled vannak a tábortűz körül megismert alakok, lapozz a 63-ra!
+Ha nincsenek, lapozz a 213-ra!
+
+=== 004 ===
+Úgy határozol, mégis csak a barlanghoz kellene menned, hiszen ez az egyetlen nyom, amin tovább folytathatod a keresést. Lássuk, jól emlékszel-e még, merre kell menned?
+Ha keletre mégy, lapozz a 256-ra!
+Ha nyugatra, lapozz a 288-ra!
+Ha délre, lapozz a 114-re!
+
+=== 005 ===
+Törpe szellem: életerő 25, támadási képesség 17, védettségi szint 15. A csatabárdjával 4-9 életerőpont veszteséget okoz. Varázslatok nem hatnak rá.
+Ha legyőzted, lapozz a 178-ra!
+Ha nem, lapozz a 257-re!
+
+=== 006 ===
+Amikor rápillantasz a koponyára, olyas érzés kerít hatalmába, mintha valami hatalmas erő el akarná szipkázni az életerődet. Csak nagyon nehezen tudsz neki ellenállni. Egy pillanatra elsötétedik a szemed előtt a világ, és amikor újra kitisztul, a zöldes bőrű alak újabb varázslatot mormol. Karddal a kezedben támadsz rá.
+Enyészet papja: életerő: 16, támadási képesség 14, védettségi szint 15, varázserő 13. Ha elfogytak a varázspontjai, akkor a nála lévő buzogánnyal támad, ami 1-6 életerőpont veszteséget sebez.
+Ha legyőzted, lapozz a 228-ra!
+Ha nem, lapozz a 261-re!
+
+=== 007 ===
+A pap az első támadásával fájdalmas sebeket okozott neked, azonban utána semmiféle varázslata nem menthette meg a kardodtól. Egyszerűen levágtad, és most élettelenül hever előtted a fogadó padlóján. A teremben nincs senki rajtad és a hullán kívül. A fogadós már rég eltűnhetett.
+Ha átkutatod a papot, lapozz a 67-re!
+Ha sürgősen tovább állsz, lapozz a 271-re!
+
+=== 008 ===
+Nem nyugtat meg a válasz, és hangot adsz a kételkedésednek.
+– Inkább a szoborral törődjünk! – hívja fel ismét a figyelmedet a harcos. – Fontos szerepe lehet ebben az átkozott szertartásban.
+Ha a szoborral foglalkozol, lapozz a 61-re!
+Ha nem érdekel egyelőre a szobor, lapozz a 198-ra!
+
+=== 009 ===
+Soha nem láttál még ilyen lényt, és nem is érted a felhördülésüket. Mi lehet ebben olyan különleges?
+Ha megkérdezed, lapozz a 60-ra!
+Ha nem kíváncsiskodsz, lapozz a 146-ra!
+
+=== 010 ===
+– Mi történt magával? – bökdösöd meg egy kicsit a kardoddal a fickót.
+– Ez nem lehet igaz! Ilyen nincs! – értetlenkedik. – Csak úgy lelopta az ujjamat az a mocskos gennymanó! Nem elég, hogy lenyúlta a felszerelésemet, de amikor még számon akartam rajta kérni a kardommal nyomatékot adva, egyszerűen lelopta az ujjamat, hogy még harcolni sem tudtam. Ő pedig kereket oldott. – Hirtelen rád emeli a tekintetét. – Szerezd vissza az ujjamat, idegen, és én örökké hálás leszek! – könyörög.
+Ha jobbnak látod messze elkerülni az idegeneket és egyébként sem túl szimpatikus ez az alak, ezért tovább állsz, lapozz a 169-re!
+Ha érdekel a dolog, és kérdezősködsz, lapozz a 122-re!
+
+=== 011 ===
+Visszatérsz szobád nyugalmába, és nem tudod, mi tévő legyél. Lassan eltelik két nap, és senkitől nem tudsz meg semmi fontosat.
+Ha ezek után úgy döntesz, mégis csak felkeresed a Kígyó isten Swharját a templomban, lapozz a 167-re!
+Ha másoktól érdeklődsz tovább, lapozz a 218-ra!
+
+=== 012 ===
+Miután legyőzted a félvért, teste megszűnik áttetszővé lenni és arcán békés nyugodtsággal terül el a földön. A lila köpenyes alak valami köszönetfélét rebeg feléd, majd a sárkány felé szalad, és megpróbál segíteni neki a lovaggal szemben.
+Ha továbbra is a segítségére sietsz, lapozz a 33-ra!
+Ha most már inkább a lovagot segíted, lapozz a 62-re!
+
+=== 013 ===
+Nagyjából felfogod, hogy ezek a titulusok a három emberre vonatkoznak, akik valamiféle vezetői ennek a vallásnak. Az elkövetkezendőkben a Swhar beszél hozzád. Elmondja, hogy Aspis a Szó Zuhorja volt sok-sok évvel ezelőtt, de elárulta a nagy Kígyóistent és elmenekült más országba, oda, ahol gonosz praktikáit tovább űzhette.
+– Nem tudtuk, hol rejtőzik, és mindig kisiklott a kezünk közül – mondta a pap. – Most azonban neked köszönhetően megtudtuk, hogy miben mesterkedhet. Ám hogy sikerrel járj, ami nekünk is érdekünk, melléd adjuk egyik kiváló harcosunkat. Kutassátok fel Aspist, és semmisítsétek meg, bármire is készül!
+Ha elfogadod az együttműködésüket, lapozz a 78-ra!
+Ha inkább a magad útját járod, s egyedül érdeklődsz és kutatsz tovább, lapozz a 218-ra!
+
+=== 014 ===
+Az út hosszan kanyarog a dimbes-dombos tájon, és a növényzet is egyre sűrűbbé válik. Egy magasabb dombról lepillantva egy kis völgyben egy falut pillantasz meg. A házak néhány napja a tűz martalékává váltak. A rövidke utcácskákon holttestek hevernek.
+Ha útba ejted és a völgyön át folytatod az utad, lapozz a 294-re!
+Ha nem foglalkozol vele, lapozz a 155-re!
+
+=== 015 ===
+Sikerül megragadnod a testet, és magadhoz rántod. Egy vékony dongájú ifjút tartasz a kezedben, aki dühösen mered rád. Hosszú hajába apró bogyók vannak fűzve, s a ruhája is csupa növény és levél.
+Ha továbbra is agresszíven lépsz fel, és egy fához csapod, lapozz a 119-re!
+Ha inkább beszélgetsz vele, lapozz a 70-re!
+
+=== 016 ===
+Mintha valami hatalmas erő ragadná meg az elmédet, és úgy érzed, igaza van a harcosnak. Odasietsz a kicsiny szoborhoz, ami egy deréktól lefelé kígyó testű embert ábrázol és a levegőben lebeg, majd egyetlen kardcsapással szilánkokra töröd.
+Lapozz a 35-re!
+
+=== 017 ===
+Letérsz az útról, hiszen nem hagyhatsz senki emberfiát ilyen sorsra jutni. A kísérőd utánad kiállt, hogy azonnal fordulj vissza, tartsd magad a megállapodásokhoz!
+Ha nem törődsz vele, lapozz a 71-re!
+Ha megállsz, és megkérdezed, hogy mit keres itt az az ember, lapozz a 159-re!
+
+=== 018 ===
+A páncélos lovag segítségére sietsz, és bőszen támadsz a hatalmas sárkányra. Amikor a szörny a hatalmas szemével észrevesz, egy mély levegőt vesz, majd valami zöldessárga folyadékot lövell felétek.
+Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 39-re!
+Ha nem, lapozz a 113-ra!
+
+=== 019 ===
+Hatalmas ellenféltől akartad megszabadítani a világot, de az túl erősnek bizonyult. Nem pusztított el teljesen, hiszen örömében, hogy megtört a börtöne, magával ragadta a testedet és a lelkedet, hogy elhurcoljon saját létsíkjára, ahol örökön örökké szolgálhatod.
+Kalandod véget ért!
+
+=== 020 ===
+A fogadós egy harmincas éveiben járó fiatal férfi, arcát vastag bajusz díszíti, az állán sötét borosta. Illedelmes mosollyal fogad, és máris gondoskodik a szobádról és az ebédedről.
+Ha érdeklődsz Aspis után, lapozz a 240-re!
+Ha a város felől érdeklődsz, lapozz a 190-re!
+
+=== 021 ===
+Minden gond és akadály nélkül kijuttatod, majd folytatod az utadat a járatokon keresztül.
+Lapozz a 156-ra!
+
+=== 022 ===
+Jobbra indulsz el, és a városfal mellett haladsz el. A négy méter magas, vörös színű kőzet, mint hatalmas páncél húzódik végig a város körül védelmezve azt a támadóktól. Kíváncsi tekintetek kísérnek, akik az apró lőréseken keresztül éberen figyelik a tájat.
+Hamarosan egy kanálishoz érsz, amely a fal alól eredve vezeti el a város szennyvizét. Nagyjából öt méter széles és nincs rajta átívelő híd.
+Ha visszafordulsz, és a másik iránnyal próbálkozol, lapozz a 185-re!
+Ha megpróbálkozol bemászni a csatorna járatán, és így bejutni a városba, lapozz a 94-re!
+
+=== 023 ===
+Berohansz a jobb oldali ajtón, és egy díszesen berendezett kis szobát látsz. Kényelmi célokat szolgálhat. Nem látszik sehol ajtót, ami továbbvezetne. Rövid vizsgálódás után megállapítod, hogy rejtekajtó sincs a teremben. Visszatérsz megnézni a népedet.
+Lapozz a 73-ra!
+
+=== 024 ===
+A különös lény kérdésedre tudatja veled, hogy a gondolataidat szeretné végigjárni, hiszen őt ezek éltetik, azonban hogy ez sikerüljön, át kell engedned magadat az ő irányításának.
+Ha beleegyezel, lapozz a 221-re!
+Ha nemet mondasz, lapozz a 287-re!
+
+=== 025 ===
+Kardodat szorosan markolva felé sújtasz. Biztos, ami biztos, jobban szeretnéd köddé válva látni ezt a kísértetet, semhogy neked ártson. Fegyvered belehatol az anyagtalan testbe, és mintha azt egy darázs csípte volna meg, hátraugrik, miközben fájdalmasan felszisszen. A következő másodpercben szellem kezeket növeszt, és testedet körbefonva teljesen harcképtelenné tesz.
+– Meg vagy őrülve! – förmed rád. – Miért bántasz? Én hálás vagyok neked, hogy megszabadítottál a rabságomból. – Ezek után elereszt.
+Ha tovább támadod, lapozz a 243-ra!
+Ha meghallgatod, lapozz az 104-re!
+
+=== 026 ===
+Legyőzöd a nem túl képzett ellenfeleidet, és miközben harcolsz, észreveszed, hogy a csatabárdos Dorwannak nem nagyon támadnak neki az őrök. Inkább visszavonulnak.
+Ha kérdőre vonod, lapozz a 194-re!
+Ha nem foglalkozol vele, és lefelé indulsz, lapozz a 290-re!
+
+=== 027 ===
+– És mennyit kér érte cserébe? – kérdezed.
+A kis manó csak nagylelkűen legyint, majd távozik a fogadóból. Értetlenül állsz ezen cselekedete előtt, hiszen a nagylelkűség nem szerepel azon tulajdonságok között, amiket róluk hallottál. Visszatérsz szobádba, és pihenéshez készülsz, amikor észreveszed, hogy eltűnt a tőröd.
+Ha nem foglalkozol vele, és reggel tovább indulsz, lapozz a 3-ra!
+Ha nem foglalkozol vele, és reggel megpróbálod felkutatni az erdőben, a tábortűznél megismert alakokat, lapozz a 80-ra!
+Ha nem foglalkozol vele, és reggel felkeresed a karavánkísérőket, lapozz a 249-re!
+Ha lerohansz az étkezdébe, lapozz a 153-ra!
+
+=== 028 ===
+Tovább küzdesz a pappal, aki most már a varázshatalmát használja ellened.
+Pap: életerő 21, támadási képesség 13, védettségi szint 14, varázserő: 20. A pap elsősorban a varázshatalmát használja és csak utána harcol a botjával. Az első körben azonban mindenképpen a gyűrűjében lévő varázslatot aktivizálja. Ez a varázslat egy szikraesővel áraszt el az áldozatot, akinek Szerencsepróbát kell tennie: ha sikerül, 5, ha nem, 10 életerőpontot veszít el.
+Ha legyőzted, lapozz a 7-re!
+Ha nem, lapozz a 87-re!
+
+=== 029 ===
+Nem sokat törődve az árnyékkal odaszaladsz, és elfújod a mécsest. Abban a pillanatban az ellenfeled is eltűnik. Miféle gonosz tárgy lehet ez? – gondolod magadban.
+Ha azonnal összetöröd a mécsest, lapozz a 68-ra!
+Ha inkább elteszed, lapozz a 281-re!
+
+=== 030 ===
+Ragaszkodsz hozzá, hogy személyesen beszélhess vele. Az őr vállat von, majd nagyjából negyedóráig várakozol, ameddig nyílik a kapu, és a már ismerős alak lép hozzád. Amikor átadod neki az ujját, szinte kiugrik örömében a bőréből. A kapott ujjat hozzáilleszti a csonkhoz, és az minden fájdalom és vér nélkül visszanő. Megköszöni a segítséget, és megkérdezi a nevedet. Megígéri, hogy amikor szükséged lesz segítségre, a Skald karavánkísérőket felkeresheted, bárhol is jársz.
+Elindulsz ki a városból.
+Lapozz a 3-ra!
+
+=== 031 ===
+Minden gond nélkül elmozdítod a nehéz fedőlapot. Alatta díszes páncélzatú törpe múmia fekszik teljes fegyverzetben és számos apró felszereléssel. Gyűrű, üvegcse, karperec.
+Ha valamelyiket elveszed, lapozz a 140-re!
+Ha visszazárod, és tovább mégy, lapozz a 76-ra!
+
+=== 032 ===
+A különös lény ormánya elképesztő sebességgel csap feléd, és mintha meg is nyúlna a levegőben. Behatol az orrodba, és szinte egészen az agyadig felkúszik. Úgy érzed, hogy minden emléked és gondolatod elszáll egyetlen hosszú pillanat alatt. Nem térsz többé magadhoz, csak rövid emlékképeid lesznek csupán, amit azonban mindig elszipolyoznak tőled.
+Kalandod véget ért!
+
+=== 033 ===
+A varázsló (adatok: 195.) a maradék varázserejét felhasználva segít a zöld sárkánynak a lovaggal szemben, és ha ez elfogy, akkor a törével száll be a küzdelembe. Gyakorlatilag mire te odaérsz, a lovag már leterítve hever a nem kevésbé megviselt sárkány előtt. A kék láncinges alak még mindig csak nézelődője az eseményeknek.
+Ha a kék láncingessel beszélsz, lapozz a 254-re!
+Ha a varázslóval, lapozz a 284-re!
+
+=== 034 ===
+Mint régi jó barátodat tünteted fel, akit régóta nem láttál, s most szeretnél vele találkozni és elbeszélgetni a régi szép időkről.
+A pap botját előreszegezve varázs szavakat kiált. A bot vége egy kígyó fejét formázza, s amikor ezek a szavak elhangzanak, a fej életre kell, és feléd csap.
+Pap: életerő 25, támadási képesség 14, védettségi szint 13, varázserő 21. A pap a botjával 1-6 életerőpont veszteséget sebez.
+Ha legyőzted a kígyót, lapozz a 233-ra!
+Ha eszméletedet vesztetted, lapozz a 151-re!
+
+=== 035 ===
+A szobor darabjaiból, melyek szétszóródva lebegnek a levegőben, vakító fények vágódnak a lent tolongó embertömeg közé. Minden halandó szívét pontosan egy fénysugár égeti porrá. A fekete csuhás főpap sikoltása túlharsogja az ezrek halálsikolyát.
+A falak megremegnek, és a leomló oldalsó sziklák közül egy furcsa teremtmény lép elő. Derékból lefelé kígyó teste van. Feszülten pillantasz vissza Dorwanra, akinek szemei még mindig zöldesen izzanak és démoni mosollyal figyel téged. Kezei meglendülnek, és egyetlen ütéssel szétzúzza azt a kiugró sziklaréseket, mely a terem közepére vezetett. A mélybe zuhansz.
+Kalandod véget ért!
+
+=== 036 ===
+Nagyon gyorsak és nagyon agresszívek voltak ezek a hatalmas patkányok, amik immáron a lábad előtt hevernek darabokra szaggatva. Az alak, akit láttál, a harc közben eltűnt és most sem látod sehol.
+Ha tovább indulsz, lapozz a 154-re!
+Ha visszafordulsz a másik járatot megnézni, lapozz a 54-re!
+
+=== 037 ===
+Kockáztatsz, és feltöröd a viaszpecsétet. A rideg anyag szilánkokra pattan szét, és a lélegzeted is visszatartva várod a hatást. Nem történik semmi. Felnyitod a ládát. Egy csizmát találsz benne.
+Ha felhúzod, lapozz a 95-re!
+Ha ott hagyod, és lefelé indulsz, lapozz a 42-re!
+
+=== 038 ===
+Befordulsz a jobb oldali járatba. Hamarosan egy sötét terembe érsz, ahol a tovább vezető járatban egy alak körvonala látszik. Hajlott testtartása és rongyos ruhái vannak. Az arcát nem látod. Körülötte kutyanagyságú patkányok állnak, fogaikat villogtatják feléd.
+Ha kardoddal a kezedben közeledsz, lapozz a 107-re!
+Ha megszólítod, lapozz a 252-re!
+
+=== 039 ===
+Az utolsó pillanatban egy hatalmas ugrással kitérsz a kilövellő folyadék elől, és amikor visszafordulsz, már csak a lovag halálsikolyát hallod. Látod, amint a savas folyadék lemarja a húst a bőréről. Egyedül maradtál. A sárkány feléd fordul, s mancsával feléd csap.
+Sárkány: életerő 30, támadási képesség 18, védettségi szint 18. A sárkány 2-12 életerőpont veszteséget okoz. Minden körben kétszer támad.
+Ha legyőztek, lapozz a 207-re!
+Ha győztél, lapozz a 278-ra!
+
+=== 040 ===
+Berohansz a jobb oldali ajtón, és egy díszesen berendezett kis szobát látsz. Kényelmi célokat szolgálhat. Nem látszik sehol ajtót, ami tovább vezetne. Rövid vizsgálódás után megállapítod, hogy rejtett ajtó sincs a teremben. Úgy döntesz, a másik ajtóhoz sietsz.
+Lapozz a 171-re!
+
+=== 041 ===
+A hatalmas patkányok esélyt sem adtak neked az életben maradásra. Fürgeségükkel, éles fogaikkal hamar térdre kényszeríttettek, és onnan már nem volt felállás. Kalandod véget ért!
+
+=== 042 ===
+A létrán lemászva egy hasonló csatornába érsz, mint amilyenen idáig eljöttél. Tovább haladva mindig követed a főjáratokat, így elérsz egy felfelé vezető létrához, ami feltehetőleg a szabadba vezet.
+Lapozz a 181-re!
+
+=== 043 ===
+Amikor magadhoz térsz, mindenre emlékszel, csupán arra nem, hogy miért kerültél ide, és mi módon juthatnál haza az otthonodba. Az emlékeid ezen részei teljesen kitörlődtek. Idegenként kóborolsz tovább szinte teljesen céltalanul. De ez már egy másik történet. Kalandod véget ért!
+
+=== 044 ===
+Megtudod tőle, hogy országukat szinte csak emberek lakják és több mint fél millióan vannak. Híresen szép és gazdag városaik vannak a birodalomban. A környező országok már mind megpróbáltak betörni és elfoglalni városaikat, de Shilwarus, a Kígyóisten segítségével mindig sikerült ezt megakadályozni. Ő is a Kígyó papjai közé tartozik, és az utca végén lévő templom Swharja – ami nagyjából Szemet jelent.
+Ha ezek után rákérdezel Aspisra, lapozz a 200-ra!
+Ha megköszönöd az információkat, és szobádba vonulsz, lapozz a 11-re!
+
+=== 045 ===
+Még mielőtt varázsszavait elmondhatta volna, karddoddal vetettél véget a mágus életének. Tehetetlenül hullott a teste a tisztás földjére.
+Amikor megfordulsz, hogy segíts az ogárnak a másik ellenfele legyőzésében, megdöbbenve tapasztalod, hogy nem harcolnak, hanem vitatkoznak. Beszélgetésükből kitűnik számodra, hogy társak lehetnek, csak a varázsló bűbája fordította őket egymás ellen.
+Ha beszélni akarsz velük, lapozz a 132-re!
+Ha a másik küzdelmet nézed meg, lapozz a 192-re!
+
+=== 046 ===
+A több helyiségből álló ház kisebb szobájában, már ami maradt belőle, egy ládát találsz, aminek semmi baja nem esett a tűzben. Acélpántjaival két lakattal zárták le.
+Ha megpróbálod letörni, lapozz a 163-ra!
+Ha nem háborgatod, és inkább a lejáratot nyitod fel, lapozz a 102-re!
+
+=== 047 ===
+Nem tudsz ellenállni ennek a bestiális lény irtózatos erejének. Hatalmas ütéseivel szétzúzta a csontjaidat, és a csata végén már a kezedet sem bírod megemelni, hogy elhárítsd a csapásait. A csatacsillag gyilkos tüskéi a mellkasodba mélyednek. Kalandod véget ért!
+
+=== 048 ===
+A pap – vagy ahogy ő mondta, a Swhar – szó nélkül, sietős léptekkel halad előtted az utca végén álló templomhoz, alig bírod követni. A templom bejáratát kígyó fejek díszítik és befelé haladva egyre több motívumot vélsz felfedezni, aminek fő témája a hüllő.
+A templomba belépve a pap megkér, hogy várakozz itt, míg ő elsiet az egyik ajtón. Nézelődsz, amíg viszszatér.
+A központi teremben egy hatalmas oltáron több példány is vonaglik ebből a számodra nem túl szimpatikus lényből. Melletted több tojás pihen egy kicsiny, magából meleget árasztó tálban. Nem tudod miért, de meg vagy róla győződve, hogy ebben a teremben számos csapda leselkedik a hitetlen betolakodókra.
+Lapozz a 275-re!
+
+=== 049 ===
+A koporsóknak a fedele igen nehéz és egy átlag ember talán el sem bírná.
+Ha csatáztál az árnyékokkal, és a támadási képességed 10 pont alá esett, lapozz a 129-re!
+Ha ez nem történt meg, lapozz a 31-re!
+
+=== 050 ===
+Úgy határozol, hogy a szorongatott ogár segítségére sietsz, akinek a teste szinte teljesen átlátszó és a lába nem érinti a földet. Ezt akkor veszed észre, amikor közelebb érsz.
+Ha a pallosos alakra támadsz, akinek a bőre rá van száradva az arcára, lapozz a 98-ra!
+Ha a lila köpenyes mágusra, lapozz a 172-re!
+
+=== 051 ===
+Semmi, és továbbra is csak a nagy semmi! Az idő telik, ezért úgy határozol, hogy más felé kell menned. Most már az a kérdés, hogy merre?
+Ha keletnek fordulsz, lapozz a 256-ra!
+Ha délnek, lapozz a 114-re!
+
+=== 052 ===
+A dombormű a fal anyagából lett kifaragva és különleges sormintával díszítették. Középen belehelyezve áll a mécses. Nagyjából harminc centi magas és már a külseje is egy műalkotásnak számít. A sűrű, fekete folyadékot körülvevő tárolóeszközt négy, ezüstből faragott angyal díszíti, melyek az áldozati oltárt tartják.
+Ha meggyújtod a mécsest, lapozz a 77-re!
+Ha a sötétben vizsgálódsz tovább, és az emelvényt nézed meg, lapozz a 84-re!
+Ha az ajtót, lapozz a 244-re!
+
+=== 053 ===
+A szavak mintha jeges marokként tépnék ki a levegőt a tüdődből. Hirtelen teljes ürességet érzel belül, és a világ elködösödik előtted. Egy másodperc vagy egy óra múltán térsz magadhoz, már nem is tudod, csak annyit érzel, hogy iszonyatosan éhes vagy, és ezt a mardosó éhséget azonnal enyhítened kell valahogyan. A következő pillanatban már a tetem mellett térdelsz.
+Kalandod véget ért!
+
+=== 054 ===
+A bal oldali járat nagy ívben távolodik el, majd vissza is fordul nagyjából a kiindulási pont felé. A folyosó végét valamikor beomlaszthatták. Erre nem juthatsz tovább.
+Ha a jobb oldali járatot is megnézed, lapozz a 38-ra!
+Ha a város falához térsz vissza, és a másik irányt választod, lapozz a 185-re!
+
+=== 055 ===
+Egy éppen nézelődő városőrhöz lépsz oda, és megkérdezed tőle, mely városban is vagy. Az őr egyszerű bőrvértezetet visel barna köpennyel. A kemény bőrvért mellrészén egy kígyó fej domborodik ki. Az őr kezében egy lándzsát tart, melyre unalmas idejében támaszkodhat.
+– Természetesen Mytherón dicső városába érkeztél, nemes uram! – válaszolja büszkén.
+Egy kicsit megnyugodsz, hogy a kard jó helyre hozott. Úgy véled, egy megfelelő fogadóban szállást és információt is szerezhetsz. A katona a Zöld Agát fogadót javasolja. Elindulsz hát megkeresni.
+Lapozz a 160-ra!
+
+=== 056 ===
+Ismét sikerült a gonosz egyik teremtményével leszámolni. Kardoddal vetsz véget szánalmas létének ebben a dimenzióban. Sötét vére patakokban folyik szét a szobában. Húsa másodpercek alatt rohad szét, és nem marad utána csak egy ében fekete varázspálca.
+Ha nem nyúlsz hozzá, hanem elhagyod a völgyet, és tovább indulsz, lapozz a 155-re!
+Ha magadhoz veszed, lapozz a 93-ra!
+
+=== 057 ===
+Minden erőd kevés ahhoz, hogy kifeszítsd. Mély levegőt veszel, hogy minél nagyobb erőt tudj kifejteni, de a bűzös levegő marja a tüdőd és köhögésre ingerel. Elfáradsz. Ha újra meg akarod próbálni, tegyél ismét Szerencsepróbát!
+Ha sikerült, lapozz a 143-ra!
+Ha feladod, és visszafordulsz, lapozz a 185-re!
+
+=== 058 ===
+Lábaid előtt hevernek a katonák, akik voltak olyan ostobák, hogy megpróbálták megállítani téged. A szertartás még mindig tart, és nem messze előtted a fekete köpenyes alak irányítja az eseményeket. Őt kell megállítanod.
+Lapozz a 86-ra!
+
+=== 059 ===
+Hátat fordítasz ennek a kicsiny tisztásnak, és úgy döntesz, másfelé próbálsz keresgélni, amikor furcsa zajt hallasz a hátad mögül. Megfordulsz, és gomolygó ködöt pillantasz meg a csatabárdos alak teteme fölött, ami egyre inkább egy áttetsző alakká formálódik.
+Ha megtámadod, lapozz a 25-re!
+Ha vársz egy kicsit, lapozz a 202-re!
+
+=== 060 ===
+A szomszéd asztalnál ülő férfi készséggel válaszol a kérdésedre. Elmondja, hogy az egész világon ezek a szerzetek a legnagyobb tolvajok. Ami egy gennymanó zsákjába bekerül, azt soha nem látja viszont a tulajdonosa. Állítólag mágikus képességek is vannak, hiszen hallott már olyat, hogy valakinek lelopták az ujjait. Persze, ez csak olyan legenda, mint amivel a gyerekeket ijesztgetik, miszerint elviszi őket a gennymanó, ha rosszak.
+Ezek után jobbnak látod tisztes távolban maradni a gennymanótól, és mindenki elhúzódik, aki még egy kicsit is józan.
+Ha felmégy pihenni, és másnap tovább indulsz, lapozz a 3-ra!
+Ha az erdőben, a tábortűznél megismert alakokat próbálod megkeresni a városban, lapozz a 262-re!
+
+=== 061 ===
+A szoborhoz lépsz, ami nagyjából egy méter nagyságú lehet és a levegőben lebeg. Egy embert ábrázol, akinek az alsó testrésze egy hatalmas kígyó farok.
+A nagydarab harcos mögéd lép, és a füledbe súgja:
+– Pusztítsd el a szobrot, halandó!
+Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 253-ra!
+Ha nem, lapozz a 16-ra!
+
+=== 062 ===
+Miután látod, hogy a varázsló a sárkány segítségére siet a lovaggal szemben, úgy határozol, a másik felet segíted ezek után. Hamarosan a lovag mellett teremsz, aki szinte már alig áll a lábán. Mellvértjét hatalmas karmok szakították fel és sebeiből bőséggel patakzik a vére. Azonban a sárkány is csúfosan össze van kaszabolva. Szárnyait oly annyira összevagdosták, hogy képtelen a magasba emelkedni. Amikor melléérsz, a sárkány éppen egy óriási levegőt vesz, majd sárgászöld folyadékot fúj rátok.
+Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 88-ra!
+Ha nem, lapozz a 113-ra!
+
+=== 063 ===
+Mintegy három órás gyaloglás után egy kereszteződéshez értek. Társaid azonnal kiválasztják a megfelelő utat, mellyen a leghamarabb eljuthattok a barlanghoz.
+Lapozz a 14-re!
+
+=== 064 ===
+Amikor magadhoz térsz, úgy érzed, a fegyvereden kívül mindened megvan. Hamarosan egy ajtó nyílik, és fáklyával a kezében egy zöld köpenyes pap lép be hozzád.
+– Miért nem mondtad el az igazat, király? – szól, miközben kardodat nyújtja feléd. – Sok kellemetlenségtől megkímélhetted volna magad!
+Int, hogy kövesd. Zegzugos járatokon keresztül vezet. Amerre nézel, tojásokat látsz kicsiny termekben. Néhány perc múlva egy központi terembe értek, bizonyára a templomba, itt magadra hagy egy rövid időre.
+A központi teremben egy hatalmas oltáron több példány is vonaglik ebből a számodra nem túl szimpatikus lényből. Melletted több tojás pihen egy kicsiny, magából meleget árasztó tálban. Nem tudod miért, de meg vagy róla győződve, hogy ebben a teremben számos csapda leselkedik a hitetlen betolakodókra.
+Lapozz a 275-re!
+
+=== 065 ===
+– És miféle irány az, amit te helyesnek ítélsz? – csipkelődik.
+– Egy bizonyos Aspis nevű mágust keresek – válaszolsz. – És te ki vagy? – kérdezel vissza.
+– Luhan, az erdő őre! – húzza ki magát büszkén előbújva a fák takarásából. – És az a mágus, akit keresel, az ellenkező irányban van kelet felé. De én a helyedben nagyon vigyáznék vele – figyelmeztet.
+Ha legyintesz, és elindulsz délre, lapozz a 114-re!
+Ha legyintesz, és elindulsz keletre, lapozz a 256-ra!
+Ha megkérdezed, hogy miért, lapozz a 150-re!
+
+=== 066 ===
+Amikor kardoddal a kezedben támadó pozíciót keresve körözni kezdesz, mint egy lecsapni készülő ragadozó, a gondolataidban egy hang szólal meg:
+– Hozzám jöttél! Én segíthetek neked!
+Ha továbbra is támadsz, lapozz a 32-re!
+Ha mégis meghallgatod, lapozz a 138-ra!
+
+=== 067 ===
+A papnál a botot és a gyűrűjét találod, amiből a szikraesőt lőtte rád. Azonban miközben átkutatod, katonák rontanak be a fogadóba, és őket papok követik. Azon nyomban rád támadnak, amint észreveszik a holttestet. Esélyed sincs ellenük. Kalandod véget ért!
+
+=== 068 ===
+A mécses darabokra törik, és a sűrű, fekete folyadék a földre folyik. Hamarosan fehér ködgomolyag bontakozik ki belőle, majd újabb és újabb követi. Elkárhozott lelkek, akiknek most véget ért évszázados vezeklésük. Gonosz helyre tévedtél. Ideje megtisztítani.
+Az ajtóval folytatod.
+Lapozz a 244-re!
+
+=== 069 ===
+Nem kis egyéniség állhatott veled szemben, hisz' a harci tudása sokkalta meghaladta a tiédet. Ha a sárkány nem gyengítette volna le, már biztosan nem élnél. Frisseséged és páncélod azonban segített. Tisztességes viadalban, lovaghoz illőn győzted le.
+Időközben az aszott arcú pallosos és az ogár is holtan fekszik a távolban. A lila köpenyes mágus a sárkány felé siet. Melletted nem messze a kék láncinges alak ácsorog.
+Ha beszélsz a kék láncingessel, lapozz a 108-ra!
+Ha a varázslóval, lapozz a 117-re!
+
+=== 070 ===
+– Nos! Beszélgessünk! – mosolyogsz rá.
+– Tőlem! – vonja meg a vállát. – Mit keresel itt? – kezdi azonnal a kérdezést.
+Lapozz a 174-re!
+
+=== 071 ===
+Nem törődsz a figyelmeztetéssel. Már a ketrecnél jársz, amikor a titeket követő patkányok rád támadnak.
+Patkányok (öten támadnak rád): életerő 8, támadási képesség 12, védettségi szint 13. A patkányok 2-4 életerőpont veszteséget okoznak.
+Ha legyőzted őket, lapozz a 179-re!
+Ha nem, lapozz a 41-re!
+
+=== 072 ===
+Óvatosan közelíted meg a fényt, és hamarosan nyilvánvalóvá válik számodra, hogy egy kicsiny tábortűz az, melyet emberek ülnek körül. Hárman vannak.
+Ha óvatosan tovább közeledsz, hogy kihallgathasd őket, lapozz a 152-re!
+Ha közéjük lépsz, lapozz a 105-re!
+
+=== 073 ===
+Amikor a nagy csarnokba lépsz, a tömeg, melynek nagyobb része a te népedből tevődik össze, már nem áll a hatása alatt a monoton ritmusoknak, és felismerve téged megéljenez. Sietve megérteted velük, hogy távoznotok kell.
+Egy órán belül már a hegy aljánál elterülő síkságon álltok. Érzed, a veszély még nem múlt el.
+– Uram, oda nézzen! – mutat az egyik embered a szemközti domb felé.
+Hamarosan egy hatalmas sereg bukkan ki mögüle; többnyire zsoldosokból álló had.
+Ott állsz egy felszereletlen, képzetlen sokasággal egy jól felszerelt és felkészült sereggel szemben. Nem adod fel a reményt.
+Az ősi családi gyűrűhöz fordulsz (melyet William McGregor: Sötét Álom című játékkönyvében szerezhettél meg), kimondva parancsszavát, mellyel a legendák szerint a sólyomlovagok szellemeit lehet megidézni nagy szükségben. Most már csak várnod kell. Minden egyes perc egy évnek tűnik.
+Ha nálad van a pecsét, lapozz a 246-ra!
+Ha nincs nálad, lapozz a 166-ra!
+
+=== 074 ===
+Tőröddel felfeszíted a fiókot. A következő pillanatban egy áttetsző, karmos kéz jelenik meg, amely feléd csap.
+Szellemkéz: támadási képesség 15. Dobj egy támadást a kéznek! (Akár sikerült, akár nem, a kéz a támadás után szertefoszlik.)
+Ha sikeres volt, lapozz a 263-ra!
+Ha nem talált, lapozz a 149-re!
+
+=== 075 ===
+Mocskos, bűzös járatokon keresztül haladtok. Mindent kísérteties zöld derengés borít, ami mintha a falakon megtapadó mohából áradna. Utatokat hatalmas pókhálók és patkány odúk kísérik. Az egyik oldaljáratban egy férfit pillantasz meg, aki teljesen lesoványodva karolja át börtönének rácsait.
+Ha odasétálsz hozzá, lapozz a 17-re!
+Ha megkérdezed, hogy mit keres itt, lapozz a 159-re!
+Ha nem foglalkozol vele, és tovább haladsz, lapozz a 273-ra!
+
+=== 076 ===
+Végighaladsz a tágas csarnokon, ahol továbbra is oszlopok mutatják be és írják le a klán történelmét, és állítanak emléket a régi hősökről. A csarnok végében egy kicsiny beugróból halvány fényt látsz derengeni. Amikor bepillantasz, egy dimenziókaput látsz.
+Ha belépsz rajta, lapozz a 210-re!
+Ha inkább visszafordulsz, és rejtekajtót keresel, lapozz a 170-re!
+
+=== 077 ===
+Miután meggyújtottad a mécsest, kellemes félhomályban vizsgálódhatsz tovább.
+Ha az emelvényhez lépsz, lapozz a 84-re!
+Ha az ajtóhoz, lapozz a 244-re!
+
+=== 078 ===
+Miután kinyilvánítod az együttműködési szándékodat, egy fiatal férfit hívnak be a terembe, aki barna köpenyt visel, amire egy támadó kígyó van hímezve. Feltételezed, hogy a harcosok kasztjának tagja.
+Huarrként mutatják be neked. A bölcsességedre bízzák, és mindenben neked engedelmeskedik. A célotok közös. Elárulják, hogy a kard, amit birtokolsz, képessé tesz, hogy naponta egyszer a Káosz Világán odajuss, ahová csak akarsz. Arra is képes, hogy egy másik világból idejuttassa a hordozóját. Visszafelé sajnos, ez nem működik. Elindulsz Huarral Miteróniába.
+Huarr: életerő 18, támadási képesség 13, védettségi szint 12, varázserő 15. Kardjával 1-6 életerőpont veszteséget okoz.
+Lapozz a 125-re!
+
+=== 079 ===
+Visszalököd a sírba a kincseket. Mindeközben nincs időd a védekezésre koncentrálni, így a félelmetes csatabárd iszonyatos sebességgel közelít feléd. Már felkészülsz a fájdalomra, amit okozni fog neked, amikor a fegyver a csontodig hatol. Az utolsó pillanatban azonban a csatabárd megáll a páncélod előtt.
+– Jól döntöttél! És ne háborgasd tovább a sírokat! – figyelmeztet a kísértet törpe. – Ezek után eltűnik.
+Ha tovább indulsz, lapozz a 76-ra!
+Ha visszamégy a másik járathoz, lapozz a 121-re!
+
+=== 080 ===
+Számos kocsmát és fogadót végigkérdezel, amikor rátalálsz egy füstös kis csehóra, ahol felismerik a leírásod alapján a három kalandort. Elmondják, hogy előző nap este hagyták el a várost, és kelet felé tartottak.
+Utánuk indulsz.
+Lapozz a 3-ra!
+
+=== 081 ===
+Első csapásoddal eltaláltad ellenfeledet. Dobj veszteséget, és jegyezd meg ezt az értéket! A visszaszítő lény azonban legnagyobb meglepetésedre fájdalmasan felüvölt, és vádlón néz feléd, miközben megszólal.
+– Ki a fene vagy, te, és miért támadtál rám?
+Ha továbbra is inkább a fegyveredben bízol, és jobbnak látod végezni vele, lapozz a 212-re!
+Ha szóba állsz vele, lapozz a 259-re!
+
+=== 082 ===
+Ellenfeled sokáig fel sem veszi a sebeket, amiket fegyvereddel ejtettél rajta. A fájdalom legkisebb jelét sem mutatja. Egy bravúros vágással azonban sikerül elválasztani a testét a fejétől, így magatehetetlenül rogy össze. Eközben a varázslónak sikerül legyőznie az ogárt, de mit sem törődve veled a sárkány felé rohan.
+Ha ezek után a lovagnak segítesz, lapozz a 62-re!
+Ha nem törődsz tovább velük, és inkább az ácsorgó kék láncinges alakkal beszélsz, lapozz a 193-ra!
+
+=== 083 ===
+Úgy tűnik, szerencséd van, és hisz neked a pap vagy csak megpróbál hinni. Fegyverét leereszti, és az viszszaalakul egyszerű bottá. A pap arca feldúlt, és arra utasít, hogy haladéktalanul kövesd.
+A pap – vagy ahogy ő mondta, a Swhar – szó nélkül, sietős léptekkel halad előtted az utca végén álló templomhoz, alig bírod követni. A templom bejáratát kígyó fejek díszítik és befelé haladva egyre több motívumot vélsz felfedezni, aminek fő témája a hüllő.
+A templomba belépve a pap megkér, hogy várakozz itt, míg ő elsiet az egyik ajtón. Nézelődsz, amíg viszszatér.
+A központi teremben egy hatalmas oltáron több példány is vonaglik ebből a számodra nem túl szimpatikus lényből. Melletted több tojás pihen egy kicsiny, magából meleget árasztó tálban. Nem tudod miért, de meg vagy róla győződve, hogy ebben a teremben számos csapda leselkedik a hitetlen betolakodókra.
+Lapozz a 275-re!
+
+=== 084 ===
+Az emelvény valójában egy oltár, melyen megszáradt vérfoltokat fedezel fel. Az áldozatokat – legyen az ember vagy állat – itt ölték meg, és a vére kicsiny csatornákon keresztül elfolyt valahová. Hogy hová, azt nem tudod megállapítani.
+Ha meggyújtottad a lámpást, lapozz a 120-ra!
+Ha még nem gyújtottad meg, mert még nem nézted, de most odamégy, lapozz a 77-re!
+Ha nem gyújtottad meg, és inkább az ajtót nézed meg, lapozz a 244-re!
+
+=== 085 ===
+– Jó napot! – köszönsz rá az idegenre.
+A férfi nem reagál a köszönésedre, csak csodálkozva bámul maga elé. Folyamatosan a kezét nézi, melyről hiányzik a hüvelykujja. Mellette egy hosszú kard hever.
+Ha legyintesz, és tovább állsz, lapozz a 169-re!
+Ha tovább faggatod, lapozz a 10-re!
+
+=== 086 ===
+Amikor leérsz, a fekete köpenyes alak feléd fordul, és rád néz. Szemei örvénylenek, és mintha a valóság kifordulna önmagából, hirtelen egy teremben találod magadat karddal a kezedben és előtted a köpenyes alakkal.
+– Törd szét a szobrot, ha szabadon akarod látni a népedet! – szól hozzád.
+Ha lesújtasz a szoborra, lapozz a 231-re!
+Ha nem, lapozz a 211-re!
+
+=== 087 ===
+Nem volt túl jó ötlet kikezdeni ezzel a pappal. Már az első támadásával is hatalmas sebeket ejtett rajtad és ezek után szinte kimeríthetetlenül szórta rád a varázslatait. Az erőd lassan elhagyott, és miután fizikálisan teljesen felőrlődtél, lelked elhagyta a testedet, és a pap kígyóbotjának kitátott szájába repül. Utána néma csend és sötétség. Kalandod véget ért!
+
+=== 088 ===
+Az utolsó pillanatban hatalmas ugrással kitérsz a kilövellő folyadék elől, és amikor visszafordulsz, már csak a lovag halálsikolyát hallod, és látod, amint a savas folyadék lemarja a húst a bőréről. Egyedül maradtál. A sárkány rád emeli hatalmas szemét, és mancsával feléd csap. A varázsló segít neki.
+Varázsló: adatok a 195-nél. A varázsereje a már ogárral vívott csatával csökkentett.
+Sárkány: életerő 30, támadási képesség 18, védettségi szint 18. A sárkány 2-12 életerőpont veszteséget sebez. Minden körben kétszer támad.
+Ha legyőztek, lapozz a 207-re!
+Ha győztél, lapozz a 278-ra!
+
+=== 089 ===
+Feltűnés nélkül, mint aki csak keresgél, közelebb araszolsz és kellő távolságból megindítod a támadásodat. Mivel a fegyveredet előrántani nem nagyon lenne időd, ezért kénytelen vagy puszta kézzel cselekedni. (Dobj harci dobást 16-os védettségi szint ellen!)
+Ha sikerült, lapozz a 15-re!
+Ha elvétetted, lapozz a 133-ra!
+
+=== 090 ===
+Miután legyőzted ellenfeledet, régi társaidat már sehol sem látod. A néhai Dorwan testéből egy áttetsző ködgomolyag kezd felszállni. Lassan alakot ölt, és egy áttetsző kísértet alak áll előtted.
+Ha megtámadod, lapozz a 208-ra!
+Ha várakozol, lapozz a 283-ra!
+
+=== 091 ===
+Nem kis egyéniség állhatott veled szemben, hisz' a harci tudása sokkalta meghaladta a tiédet. Ha a sárkány nem gyengítette volna le, már biztosan nem élnél. Frisseséged és páncélod azonban segített. Tisztességes viadalban, lovaghoz illőn győzted le. Nem messze melletted áll a kék láncinges alak, akihez időközben csatlakozott az ogár és az aszott arcú alak.
+Ha velük beszélnél, lapozz a 128-ra!
+Ha a sárkányt figyeled, lapozz a 267-re!
+
+=== 092 ===
+Mielőtt elbúcsúzol tőlük, megérdeklődöd, merre felé tartanak.
+– A La'Magnu barlanghoz megyünk, ami innen keletre húzódik! – válaszolják.
+Lapozz a 245-re!
+
+=== 093 ===
+Magadhoz veszed a pálcát, és kezedet egy pillanatig ledermeszti a belőle áradó természetellen hideg, és valahonnan a távolból mintha egy angyali kórust hallanál énekelni.
+Ha még nem nézted meg a fenti helyiségben lévő ládát, lapozz a 46-ra!
+Ha el akarod hagyni a völgyet, és tovább indulsz, lapozz a 155-re!
+
+=== 094 ===
+Fejedet lehajtva mászol be a kanális járatán. A szennyes lé térd magasságban folyik ki a város alól. Nem messze egy rács állja az utadat. Az idő már kikezdte és néhol eltöredezett. Egy gyermek minden gond nélkül átférne rajta.
+Ha megpróbálod kifeszíteni, lapozz a 248-ra!
+Ha inkább visszafordulsz, lapozz a 185-re!
+
+=== 095 ===
+Úgy tűnik számodra, hogy nagy lesz a lábadra a csizma, ám amikor felhúzod, teljesen idomul hozzá. Úgy érzed, könnyebbek a lábaid és gyors a mozgásod. Ameddig ez a lábadon van, a támadási értéked és a védettségi szinted megnő 3-3 ponttal.
+Ha lefelé tartasz ezek után, lapozz a 42-re!
+Ha visszatérsz a bal oldali járatig, lapozz az 54-re!
+Ha a városfalig mégy vissza, lapozz a 185-re!
+
+=== 096 ===
+A tűznél megismert három embert látod, amint közelebb ér. Barátságosan üdvözölnek.
+– Lám, mégiscsak egyfelé visz az utunk! – kacsint rád a nő.
+– Csatlakozz hozzánk, barátom! – nyújtja feléd a kezét a csatabárdos Dorwan.
+Ha elfogadod, és belecsapsz a kezébe, lapozz a 14-re! (Ne feledkezz meg arról, hogy innentől kezdve ők is veled vannak, tehát ha ellenfelek támadnak rátok, ők az oldaladon fognak harcolni! Ebben az esetben az adataikat a 197-es fejezetben találod. Vezesd fel a karakterlapodra!)
+Ha udvariasan elutasítod az ajánlkozásukat, és tovább indulsz, lapozz a 144-re!
+
+=== 097 ===
+Felmászol a létrán, és egy kényelmesen berendezett szobába jutsz, ahol a kíséredet látod és egy különös kreatúrát, aki egy széken ül. Ez a lény első látásra egy elefántra emlékeztet. Humanoid testfelépítésű, de arcából hosszú ormány nyúlik ki, szemei pedig ki vannak guvadva. Szólni sem tudsz, de erre nincs is szükség, hiszen azonnal rád támad.
+Emlékfaló: életerő 50, támadási képesség 14, védettségi szint 15 (6). Az ormányával támad, amit megpróbál a szádon keresztül az agyadig juttatni. (A védettség első értéke addig érvényes, amíg az első sikeres találat után meg nem ragad. Ezek után, ameddig a 25 életerőpontot nem sebzed le róla, minden körben Szerencsepróbát kell dobnod! Amennyiben az emlékfalon 25 életerőpontot sebzel, a szörnyeteg eltűnik (te pedig lapozz a 162-re).
+Ha egyszer is elvétetted, lapozz a 43-ra!
+Ha nem hibáztál, lapozz a 162-re!
+
+=== 098 ===
+Kardoddal felfogod a pallosos alak ütését, amit az ogár fejére akart mérni. Valószínűleg az utolsó pillanatban érkeztél. A szikkadt bőrű alak üveges tekintetét rád emeli, és mint új ellenféllel, felveszi veled a küzdelmet.
+Aszott arcú alak: életerő 19, támadási képesség 14, védettségi szint 13. Az alak 4-9 életerőpont veszteséget okoz.
+Ha legyőzted, lapozz a 82-re!
+Ha nem, lapozz a 219-re!
+
+=== 099 ===
+Kísérőd megkér, hogy várakozz itt néhány percig. Ő egy rejtett ajtón, ami a szemközti falon nyílik, távozik.
+Ha türelmesen várakozol, lapozz a 184-re!
+Ha körülnézel, lapozz a 205-re!
+
+=== 100 ===
+Legyőzöd az emlékfalót, ahogyan magadban elnevezted. Az utolsó ütésed után azonnal eltűnik a teste, így nem vagy teljesen bizonyos abban, hogy nem találkozol még vele.
+Ha visszafordulsz, és a bal oldali járatot nézed meg, lapozz a 54-re!
+Ha visszatérsz a város falhoz, és a másik irányt választod, lapozz a 185-re!
+
+=== 101 ===
+Dühösen veted magad a lélektelen hullazabálóra, és kardodat meglendítve csapsz felé. (Tegyél harci dobást 15-ös védettségi szint ellen!)
+Ha sikerült, lapozz a 81-re!
+Ha nem, lapozz a 196-ra!
+
+=== 102 ===
+A csapóajtó könnyedén nyílik, és miután néhány törmelék hangos koppanásokkal földet ér a pincében, egy létrán tudsz lemászni. Az alagsor sokkal nagyobb, mint azt kívülről elképzelhető lett volna.
+Egy nagyobb teremben állsz, a falon egy díszes dombormű, közepén egy mécses áll. A szemközti falnál egy ajtó és valamiféle kőemelvény.
+Ha meggyújtod a mécsest, lapozz az 52-re!
+Ha az emelvényt veszed szemügyre, lapozz a 84-re!
+Ha az ajtóhoz mégy, lapozz a 244-re!
+
+=== 103 ===
+A hatalmas, mintegy három méteres szörny feléd közelít. Már éppen támadásba lendülnél, amikor Huarr visszafogja a kezedet.
+– Majd én elintézem! Te keresd meg Aspist! – mondja, majd kezét a magasba lendítve varázsolni kezd.
+Ha a hátsó ajtóval próbálkozol, lapozz a 216-ra!
+Ha visszamégy a jobb oldalra, lapozz a 40-re!
+
+=== 104 ===
+– Ez a fickó – mutat a csatabárdos férfi testére – bebörtönözve tartott, megkötve ezáltal a hatalmamat, amit önnön céljaira próbált meg fölhasználni – magyarázza. – Szerencsére ostoba volt, és nem tudta ezt kihasználni, így csak töredékét hasznosíthatta az erőmnek. De halálával megszűnt a kötés, és ezért hálás vagyok neked. Miben segíthetek neked?
+Lapozz a 282-re!
+
+=== 105 ===
+A meglepett alakok közé toppansz, és biztosítod őket arról, hogy békés szándékkal viseltetsz irántuk. Először kétkedéssel fogadnak, de utána szép lassan megbékélnek a jelenléteddel. Hellyel kínálnak a tüzük mellett. Megkérdezik, mi járatban vagy errefelé?
+Ha elmondod, hogy egy Aspis nevű varázslót keresel, lapozz a 147-re!
+Ha csak kitérő választ adsz, lapozz a 289-re!
+
+=== 106 ===
+Hála a segítségnek, sikerült szétkergetnetek Aspis seregét. A szellemlovagok eltűntek, mintha ott sem lettek volna. Huarr (ha veled volt) családottan tudatja veled, hogy bár a szörnyet legyőzte, Aspisnak sikerült megszöknie előle. Miután felmérték a veszteségeiteket, Fanfrirr, az udvari varázslód áll meg veled szemben.
+– Ideje haza térni! – szól, majd botjával egy varázslatba kezd.
+Lapozz a 300-ra!
+
+=== 107 ===
+Óvatosságból előhúzod a kardodat. A fényes penge halkan siklik ki a hüvelyéből és megcsillan a sötétben. Az alakon valami kékes derengés fut keresztül. A következő pillanatban egyetlen intésére a patkányok rád vetik magukat.
+Patkányok (öten támadnak rád): életerő 8, támadási képesség 12, védettségi szint 13. A patkányok 2-4 életerőpont veszteséget okoznak.
+Ha legyőzted őket, lapozz a 36-ra!
+Ha nem, lapozz a 41-re!
+
+=== 108 ===
+A kék láncinges alak arca teljesen fehér, és amikor bemutatkozik, megnagyobbodott szemfogai kivillannak a szájából. Valamiféle Drén nemesnek adja ki magát, Gilbert néven. A sárkányról és a lovagról nem tud semmit, amikor ő és társai idejöttek, azok már javában püfölték egymást. Amikor Aspisról kérdezed, a La'Magnu barlangokat jelöli meg tartózkodási helyéül, ami kelet felé van. Sietős dolgára hivatkozva azonban elnézésedet kéri, és távozik.
+Ha hallottál a barlangokról, és odatartasz, lapozz a 256-ra!
+Ha az erdőben látott tábortűzhöz térsz vissza szétnézni, lapozz a 72-re!
+Ha a varázslóval is akarsz beszélni, lapozz a 117-re!
+
+=== 109 ===
+Ez szép teljesítmény volt. Mind a három komoly ellenfélnek számított. Még arra az aljasan támadóra is maradt időd figyelni, aki hátulról próbált meg leszúrni. Érdemes volt őt először levágni, még ha emiatt a páncélodon sokáig látszani is fog egy csatabárd ütésének a nyoma.
+Ha nyomban tovább indulsz, lapozz a 123-ra!
+Ha ellátod sebeidet, lapozz a 191-re!
+
+=== 110 ===
+Egy hatalmas fényvillanás kíséretében mintha a világ fordulna ki veled, majd elmosódnak a jól ismert toronyszoba falai és a körülötted csoportosuló alakok körvonalai.
+Egy mezőn találod magadat. A zöldellő fűszálakon apró vízcseppek ringatóznak jelezve a nemrég elvonult esőt. Az ázott föld illata bizsergeti az orrodat.
+Messze a távolban egy város falait látod végignyújtózkodni a tájon. Ahogy közeledsz, az ódon várkapu álmosan ásítozik, fáradhatatlanul nyeli el az utazókat és a kereskedőket, akik mind-mind dolgukat végzendő igyekeznek a városba.
+Amikor eléred a kaput, a városi őrök tisztelettel teli kíváncsisággal fordulnak feléd. Nem tudják eldönteni, kivel lehet dolguk. Öltözeted nemesi származásra, ám kíséreted és gyalogos mivoltod egyszerű utazóra vall. Az egy ezüst kapupénz befizetése után az érmedet kíváncsian nézegetik, végül elfogadják.
+Ha az őrség egyik tagjától kérsz felvilágosítást, lapozz az 55-re!
+Ha egy járókelőt nézel ki magadnak, lapozz a 188-ra!
+Ha egy fogadóba tartasz, hiszen szállásra úgy is szükséged lesz, lapozz a 260-ra!
+
+=== 111 ===
+Elfogadod, hogy fizetned kell.
+– Garn vagyok! – mutatkozik be az idegen. – A fizetséggel várnod kell, amíg a mesterem felébred. Azt ő határozza meg. Addig kérlek, kövess, és ne térj le az útról, amelyen én járok! – int feléd a kezével. A patkányok követnek titeket.
+Lapozz a 75-re!
+
+=== 112 ===
+A három alak beszélget egymással. Egy nő, aki köpenyébe burkolózik, egy nagydarab férfi, aki kétkezes csatabárdját tisztogatja és egy törött orrú alak.
+Ha szó nélkül tovább haladsz, lapozz a 173-ra!
+Ha beszédbe elegyedsz velük, lapozz a 203-ra!
+
+=== 113 ===
+Ez a zöldessárgás folyadék olyan nagy mennyiségben és sugárban lövell ki, hogy képtelen vagy elugrani előle. Amikor hozzáér a bőrödhöz, akkor döbbensz rá, hogy ez valójában tömény sav. Iszonyatos fájdalmat jelent, amikor lemarja a húst a csontjaidról, és a melletted álló lovaggal együtt pusztulsz el a sárkány lehelététől. Kalandod véget ért!
+
+=== 114 ===
+Dél felé tartasz. Nagyjából három órányi járóföldre egy dimbes-dombos területre érsz, ahol az erdő már csak ritkásan borítja a tájat. Az egyik domb aljában egy vándorruhás férfi ücsörög magában és kedvetlenül néz maga elé.
+Ha odamégy hozzá, lapozz a 85-re!
+Ha elkerülöd, lapozz a 169-re!
+
+=== 115 ===
+Türelmesen várod a csata kimenetelét, hiszen nem tudod megítélni, melyik oldalon avatkozz be. Hamarosan az ogár letaglózza a mágust, és ezek után a pallosos alak nem támadja őt tovább, hanem társalogni kezdenek. Neked úgy tűnik, mintha az ogár neheztelne a fickóra. A másik oldalon a lovag a sárkány egyetlen leheletétől elpusztul. Páncélját lemarja a savas folyadék, és csak a fehér csontváza marad a földön heverve. A sárkány felemeli a mágus testét, és nagy nehezen felemelkedik a levegőbe, majd elrepül vele. Az ogár és a pallosos odacsapódnak a kék láncinges alakhoz.
+Ha beszélni akarsz a kék láncingessel és társaival, lapozz a 128-ra!
+Ha az erdőben látott tábortűzhöz térsz vissza szétnézni, lapozz a 72-re!
+Ha hallottál a barlangokról, és odatartasz, lapozz a 256-ra!
+
+=== 116 ===
+A szobában a kényelmet szolgáló berendezéseken kívül egy ládát találsz. Vasveretes és kemény fából készült. Pecséttel van lezárva.
+Ha feltöröd a pecsétet, lapozz a 37-re!
+Ha nem kockáztatsz, és lefelé tartasz, lapozz a 42-re!
+
+=== 117 ===
+A lila köpönyeges mágus köszönetet mond a segítségedért, és még mielőtt bármit kérdeznél, varázsszavakat mormolva begyógyítja a sárkány nagyobb sebeit, majd felszáll a hátára.
+– Ha segítségre van szükséged, törd el! – dob feléd egy kicsiny pecsétet, melybe egy sárkány sziluettje van belenyomva.
+Ha hallottál a barlangokról, és odatartasz, lapozz a 256-ra!
+Ha az erdőben látott tábortűzhöz indulsz el szétnézni, lapozz a 72-re!
+
+=== 118 ===
+Még ezzel a hatásos segítséggel sem sikerült legyőznöd Aspis seregét. Talán a szervezetlenségetek volt az oka.
+A végsőkig harcoltál a népedért, akik közül sokan melletted haltak meg a harcmezőn.
+Kalandod véget ért!
+
+=== 119 ===
+Derekánál fogva megragadod a fiút, és hatalmas erővel csapod a legközelebbi fa törzséhez. Ám amikor a csonttörő reccsenésnek kellene bekövetkeznie, a test egybeolvad a fa törzsével és teljesen elmerül benne. Eltűnik a szemed elől.
+– Ez nagy hiba volt! – szólít meg egy hang valahonnan a fejed fölül.
+Senkit nem látsz. Miközben nézelődsz, lábaidra vastag indák tekerednek, és másodpercek alatt egyre feljebb kúszik a testeden. Kétségbeesve próbálod levágni magadról, de ahogy egyet elvágsz, kettő sarjad a csonkjából. Amikor már a kezedet is lefogja és a nyakadnál jár, tüskék sarjadnak a zöld indákból. Beleváj-nak a testedbe és egyre mélyebbre fúródnak. Hamarosan mintha száz tőrt szúrtak volna beléd.
+Kalandod véget ért!
+
+=== 120 ===
+Mintha nem lennél egyedül. Az utóbbi percben olyan érzésed van, mint amikor az árnyak életre kelnek. Bár lehet, hogy ez csak a fény játéka, ami a lámpásból árad. Nyugtalan vagy. Szinte szuggerálod a domborműben lévő lámpást, hátha elárul valamit.
+A következő pillanatban a szemed sarkából észreveszed, hogy az árnyékod, ami a falra vetült, elmozdult, és mintha csak életre kelt volna, hozzád lép, és megtámad.
+Árnyék: életerő 25, támadási képesség 15, védettségi szint 18. Amikor az árnyék eltalál, veszítesz a támadási képességedből 2 pontot. A kardod csak fele veszteséget okoz neki.
+Ha megpróbálod elfújni a mécsest, lapozz a 239-re!
+Ha veszítettél, lapozz a 187-re!
+Ha legyőzted, lapozz a 247-re!
+
+=== 121 ===
+A bal oldali járatban sok lábnyom látható. És amint tovább haladsz, mintha valamiféle mély búgásra lennél figyelmes.
+Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 180-ra!
+Ha nem, lapozz a 280-ra!
+
+=== 122 ===
+Kérdésedre elmondja, hogy minden szava igaz, és ezek a gennymanók a legrafináltabb tolvajok a világon. Ami az ő zsákjukba bekerül, az soha többé nem látja meg a napvilágot. Ezért aggódik az ujja miatt.
+Egy dolog nagyon furcsa a számodra, egyáltalán nem vérzik az ujj helye. A fickó felajánlja neked, hogy mindenben a segítségedre lesz, ha véletlenül vissza tudnád neki szerezni az ujját.
+– Keresd a városban a Skald karavánkísérőket! – tanácsolja.
+Ha ezek után tovább mégy, lapozz a 169-re!
+Ha megkérdezed Aspisról, lapozz a 266-ra!
+
+=== 123 ===
+Ha elindulsz megkeresni a barlangot, lapozz a 256-ra!
+Ha még itt a környéken szétnézel, lapozz a 245-re!
+
+=== 124 ===
+Amikor felérsz a szobádba és kényelembe helyezed magadat, észreveszed, hogy a tőröd eltűnt – amit az oldaladon hordoztál.
+Ha nem foglalkozol vele, és reggel tovább indulsz, lapozz a 3-ra!
+Ha nem foglalkozol vele, és reggel az erdőben, a tábortűznél megismert alakokat próbálod felkutatni, lapozz a 80-ra!
+Ha lerohansz az étkezdébe, lapozz a 153-ra!
+
+=== 125 ===
+– Yvorl! Miterónia! – mondod ki a szavakat, miközben a barna csuhás fiatal férfi, akinek egyetlen fegyvere egy hosszú kard, a kezedet fogja.
+A teleportáció semmivel össze nem téveszthető élménye ismét beléd hasít. Amikor újra magatokhoz tértek, egy erdőben találjátok magatokat. Sötét éjszaka van. A levegő már kicsit hűvös, szinte csípi az arcotokat az éjjeli szél. Az aljnövényzet szerencsére ritkás, így a mozgásotok nincs akadályozva. Egy kicsit meszszebb, nagyjából száz méterre halovány fényt láttok derengeni.
+Ha a fény felé indultok, lapozz a 72-re!
+Ha inkább egy másik irányba, lapozz a 245-re!
+
+=== 126 ===
+Az utolsó pillanatban hatalmas ugrással kitérsz a kilövellő folyadék elől, és amikor visszafordulsz, már csak a lovag halálsikolyát hallod, és látod, amint a savas folyadék lemarja a húst a bőréről. Egyedül maradtál. A sárkány rád emeli hatalmas szemét, és mancsával feléd csap.
+Sárkány: életerő 30, támadási képesség 18, védettségi szint 18. A sárkány 2-12 életerőpont veszteséget sebez. Minden körben kétszer támad.
+Ha legyőzött, lapozz a 207-re!
+Ha győztél, lapozz a 251-re!
+
+=== 127 ===
+Elsöpör a mágia. És elsöprő a kígyótest ereje is. Itt, a végső küzdelemben, amikor már a népedet is láttad, akkor kellett elbuknod. A renegát kígyópap veled is végzett. Kalandod véget ért!
+
+=== 128 ===
+A kék láncinges alak arca teljesen fehér, és amikor bemutatkozik, megnagyobbodott szemfogai kivillannak a szájából. Valamiféle Drén nemesnek adja ki magát, Gilbert néven. A sárkányról és a lovagról nem tud semmit, amikor ő és a társai idejöttek, ők már javában püfölték egymást. A társait Fred Chulgan és Sokratrem néven mutatja be. Az előbbi a pallosos alak, az utóbbi az ogár. Amikor Aspisról kérdezed, a La'Magnu barlangokat jelöli meg tartózkodási helyéül, ami kelet felé van. Sietős dolgukra hivatkozva azonban elnézésedet kérik, és távoznak.
+Ha hallottál a barlangokról, és odatartasz, lapozz a 256-ra!
+Ha az erdőben látott tábortűzhöz mégy vissza szétnézni, lapozz a 72-re!
+
+=== 129 ===
+Nincs annyi erő, hogy meg bírd mozdítani azt a hatalmas kődarabot. Amióta az árnyékokkal harcoltál, gyengébbnek érzed magad. Csak remélni tudod, hogy az erőd idővel visszatér.
+Ha visszatérsz a lépcső tetejére a másik járathoz, lapozz a 121-re!
+Ha tovább indulsz, lapozz a 76-ra!
+
+=== 130 ===
+Odalépsz a csuhás alakhoz, aki éppen enni készül. Egyetlen fegyvere egy kígyófejes bot, amit a falnak támasztott. Kérdésedre, miszerint helyet foglalhatsz-e mellette, igennel bólint. Leülsz, és hamarosan már beszédbe is elegyedsz vele.
+Ha az országról és a helyi viszonyokról kérdezel, lapozz a 44-re!
+Ha Aspis felől érdeklődsz, lapozz a 200-ra!
+
+=== 131 ===
+A növényzetből ítélve egyre beljebb haladsz az erdő belseje felé. A szinte már egymáshoz simuló fák és sűrű bokrok közül mintegy három óra múlva egy hatalmas tisztásra bukkansz. A szemed elé táruló látvány meglepő.
+Nem messze tőled egy széttépett ember teteme hever, akit egy zöldes, fekélyes bőrű ember eszik. A tisztás közepén egy díszes, lila köpenyes alak küzd a nálánál két fejjel magasabb félvér ogárral. A lila köpenyesnek egy pallossal harcoló ember segít, akinek bőre teljesen rászáradt a testére, mint egy múmiáé. Mögöttük egy hatalmas, húsz méteres, zöld színű sárkány hadakozik egy talpig páncélos alakkal, akiket éppen egy világoskék láncinges alak próbál meg szétválasztani. Persze, csak jó szóval.
+Ha a melletted térdeplő zöld alakot támadod meg, lapozz a 101-re!
+Ha a félvér ogárt mégy püfölni, lapozz a 195-re!
+Ha az ogárnak segítesz, lapozz az 50-re!
+Ha a sárkánynak, lapozz a 285-re!
+Ha a lovagnak, lapozz a 18-ra!
+Ha vársz, lapozz a 115-re!
+
+=== 132 ===
+Az ogár és a társa nem törődnek veled, hanem egyenesen a kék láncinges alakhoz mennek. A sárkány mindeközben egy éles rikoltással savas folyadékot lövell a lovagra, akinek néhány perc múlva csak a fehér csontjai és páncéljának darabjai hevernek a tisztás földjén.
+Ha utánuk mégy beszélgetni, lapozz a 128-ra!
+Ha a sárkányt nézed meg, lapozz a 267-re!
+
+=== 133 ===
+Kezeddel csak a levegőt markolod, az alak mintha csak beleolvadt volna a fa törzsébe. Miközben felfelé nézelődsz, a lábaidra vastag indák tekerednek, amik fogva tartanak. Másodpercek alatt kúsznak fel egészen a nyakadig, és megbénítják a mozgásodat.
+A lombkorona közül egy fiatal, vékony férfi ereszkedik alá egy pókfonal segítségével. Hajában bogyók vannak fűzve, és a testét növények takarják.
+– Mit keresel az erdőmben? – kérdezi röfögős hangján.
+Ha elmondod neki, kit keresel és már jártál a közelben lévő tűznél, lapozz a 174-re!
+Ha elmondod, de még nem jártál a tűznél, lapozz a 224-re!
+Ha mogorván ráförmedsz, és nem árulsz el neki semmit, lapozz a 279-re!
+
+=== 134 ===
+Ismét az a különös érzés tör rád, mint amikor az előbb az árnyékkal küzdöttél. Nem csalatkozol, mert egy újabb árny lép le a falról.
+Ha sietve szaladsz eloltani a lámpást, és beválallod a két támadást, lapozz a 29-re!
+Ha megpróbálod fölvenni a harcot, lapozz vissza a 120-ra!
+
+=== 135 ===
+Amikor az ajtót kinyitod, egy igen kicsiny helyiséget találsz, ahonnan egy létra vezet lefelé és felfelé.
+Ha felfelé indulsz, lapozz a 97-re!
+Ha lefelé, lapozz a 42-re!
+
+=== 136 ===
+Hadarva próbálsz magyarázatot adni a cselekedeteidre és igyekszel meggyőzni a feldúlt papot előző szavaid hamisságáról. Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 83-ra!
+Ha nem, a pap folytatja a harcot, lapozz a 7-re!
+
+=== 137 ===
+Miközben harcolsz a támadóiddal, a három, már ismerős alak érkezik meg a járatba, és ellenfeleid közül az egyikkel pillanatok alatt végeznek.
+Lapozz a 272-re!
+
+=== 138 ===
+Hamarosan gondolatokat érzékelsz a tudatodban. A különös idegen szól hozzád szavak nélkül.
+– Hallom, a városba akarsz bejutni a birtokomon keresztül, és ezért hajlandó vagy fizetni.
+Ha beleegyezően bólintasz, lapozz a 161-re!
+Ha kíváncsi vagy a fizetségre, lapozz a 24-re!
+
+=== 139 ===
+Sok sebből vérzik már a lovag, és te is újabbakat ejtesz rajta, azonban a harci tudása még így, ilyen fáradtan is elképesztő. Sok mindent tanulhatnál tőle. Egy pillanatnyi pihenőt sem akar a sárkánynak adni, ezért szinte átgázol rajtad. Kalandod véget ért!
+
+=== 140 ===
+Magadhoz veszed a régi törpe király tárgyait, ám amikor megfordulsz, egy kicsiny kísértet alakot látsz magad előtt. Egy törpét. Kezében egy hatalmas kétkezes csatabárdot tart, és vastag szemöldöke alól dühösen néz rád.
+– Hullarabló! – kiállt rád, miközben meglendíti a fegyverét.
+Ha azonnal visszarakod a tárgyakat, lapozz a 79-re!
+Ha nem teszed azokat vissza, lapozz az 5-re!
+
+=== 141 ===
+Nagyvonalakban elmondod neki jöveteled célját, és közlöd, hogy mindenképpen meg kell találnod a mágust. A pap feldúltan pattan fel az asztaltól, és arra kér, tarts vele a templomába.
+Ha vele tartasz, lapozz a 48-ra!
+Ha elutasítod, és nem kívánsz a Kígyó templomába belépni, inkább a szobádba mégy, és másfelé próbálkozol, lapozz a 11-re!
+
+=== 142 ===
+Könnyen utolérsz, hiszen csak botladozva képes haladni. Abba az irányba próbált menekülni, amerről te is érkeztél. Amikor megragadod, könyörögni kezd, hogy engedd el. Kérdésedre elmondja, hogy az utcán mászkált, amikor leütötték, és itt találta magát. Egyszerű kézműves.
+Ha elengeded, és folytatod az utadat, lapozz a 156-ra!
+Ha elkíséred a kijáratig, lapozz a 21-re!
+
+=== 143 ===
+Bár nem olyan könnyű, mint amilyennek látszik, azért sikerül szétfeszítened annyira, hogy átpréseld magadat. Tovább folytatod az utadat. Egy elágazáshoz érsz.
+Ha jobbra mégy tovább, lapozz a 38-ra!
+Ha balra, lapozz a 54-re!
+
+=== 144 ===
+Az út hosszan kanyarog a dimbes-dombos tájon és a növényzet is egyre sűrűbbé válik. Egy magasabb dombról lepillantva egy kis völgyben egy falut pillantasz meg. A házak néhány napja a tűz martalékává váltak. A rövidke utcácskákon holttestek hevernek.
+Ha útba ejted és a völgyön át folytatod az utad, lapozz a 294-re!
+Ha nem foglalkozol vele, lapozz a 155-re!
+
+=== 145 ===
+Kérdésedre elmondják, hogy egy a bizonyos Aspis nevű varázslóhoz mennek, aki a La'Magnu barlangban tartózkodik.
+– Ha más dolgod nincs, tarts velünk! – ajánlja fel a csatabárdos alak. – Jó harcosnak látszol – teszi hozzá.
+– A szerzett kincsekből egyenlően osztozunk. Gyerekjáték lesz, hiszen a mágus egy nagy szertartással van elfoglalva – szögezi le a törött orrú.
+Ha elfogadod, és velük tartasz, lapozz a 14-re! (A társaság adatait a 197-es fejezetben találod, jegyezd fel a karakter lapodra!)
+Ha köszönettel elutasítod, és tovább indulsz, lapozz a 144-re!
+
+=== 146 ===
+Nem vonja el a figyelmedet ilyen kis közjáték a finom vacsora befejezéséről. Kifizeted, amit ettél, majd egy kezet érzel a válladon. A kis alak áll melletted, és érdeklődik, ízlett-e a vacsora? Megelégedésednek adsz hangot, majd távozik a szobádba.
+Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 199-re!
+Ha nem, lapozz a 124-re!
+
+=== 147 ===
+Amikor elmondod jöveteled célját, a három alak összenéz, és mintha a gondolataikat olvasnák ki egymás szeméből. Egy kicsit zavartnak tűnnek.
+– Be kell vallanunk neked, hogy mi is éppen Aspis nyomában vagyunk! – szól hozzád a nő. – Dorwan biztatott minket erre – mutat a csatabárdos alakra –, minthogy sok kincs rejtezik a mágus birtokában.
+– Ha szeretnéd, velünk tarthatsz. Jó harcosnak nézel ki – közli a csatabárdos, Dorwan.
+Szemükben feszült várakozást látsz, míg meg nem adod a válaszodat.
+Ha velük tartasz, lapozz a 269-re!
+Ha megköszönve az ajánlatot még az erdőben körbe szeretnél nézni, de fent tartod a lehetőséget, hogy csatlakozz hozzájuk, lapozz a 92-re!
+
+=== 148 ===
+– Nem! – kiáltod hangosan, és a fekete csuhás alak felé sújtasz a kardoddal.
+– Aspist nem győzheted le! – suttogja, miközben te majdnem leesel a tömeg közé a csarnokba, hiszen újra ott találod magadat.
+Aspist nem látod sehol, csak két ajtót fedezel fel az oltár két oldalánál, miközben lefelé sietsz.
+Ha a jobb oldalihoz mégy, lapozz a 40-re!
+Ha a bal oldalihoz, lapozz a 171-re!
+
+=== 149 ===
+Félreugrasz a támadás elől. Számítottál rá, hogy valami csapdával óvják a fiók tartalmát, de azért nem voltál biztos benne. Szerencséd volt.
+Lapozz a 176-ra!
+
+=== 150 ===
+– Hogy miért? – kérdez vissza csodálkozva. – Te nagyon messziről jöhettél – állapítja meg. – Aspis egy kígyóvarázsló volt, akit kegyetlensége miatt elkergettek a rendjéből. Ezután megalapította a negyedik kasztot, amit a másik három nem ismer el azóta sem. Ő a Kígyó Lelke kasztjának nagymestere, a Mors. Soha ne nézz a szemébe, és kerülj minden csúszómászót a közelben! És ami még ennél is fontosabb, ne bántsd az erdőmet!
+Ha dél felé indulsz, lapozz a 114-re!
+Ha keletre mégy a barlangokhoz, lapozz a 256-ra!
+
+=== 151 ===
+Méregtől csöpögő fogaival feléd csap a kígyó, és érzed, hogy azok az arcodba mélyednek. Túl gyors ahhoz, hogy hatalmas fegyvereddel árthass neki. Mérge a bőröd alá jutva hamarosan az agyadat bénítja meg. A karodat sem vagy képes felemelni, ernyedten lógnak tested mellett. Szemeid előtt elhomályosodnak a dolgok, aztán egy rideg sötét teremben térsz magadhoz.
+Lapozz a 64-re!
+
+=== 152 ===
+A tőled telhető legóvatosabban próbálod megközelíteni őket. Kezeddel lassan eltolod az eléd nyúló ágakat, és lábaddal mindig megtapodod azt a helyet, ahová lépni fogsz, hogy még véletlenül se reccsenjen meg alattad egy száraz ág. Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 264-re!
+Ha nem, lapozz a 293-ra!
+
+=== 153 ===
+Dühösen szaladsz le a lépcsőn, és tekinteteddel a manót keresed, azonban már sehol sem látod. Néhányan feléd fordulnak, van, aki mosolyogva és van, aki szánakozva pillant rád. Kérdésedre elmondják, hogy gennymanó már elment, és keresned is fölösleges. Nem valószínű, hogy utol tudod érni.
+Tehetetlenül térsz vissza a szobádba.
+Ha reggel tovább indulsz, lapozz a 3-ra!
+Ha az erdőben, a tábortűznél megismert alakokat próbálod felkutatni a városban, lapozz a 80-ra!
+
+=== 154 ===
+A folyosón, ahol haladsz, mindenféle visszataszító ürülékek és rothadó szeméthalmok kísérik az utadat. Hatalmas pókhálók és patkány odúk mindenfelé. Az egyik beugróban egy embert látsz rácsok közé zárva.
+Ha tovább mégy, lapozz a 156-ra!
+Ha kiszabadítod, lapozz a 295-re!
+
+=== 155 ===
+Elhagyod a kis völgyet. Hamarosan a hegyek lábánál jársz, és egyre beljebb haladsz az erdei utakon. Egy gyors folyású, hűs patakon kelsz át, amikor megpillantod a fák csúcsai között kibukkanó La'Magnu barlang bejáratát.
+Lapozz a 204-re!
+
+=== 156 ===
+A folyosó véget ér egy idő után. Rejtekajtót keresel rajta. Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 297-re!
+Ha nem, lapozz a 209-re!
+
+=== 157 ===
+Csak a szerencsédnek köszönheted, hogy sikerült legyőznöd az őrződémont, hiszen a harci tapasztalatod nem lett volna elég ahhoz, hogy ezt véghez vidd. De lássuk, mit őrizhetett?!
+Ha megnézed az ajtót, mit rejt, lapozz a 216-ra!
+Ha előbb a jobb oldali ajtóhoz mégy, lapozz a 40-re!
+
+=== 158 ===
+A fogadóban már nagyjából tízen vacsoráznak, amikor lemégy. Hamarosan hozzák is a rendelt sültet, amely ínycsiklandóan gőzölög a fatányéron. Már a savanykás borral öblíted le a torkodat, amikor egy alacsony lény lép be az ajtón testén gennyes kelésekkel és a hátán egy jókora tarisznyával. Az egész alak nem lehet nagyobb egy méternél.
+– Egy gennymanó! – suttognak össze a vendégek idegesen.
+Ha utad során találkoztál az ujjatlan férfival, lapozz a 222-re!
+Ha nem, lapozz a 9-re!
+
+=== 159 ===
+A kísérőd megvonja a vállát, és elmondja neked, hogy ez egy közönséges gyilkos, aki sok ártatlan emberrel végzett. A büntetése még így is túl enyhe bűneihez képest.
+Ha megnyugtat a magyarázat, és tovább mégy vele, lapozz a 273-ra!
+Ha úgy érzed, senki nem érdemel ilyet és a figyelmeztetés ellenére odasétálsz a rabhoz, hogy kiengedd, lapozz a 71-re!
+
+=== 160 ===
+A fogadót egy gazdagon díszített utcácskában találod meg, a polgárok szórakozását szolgáló labdaház és színház között. Az utca végén egy kicsiny domb tetején templom áll. Ez Shilwarusnak, a Kígyó istennek van szentelve.
+A házak falát és az utcát virágok díszítik. A fogadó külseje mintha egy tarkán rétegezett kőzetből lenne kifaragva, amely halványzöld színű. Amikor belépsz az ajtón, egy elegánsan kialakított étterem részt pillantasz meg, ahol egy felszolgáló éppen valami ételféleséget rak le egy csuhás alaknak. A söntés mögött a fogadó tulajdonosát pillantod meg, amint utasításokat osztogat.
+Ha a fogadóshoz lépsz oda, lapozz a 20-ra!
+Ha a csuhás fickóval próbálsz kapcsolatot teremteni, lapozz a 130-ra!
+
+=== 161 ===
+Beleegyezően bólintasz, hiszen már mindenbe beleegyeznél, csak kijutnál már végre ebből a csatornából.
+A különös lény tudatja veled, hogy a gondolataidat szeretné végigjárni, hiszen őt ezek éltetik, azonban hogy ez sikerüljön, át kell engedned magadat az ő irányításának.
+Ha beleegyezel, lapozz a 221-re!
+Ha nemet mondasz, lapozz a 287-re!
+
+=== 162 ===
+Miután legyőzted, élettelenül hever a teste előtted. A szolgája porrá omlik abban a pillanatban, amikor a lény elpusztul.
+Ha kimégy a szobából és lefelé indulsz, lapozz a 42-re!
+Ha átkutatod a szobát, lapozz a 116-ra!
+
+=== 163 ===
+Minden gond nélkül, a kardod markolatának egyetlen csapásával letöröd az egyszerű lakatokat a ládáról, amiről kiderül, hogy sokkal könnyebb, mint amilyennek kinéz. Feltehetőleg valamiféle mágia övezi. Amikor felnyitod, fekete színű, különlegesen kialakított bélésében egy varázspálcát találsz, ami fehér elefántcsontból készült.
+Ha magadhoz veszed, lapozz a 189-re!
+Ha inkább nem háborgatod, és megnézed a lejáratot, lapozz a 102-re!
+
+=== 164 ===
+Amikor magadhoz térsz, minden rendben van körülötted és a már ismert kísérőd vár rád, hogy tovább kísérve téged kivezessen a csatornarendszerből.
+A városba egy sikátornak a csatorna fedőlapján keresztül érkezel. Piszkos, koszos és büdös vagy.
+Ha egy fogadóba mégy, hogy megtisztálkodhass, lapozz a 175-re!
+Ha az erdőben, a tábortűznél megismert alakokat próbálod felkutatni a városban, lapozz a 262-re!
+
+=== 165 ===
+Nem gondoltad volna, hogy ilyen erős ez a szörnyeteg, amiről soha nem is hallottál. Amikor beléd mélyesztette a fogait, erőd fokozatosan elhagyott, míg az ő sebei, amit kardod csapásaival ejtettél rajta, lassan összezárultak és begyógyultak. A küzdelem felőrölte minden erődet, így lassan összerogysz. Ragadozók martalékává válsz. Kalandod véget ért!
+
+=== 166 ===
+Az ellenséges csapat megindította a rohamát, bízva gyors sikerében. Nem messze tőled mintha a levegő megsűrűsödne, és a semmiből lépnének elő a rég halott hősök. A Sólyom Lovagrend szellemei, hogy harcba szálljanak melletted. Közöttük van a rend alapító nagymestere, Langrof Gundae is.
+Tegyél Szerencsepróbát!
+Mivel melletted harcolnak a lovagok, ezért +2 pontot adhatsz a szerencsédhez.
+Ha sikerült, lapozz a 106-ra!
+Ha nem, lapozz a 118-ra!
+
+=== 167 ===
+Végigmégy a kis utcácskán, és felbaktatsz egészen a templom kapujáig. A kaput körös-körül kígyófej domborművek díszítik, hol kisebbek, hol nagyobbak. A kapu zárva van, ezért bekopogtatsz, majd amikor egy zöld köpenyes – valószínűleg alacsonyabb rangú – pap jelenik meg, közlöd jöveteled célját. Néhány perc múlva bevezetnek egy központi terembe.
+A központi teremben egy hatalmas oltáron több példány is vonaglik ebből a számodra nem túl szimpatikus lényből, amit itt szent állatként tisztelnek. Melletted több tojás pihen egy kicsiny, magából meleget árasztó tálban. Nem tudod miért, de meg vagy róla győződve, hogy ebben a teremben számos csapda leselkedik a hitetlen betolakodókra.
+Lapozz a 275-re!
+
+=== 168 ===
+A páncélos lovag segítségére sietsz, és bőszen támadsz a hatalmas sárkányra. Amikor a szörny a hatalmas szemével észrevesz, egy mély levegőt vesz, majd valami zöldessárga folyadékot lövell felétek.
+Tegyél Szerencse próbát!
+Ha sikerült, lapozz a 126-ra!
+Ha nem, lapozz a 113-ra!
+
+=== 169 ===
+Fél óra múltán egy nagyobb dombra érsz fel, melyről az egész környéket beláthatod, ameddig csak a szemed ellát. Délre dombos táj tárul a szemed elé, nyugatra hatalmas erdő és keletre egy város.
+Ha elindulsz kelet felé, lapozz a 256-ra!
+Ha még nem voltál nyugati irányban, de most megnéznéd, lapozz a 288-ra!
+
+=== 170 ===
+Alaposan körbenézel. Minden repedést és lyukat átvizsgálsz, azonban semmi érdemlegeset nem találsz.
+Ha visszamégy, és belépsz az átjáróba, lapozz a 16-ra!
+Ha a fenti, másik úthoz térsz vissza, lapozz a 121-re!
+
+=== 171 ===
+Berontasz a bal oldali ajtón, és egy rövidke folyosó után kicsiny terembe jutsz. A terem túlsó végében egy ajtót látsz, s középen egy hatalmas és förtelmes szörnyeteget. Olyan, mintha emberi végtagokból lenne összegyúrva, s a feje helyén egy hatalmas kígyófej tekergőzik. Hatalmas szemeit feléd fordítja, és oszlopszerű lábain megindul feléd.
+Ha Huarr veled van, lapozz a 103-ra!
+Ha nincs, lapozz a 186-ra!
+
+=== 172 ===
+Rátámadsz a lila köpenyes mágusra, aki ezek után már csak rád fog támadni, az ogárt a továbbiakban békén hagyja.
+Varázsló: életerő 21, támadási képesség 9, védettségi szint 14, varázserő 22. Ha elfogy a varázsereje, a tőrével harcol 2-4 életerőpont veszteséget okozva.
+Ha legyőzted, lapozz a 45-re!
+Ha nem, lapozz a 214-re!
+
+=== 173 ===
+– Lovag Uram! – szólít meg a nő. – Hová tart? – kérdezi.
+Ha elmondod, hogy a hegyekbe, és rákérdezel, nem ismerik-e Aspist, lapozz a 145-re!
+Ha csak utazónak adod ki magadat, és tovább indulsz, lapozz a 291-re!
+
+=== 174 ===
+– Egy bizonyos Aspis nevű mágust keresek – válaszolsz. – És te ki vagy? – kérdezel vissza.
+– Luhan, az erdő őre! – húzza ki magát büszkén. – És az a mágus, akit keresel, az ellenkező irányban van kelet felé. De én a helyedben nagyon vigyáznék vele – figyelmeztet.
+Ha legyintesz, és elindulsz délre, lapozz a 114-re!
+Ha legyintesz, és elindulsz keletre, lapozz a 256-ra!
+Ha megkérdezed, hogy miért, lapozz a 150-re!
+
+=== 175 ===
+Egy közeli fogadóba térsz be. A Bús kutya – ez áll a cégéren. A berendezés bár szerény, tiszta és rendezett. Éppen megfelel neked. Kiveszel egy szobát, és megtisztálkodsz.
+Ha este lemégy vacsorázni, lapozz a 158-ra!
+Ha pihensz, és este elindulsz tovább, lapozz a 3-ra!
+Ha az erdőben, a tábortűznél megismert alakokat próbálod megkeresni a városban, lapozz a 262-re!
+
+=== 176 ===
+A fiókban egy gyűrűt és két üvegcsét találsz. Az egyik üvegcse egy szerencse ital, mely ha megiszod, megnöveli a szerencsédet 2-12 ponttal (csak a maximumig). A másikkal láthatatlanná tudsz változni. A gyűrűt, ha viseled, minden tűz sebzés csak a fele értékeket sebzi rajtad.
+Ha visszafordulsz, miután elraktad a tárgyakat, és a bal oldali járatig visszamégy, lapozz az 54-re!
+Ha a városfalhoz térsz vissza, lapozz a 185-re!
+Ha az ajtón lépsz be, lapozz a 135-re!
+
+=== 177 ===
+Amikor az utolsó csapást mérnéd a gyűlölt ellenségedre, hirtelen eltűnik.
+– Azt hitted, ilyen könnyen legyőzhetsz! – kacagja gúnyosan. – Nem törted szét a szobrot, így kénytelen vagyok erővel elpusztítani a népedet, készülj fel rá, KIRÁLY!
+Ezek után néma csend.
+Ha nem nézted még meg a jobb oldali ajtót, és most ezt teszed, lapozz a 23-ra!
+Ha a népedet nézed meg, lapozz a 73-ra!
+
+=== 178 ===
+Mágiával nem tudtad megsebezni a törpe szellemét, azonban a fegyvereddel célt értél. Szívósságával méltó volt a törpék nemzetségéhez. Miután eltetted a fegyveredet, érdeklődve forgatod kezedben a tárgyakat.
+Ha megiszod az üvegcse tartalmát, lapozz a 201-re!
+Ha felveszed a gyűrűt, lapozz a 241-re!
+Ha a karperecet veszed fel, lapozz a 292-re!
+
+=== 179 ===
+Legyőzted a patkányokat, akik véresen és összeszabdalva hevernek a lábad előtt. Garn vörösen izzó szemmel mered rád a járat végéből, majd rongyos köpenyét meglendítve eltűnik a szemed elől.
+Ha kiereszted a foglyot, lapozz a 295-re!
+Ha inkább tovább mész, lapozz a 156-ra!
+
+=== 180 ===
+Miközben haladsz, szinte csak a véletlennek és a szerencsédnek köszönheted, hogy észreveszed azt a jól elrejtett rést, amely egy kiugró sziklán található, és amelyből most egy nyílvessző meredezik feléd. Az utolsó pillanatban veted magad hasra. A vessző néhány centivel süvít el fölötted. A következő pillanatban a rejtekajtók mögül három harcos ugrik elő fegyverrel a kezében.
+Harcosok: életerő 16, támadási képesség 15, védettségi szint 15. A kardjukkal 2-7 életerőpont veszteséget sebeznek.
+Ha legyőzted őket, lapozz a 137-re!
+Ha nem, lapozz a 229-re!
+
+=== 181 ===
+Nem csalódsz, valóban egy sikátor szemetes utcáján bukkansz ki a csatornából, ám ez sem bír zavarni, hiszen végre a napfény simítja végig az arcodat.
+Ha egy fogadót keresel, hogy megtisztálkodj, lapozz a 175-re!
+Ha az erdőben, a tábortűznél megismert alakokat próbálod megkeresni a városban, lapozz a 262-re!
+
+=== 182 ===
+A jobb oldali járat folyamatosan lejt, és egy idő után lépcsők vezetnek alá a mélységbe. Nagyjából négyszáz lépcsőfokig számolod, utána elmegy a kedved tőle.
+Ha folytatod erre az utad, lapozz a 298-ra!
+Ha visszafordulsz a másik járat felé, lapozz a 121-re!
+
+=== 183 ===
+Átkutatod a nő testét. Találsz nála egy gyógyitalt (2-12 életerőpontot gyógyít vissza, ha megiszod) és egy szerencseitalt (ha megiszod, a szerencséd 5 ponttal nő, de ez az érték csak a maximumig mehet). A törött orrúnál találsz egy gyűrűt (ha felhúzod, a védettségi szinted megnövekszik 1 ponttal). Amikor a nagydarab alakhoz lépsz, igencsak meglepődsz, hiszen mintha eltűnt volna. A teste már nincs ott, csak a bőre és az összes felszerelési tárgya.
+Ha őt is átkutatod, lapozz a 215-re!
+Ha nem, lapozz az 59-re!
+
+=== 184 ===
+Kényelmesen helyet foglalsz egy magas támlájú karosszékben és nem is kell sokat várakoznod, hiszen nemsokára egy különös lény lép be az ajtón. Teste teljesen emberszerű, bár a kezén csak két ujj van, de az arca inkább egy elefántra emlékeztet a hosszú ormányával, ami majdnem a térdéig lóg. Száját nem látszik a fején, ám szemei szokatlanul nagyok és guvadtak.
+Ha rátámadsz, lapozz a 66-ra!
+Ha vársz, mi fog történni, lapozz a 138-ra!
+
+=== 185 ===
+Elindulsz a városfal mellett, és hamarosan egy széles utat pillantasz meg a távolban, ami a város felé kanyarog. Hamarosan elérsz a kapuig, ami tárva-nyitva van és egyenruhás őrök vigyázzák. Mindenkit, aki belép, alaposan megnéznek, azonban pénzt nem kell fizetni.
+Ha egy fogadót keresel fel megtisztálkodni, lapozz a 175-re!
+Ha az erdőben, a tábortűznél megismert alakokat próbálod megkeresni a városban, lapozz a 262-re!
+
+=== 186 ===
+A hatalmas, mintegy három méteres rém feléd tart, és néhány szívdobbanással később rád veti magát.
+Rosvan, a kígyódémon: életerő 30, támadási képesség 17, védettségi szint 10, varázserő 20. Rosvan kétszer támad: a csapása 1-6 életerőpont veszteséget okoz, a harapása pedig 1-2 életerőpontot. Ha sikeresen megharap, tegyél szerencseprobát! Ha elvéted, eláj ulsz, és elveszíted a csatát.
+Ha legyőzted a kígyódémont, lapozz a 157-re!
+Ha nem, lapozz a 299-re!
+
+=== 187 ===
+Az árnyék nem egyszerűen elpusztít, nem fájdalmat okoz, és sebeket ejt, hanem az erődet szívja el aprán-ként, amikor csak hozzád ér. Egyre gyengébb leszel, és lassan már a fegyveredet sem bírod emelni. Összeesel a végkimerültségben. A gonosz mécses fénye lobog tovább. Kalandod véget ért!
+
+=== 188 ===
+Egy tisztes polgári ruhát viselő, éltesebb úriembert nézel ki magadnak, és megkérdezed tőle, mely városban vagy éppen.
+– Természetesen Mytherón dicső városába érkeztél, nemes uram! – válaszolja büszkén az úriember.
+Egy kicsit megnyugodsz, hogy a kard jó helyre hozott. Úgy véled, egy megfelelő fogadóban szállást és információt is szerezhetsz. Az igényeidhez a Zöld Agát fogadót javasolja beszélgető partnered. Megköszönöd a segítséget, majd elindulsz megkeresni a fogadót.
+Lapozz a 160-ra!
+
+=== 189 ===
+Amikor megfogod a varázspálcát, a kellemes tapintása és melegsége szinte megbabonáz. Az idilli pillanatot azonban egy szívet dermesztő mordulás töri ketté, aminek nem tudod meghatározni az irányát, hogy honnan ered.
+Ha visszateszed a pálcát, és a lejáratot nézed meg, lapozz a 102-re!
+Ha magadnál tartod a pálcát, és ezután indulsz a lejárathoz, lapozz a 227-re!
+Ha elhagyod a völgyet, lapozz a 155-re!
+
+=== 190 ===
+Minthogy látszik rajtad, hogy messzi földről érkeztél, szívesen segít rajtad házigazdád. Megtudod tőle, hogy országukat szinte csak emberek lakják és több mint fél millióan vannak. Híresen szép és gazdag városaik vannak a birodalomban. A környező országok már mind megpróbáltak betörni és elfoglalni városaikat, de Shilwarus, a Kígyó isten segítségével mindig sikerült ezt megakadályozni. Amikor részletesebben is érdeklődsz a vallásukról, a csuhás alakhoz irányít.
+Ha megpróbálsz beszédbe elegyedni a csuhással, lapozz a 130-ra!
+Ha Aspis után érdeklődsz, lapozz a 240-re!
+
+=== 191 ===
+Ha átkutatod a halottakat, lapozz a 183-ra!
+Ha inkább nem, lapozz az 59-re!
+
+=== 192 ===
+A tisztás másik végében a sárkány még elkeseredett harcát vívja a lovaggal. Mind a ketten már a végső erejükkel küzdenek. A sárkány szárnyain és nyakán mély sebek tátongnak. A lovag az életét valószínűleg a páncéljának és a pajzsának köszönheti, bár az utóbbi már csak a földön hever, hiszen a bal karját bénán lógatja maga mellett.
+Ha a lovagnak segítesz, lapozz a 168-ra!
+Ha a sárkánynak, lapozz a 232-re!
+
+=== 193 ===
+A kék láncinges alak arca teljesen fehér, és amikor bemutatkozik, megnagyobbodott szemfogai kivillannak a szájából. Valamiféle Drén nemesnek adja ki magát, Gilbert néven. A sárkányról és a lovagról nem tud semmit, amikor ő és a társai idejöttek, ők már javában püfölték egymást. Amikor Aspisról kérdezed, a La'Magnu barlangokat jelöli meg tartózkodási helyéül, ami Kelet felé van. Sietős dolgára hivatkozva azonban elnézésedet kéri, és távozik.
+Ha hallottál a barlangokról, és odatartasz, lapozz a 256-ra!
+Ha az erdőben látott tábortűzhöz térsz vissza szétnézni, lapozz a 72-re!
+Ha megvárod a csata kimenetelét, lapozz a 235-re!
+
+=== 194 ===
+Amikor kérdőre vonod Dorwant, hogy miért nem támadták meg őt is az őrök, ő csak azzal védekezik, hogy neki elég volt ráijeszteni ezekre a gyáva katonákra.
+Ha továbbra is erőskődsz, lapozz a 8-ra!
+Ha megnyugtat a válasz, és elindulsz lefelé, lapozz a 290-re!
+
+=== 195 ===
+Amikor a közelbe érsz, akkor veszed észre, hogy az ogár teste szinte áttetsző és a lába alig érinti a talajt, mintha csak felette lebegne. Rátámadsz az ogárra.
+Ogár: életerő 25, támadási képesség 16, védettségi szint 14. Az ogár csatacsillaggal harcol, és 2-12 életerőpont veszteséget okoz. Mindenképpen a varázslót támadja.
+Pallosos ember: életerő 28, támadási képesség 15, védettségi szint 16. A pallossal 3-8 életerőpont veszteséget sebez, és a félvér ogárt támadja.
+Varázsló: életerő 21, támadási képesség 9, védettségi szint 14, varázserő 22. Varázslataival a félvért támadja, ha ez elfogyott, akkor törével harcol 2-4 életerőpont veszteséget okozva. Abban az esetben, ha meghalna, a pallosos alak rád fog támadni, és az ogár védelmére kel, hiszen őt csak elbájolta a mágus.
+Ha legyőztétek az ogárt, lapozz a 12-re!
+Ha legyőztek, lapozz a 47-re!
+
+=== 196 ===
+Amikor lesújtasz a hullaevőre, az rád emeli tekintetét, és az utolsó pillanatban elhajol a csapásod elől.
+– Ki a fene vagy, te, és miért támadtál rám? – kérdezi tőled nem kis meglepetésedre.
+Ha továbbra is inkább a fegyveredben bízol, és jobbnak látod végezni vele, lapozz a 212-re!
+Ha szóba állsz vele, lapozz a 259-re!
+
+=== 197 ===
+Kardodat előrántva rontasz ezeknek a nem túl biztató idegeneknek, akik azonnal védekeznek.
+A nő: életerő 18, támadási képesség 10, védettségi szint 14, varázserő 16. Ameddig csak lehet, a varázslataira támaszkodik, nem támad feleslegesen. A törével 1-6 életerőpont veszteséget okoz.
+A csatabárdos: életerő 22, támadási képesség 15, védettségi szint 14. A csatabárdjával 4-9 életerőpont veszteséget okoz, azonban mindenképpen utoljára támad a körben.
+A törött orrú: életerő 19, támadási képesség 13, védettségi szint 14. A törével 2-7 életerőpont veszteséget okoz. Amikor nem egyedül harcol, csak minden második körben támad, de hátulról, és ekkor a támadási képessége +3-mal nő.
+Ha legyőzted őket, lapozz a 109-re!
+Ha nem, lapozz a 265-re!
+
+=== 198 ===
+Nem törődsz a szoborral, hanem mélyen Dorwan szemébe nézel, mintha az igazságot akarnád kiolvasni onnan. A nagydarab harcos szemei zölden izzanak fel, és rád bődül:
+– Pusztítsd el a szobrot! Hát nem érted, halandó!
+Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 253-ra!
+Ha nem, lapozz a 16-ra!
+
+=== 199 ===
+Felérsz a szobádba, ahol kényelmesen elhelyezkedsz, majd elalszol.
+Ha reggel tovább indulsz, lapozz a 3-ra!
+Ha az erdőben, a tábortűznél megismert alakokat próbálod megkeresni a városban, lapozz a 80-ra!
+
+=== 200 ===
+Amikor Aspis után érdeklődsz, a pap szeme mintha egy árnyalattal sötétebbé válna, és kezével a falhoz támasztott botjáért nyúl.
+– Mi dolgod neked Aspissal? – kérdezi, s hangjában teljes nyugalom árad.
+Ha barátként tünteted fel, lapozz a 34-re!
+Ha ellenségedként, lapozz a 141-re!
+
+=== 201 ===
+Amikor megiszod az üvegben lévő italt, a testedet kellemes bizsergő érzés járja át, és minden sérülésed begyógyul. Az árnyék által elvesztett támadási képesség pontok is visszatérnek.
+Ha ezek után a gyűrűt próbálod fel, lapozz a 241-re!
+Ha a karperecet, lapozz a 292-re!
+Ha tovább indulsz, lapozz a 76-ra!
+
+=== 202 ===
+A testetlen alak mélyen meghajol, majd kellemes, mély hangot hallasz a fejedben megszólalni.
+– Örvendek a szerencsének! És egyben köszönöm, hogy megszabadítottál a börtönömből.
+Lapozz a 104-re!
+
+=== 203 ===
+A kölcsönös üdvözlés után kérdésedre elmondják, hogy egy bizonyos Aspis nevű varázslóhoz mennek, aki a La'Magnu barlangban tartózkodik.
+– Ha más dolgod nincs, tarts velünk! – ajánlja fel a csatabárdos alak. – Jó harcosnak látszol – teszi még hozzá.
+– A szerzett kincsekből egyenlően osztozunk. Gyerekjáték lesz bejutni, hiszen a mágus egy nagy szertartással van elfoglalva – szögezi le a törött orrú.
+Ha elfogadod, és velük tartasz, lapozz a 14-re! (A társaság adatait a 197-es fejezetben találod, jegyezd fel a karakter lapodra!)
+Ha köszönettel elutasítod, és tovább indulsz, lapozz a 144-re!
+
+=== 204 ===
+Tovább indulsz. Néhány órás megerőltető mászás után eléred a barlang bejáratát. Sehol sem fedezel fel arra utaló nyomokat, hogy itt nagyobb tömegben embereket tereltek volna be. A hatalmas bejárat, ahová egy három szintes házat is be lehetett volna tolni, sötéten tátong előtted. Elindulsz hát beljebb.
+Lapozz a 250-re!
+
+=== 205 ===
+Amikor a kísérőd kilép az ajtón, körbenézed alaposan a falakat, remélve, hogy találsz valamiféle kijáratot innen. Azonban azon a járaton kívül, amin bejöttetek, és amelyiken ő kiment, újabbat nem találsz.
+Hamarosan nyílik az ajtó, és egy különös lény lép be rajta. Teste teljesen emberszerű, bár a kezén csak két ujj van, de az arca inkább egy elefántra emlékeztet a hosszú ormányával, ami majdnem a térdéig lóg. Száját nem látszik a fején, ám szemei szokatlanul nagyok és guvadtak.
+Ha rátámadsz, lapozz a 66-ra!
+Ha vársz, mi fog történni, lapozz a 138-ra!
+
+=== 206 ===
+– Mutasd magad! – szólítod meg fennhangon a rejtőzködő alakot. – Fölösleges elbújnod, ha csak nem rossz szándékkal vagy irántam.
+– Kérdés az, hogy neked mik a szándékaid! – kérdez vissza.
+– Utazó vagyok, aki a helyes irányt keresi! – válaszolod.
+Lapozz a 65-re!
+
+=== 207 ===
+Az előbb szerencséd volt, a sárkány lehelete nem ölt meg, bár a gyors halál lehet, hogy kegyesebb lett volna, mint a hatalmas karmok csonttörő csapásai. Ekkora őserőnek nem tudsz ellenállni. Az otthonodtól távol, egy idegen világban kell meghalnod.
+Kalandod véget ért!
+
+=== 208 ===
+Fegyvereddel felé csapsz, és belevágsz a ködszerű alakba. Mint akit darázs csípet meg, ugrik hátra egy lépést, és rád förmed.
+– Én nem akarlak bántani, hanem köszönettel tartozom neked, amiért megszabadítottál az átkomtól! Vigyázz a szoborral, és semmiképpen ne törd el! – figyelmeztet, majd eltűnik a semmiben.
+Ha lefelé indulsz el, lapozz a 290-re!
+Ha a szobrot veszed szemügyre, lapozz a 258-ra!
+
+=== 209 ===
+Nem találsz semmiféle titkos ajtót vagy átjárót. Dühösen fordulsz vissza.
+Ha a bal oldali járatot vizsgálod meg, lapozz az 54-re!
+Ha a városfalhoz térsz vissza, és a másik irányban indulsz el, lapozz a 185-re!
+
+=== 210 ===
+Egy erkélyszerű kiugróra jutottatok, ami egy óriási barlang fölött helyezkedik el. Az erkélyről keskeny kiugró vezet egy kör alakú szigetecskére, amely a terem közepe fölött nagyjából száz méter magasan áll. Alul több ezer ember tolong, mint a birkákat terelik össze őket egy helyre. Oldalt hosszú lépcsősor vezet lefelé.
+Ha alaposabban körbenézel, lapozz a 277-re!
+Ha lerohansz a lépcsőn, lapozz a 290-re!
+
+=== 211 ===
+Nem zúzod szét a szobrot, inkább a mágusra támadsz. Mielőtt elérhetnéd, újra a tömeg mellett találod magadat, miközben egy hang a füledbe súgja:
+– Aspissal nem bánsz el ilyen könnyen.
+A fekete csuhást sehol sem látod, viszont az oltár mellett két ajtót is felfedezel.
+Ha a jobb oldaliba mégy be, lapozz a 40-re!
+Ha a bal oldaliba, lapozz a 171-re!
+
+=== 212 ===
+Pusztuljon minden gonosz fattyú, gondolod, és tovább támadod a dögevőt. Az előbb feljegyzett veszteséget most levonhatod az életerejéből! A fekélyes bőrű idegen egy kicsiny zanzásított, valószínűleg állati koponyát tart a kezében, amit feléd tart és szavakat mormol.
+Enyészet papja: életerő 16, támadási képesség 14, védettségi szint 15, varázserő 13. Ha elfogytak a varázspontjai, akkor a nála lévő buzogánnyal támad, ami 1-6 életerőpont veszteséget sebez.
+Ha legyőzted, lapozz a 228-ra!
+Ha nem, lapozz a 261-re!
+
+=== 213 ===
+A várostól három órányi gyaloglás után egy kisebb kereszteződésnél a távolban három várakozó alakot pillantasz meg.
+Ha találkoztál már az erdőben a tábortűz körül pihenő kalandozókkal, lapozz a 96-ra!
+Ha nem, lapozz a 112-re!
+
+=== 214 ===
+A varázsló egymás után mondja ki a varázsszavakat, és a megidézett varázslatok iszonyatos energiákkal döntenek le a lábadról, komoly sebeket ejtve rajtad. A páncélod teljesen a testedre préselődik, és amikor már arra sincs erőd, hogy a kardodat fölemeld, a törével vet véget az életednek. Kalandod véget ért!
+
+=== 215 ===
+Óvatosan széttúrod kardoddal a maradványokat, és a következőket találod közötte: egy tőrt és egy pecsétes pergament. Amikor alaposabban szemügyre veszed, láthatod, a pecsét már fel van törve és valószínűleg egy A betű lehetett rajta. Miközben a pergament tanulmányozod, furcsa zajt hallasz. Gomolygó ködöt pillantasz meg a csatabárdos alak teteme fölött, ami egyre inkább egy áttetsző alakká formálódik.
+Ha megtámadod, lapozz a 25-re!
+Ha vársz egy kicsit, lapozz a 202-re!
+
+=== 216 ===
+A hátsó ajtó mögött egy sötét terembe jutsz, ahol, miután egy kicsit hozzá szokott a szemed a fényhez, először egy szempárt pillantasz meg, ami félelmetesen hasonlít egy kígyó szeméhez, s nagyjából egy magasságban van veled. Hamarosan az alakját is ki tudod venni. Aspis áll előtted rajta a fekete köpennyel, nyakában egy kígyószimbólummal. A teste azonban már nem az övé. Kezei és lábai összehúzódtak, a feje pedig megnyúlt. Lassan átalakult egy hatalmas kígyóvá. Körülötte sok kisebb társa tekereg. Meg kell küzdened vele.
+Aspis: életerő 25, támadási képesség 16, védettségi szint 17, varázserő 28. Aspis a harapásával 5-10 életerőpont veszteséget okoz (előbb azonban a varázserejét fogja használni).
+Ha legyőzted, lapozz a 177-re!
+Ha nem, lapozz a 127-re!
+
+=== 217 ===
+– Csak ezt szeretném neki eljuttatni! – mutatsz fel egy kicsiny rongycsomót, melybe az ujj van belebugyolálva.
+Az őr lejön, és elveszi tőled. Megígéri, hogy átadja, és megkérdezi a nevedet.
+Ezek után elindulsz ki a városból a barlangok felé.
+Lapozz a 3-ra!
+
+=== 218 ===
+Nem jár eredménnyel a kutatásod, sem az emberek, sem a könyvtár nem tud nyomra vezetni. Eltelik az egy hét, és te eredménytelenül állsz egy idegen világban, messze a népedtől, akiknek nagy szüksége lenne rád ezekben az órákban. Kalandod véget ért!
+
+=== 219 ===
+Bár tekintélyes sebeket ejtesz az ellenfeleden, azonban mintha nem is érezné a fájdalmat. Tudatlan zombi módjára forgatja a fegyverét és osztja számolatlanul a csapásait, mint aki soha nem fárad el. Te azonban hamarosan kimerülsz, és már nem bírod elhárítani az ütéseket. Még láthatod, amint az ogár éppen végez a mágussal, de már arra nem marad ideje, hogy ő is felfogja a téged ért halálos csapást. Kalandod véget ért!
+
+=== 220 ===
+– Yvorl! Miterónia! – mondod ki a szavakat, miközben kardodat erősen markolod. A teleportáció semmivel össze nem téveszthető élménye ismét beléd hasít.
+Amikor újra magadhoz térsz, egy erdőben találod magadat. Sötét éjszaka van. A levegő már kicsit hűvös, szinte csípi az arcodat az éjjeli szél. Az aljnövényzet szerencsére ritkás, így a mozgásod nincs akadályozva. Egy kicsit messzebb, nagyjából száz méterre halovány fényt látsz derengeni.
+Ha a fény felé indulsz, lapozz a 72-re!
+Ha inkább egy másik irányba, lapozz a 245-re!
+
+=== 221 ===
+Hamarosan szemhéjaid elnehezülnek, és gondolataid lelassulnak. Elveszíted eszméletedet. Olyan érzésed van, mintha a szádon keresztül masszíroznák az agyadat. Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 164-re!
+Ha nem, lapozz a 43-ra!
+
+=== 222 ===
+Először is biztonságba helyezed az értékeidet, majd odalépsz a manóhoz.
+– Üzletet ajánlok! – szólítod meg a kicsiny alakot.
+– És mi lenne az? – kérdezi amaz érdeklődve.
+– Egy ujj, amit eltulajdonítottál az egyik barátomtól! – emeled fel a hangodat. – Hajlandó vagyok fizetni érte!
+– Ezért? – húz elő a zsebéből egy ujjat. – Már épp a zsákomba akartam bedobni, mert nem fértem tőle a zsebemben. Tessék! – nyújtja át neked.
+Lapozz a 27-re!
+
+=== 223 ===
+A furcsa nyom az egyik házhoz vezet. Valószínűleg ez lehetett a főnök háza, mert egy kicsit nagyobb, mint a többi és középen helyezkedik el. Belépsz az elszenesedett gerendák és berendezési tárgyak közé. A nyom egy pincelejárathoz vezet.
+Ha felnyitod a lezáró csapóajtót, lapozz a 102-re!
+Ha először még fent nézel szét alaposabban, lapozz a 46-ra!
+
+=== 224 ===
+– Egy bizonyos Aspis nevű mágust keresek – válaszolsz. – És te ki vagy? – kérdezel vissza.
+– Luhan, az erdő őre! – húzza ki magát büszkén. – És az a mágus, akit keresel, az ellenkező irányban van, kelet felé.
+– És keleten merre találom? – érdeklődsz tovább.
+– Keresd a La'Magnu barlangot! – válaszolja. – De én a helyedben nagyon vigyáznék vele – figyelmeztet.
+Ha legyintesz, és elindulsz délre, lapozz a 114-re!
+Ha legyintesz, és elindulsz keletre, lapozz a 256-ra!
+Ha megkérdezed, hogy miért, lapozz a 150-re!
+
+=== 225 ===
+A korlát mellé állsz, és nagy levegőt veszel, mielőtt a népedhez szólnál. Hang azonban nem hagyja el a torkodat, hiszen egy hatalmas kéz fogja be a szádat, így csak egy fojtott sípolás lett a kiáltásból.
+– A kiugróban! – szól hozzád Dorwan, a csatabárdos alak.
+Odanézel, és azon a kicsiny kiugró részben, ami a terem közepe felett van, egy kicsiny kőszobor jelenik meg éppen.
+Ha tovább kiabálsz, lapozz a 286-ra!
+Ha inkább megnézed a szobrot, lapozz a 61-re!
+
+=== 226 ===
+Alaposan körbenézel a szobában. Az asztalnál egy zárt fiókot fedezel föl, majd a szemközti sarokban egy ajtót pillantasz meg.
+Ha az ajtón nyitsz be, lapozz a 135-re!
+Ha a fiókot feszíted ki, lapozz a 74-re!
+
+=== 227 ===
+Elteszed a varázspálcát (jegyezd fel a Kalandlapodra), majd továbbindulsz. A csapóajtó könnyedén nyíllik, és miután néhány törmelék hangos koppanásokkal földet ér a pincében, egy létrán tudsz lemászni. Az alagsor sokkal nagyobb, mint azt kívülről elképzelhető lett volna.
+Egy nagyobb teremben állsz, a falon egy dísze dombormű, középen egy mécses áll. A szemközti falnál egy ajtó és valamiféle kőemelvény.
+Ha meggyújtod a mécsest, lapozz az 52-re!
+Ha az emelvényt veszed szemügyre, lapozz a 84-re!
+Ha az ajtóhoz mégy, lapozz a 244-re!
+
+=== 228 ===
+Egy gonosz papra támadhattál rá a tudtodon kívül, akinek a mágiája majdnem a vesztedet okozta. Megpróbálta elszipolyozni az életerődet, de kardoddal vetettél véget a szánalmas létének.
+Ha innen figyeled a csatát, lapozz a 115-re!
+Ha a sárkánynak mégy segíteni, lapozz a 285-re!
+Ha a lovagnak, lapozz a 18-ra!
+Ha az ogárnak, lapozz az 50-re!
+Ha az ogárt mégy püfölni, lapozz a 195-re!
+
+=== 229 ===
+Túl sok ezen a szűk helyen a három ellenfél. Egy tágas mezőn a lovad hátán nem lennének ellenfelek, de így, a falka taktikával legyőznek és térdre kényszerítenek. A halálos csapást várod, ami nem is késlekedik soká, azonban az utolsó pillanatban a hosszú kardot egy csatabárd akasztja meg. Oldalra pillantasz, és már ismerős hármas áll melletted.
+– Hát mi mindig össze futunk? – mosolyog rád a nő.
+Pillanatokon belül levágják az ellenfeleidet.
+Lapozz a 272-re!
+
+=== 230 ===
+A hatalmas tülekedésben nem csak a két saját ellenfeledre, hanem a többiekére is figyelned kellett volna, hiszen egy eltévedt vágástól esel térdre, ami végzetesnek bizonyult. Azonnal rád vetik magukat az őrök, és végeznek veled. Kalandod véget ért!
+
+=== 231 ===
+Rásújtasz a szoborra, és hirtelen ismét a nagy termet látod magad előtt. A szobor darabjaiból, melyek szétszóródva lebegnek a levegőben, vakító fények vágódnak a lent tolongó embertömeg közé. Minden halandó szívét pontosan egy fénysugár égeti porrá. A fekete csuhás főpap sikoltása túlharsogja az ezrek halálsikolyát.
+A falak megremegnek, és a leomló oldalsó sziklák szétzúzzák azt a kiugró sziklaréseket, mely a terem közepére vezetett, s melyen te is állsz. A mélybe zuhansz. Kalandod véget ért!
+
+=== 232 ===
+A hatalmas test mellé lépsz, hogy segíts a sárkánynak megvívni a csatáját. Ezzel pillanatnyi lélegzetvételhez juthat, amíg összeméred fegyveredet a páncélos alakkal.
+Lovag: életerő 18, támadási képesség 18, védettségi szint 18. A lovag 4-9 életerőpont veszteséget okoz.
+Ha legyőzted, lapozz a 91-re!
+Ha nem, lapozz a 139-re!
+
+=== 233 ===
+A feléd csapó kígyót sikerül kettészelned, még mielőtt a méregtől csöpögő fogait arcodba mélyeszthette volna. Abban a pillanatban, ahogy kettévágtad, újra egy kígyófejes bottá alakul a pap kezében.
+Ha gyorsan megpróbálod kimagyarázni a dolgot, és elmondod az igazságot, lapozz a 136-ra!
+Ha tovább harcolsz a még mindig dühös pappal, lapozz a 28-ra!
+
+=== 234 ===
+– Pusztulj el, démoni fattyú! – sziszeged vissza, és kardodat szorosan markolva megtöröd a varázskört. A lény azonnal támad.
+Démon: életerő 30, támadási képesség 15, védettségi szint 15, varázserő 24. A mágiáját csak minden második körben használja.
+Ha legyőzted, lapozz az 56-ra!
+Ha nem, lapozz a 19-re!
+
+=== 235 ===
+Rövid csata után a sárkány egyetlen savas leheletével végez a lovaggal. Páncélját teljesen lemarja róla a maró folyadék, és a puszta csontváza marad csak a földön heverve.
+Ha a varázslóval beszélsz, lapozz a 117-re!
+Ha hallottál a barlangokról, és odatartasz, lapozz a 256-ra!
+Ha az erdőben látott tábortűzhöz térsz vissza szétnézni, lapozz a 72-re!
+
+=== 236 ===
+Talán éppen Aspis az, aki csapdába akart csalni! – gondolod magadban, miközben fegyverrel a kézben ráveted magad a csatabárdos alakra. Szemed sarkából láthatod, hogy a társai is furcsán néznek rád, és láthatólag kimaradnak a további küzdelmekből.
+Dorwan: életerő 28, támadási képesség 17, védettségi szint 14, varázserő 19. Az alak 3-8 életerőpont veszteséget okoz.
+Ha legyőzted, lapozz a 90-re!
+Ha nem, lapozz a 274-re!
+
+=== 237 ===
+Bár jelentősen megnehezítette a győzelmedet a lény mérgező harapása és a regenerálódó képessége, azonban így is győzedelmeskedsz fölötte. Kardodat lazán a hátadra veted, és a szörny már csak agonizál előtted, amikor észreveszed, hogy több, hasonló teremtmény közeledik feléd a sűrű erdőből.
+Ám amikor felkészülsz a számodra valószínűleg végső összecsapásra, mintha varázsütésre felkelne a nap, és beragyogja a tájat életet adó fényével. A szörnyetegeket mintha csak tűz égetné, vonyítva vonaglanak és porladnak el. A hamu, ami utánuk marad, beszivárog a fekete földbe. A hajnal megmentett.
+Ha még nem jártál a közelben lévő tűznél és most megnézned, lapozz a 72-re!
+Ha az erdőben vizsgálódsz tovább, lapozz a 131-re!
+Ha voltál a tűznél, és a La'Magnu barlanghoz tartasz, lapozz a 4-re!
+
+=== 238 ===
+Amikor leérsz a lépcső aljára, katonák támadnak rád. Összesen négyen vannak.
+Katonák: életerő 16, támadó képesség 12, védettségi szint 13. A katonák egyenként 1-6 életerőpont veszteséget okoznak.
+Ha legyőzted őket, lapozz az 58-ra!
+Ha nem, lapozz a 268-ra!
+
+=== 239 ===
+Egy hirtelen ötlettől vezérelve úgy határozol, hogy megpróbálod elfújni a mécsest. Ahhoz, hogy ez sikerüljön, úgy ítéled meg, hogy két körön keresztül nem tudsz rátámadni az ellenfeledre.
+Ha mégis megpróbálod, lapozz a 29-re!
+Ha inkább tovább harcolsz, lapozz vissza a 120-ra!
+
+=== 240 ===
+Amikor kimondod Aspis nevét, a fogadós gondolkodóba esik, de sajnos, nem tud segíteni neked, bár a név ismerősen cseng a számára.
+– De talán a vendég, aki éppen annál az asztalnál ebédel! – mutat a csuhásra. – Kérdezd őt!
+Odalépsz a csuhához, hogy beszélgess vele.
+Lapozz a 130-ra!
+
+=== 241 ===
+Amikor a gyűrűt az ujjadra húzod, meglepődve tapasztalod, hogy mintha minden felszerelésed könnyebb lenne. Vagy az erő nőtt meg? A támadási értékedhez hozzáadhatsz 5 pontot!
+Ha ezek után az itallal próbálkozol, lapozz a 201-re!
+Ha a karpereccel, lapozz a 292-re!
+Ha tovább indulsz, lapozz a 76-ra!
+
+=== 242 ===
+Egy kicsit felháborodsz azon, hogy ebben a mocskos járatban még fizetséget kérnek, de az ismeretlen felvilágosít arról, hogy akik itt akarnak a városba jutni, azokat általában nem szokták átengedni a főbejáraton, ezért nekik megéri fizetni.
+Belátod, hogy neked bár nincs ilyen indokod, a látszat mindenképpen őt igazolja.
+Ha ezt belátod, és fizetsz, lapozz a 111-re!
+Ha inkább a másik járatot választod, lapozz az 54-re!
+Ha mégis a kaput próbálod megkeresni, és visszaindulsz, lapozz a 185-re!
+
+=== 243 ===
+– Hát jó, ha te ezt akarod! – mordul fel dühösen, amikor újból belemélyesztedi a fegyveredet. Mintha egészen mély levegőt venne, miközben szája előtt kicsiny kör alakban megreped a tér és izzó, vörös magma áramlik belőle. A következő amire emlékszel, az a feléd áradó iszonyatos forróság, ami leégette a húsodat a csontjaidról. Porrá omolva hullasz szét. Kalandod véget ért!
+
+=== 244 ===
+Az ajtó még szinte érintetlen a lángoktól, csak itt-ott perzselődött meg. A kilincset lenyomod, de zárva találod az ajtót.
+Ha meggyújtottad a lámpást, lapozz a 120-ra!
+Ha már meggyújtottad és megnézted az emelvényt, de még nem oltottad el a lámpást, lapozz a 134-re!
+Ha betöröd az ajtót, lapozz a 296-ra!
+
+=== 245 ===
+Elindulsz, és hosszas keresés után is csak egy viszonylag kicsiny tisztás az, amit találsz. Bár erre már nagyobb az aljnövényzet, szinte már térdig ér, azonban épp megfelelőnek találod arra, hogy megpihenj egy kicsit. Mintegy két óra hosszat töltesz el félálomban, amikor motoszkálást és morgást hallasz a közelből.
+Egy furcsa majomember-szerűséget látsz, amint a levegőben szimatol, és téged keres. Amikor kiemelkedsz az aljnövényzetből, azonnal dühös hörrenéssel rád támad. Harcolnod kell!
+Majomember: életerő 26, támadási képesség 16, védettségi szint 13. Harapásával 1-6 életerőpont veszteséget okoz. Ha megharap, azonnal szerencsepróbát kell tenni, ami ha nem sikerül, szédelegni kezdesz és csökken a harc további részében a támadási képességed – minden sikertelen próba után 1 ponttal. A szörny minden körben 1 életerőpontot gyógyul.
+Ha legyőzted, lapozz a 237-re!
+Ha nem, lapozz a 165-re!
+
+=== 246 ===
+Előveszed a varázslótól kapott sárkány sziluettes pecsétet, és eltöröd, reménykedve az ígért segítségben. Az ellenséges csapat megindította a rohamát, bízva gyors sikerében, amikor az égen három sárkány tűnik fel. A legnagyobb hátán egy alak ül, s irányításával a sárkányok lecsapnak a zsoldosok soraira. Nem messze tőled – ami még ennél is félelmetesebb látványt nyújt – mintha a levegő megsűrűsödne, és a semmiből lépnének elő a rég halott hősök. A Sólyom Lovagrend szellemei, hogy harcba szálljanak melletted. Közöttük van a rend alapító nagymestere, Langrof Gundae is.
+Tegyél Szerencsepróbát!
+Mivel melletted harcolnak a sárkányok és a lovagok is, ezért +4 pontot adhatsz a szerencsédhez.
+Ha sikerült, lapozz a 106-ra!
+Ha nem, lapozz a 118-ra!
+
+=== 247 ===
+Minden érintésével az erődet szívta el ez a borzalmas kreatúra, de sikerült legyőznöd. Nem tudod honnan került ide, de nem kívánsz még egy ilyennel találkozni.
+Ha megnézed az ajtót, lapozz a 244-re!
+Ha elfújod a mécsest, lapozz a 276-ra!
+
+=== 248 ===
+Ezt, a talán több évtizede itt álló rácsot őrizetlenül itt felejtették, hogy óvja a várost a behatolóktól. Lábad alatt a hömpölygő áradattal nekifeszülsz, hogy szétfeszítsd. Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 143-ra!
+Ha nem, lapozz az 57-re!
+
+=== 249 ===
+Felkeresed a városban található Skald karavánkísérők székhelyét. Ez a katonai kaszárnya kinézetű épület a város szélén található. Bekopogtatsz a nagy kapun, mire egy fickó néz le rád a falakról.
+– Azt az embert keresem, akinek hiányzik az egyik ujja és a napokban veszítette el! – kiáltasz fel neki.
+– Aztán miért keresed? – kérdezi vissza.
+Ha csak odaadod neki az ujjat, lapozz a 217-re!
+Ha személyesen akarsz találkozni vele, lapozz a 30-ra!
+
+=== 250 ===
+Már majdnem száz métert tettél meg befelé, ám a barlang szélessége mit sem csökken, még mindig három szekér is elférne egymás mellett. Itt már nyomokat fedezel fel. Sok ember lábnyomát. Hamarosan szűkülni és lejteni kezd a járat, majd kettéágazik.
+Ha jobbra tartasz, lapozz a 182-re!
+Ha balra, lapozz a 121-re!
+
+=== 251 ===
+Ekkora hatalmú ellenfelet még soha nem győztél le, és sárkányokat is csak a legendákból ismerted. Ma azonban legyőzted az egyiküket, igaz, már elég megviselt állapotban volt. Előtted hever a sárkány teste, és már csak a kék láncinges áll ott mellette az aszott arcúval és az ogárral némán figyelve a történéseket.
+Ha beszélsz a láncingessel, lapozz a 128-ra!
+Ha inkább elhagyod a tisztást, és elindulsz a barlangok felé keletre, lapozz a 256-ra!
+Ha még nem jártál az erdőben látott tábortűznél, és most megnéznéd, lapozz a 72-re!
+
+=== 252 ===
+– Üdvözlöm! – szólítod meg az ismeretlent, kezdetként jelezve, hogy szándékaid békések.
+– Ki vagy? És mit akarsz erre? – kérdez vissza elfojtott hangon a köpenye takarásából.
+Bemutatkozol, és elmondod neki, hogy a városba szeretnél bejutni. Hajlandó neked segíteni ebben, de meg kell fizetned ennek az árát.
+Ha hajlandó vagy erre, lapozz a 111-re!
+Ha eleve elutasítasz mindennemű fizetséget, lapozz a 242-re!
+
+=== 253 ===
+Úgy érzed, mintha befolyásolni próbálták volna az akaratodat, és ezért Dorwant okolod, vagy legalábbis azt, aki a testét birtokolja.
+Ha rátámadsz, lapozz a 236-ra!
+Ha nem foglalkozol vele, és a szoborhoz mégy, lapozz a 61-re!
+
+=== 254 ===
+A kék láncinges alak arca teljesen fehér, és amikor bemutatkozik, megnagyobbodott szemfogai kivillannak a szájából. Valamiféle Drén nemesnek adja ki magát, Gilbert néven. Amikor Aspisról kérdezed, a La'Magnu barlangokat jelöli meg tartózkodási helyéül, ami kelet felé van. Sietős dolgára hivatkozva azonban elnézésedet kéri, és távoznak.
+Ha hallottál a barlangokról, és odatartasz, lapozz a 256-ra!
+Ha az erdőben látott tábortűzhöz térsz vissza szétnézni, lapozz a 72-re!
+
+=== 255 ===
+Talán a szerencsédnek, talán a megérzésednek köszönheted, hogy észreveszel egy szempárt az egyik közeli fa vastag ágánál. Nem túl feltűnően szemügyre veszed, és megállapítod, hogy egy ember gubbaszt az ágon, csaknem teljesen beleolvadva a környezetébe, és téged figyel.
+Ha megtámadod, lapozz a 89-re!
+Ha csak egyszerűen megszólítod, lapozz a 206-ra!
+
+=== 256 ===
+Elindulsz kelet felé, amerre információd szerint a barlang található. Hamarosan kiérsz az erdőből, és a környező dombok mögött egy város vörös színű falát látod végignyújtózni a tájon. Amerre a szemed ellát, nem látsz városkaput.
+Ha jobb kéz felé indulsz el, lapozz a 22-re!
+Ha bal kéz felé, lapozz a 185-re!
+Ha nem foglalkozol a várossal, hanem tovább indulsz kelet felé, lapozz a 3-ra!
+
+=== 257 ===
+Egy törpe is szívós ellenfél, nem beszélve egy talán több száz éve halott törpéről, akire még a halandó mágia nem is hat. Iszonyatos erejű csapásaival letaglóz téged, és hamarosan te is örökre a törpe királyok csarnokának vendége maradsz. Kalandod véget ért!
+
+=== 258 ===
+Odasétálsz a lebegő szoborhoz, amely egy derekától lefelé kígyó testű embert ábrázol és nagyjából egy méteres nagyságú. Amikor lenézel, a szertartás még mindig folyik, és a fekete köpenyes alak feléd fordul, majd rád mutat.
+A tér mintha kifordulna veled, és a környezeted elmosódik. Egy kisebb teremben állsz, előtted a fekete köpenyes alak. Az egész olyan éteri, mintha valójában nem is itt lennél. A szobor előtted lebeg, a kardodat a kezedben tartod.
+– Törd szét, különben a népedet soha nem engedem el! – fröcsögi a köpenyes alak.
+Ha széttöröd a szobrot, lapozz a 231-re!
+Ha nem, lapozz a 148-ra!
+
+=== 259 ===
+Éppen valami bemutatkozás-félét próbálsz meg elhabogni, amikor a lény egy zanzásított koponyát lendít a magasba, és érthetetlen szavakat kiált feléd.
+Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 6-ra!
+Ha nem, lapozz az 53-ra!
+
+=== 260 ===
+Nem fecsérled az idődet kérdezősködéssel, hanem régi tapasztalatokra építve végigjárod az utcákat megfelelő fogadó után kutatva. A kocsmák már nem a te világod, valami elegánsabb helyre vágyszol, ahol tisztességes bánásmódot és rendes ételt kaphatsz. Ahová a város elitebb rétege is betér a jó konyha kedvéért, és ahol nem kötnek bele az utazókba. Nemsokára meg is találtad ezt a helyet, a Zöld Agátot.
+Lapozz a 160-ra!
+
+=== 261 ===
+Meglepetésként ér az a mágia, amit rád zúdít ez a dögevőnek hitt kreatúra. Valamely gonosz istenség papjára támadtál rá tudtod nélkül, és ereje nagyobbnak bizonyult a tiednél. Szinte elszipkázta az összes erődet, majd szemében őrült dühvel vetette rád magát, hogy megzavart lakomáját folytassa. Kalandod véget ért!
+
+=== 262 ===
+Sorra járod a különböző kocsmákat és szálláshelyeket, végül kitartásodat siker koronázza. Egy fogadóban megtalálod őket. Dorwan robosztus alkata már messziről feltűnik. Mellette ül a törött orrú és a nő is. Amikor megpillantanak, örömmel üdvözölnek, aztán súgva újra felajánlják neked, hogy tarts velük.
+Ha elfogadod, és velük tartasz, írd az adataikat a karakterlapodra, s veled harcolnak, mint Huarr. Adataik a 269-nél megtalálhatók. (Ha nincs szükséged társakra, akkor nem kell semmit tenned.)
+Lapozz a 3-ra!
+
+=== 263 ===
+Amikor a szellemkéz hozzáér a testedhez, úgy érzed, mintha izzó fadarabot nyomtak volna beléd. Mély sebet ejt a válladon. (Veszítesz 8 életerőpontot!) A karodat nem bírod mozgatni, még szerencse, hogy nem a fegyvert forgató kezedet érte a támadás. Ezek után ameddig nem gyógyítod be a sebet, a támadási értéked 5 ponttal csökken!
+Lapozz a 176-ra!
+
+=== 264 ===
+A tűz körül halkan beszélget egy nő, aki köpenyébe burkolózik, egy nagydarab férfi, aki kétkezes csatabárdját tisztogatja és egy törött orrú alak.
+– Biztos, hogy sikerrel járhatunk? – kérdezi a nő.
+– Utoljára mondom el – hörren fel a nagydarab alak –, ez az Aspis most nem tud mással foglalkozni, csak azzal az idióta szertartásával. Néhány őrzőt kell csak levágnunk, és máris miénk a kincs.
+– És hol van ez a rejtekhely? – szólalt meg a törött orrú.
+– A La'Magnu barlangban, innen Keletre.
+A beszélgetés itt nagyjából be is fejeződik.
+Ha közéjük lépsz, lapozz a 105-re!
+Ha tovább állsz, lapozz a 245-re!
+
+=== 265 ===
+Nem bírsz el egyszerre három ellenféllel. Ameddig a csatabárdos fickó csapásait rendre sikerül elhárítanod, addig az ellened irányult mágiák semlegesítésére csak épphogy van elég energiád. Azonban a harmadik orvtámadásra nem számoltál, pedig az a legveszélyesebb mind közül. A fickó értheti a dolgot, hiszen a pengéje egyenesen a tüdődbe fúródik. Szólni sem marad időd. Még néhány másodpercig eszméletednél vagy és láthatod, amint a csatabárdos alak szemrehányást tesz a törött orrúnak, de utána összeesel. Kalandod véget ért!
+
+=== 266 ===
+Nem, soha nem hallotta még ezt a nevet, bár ő még errefelé nem igazán kísért eddig karavánt. De Trovar, a kalmárok védőszentjének nevére miért is erre vezette a sorsa?! Ezután több hasznos dolgot nem tudsz kihúzni belőle, így folytatod tovább az utadat.
+Lapozz a 169-re!
+
+=== 267 ===
+A sárkány a varázslóhoz megy, akivel végeztél, és óvatosan felemeli, majd valami ősi nyelven mágikus igéket kántál fennhangon. Rövid időn belül körvonalai elhomályosodnak, és mind a ketten eltűnnek.
+Ha hallottál a barlangokról, és odatartasz, lapozz a 256-ra!
+Ha az erdőben látott tábortűzhöz térsz vissza szétnézni, lapozz a 72-re!
+Ha a kék láncingeshez és társaihoz mégy, lapozz a 128-ra!
+
+=== 268 ===
+A négy katona nagy túlerőnek bizonyult, nem tudtad megvédeni magadat. Kardjaikkal rendre megtalálták a rést a páncélodon. Hamarosan összeesel a vérveszteségtől. Kalandod véget ért!
+
+=== 269 ===
+Csatlakozol a három kalandorhoz, és együtt indultok tovább – mint megtudod tőlük – a La'Magnu barlang felé.
+A kaland szempontjából, ha más nincs írva, őket ugyanúgy te irányíthatod az alábbi instrukciók szerint:
+A nő: életerő 18, támadási képesség 10, védettségi szint 14, varázserő 16. Ameddig csak lehet, a varázslataira támaszkodik, nem támad feleslegesen. A törével 1-6 életerőpont veszteséget okoz.
+A csatabárdos: életerő 22, támadási képesség 15, védettségi szint 14. A csatabárdjával 4-9 életerőpont veszteséget okoz, azonban mindenképpen utoljára támad a körben.
+A törött orrú: életerő 19, támadási képesség 13, védettségi szint 14. A törével 2-7 életerőpont veszteséget okoz. Ameddig nem egyedül harcol, csak minden második körben támad, hátulról, és ekkor a támadási képessége +3-mal nő.
+Amennyiben Huarr is veled van, így már öten indultok tovább.
+Lapozz a 256-ra!
+
+=== 270 ===
+A két szobor mögötti barlangokban számos oszlopot látsz, melyeken a törpe nép – vagy legalábbis ennek a Hegyibárd klánnak – a története áll. Tovább haladva régi kőkoporsókat találsz. Összesen tizet. Némán sorakoznak a falak mentén.
+Ha felnyitod valamelyiket, lapozz a 49-re!
+Ha nem háborgatod azokat, hanem tovább mégy, lapozz a 76-ra!
+
+=== 271 ===
+A harc után azonnal megpróbálsz elillanni a helyszínről, azonban alig jutsz el a következő sarokig, amikor felbukkan mögötted a fogadós számos városőr és pap kíséretében. Amikor megpillantanak, üldözőbe vesznek. Köszönhetően feltűnő öltözetednek, még elrejtőzni sem tudsz, no nem mintha el tudnál szaladni a lovasok elől. Minden magyarázkodás nélkül rád támadnak. Esélyed sincs ekkora túlerővel szemben. Kalandod véget ért!
+
+=== 272 ===
+Segítségüket megköszönöd, majd megkéred őket, legyenek a társaid. Te segítesz nekik, és ők segítenek neked a néped kiszabadításában. Természetesen nem kérsz a megszerzett zsákmányból. Beleegyezően bólintanak.
+Az út tovább vezet a hegy belsejébe, és a mély zúgás egyre jobban hallhatóvá válik.
+Lapozz a 210-re!
+
+=== 273 ===
+Miközben tovább haladtok, a szűkös és sötét járatokban a mocsok és a bűz mit sem csökken. Hamarosan egy teremben találod magadat, ahová egy rejtekajtón keresztül jutottatok be. A terem viszonylag otthonosan van berendezve, bár eléggé groteszk ízlésre vallanak a falakon lógó mumifikálódott állatfejek. Nem csak emlősöket, de különféle nagyobb halakat is látsz itt. A falakat kék bársonnyal vontak be, melyet az idő már régen kikezdett.
+Lapozz a 99-re!
+
+=== 274 ===
+Nem halandó erő az, amivel megkellett küzdened, hiszen Dorwan hatalmas fegyverét oly könnyen forgatta. Nem tudtál ellenállni ekkora erőnek. Legyőztek. Kalandod véget ért!
+
+=== 275 ===
+Nagyjából tíz perces várakozás után egy zöld köpenyes pap érkezik, aki arra kér, hogy kövesd. A hátán egy ágaskodó, két hatalmas méregfogát mutató kígyót látsz a köpenyére ráhímezve.
+Egy kisebb terembe vezet, ahol már várnak rád. Összesen hatan vannak. A már általad ismert Swhar, aki barna köpenyt visel, amin szintén egy kígyó ágaskodik, azonban ennek a hosszú villás nyelve lóg ki. Továbbá két, már ismert zöld köpenyes, akik az ajtóban állnak őrt, és végül egy asztalnál három barnásvörös köpenyes alakot látsz. Kettőjüknek a már eddig megismert egy-egy szimbólum van ráhímezve a köpenyére, a harmadiknak pedig egy kígyónak a szeme.
+– Köszöntelek téged, Gerwong király, a Harc, a Szó és a Szem Zuhorjainak nevében! – szól hozzád a Swhar.
+Lapozz a 13-ra!
+
+=== 276 ===
+Odalépsz a mécseshez, és elfújod a lángját.
+Ha össze akarod törni, lapozz a 68-ra!
+Ha elteszed, lapozz a 281-re!
+
+=== 277 ===
+A hatalmas embertömeg körül harcosok és papok állnak, akik a rendre ügyelnek. Az emberek valamiféle kábítószer hatása alatt lehetnek, hiszen bódultan kólyognak. Elöl, egy emelvénynél fekete köpenyes alakot látsz kántálni és valamiféle vallási táncot járni. A háttérben hatalmas fúvós hangszereket szólaltattak meg, amelyek azt a különleges búgó hangot adták.
+Ha lerohansz az alsó szintre, lapozz a 290-re!
+Ha kiabálásoddal próbálod félbeszakítani a szertartást, lapozz a 225-re!
+
+=== 278 ===
+Ekkora hatalmú ellenfelet még soha nem győztél le, és a sárkányokat is csak a legendákból ismerted. Ma azonban legyőzted az egyiküket, igaz, már elég megviselt állapotban volt. Előtted hever a mágus és a sárkány teste, s már csak a kék láncinges áll ott mellette az aszott arcúval némán figyelve a történéseket.
+Ha beszélsz a láncingessel, lapozz a 254-re!
+Ha inkább elhagyod a tisztást, és elindulsz a barlangok felé keletre, lapozz a 256-ra!
+Ha az erdőben látott tábortűzhöz térsz vissza szétnézni, lapozz a 72-re!
+
+=== 279 ===
+– Hagyj engem békén, és azonnal engedj el! – förmedsz rá. – Ha azonnal nem eresztesz el, nagyon fájdalmas halálod lesz! – fenyegetőzöl tovább.
+– Ez nagy hiba volt! – szólít meg. Az indák egyre szorosabban fonódnak a testedre, szinte már fojtogatnak. Kétségbeesve próbálod levágni magadról, de ahogy egyet elvágsz, kettő sarjad a csonkjából. Amikor már a kezedet is lefogja és a nyakadnál jár, tüskék sarjadnak a zöld indákból. Belevájnak a testedbe, és egyre mélyebbre fúródnak. Hamarosan mintha száz tőrt szúrtak volna beléd. Kalandod véget ért!
+
+=== 280 ===
+Miközben haladsz, nem veszed észre azt a jól elrejtett rést, amely egy kiugró sziklán található és amiből most egy nyílvessző meredezik feléd. Már nincs időd hasra vetni magad, így a nyílvessző a válladba fúródik. (Veszítesz 5 életerőpontot.) A következő pillanatban a rejtekajtók mögül három harcos ugrik elő fegyverrel a kezében.
+Harcosok: életerő 16, támadási képesség 15, védettségi szint: 15. A kardjukkal 2-7 életerőpont veszteséget sebeznek.
+Ha legyőzted őket, lapozz a 137-re!
+Ha nem, lapozz a 229-re!
+
+=== 281 ===
+Mélyen a zsákodba rejted, és gondosan becsomagolod, majd az ajtót veszed szemügyre.
+Lapozz a 244-re!
+
+=== 282 ===
+– Tudsz nekem segíteni egy Aspis nevű varázslóval kapcsolatban? – kérdezed.
+– Ó, hát persze! – válaszolja. – Hiszen ez a néhai fajankó az ő szolgája volt – mutat a tetemre. – De talán ez segíthet.
+Keze intésére egy tekercs emelkedik ki a hulla köpenye alól. Egy törött pecsét van rajta, amire egy A betűt nyomtak. A pergamenen a következő szöveg áll:
+„A király a Norwichi erdőbe érkezik, várd az utasítá-sok szerint! Találkozás a La'Magnu barlangban.
+Aspis"
+Miközben olvasol, a szellem eltűnik.
+Ha a barlangot mégy felkutatni, lapozz a 256-ra!
+Ha még körülnézel az erdőben, lapozz a 245-re!
+
+=== 283 ===
+Feszülten várakozol néhány másodpercig, s a szellemalak megszólal:
+– Köszönettel tartozom neked, amiért megszabadítottál az átkomtól. Fogadd meg a tanácsomat, és ne törd el a szobrot!
+Ezek után eltűnik, mintha ott sem lett volna.
+Ha lefelé indulsz el, lapozz a 290-re!
+Ha a szobrot nézed meg, lapozz a 258-ra!
+
+=== 284 ===
+A lila köpönyeges mágus köszönetet mond a segítségedért, és még mielőtt bármit kérdeznél, varázsszavakat mormolva begyógyítja a sárkány nagyobb sebeit, majd felszáll a hátára.
+– Ha segítségre van szükséged, törd el! – dob feléd egy kicsiny pecsétet, melybe egy sárkány sziluettje van belenyomva.
+Nem maradt más hátra csak a kék láncinges alak.
+Lapozz a 254-re!
+
+=== 285 ===
+A hatalmas test mellé lépsz, hogy segíts a sárkánynak megvívni a csatáját. A lovag alapos munkát végzett, hiszen mind a ketten már az erejük végét járják. A sárkány szárnyain mély vágásokat ejtett a lovag fegyvere, ezzel akadályozva meg, hogy fel tudjon szállni. A sárkány segítségeddel pillanatnyi lélegzetvételhez juthat, amíg összeméred fegyveredet a páncélos alakkal.
+Lovag: életerő 18, támadási képesség 18, védettségi szint 18. A fegyverével 4-9 életerőpont veszteséget okoz.
+Ha legyőzted, lapozz a 69-re!
+Ha nem, lapozz a 139-re!
+
+=== 286 ===
+Ellököd új társad kezét, és nem törődve a szoborral elkiáltod magad:
+– Aspis! Mutasd magad, és lakolj meg vétkeidért!
+Hamarosan katonák rohannak felfelé a lépcsőn, de a szertartást úgy tűnik, nem zavartad meg. Hamarosan nyolc fegyveres ront rátok. Mindenkire kettő jut.
+Katonák: életerő 16, támadási képesség 12, védettségi szint 13. A katonák 1-6 életerőpont veszteséget sebeznek.
+A társaid értékeit a 269. pontnál találod.
+Ha legyőztétek őket, lapozz a 26-ra!
+Ha nem, lapozz a 230-ra!
+
+=== 287 ===
+– Nem! Nem engedem! – válaszolsz határozottan. – Az én agyamban ne turkáljon senki!
+Az ormányos lény szemében harag gyullad és mintha mérhetetlen vágyakozást látnál a tekintetében.
+– Semmi sem olyan kívánatos, mint a dühös gondolatok – válaszolja, majd rád veti magát.
+Emlékfaló: életerő 50, támadási képesség 14, védettségi szint 15 (6). Az ormányával támad, amit megpróbál a szádon keresztül az agyadig juttatni. (A védettség első értéke addig érvényes, amíg az első sikeres találat után meg nem ragad. Ezek után, ameddig a 25 életerőpontot nem sebzed le róla, minden körben Szerencseprobát kell dobnod! Amennyiben az emlékfalón 25 életerőpontot sebzel, a szörnyeteg eltűnik (te pedig lapozz a 162-re).
+Ha egyszer is elvétetted, lapozz a 43-ra!
+Ha nem hibáztál, lapozz a 162-re!
+
+=== 288 ===
+Nyugatra indulsz. A nap már lassan a delelőn áll, de eddig semmi érdemlegeset nem találtál. Lassan feladod a reményt, hogy ebben az irányban találsz valamit, amikor...
+Tegyél Szerencsepróbát!
+Ha sikerült, lapozz a 255-re!
+Ha nem, lapozz az 51-re!
+
+=== 289 ===
+Türelmesen végig hallgatják a történetedet, amit éppen most találsz ki, majd egy jó fél órai kötetlen beszélgetés után a csatabárdos, aki Dorwan néven mutatkozott be, felajánlja neked, hogy tarts velük. Érdeklődésedre elmondja, hogy egy igen gazdag és befolyásos, ám velejéig romlott varázslót mennek kifosztani. Talán már hallottál róla, Aspis a neve.
+Ekkora szerencsét! – gondolod magadban. Az öledbe pottyant ez a lehetőség.
+Ha velük tartasz, lapozz a 269-re!
+Ha megköszönve a lehetőséget még az erdőben körbe szeretnél nézni, de fent tartod a lehetőséget, hogy csatlakozz hozzájuk, lapozz a 92-re!
+
+=== 290 ===
+Lefelé indulsz a hosszú lépcsőn. Az ember tömeg önkívületi állapotban dülöngél a monoton mély hang hallatán.
+Ha fent már küzdöttél a katonákkal, lapozz a 86-ra!
+Ha nem, lapozz a 238-ra!
+
+=== 291 ===
+Kitérő válaszod után tovább indulsz az úton, amikor meghallod a csatabárdos alak hangját.
+– Menjünk, mert ezt az Aspist még ma meg kell keresnünk!
+Azonnal visszafordulsz, és megkérdezed, hogy mit tudnak arról a bizonyos Aspisról.
+Lapozz a 145-re!
+
+=== 292 ===
+Felcsatolod a karodra a karperecet, de semmi különöset sem érzel. Inkább dísze, mint hasznos, állapítod meg.
+Ha ezek után az itallal próbálkozol, lapozz a 201-re!
+Ha a gyűrűvel, lapozz a 241-re!
+Ha tovább indulsz, lapozz a 76-ra!
+
+=== 293 ===
+Bármennyire is próbálsz óvatosan haladni, a szerencse nem fogad a kegyeibe, és a talpad alatt egy rágcsáló fájdalmasan felsivít, amikor rálépsz.
+A tűz körüli alakok azonnal feléd fordulnak, és fegyvereikhez kapnak. A három alak közül az egyik egy fiatal nő, aki köpenyébe burkolózik és egy kicsiny tört szorongat a kezében. A másik megtermett férfi, kezében kétkezes csatabárd, arcán elszántság, a harmadik alak pedig egy középkorú férfi, apró, malac szemmel és lapos, törött orral. Az ő kezében egy vékony, hosszú pengéjű tőr várja, hogy megfürödjön a véredben.
+Ha rájuk támadsz, lapozz a 197-re!
+Ha inkább beszélni kezdesz, hogy megismerkedj velük, lapozz az 105-re!
+
+=== 294 ===
+Amikor eléred a házakat, mindenhol a már napokkal ezelőtt elszenesedett gerendák szagát és az égett hús bűzét érzed. A falusiakat, akik ellenállni próbáltak, lemészárolták, és a többieket valószínűleg elhurcolták. Az egyik ház mellett valami nyúlós, ragacsos, barna színű anyagot látsz hosszan elnyúlva a földön.
+Ha követed a nyomot, lapozz a 223-ra!
+Ha nem, és inkább tovább indulsz, lapozz a 155-re!
+
+=== 295 ===
+Kardod markolatával leütöd a lakatot a rácsról és kiereszted a foglyot, aki alig bír megállni a lábán. A szemében hálát látsz megcsillanni, bár tekintete eléggé zavaros. Valószínűleg az élményektől, amit át kellett élnie. Hamarosan magához tér, és szaladni kezd a folyosón.
+Ha megpróbálod elkapni, lapozz a 142-re!
+Ha hagyod elszaladni, és tovább indulsz az úton, lapozz a 156-ra!
+
+=== 296 ===
+Az ajtót egy erőteljes rúgással betöröd, mire egy kicsiny helyiségbe jutsz. A szemed elé táruló látványtól azonnal a fegyvered után nyúlsz. Egy mágikus pentagramma közepén egy csúf patkányember kinézetű démon ül. Szemei éhesen és gonoszul csillognak. A körön belülre vércsatornák vezetnek a kinti oltártól.
+– Hozz emberáldozatot, és szolgállak! – sziszegi feléd. Láthatólag nem képes kijönni onnan.
+Ha el akarod pusztítani, lapozz a 234-re!
+Ha sorsára hagyod, lapozz a 2-re!
+
+=== 297 ===
+Szerencsédre rátalálsz egy rejtekajtóra, melyet egy elmozdítható kőlappal tudsz kinyitni. A rejtett ajtó hangtalanul fordul el a tengelye körül.
+Amikor bepillantasz, egy szobát látsz, melynek falait kopottas kék bársonnyal vontak be és preparált állat fejek díszítik. Ezeken kívül egy hosszú asztal és néhány karosszék képezi még a berendezés részét.
+Ha belépsz, lapozz a 226-ra!
+Ha visszafordulsz, és a bal oldali folyosót nézed meg, lapozz az 54-re!
+Ha a városfalnál a másik irányt vizsgálod meg, lapozz a 185-re!
+
+=== 298 ===
+Még jó néhány lépcsőfokot leküzdesz, amikor egy végeláthatatlan barlangrendszerbe érsz. A közelben két, másfél méteres kőszobor, melyek törpe harcosokat ábrázolnak. Merev arcuk erőt sugároz. A hely védelmezői ők. Az Ősök szellemei. Mint ahogy azt a felirat is tanúsítja, ami felettük áll kőbe vésve.
+Ha nem kockáztatsz, és visszatérsz a lépcsőkön a másik járathoz, lapozz a 121-re!
+Ha átlépsz az Ősök között, lapozz a 270-re!
+
+=== 299 ===
+A kígyódémon, aki őrizte a szobát, maga alá gyűr hatalmas erejével és mérgező harapásával. Tehetetlennek bizonyultál ilyen hatalmas ellenféllel szemben. Az utolsó pillanatban még látod Aspist kilépni a szemközti ajtón. Kalandod véget ér!
+
+=== 300 ===
+Egy dimenzió kapu nyílik meg előttetek... mögötte országod egyik erdeje. Hamarosan a túlélők mind hazatérnek ünnepelt királyuk oldalán. Másnap egy szomszéd király békével jön udvarodba, mint ajánlkozó szövetséges. Megszabadult démoni átkától. A káosz kardját a kandalló felé akasztod, remélve, hogy soha többé nem kell oda visszamenned. Hideg téli éjszakákon, amikor unatkozva üldögélsz a kandalló előtt, a tűz fénye hívogatóan csillan meg a fegyver pengéjén.
+Gratulálunk! Sikerrel teljesítetted küldetésedet! Visszaszerezted, ami a tiéd.

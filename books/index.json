@@ -155,6 +155,19 @@
       "sections": "/books/a-magus-kuldetese/sections.json",
       "rules": "/books/a-magus-kuldetese/rules.json",
       "description": "Elmérna, a Holdfénytáncosok mágusnövendéke az erdőben kirabolják, és ellopják a mesterének szánt küldeményt. Gonddrog városában és egy ősi démonimádó szekta barlangjaiban kell a nyomra bukkannod, mielőtt a Koponya-rend újra lecsap."
+    },
+    {
+      "id": "solyomlovag",
+      "title": "Sólyomlovag",
+      "author": "William MacGregor",
+      "year": 1999,
+      "series": "Harcos Képzelet",
+      "volume": 30,
+      "cover": "/books/solyomlovag/images/cover.jpg",
+      "images": "/books/solyomlovag/images",
+      "sections": "/books/solyomlovag/sections.json",
+      "rules": "/books/solyomlovag/rules.json",
+      "description": "A király a Yvorl nevű varázskarddal Mytherónba teleportál, hogy levadássza Aspis kígyómágust. Egy idegen világban, ahol sárkányok, emlékfalók és elátkozott lovagok várnak rád, neked kell megtalálnod őt."
     }
   ]
 }
