@@ -2471,7 +2471,7 @@ function applySpellEffect(spell, enemy, player, targetIdx) {
 function updateEnemyStatLine(idx) {
   const e  = state.combat.enemies[idx];
   const el = document.getElementById(`enemy-stat-${idx}`);
-  if (el) el.innerHTML = `Tám: ${e.tamadasi_kepesseg} &nbsp;|&nbsp; Véd: ${e.vedettsegi_szint}`;
+  if (el) el.innerHTML = `Tám: ${e.tamadasi_kepesseg} &nbsp;|&nbsp; Véd: ${e.vedettsegi_szint}${e.damage ? ` &nbsp;|&nbsp; Sebzés: ${String(e.damage).replace(/^(\d+)\s*[-–]\s*\1$/, "$1")}` : ''}${e._mp ? ` &nbsp;|&nbsp; Varázserő: ${e._mp}` : ''}`;
 }
 
 // Render coloured status badges (Ködpatkány, Vakság, Ártó Szem, Kettős Csapás, Fullasztás)
@@ -3081,7 +3081,7 @@ const COMPLETED_KEY = 'hk_completed';
 const FINAL_SECTION = 300;
 
 function isValidSave(slot) {
-  return slot && typeof slot === 'object' && Number.isInteger(slot.section) && slot.section >= 1 &&
+  return slot && typeof slot === 'object' && Number.isInteger(slot.section) && slot.section >= 1 && slot.section <= FINAL_SECTION &&
     slot.character?.current && Array.isArray(slot.character.inventory) && Array.isArray(slot.history);
 }
 
@@ -3092,13 +3092,13 @@ function getSaves() {
     if (!Array.isArray(raw)) return [];
     const newest = new Map();
     for (const slot of raw) {
-      if (!slot || typeof slot !== 'object') continue;
+      if (!isValidSave(slot) || typeof slot.bookId !== 'string') continue;
       const prev = newest.get(slot.bookId);
       if (!prev || (Number(slot.timestamp) || 0) > (Number(prev.timestamp) || 0)) newest.set(slot.bookId, slot);
     }
     const saves = [...newest.values()].sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
     if (saves.length < raw.length && !localStorage.getItem(SAVES_KEY + '_backup'))
-      localStorage.setItem(SAVES_KEY + '_backup', localStorage.getItem(SAVES_KEY)); // keep the old multi-save list once
+      try { localStorage.setItem(SAVES_KEY + '_backup', localStorage.getItem(SAVES_KEY)); } catch {} // reads remain available even if backup quota is full
     return saves;
   } catch { return []; }
 }
@@ -3142,6 +3142,11 @@ function refreshBookActions() {
 }
 
 function putSaves(saves) {
+  const oldRaw = localStorage.getItem(SAVES_KEY);
+  if (oldRaw && !localStorage.getItem(SAVES_KEY + '_backup')) {
+    const old = JSON.parse(oldRaw);
+    if (Array.isArray(old) && old.length > getSaves().length) localStorage.setItem(SAVES_KEY + '_backup', oldRaw);
+  }
   localStorage.setItem(SAVES_KEY, JSON.stringify(saves));
   refreshBookActions();
 }
