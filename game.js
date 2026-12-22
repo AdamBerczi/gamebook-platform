@@ -14,7 +14,7 @@ let state = {
     base: {}, current: {}, max: {},
     race: null,
     inventory: [],
-    equipped: { weapon: null, shield: null, armor: null, helmet: null },
+    equipped: { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null },
   },
   history: [],
   combat: null,
@@ -69,73 +69,6 @@ function damageFormulaForRange(range) {
   if (!range || !rules) return null;
   const entry = rules.damage_table.find(r => r.range === range);
   return entry ? entry.formula : null;
-}
-
-// ── DEVELOPER MODE ────────────────────────────────────────────────────────────
-
-// Developer tools (section jump / step back) are switched off; set to true to bring the toggle button back
-const DEV_MODE_ENABLED = false;
-let devMode = DEV_MODE_ENABLED && localStorage.getItem('hk_devmode') === 'true';
-
-function toggleDevMode() {
-  if (!DEV_MODE_ENABLED) return;
-  devMode = !devMode;
-  localStorage.setItem('hk_devmode', devMode);
-  updateDevModeUI();
-}
-
-function updateDevModeUI() {
-  const toolbar = document.getElementById('dev-toolbar');
-  if (!toolbar) return;
-  toolbar.classList.toggle('hidden', !devMode);
-  document.querySelectorAll('.dev-mode-toggle-btn').forEach(b =>
-    b.classList.toggle('dev-active', devMode));
-  const main = document.getElementById('main');
-  if (main) main.style.paddingBottom = devMode ? '54px' : '';
-  updateDevBackBtn();
-}
-
-function updateDevBackBtn() {
-  const btn = document.getElementById('dev-back-btn');
-  if (btn) btn.disabled = state.history.length < 2;
-}
-
-function devGoBack() {
-  if (state.history.length < 2) return;
-  state.history.pop();
-  const prevId = state.history[state.history.length - 1];
-  state.combat = null;
-  state.currentSection = prevId;
-  const data = sections?.sections[String(prevId)];
-  if (data) { renderSection(data); renderStats(); }
-  document.getElementById('main')?.scrollTo({ top: 0, behavior: 'smooth' });
-  updateDevBackBtn();
-}
-
-function devJumpTo() {
-  const input = document.getElementById('dev-section-input');
-  const n = parseInt(input.value);
-  if (!sections || isNaN(n) || n < 1) return;
-  input.value = '';
-  loadSection(n);
-}
-
-function initDevMode() {
-  if (!DEV_MODE_ENABLED) {
-    devMode = false;
-    localStorage.removeItem('hk_devmode');
-    document.querySelectorAll('.dev-mode-toggle-btn').forEach(b => { b.hidden = true; b.style.display = 'none'; });
-    updateDevModeUI();
-    return;
-  }
-  document.querySelectorAll('.dev-mode-toggle-btn').forEach(btn =>
-    btn.addEventListener('click', toggleDevMode));
-  document.getElementById('dev-jump-btn')?.addEventListener('click', devJumpTo);
-  document.getElementById('dev-section-input')?.addEventListener('keydown', e => {
-    if (e.key === 'Enter') devJumpTo();
-  });
-  document.getElementById('dev-back-btn')?.addEventListener('click', devGoBack);
-  updateDevModeUI();
 }
 
 // ── MAIN MENU ──────────────────────────────────────────────────────────────
@@ -343,7 +276,7 @@ function startGame() {
   state.character.max     = { ...modified };
   state.character.race      = state.selectedRace;
   state.character.inventory = [];   // filled on first visit to section 1
-  state.character.equipped  = { weapon: null, shield: null, armor: null, helmet: null };
+  state.character.equipped  = { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null };
 
   state.currentSection = 1;
   state.history = [];
@@ -457,7 +390,9 @@ function renderDrawerStats() {
 function getItemTooltip(item) {
   const parts = [];
   if (item.note) parts.push(item.note);
-  if (item.stat_bonus) {
+  const noteText = item.note || '';
+  const bonusInNote = item.stat_bonus && Object.values(item.stat_bonus).every(v => noteText.includes(`${v > 0 ? '+' : ''}${v}`));
+  if (item.stat_bonus && !bonusInNote) {
     const STAT_NAMES = { eletero: 'Életerő', tamadasi_kepesseg: 'Támadás', vedettsegi_szint: 'Védettség', szerencse: 'Szerencse', 'varazserő': 'Varázserő' };
     parts.push(Object.entries(item.stat_bonus).map(([k, v]) => `+${v} ${STAT_NAMES[k] ?? k}`).join(', '));
   }
@@ -466,6 +401,8 @@ function getItemTooltip(item) {
 
 // Original line icons; item data is never interpolated into SVG or HTML.
 const HUD_ITEM_PATHS = {
+  ring: 'M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm-3-3 1.5-3h3L15 6l-3 3zm3 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4',
+  amulet: 'M12 3v4m-5 0h10M7 7l3 7h4l3-7M12 14v3m0 0 3 2-3 2-3-2z',
   weapon: 'm14 4 6-1-1 6-9 9-4-4zm-9 9 6 6m-4-1-3 3-1-1 3-3',
   shield: 'M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6zm0 4v9m-4-5h8',
   helmet: 'M5 14a7 7 0 0 1 14 0v2H5zm0 2v3h4v-3m6 0v3h4v-3M12 7v4',
@@ -497,7 +434,7 @@ function renderInventory() {
   state.character.inventory.forEach((item, idx) => {
     const action = getItemAction(item);
     const isEquipped = item.slot && state.character.equipped?.[item.slot] === item.name;
-    const type = ['weapon', 'shield', 'armor', 'helmet'].includes(item.slot) ? item.slot
+    const type = ['weapon', 'shield', 'armor', 'helmet', 'ring', 'amulet'].includes(item.slot) ? item.slot
       : ['potion', 'gyorsito'].includes(action?.type) ? 'potion'
       : action?.type === 'food' || action?.type === 'eat' ? 'food'
       : /arany|pénz/i.test(item.name) ? 'gold' : /kulcs/i.test(item.name) ? 'key' : 'item';
@@ -576,14 +513,10 @@ function toggleItemPanel(idx, item, action, button) {
 function renderItemPanel(panel, item, action, idx) {
   if (action.type === 'equip') {
     const isEquipped = state.character.equipped?.[action.slot] === item.name;
-    const slotLabel  = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak', ring: 'Gyűrű' }[action.slot] ?? action.slot;
-    const dmgLine    = item.damage ? `<div class="item-panel-label">Sebzés: ${item.damage}</div>` : '';
-    const bonusLine  = item.stat_bonus
-      ? `<div class="item-panel-label">${Object.entries(item.stat_bonus).map(([k,v]) => `+${v} ${k}`).join(', ')}</div>`
-      : '';
+    const slotLabel  = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak', ring: 'Gyűrű', amulet: 'Amulett' }[action.slot] ?? action.slot;
+    // the stat bonus is already listed once under the item name (getItemTooltip), so it is not repeated here
     panel.innerHTML = `
-      <div class="item-panel-label">${slotLabel}${item.damage ? ' · ' + item.damage : ''}</div>
-      ${bonusLine}
+      <div class="item-panel-label">${slotLabel}${item.damage ? ' · Sebzés: ' + item.damage : ''}</div>
       <button class="item-panel-btn ${isEquipped ? 'btn-unequip' : ''}" id="item-equip-${idx}">
         ${isEquipped ? '✓ Felszerelve — Lerak' : 'Felszerel'}
       </button>
@@ -726,12 +659,20 @@ function unequipItem(slot) {
   renderStats();
 }
 
-// Hats and helmets have no explicit slot in older book data; recognise them by name.
+// Most book data has no explicit slot: recognise wearable items by name (first match wins).
 const HELMET_NAME_RE = /sisak|sapka|kalap(?!ács)|sisakrostély/i;
+const SLOT_NAME_RULES = [
+  ['helmet', HELMET_NAME_RE],
+  ['ring',   /gyűrű/i],
+  ['amulet', /^amulett|nyaklánc|medál/i],
+  ['shield', /pajzs/i],
+  ['armor',  /páncél|vért/i],
+];
 function inferItemSlot(name, slot) {
-  return slot ?? (HELMET_NAME_RE.test(name || '') ? 'helmet' : null);
+  if (slot) return slot;
+  const n = name || '';
+  return SLOT_NAME_RULES.find(([, re]) => re.test(n))?.[0] ?? null;
 }
-
 // Extra item fields beyond name/qty/note/stat_bonus/slot/damage that the engine reads
 const ITEM_EXTRA_KEYS = ['damage_reduction', 'magic', 'damage_bonus', 'hit_drain_enemy_tk',
   'spell_halve', 'spell_negate_once', 'no_auto_equip', 'action'];
@@ -863,7 +804,6 @@ function loadSection(id, opts = {}) {
 
   renderSection(data);
   renderStats();
-  updateDevBackBtn();
   document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -2506,7 +2446,7 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
       if (livingEnemies().length === 0) { combatVictory(); return; }
     }
   } else {
-    addCombatLog(`Kihagytad ${enemy.name}-t.`);
+    addCombatLog(`Elhibáztad: ${enemy.name}.`);
   }
 
   // Gyorsító ital: second swing this round (only once per round)
@@ -3069,14 +3009,17 @@ function saveGame(name) {
   putSaves(saves.slice(0, 10)); // max 10 saves
 }
 
-// Saves made before the helmet slot: a helmet picked up earlier already counts its bonus,
-// so just move it into the slot without applying the bonus a second time.
-function migrateHelmetSlot(character) {
-  if (!('helmet' in character.equipped)) character.equipped.helmet = null;
+// Saves made before an item got a slot (helmet, ring, amulet, shield, armour): the item already counts
+// its bonus, so just move it into the slot (or, if the slot is taken, take its bonus off as a spare).
+function migrateItemSlots(character) {
+  for (const slot of ['weapon', 'shield', 'armor', 'helmet', 'ring', 'amulet'])
+    if (!(slot in character.equipped)) character.equipped[slot] = null;
   for (const it of character.inventory) {
-    if (it.slot || !HELMET_NAME_RE.test(it.name)) continue;
-    it.slot = 'helmet';
-    if (!character.equipped.helmet) character.equipped.helmet = it.name;
+    if (it.slot) continue;
+    const slot = inferItemSlot(it.name, null);
+    if (!slot) continue;
+    it.slot = slot;
+    if (!character.equipped[slot]) character.equipped[slot] = it.name;
     else revertItemStatBonusOn(character, it);
   }
 }
@@ -3094,8 +3037,8 @@ function loadSave(slot) {
     return;
   }
   state.character     = JSON.parse(JSON.stringify(slot.character));
-  if (!state.character.equipped) state.character.equipped = { weapon: null, shield: null, armor: null };
-  migrateHelmetSlot(state.character);
+  if (!state.character.equipped) state.character.equipped = { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null };
+  migrateItemSlots(state.character);
   state.history       = [...slot.history];
   state.currentSection = slot.section;
   state.combat        = null;
@@ -3112,7 +3055,6 @@ function loadSave(slot) {
   if (!state.history.length && slot.section === 1) showPrologue();
   else renderSection(sections.sections[String(slot.section)]);
   renderStats();
-  updateDevBackBtn();
   document.getElementById('main').scrollTo({ top: 0 });
   window.scrollTo({ top: 0 });
 }
@@ -3283,6 +3225,5 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   initDrawer();
   initModals();
-  initDevMode();
   init();
 });
