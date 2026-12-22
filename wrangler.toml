@@ -3,6 +3,9 @@ compatibility_date = "2026-12-21"
 workers_dev = true
 preview_urls = false
 main = "family-worker.mjs"
+# Keep dashboard-managed variables when a git build deploys. The login secrets
+# (FAMILY_PEPPER, ACCESS_TEAM, ACCESS_AUD, OWNER_EMAIL) must never be committed.
+keep_vars = true
 
 [assets]
 directory = "."

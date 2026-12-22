@@ -164,3 +164,7 @@ and mobile login/switch. This does not substitute for the live Worker test:
 local workerd could not start on Onyx (`spawn UNKNOWN`); verify on actual
 Cloudflare before switching off Access. Existing static QA can run on loopback.
 
+
+### Deploy checklist for the family Worker
+
+On 2026-12-22 both git-triggered production deploys replaced the live version with one that had only `ASSETS` and `FAMILY_DB`. `FAMILY_PEPPER`, `ACCESS_TEAM`, `ACCESS_AUD` and `OWNER_EMAIL` were gone and every request answered `{"error":"unavailable"}` (503). Until the cause is fixed, after **every** merge to master open the Worker's Settings, check that all four secrets are still listed, and load `/login`. Rolling back to the last version that still has them restores the site, because bindings belong to a version. Never rotate `FAMILY_PEPPER` (the stored password hashes depend on it).
