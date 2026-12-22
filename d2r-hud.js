@@ -111,7 +111,7 @@
   function clickId(id) { const el = $(id); if (el) el.click(); return !!el; }
 
   function onHot(id, el) {
-    if (id === 'inv') return toggleInventory();
+    if (id === 'inv') { if (state.party && window.partyInventory) return window.partyInventory.toggle(); return toggleInventory(); }
     if (id === 'spell' || id === 'spell2') return clickId('btn-spellbook');
     if (id === 'save') return clickId('btn-save-load');
     if (id === 'new') return clickId('btn-new-game');
@@ -136,6 +136,9 @@
     lastFocus?.focus?.({ preventScroll: true });
   }
   function toggleInventory() { invOverlay.hidden ? openInventory() : closeInventory(); }
+
+  // Item-use shortcuts in party mode call the same existing inventory action panel.
+  window.openHeroInventoryItem = idx => { openInventory(); selectItem(idx); };
 
   function selectItem(idx) {
     const btn = document.querySelector(`#inventory-list button[data-item-index="${idx}"]`);
