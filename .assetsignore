@@ -8,3 +8,13 @@ CLAUDE.md
 **/parse_config.json
 **/sections_text.txt
 **/*.pdf
+
+family-worker.mjs
+family-schema.sql
+family-result.txt
+family-codex.log
+.dev.vars*
+.wrangler
+AGENTS.md
+tools
+*.cjs

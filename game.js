@@ -1305,7 +1305,7 @@ function loadSectionIllustration(id) {
 // ── VISITED-SECTION MARKING ──────────────────────────────────────────────────
 // Choices that lead to an already visited section get a tooltip and a dimmed
 // style (class .choice-visited). The mode can be switched off; it is remembered.
-function visitedModeOn() { return localStorage.getItem('hk_mark_visited') !== '0'; }
+function visitedModeOn() { return (window.familyStorage || localStorage).getItem('hk_mark_visited') !== '0'; }
 
 function updateVisitedChoice(btn, on) {
   btn.classList.toggle('choice-visited', on);
@@ -3499,7 +3499,7 @@ function isValidSave(slot) {
 // One save per book: when older versions left several saves for a book, only the newest is kept.
 function getSaves() {
   try {
-    const raw = JSON.parse(localStorage.getItem(SAVES_KEY) || '[]');
+    const raw = JSON.parse((window.familyStorage || localStorage).getItem(SAVES_KEY) || '[]');
     if (!Array.isArray(raw)) return [];
     const newest = new Map();
     for (const slot of raw) {
@@ -3508,8 +3508,8 @@ function getSaves() {
       if (!prev || (Number(slot.timestamp) || 0) > (Number(prev.timestamp) || 0)) newest.set(slot.bookId, slot);
     }
     const saves = [...newest.values()].sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
-    if (saves.length < raw.length && !localStorage.getItem(SAVES_KEY + '_backup'))
-      try { localStorage.setItem(SAVES_KEY + '_backup', localStorage.getItem(SAVES_KEY)); } catch {} // reads remain available even if backup quota is full
+    if (saves.length < raw.length && !(window.familyStorage || localStorage).getItem(SAVES_KEY + '_backup'))
+      try { (window.familyStorage || localStorage).setItem(SAVES_KEY + '_backup', (window.familyStorage || localStorage).getItem(SAVES_KEY)); } catch {} // reads remain available even if backup quota is full
     return saves;
   } catch { return []; }
 }
@@ -3521,7 +3521,7 @@ function latestBookSave(bookId, saves = getSaves()) {
 
 function getCompletedBooks() {
   try {
-    const list = JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]');
+    const list = JSON.parse((window.familyStorage || localStorage).getItem(COMPLETED_KEY) || '[]');
     return Array.isArray(list) ? list : [];
   } catch { return []; }
 }
@@ -3530,7 +3530,7 @@ function markBookCompleted(bookId) {
   const list = getCompletedBooks();
   if (!bookId || list.includes(bookId)) return;
   list.push(bookId);
-  localStorage.setItem(COMPLETED_KEY, JSON.stringify(list));
+  (window.familyStorage || localStorage).setItem(COMPLETED_KEY, JSON.stringify(list));
   refreshBookActions();
 }
 
@@ -3553,12 +3553,12 @@ function refreshBookActions() {
 }
 
 function putSaves(saves) {
-  const oldRaw = localStorage.getItem(SAVES_KEY);
-  if (oldRaw && !localStorage.getItem(SAVES_KEY + '_backup')) {
+  const oldRaw = (window.familyStorage || localStorage).getItem(SAVES_KEY);
+  if (oldRaw && !(window.familyStorage || localStorage).getItem(SAVES_KEY + '_backup')) {
     const old = JSON.parse(oldRaw);
-    if (Array.isArray(old) && old.length > getSaves().length) localStorage.setItem(SAVES_KEY + '_backup', oldRaw);
+    if (Array.isArray(old) && old.length > getSaves().length) (window.familyStorage || localStorage).setItem(SAVES_KEY + '_backup', oldRaw);
   }
-  localStorage.setItem(SAVES_KEY, JSON.stringify(saves));
+  (window.familyStorage || localStorage).setItem(SAVES_KEY, JSON.stringify(saves));
   refreshBookActions();
 }
 
@@ -3595,7 +3595,7 @@ function quickSave() {
   if (!document.getElementById('screen-game').classList.contains('active') ||
       isTerminalSaveSection()) return false;
   const ok = saveGame();
-  if (ok) showItemToast(`Mentve (${state.currentSection}. szakasz)`, true);
+  if (ok) showItemToast(window.familyCloud?.active ? 'Mentés feldolgozása…' : `Mentve (${state.currentSection}. szakasz)`, true);
   return ok;
 }
 
@@ -3814,7 +3814,8 @@ function showLoading(on) {
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  if (window.initFamily && !(await window.initFamily())) return;
   document.getElementById('btn-new-game')?.addEventListener('click', () => showScreen('menu'));
   window.addEventListener('storage', event => {
     if (event.key === SAVES_KEY || event.key === null) refreshBookActions();
