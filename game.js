@@ -348,6 +348,8 @@ function chooseGameMode(book) {
     const mode = e.target.closest?.('[data-mode]')?.dataset.mode;
     if (!mode && e.target !== overlay) return;
     overlay.remove();
+    if (!mode || mode === 'cancel') return;
+    if (latestBookSave(book.id) && !confirm('Új játék indításakor a könyv meglévő mentése felülíródik, amint az első szakasz megnyílik. Folytatod?')) return;
     if (mode === 'solo') loadBook(book, null, false);
     else if (mode === 'dm') loadBook(book, null, true);
     else if (mode.startsWith('party')) loadBook(book, null, mode);
@@ -1263,6 +1265,7 @@ function renderSection(data) {
   textEl.textContent  = data.text;
   choicesEl.innerHTML = '';
   loadSectionIllustration(data.id);
+  autoSave();
 
   if (partyAllDown()) { showDefeat(data, Boolean(data.enemies?.length)); return; }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
@@ -2359,7 +2362,6 @@ function offerDefenseSpell(spell, enemy) {
     document.getElementById('d2-inv-close')?.click();
     document.getElementById('btn-close-drawer')?.click();
     closeModal('spellbook-modal');
-    closeModal('saveload-modal');
     const jump = document.createElement('button');
     jump.type = 'button'; jump.className = 'btn-secondary';
     jump.textContent = 'Védekező varázslat választása';
@@ -3400,7 +3402,6 @@ function showDefeat(data, combatLoss = false) {
   document.getElementById('d2-inv-close')?.click();
   document.getElementById('btn-close-drawer')?.click();
   closeModal('spellbook-modal');
-  closeModal('saveload-modal');
   const wrap = document.getElementById('section-wrap');
   const title = document.getElementById('section-number');
   title.textContent = 'A kaland véget ért';
@@ -3591,12 +3592,16 @@ function saveGame() {
   return true;
 }
 
-function quickSave() {
-  if (!document.getElementById('screen-game').classList.contains('active') ||
-      isTerminalSaveSection()) return false;
-  const ok = saveGame();
-  if (ok) showItemToast(`Mentve (${state.currentSection}. szakasz)`, true);
-  return ok;
+// There is no manual save: progress is written on every section, when the tab is hidden or closed,
+// and by "Mentés és kilépés". Finished or lost games never overwrite a playable save (see saveGame).
+function autoSave() {
+  if (!document.getElementById('screen-game').classList.contains('active') || !bookMeta || !sections) return false;
+  return saveGame();
+}
+
+function saveAndExit() {
+  if (!document.getElementById('screen-game').classList.contains('active') || isTerminalSaveSection() || partyAllDown() ||
+      state.combat || saveGame()) showScreen('menu');
 }
 
 // Saves made before an item got a slot (helmet, ring, amulet, shield, armour): the item already counts
@@ -3646,7 +3651,6 @@ function loadSave(slot) {
 
   if (slot.section === (rules?.final_section || FINAL_SECTION)) markBookCompleted(bookMeta.id);
   buildGameSidebar();
-  closeModal('saveload-modal');
   showScreen('game');
   document.getElementById('sidebar-book-title').textContent = bookMeta.title;
   document.getElementById('mobile-book-title').textContent = bookMeta.title;
@@ -3662,67 +3666,6 @@ function loadSave(slot) {
   window.scrollTo({ top: 0 });
 }
 
-function showSaveLoadModal() {
-  renderSaveLoadBody();
-  document.getElementById('saveload-modal').classList.remove('hidden');
-}
-
-function renderSaveLoadBody() {
-  const body  = document.getElementById('saveload-body');
-  const saves = getSaves();
-  const inGame = document.getElementById('screen-game').classList.contains('active') &&
-    !isTerminalSaveSection();
-  const current = latestBookSave(bookMeta?.id, saves);
-  const fmt = s => new Date(s.timestamp).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-
-  const saveSection = inGame ? `
-      <div class="saveload-section">
-        <div class="saveload-section-title">Játék mentése</div>
-        <div class="saveload-note">Könyvenként egy mentés van; az új mentés felülírja a régit.</div>
-        <button class="btn-primary save-btn" id="btn-do-save" type="button">Mentés (${state.currentSection}. szakasz)</button>
-      </div>
-      <div class="sidebar-divider" style="margin:1rem 0"></div>` : '';
-
-  const slotRows = saves.length === 0
-    ? '<div class="saveload-empty">Még nincsenek mentett játékok.</div>'
-    : saves.map((s, i) => `
-          <div class="save-slot">
-            <div class="save-slot-info">
-              <div class="save-slot-name">${s.bookTitle}</div>
-              <div class="save-slot-meta">${s.section}. szakasz · ${fmt(s)}</div>
-            </div>
-            <div class="save-slot-actions">
-              <button class="item-panel-btn" data-load="${i}">Betöltés</button>
-              <button class="item-panel-btn danger" data-delete="${i}">Törlés</button>
-            </div>
-          </div>`).join('');
-
-  body.innerHTML = `
-    ${saveSection}
-    <div class="saveload-section">
-      <div class="saveload-section-title">Mentett játékok</div>
-      ${slotRows}
-    </div>`;
-
-  body.querySelector('#btn-do-save')?.addEventListener('click', () => {
-    if (current && !confirm('Felülírod a könyv meglévő mentését?')) return;
-    saveGame();
-    renderSaveLoadBody();
-  });
-  body.querySelectorAll('[data-load]').forEach(btn => {
-    btn.addEventListener('click', () => loadSave(saves[parseInt(btn.dataset.load)]));
-  });
-  body.querySelectorAll('[data-delete]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!confirm('Biztosan törlöd ezt a mentést?')) return;
-      const updated = getSaves();
-      updated.splice(parseInt(btn.dataset.delete), 1);
-      putSaves(updated);
-      renderSaveLoadBody();
-    });
-  });
-}
-
 // ── MODALS ────────────────────────────────────────────────────────────────────
 
 function closeModal(id) {
@@ -3736,10 +3679,6 @@ function initModals() {
   document.querySelectorAll('.modal-tab').forEach(tab => {
     tab.addEventListener('click', () => renderSpellbookTab(tab.dataset.tab));
   });
-
-  // Save/Load
-  document.getElementById('btn-save-load').addEventListener('click', showSaveLoadModal);
-  document.getElementById('btn-close-saveload').addEventListener('click', () => closeModal('saveload-modal'));
 
   // Close modals on overlay click
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
@@ -3786,7 +3725,7 @@ function initDrawer() {
   drawer.addEventListener('keydown', e => {
     if (e.key === 'Escape') close(true);
   });
-  for (const id of ['btn-spellbook', 'btn-save-load']) {
+  for (const id of ['btn-spellbook']) {
     document.getElementById(id).addEventListener('click', () => {
       if (mobile.matches) close();
     });
@@ -3815,7 +3754,12 @@ function showLoading(on) {
 // ── INIT ──────────────────────────────────────────────────────────────────────
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('btn-new-game')?.addEventListener('click', () => showScreen('menu'));
+  document.getElementById('btn-new-game')?.addEventListener('click', saveAndExit);
+  // Closing or backgrounding the tab keeps the latest state, except in the middle of a fight
+  // (the fight would restart from full foes, so the save from entering the section stands).
+  const saveOnHide = () => { if (!state.combat) autoSave(); };
+  window.addEventListener('pagehide', saveOnHide);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveOnHide(); });
   window.addEventListener('storage', event => {
     if (event.key === SAVES_KEY || event.key === null) refreshBookActions();
   });

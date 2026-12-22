@@ -303,7 +303,7 @@ def centre_bar(x0=440,x1=1125):
     t+=f'<rect x="{x0+18}" y="128" width="228" height="60" fill="#0d0c0b" stroke="#55524c"/>'
     t+=f'<rect x="{x0+24}" y="133" width="216" height="17" fill="#050505" stroke="#3a3833"/>'
     t+=f'<text id="d2-stats-d" x="{x0+132}" y="145.5" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="#e9c46a" letter-spacing=".8"></text>'
-    for i,(n,l,hid) in enumerate([('book','Varázskönyv','spell'),('save','Mentés / Betöltés','save'),('scroll','Új kaland','new'),('bolt','Gyorsmentés','quick')]):
+    for i,(n,l,hid) in enumerate([('book','Varázskönyv','spell'),('save','Mentés és kilépés','new')]):
         bx=x0+24+i*54.5
         t+=rect_btn(bx,155,51,28,n); hot('d',hid,bx,155,51,28,l)
     t+=red_slot(x0+250,126,60,62,'eye','Szerencse'); hot('d','luck',x0+250,126,60,62,'Szerencse')
@@ -337,7 +337,7 @@ def hud_mobile():
         t+=f'<text id="d2-{k}-m-txt" x="{x}" y="66" text-anchor="middle" font-family="Cinzel,serif" font-size="14" fill="#fff" stroke="#000" stroke-width="3" style="paint-order:stroke"></text>'
     hot('m','hp',59,27,70,70,'Életerő','info'); hot('m','mp',261,27,70,70,'Varázserő','info')
     t+=belt_frames('m',131,52,128,36)
-    for i,(n,l,hid) in enumerate([('armor','Leltár','inv'),('book','Varázskönyv','spell'),('save','Mentés / Betöltés','save'),('scroll','Új kaland','new'),('bolt','Gyorsmentés','quick')]):
+    for i,(n,l,hid) in enumerate([('armor','Leltár','inv'),('book','Varázskönyv','spell'),('save','Mentés és kilépés','new')]):
         bx=8+i*75.6
         t+=rect_btn(bx,104,70,50,n); hot('m',hid,bx,104,70,50,l)
     t+='<rect x="8" y="164" width="374" height="32" fill="#050505" stroke="#3a3833"/>'

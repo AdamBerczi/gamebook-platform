@@ -300,16 +300,11 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 - Multi-enemy: target selection step inserted after confirm
 - Replaces the old random 2d6 roll mechanic
 
-### Save / Load system
-- **One save per book** (`saveGame()` overwrites it; older multi-save lists are reduced to the newest per book on read, the raw old list is kept once in `hk_saves_backup`). HUD button `quick` (lightning icon, bottom bar) calls `quickSave()`; defeat and ending screens offer "Mentés betöltése".
-- **Completed books**: reaching section 300 stores the book id in `localStorage.hk_completed`; the menu card is greyed with a ✓ badge.
-- (older notes below)
-- Sidebar button opens modal
-- Save: type a name (pre-filled with current section), click Mentés
-- Saves stored in `localStorage` key `hk_saves` (max 10 slots, newest first)
-- Each slot records: name, bookId, bookTitle, section, timestamp, full character + inventory
-- Load: click Betöltés on any slot (only works if matching book is loaded)
-- Delete: click Törlés on any slot
+### Save system
+- **No manual saves.** One save per book in `localStorage.hk_saves` (`saveGame()` overwrites it; the raw old multi-save list is kept once in `hk_saves_backup`). `autoSave()` runs on every `renderSection`, and on `pagehide` / tab hidden (not mid-fight). The HUD / sidebar "Mentés és kilépés" button (`saveAndExit()`) saves and returns to the book list, where "Folytatás" resumes.
+- `saveGame()` refuses to write after a defeat, a lost party or an ending, so a finished game never overwrites a playable save. Saves carry `dm` and `party`.
+- Starting a new game over an existing save asks for confirmation; the old save is replaced when section 1 opens. Defeat and ending screens offer "Mentés betöltése".
+- **Completed books**: reaching the final section stores the book id in `localStorage.hk_completed`; the menu card is greyed with a ✓ badge.
 
 ### Luck test system
 - Detects `has_luck_test` sections, shows 2d6 roll UI
