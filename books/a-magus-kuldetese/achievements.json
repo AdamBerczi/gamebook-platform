@@ -1,0 +1,75 @@
+{
+ "book_id": "a-magus-kuldetese",
+ "achievements": [
+  {
+   "id": "troll",
+   "title": "Tűz a trollnak",
+   "desc": "Győzd le a barlangi trollt.",
+   "icon": "🔥",
+   "spoiler": false,
+   "when": {
+    "win": "Troll"
+   }
+  },
+  {
+   "id": "vampir",
+   "title": "Vérivó",
+   "desc": "Győzd le a vámpírt a kis koporsóból.",
+   "icon": "🧛",
+   "spoiler": false,
+   "when": {
+    "win": "Vámpír"
+   }
+  },
+  {
+   "id": "lovag",
+   "title": "Gödör a válasz",
+   "desc": "Fejtsd meg az öreg rejtvényét, és győzd le a koronaőr lovagot.",
+   "icon": "👑",
+   "spoiler": true,
+   "when": {
+    "win": "Lovag"
+   }
+  },
+  {
+   "id": "halallovag",
+   "title": "A halállovag bukása",
+   "desc": "Győzd le a Halállovagot a keresztek termében.",
+   "icon": "💀",
+   "spoiler": true,
+   "when": {
+    "win": "Halállovag"
+   }
+  },
+  {
+   "id": "korona",
+   "title": "A korona viselője",
+   "desc": "Tedd a fejedre a fekete koronát.",
+   "icon": "🪄",
+   "spoiler": true,
+   "when": {
+    "visit": 125
+   }
+  },
+  {
+   "id": "kurt",
+   "title": "Migafren barátja",
+   "desc": "Szerezd meg a hófehér csontkürtöt.",
+   "icon": "🐯",
+   "spoiler": false,
+   "when": {
+    "item": "Csontkürt"
+   }
+  },
+  {
+   "id": "vege",
+   "title": "A küldetés vége",
+   "desc": "Vidd végig Elmérna küldetését, és érd el az utolsó fejezetet.",
+   "icon": "🏆",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}
