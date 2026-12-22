@@ -5800,31 +5800,9 @@
           "target": 256
         }
       ],
-      "enemies": [
-        {
-          "name": "A nő",
-          "eletero": 18,
-          "tamadasi_kepesseg": 10,
-          "vedettsegi_szint": 14,
-          "damage": "1-6"
-        },
-        {
-          "name": "A csatabárdos",
-          "eletero": 22,
-          "tamadasi_kepesseg": 15,
-          "vedettsegi_szint": 14,
-          "damage": "4-9"
-        },
-        {
-          "name": "A törött orrú",
-          "eletero": 19,
-          "tamadasi_kepesseg": 13,
-          "vedettsegi_szint": 14,
-          "damage": "2-7"
-        }
-      ],
+      "enemies": [],
       "is_ending": false,
-      "has_combat": true,
+      "has_combat": false,
       "has_luck_test": false,
       "events": [
         {

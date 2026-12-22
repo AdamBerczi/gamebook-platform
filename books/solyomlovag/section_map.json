@@ -4161,7 +4161,7 @@
     },
     "269": {
       "flags": [
-        "combat"
+        "normal"
       ],
       "reachable": true,
       "choices": [
@@ -4171,24 +4171,7 @@
         147,
         289
       ],
-      "issues": [],
-      "enemies": [
-        {
-          "name": "A nő",
-          "hp": 18,
-          "damage": "1-6"
-        },
-        {
-          "name": "A csatabárdos",
-          "hp": 22,
-          "damage": "4-9"
-        },
-        {
-          "name": "A törött orrú",
-          "hp": 19,
-          "damage": "2-7"
-        }
-      ]
+      "issues": []
     },
     "270": {
       "flags": [

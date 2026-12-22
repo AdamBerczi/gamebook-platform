@@ -1,0 +1,75 @@
+{
+ "book_id": "solyomlovag",
+ "achievements": [
+  {
+   "id": "sarkany",
+   "title": "Sárkányölő",
+   "desc": "Győzd le a sárkányt a tisztáson.",
+   "icon": "🐲",
+   "spoiler": false,
+   "when": {
+    "win": "Sárkány"
+   }
+  },
+  {
+   "id": "torpe-szellem",
+   "title": "Törpe király átka",
+   "desc": "Győzd le a törpe sír szellemét.",
+   "icon": "👻",
+   "spoiler": false,
+   "when": {
+    "win": "Törpe szellem"
+   }
+  },
+  {
+   "id": "emlekfalo",
+   "title": "Az emlékeid a tieid",
+   "desc": "Győzd le az Emlékfalót, mielőtt kiszívja az elmédet.",
+   "icon": "🧠",
+   "spoiler": true,
+   "when": {
+    "win": "Emlékfaló"
+   }
+  },
+  {
+   "id": "rosvan",
+   "title": "Kígyódémon",
+   "desc": "Győzd le Rosvant, a kígyódémont.",
+   "icon": "🐍",
+   "spoiler": false,
+   "when": {
+    "win": "Rosvan"
+   }
+  },
+  {
+   "id": "sarkany-pecset",
+   "title": "Sárkány barátja",
+   "desc": "Szerezd meg a lila köpenyes mágus sárkány pecsétjét.",
+   "icon": "🔏",
+   "spoiler": false,
+   "when": {
+    "item": "Sárkány pecsét"
+   }
+  },
+  {
+   "id": "aspis",
+   "title": "Aspis bukása",
+   "desc": "Győzd le Aspist, a kígyómágust.",
+   "icon": "⚔",
+   "spoiler": true,
+   "when": {
+    "win": "Aspis"
+   }
+  },
+  {
+   "id": "solyomlovag",
+   "title": "Sólyomlovag",
+   "desc": "Szerezd vissza a kardot és fejezd be a kalandot.",
+   "icon": "🦅",
+   "spoiler": true,
+   "when": {
+    "visit": 300
+   }
+  }
+ ]
+}

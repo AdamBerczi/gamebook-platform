@@ -138,6 +138,7 @@ b.set_enemies(286, foe("Katona 1.", 16, 12, 13, "1-6"), foe("Katona 2.", 16, 12,
 b.set_enemies(245, foe("Majomember", 26, 16, 13, "1-6"))
 # sec 293: the printed link is "talk" (105) or "attack" (197); 293 itself is only the surprise, not a fight
 b.sec(293).update({"has_combat": False, "enemies": []})
+b.sec(269).update({"has_combat": False, "enemies": []})   # only lists the companions' stats
 
 # ── Special rules ────────────────────────────────────────────────────────────
 b.events(5, combat({"type": "no_magic", "target": "Törpe szellem"}))
