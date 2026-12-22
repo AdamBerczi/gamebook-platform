@@ -3582,10 +3582,16 @@ function saveGame() {
     dm:        !!state.dm,
     party:     state.party ? JSON.parse(JSON.stringify(state.party)) : null,
   };
-  // A fight in progress is not saved: take its temporary penalties off again (they are re-applied when the fight restarts)
-  for (const [stat, amount] of Object.entries(state.combat?.tempPenalties || {}))
-    slot.character.current[stat] = (slot.character.current[stat] || 0) + amount;
-  if (!state.party && state.combat?.playerAttackBonus) slot.character.current.tamadasi_kepesseg -= state.combat.playerAttackBonus;
+  // A fight in progress is not saved: take its temporary penalties off again (they are re-applied when the fight restarts).
+  // In party mode the saved hero is the one that carries the penalty, and loading restores the party, not slot.character.
+  if (state.combat && state.combat.phase !== 'ended') {
+    const idx = Math.max(0, allHeroes().indexOf(state.combat.penaltyOwner || state.character));
+    const target = slot.party?.heroes?.[idx] || slot.character;
+    for (const [stat, amount] of Object.entries(state.combat.tempPenalties || {}))
+      target.current[stat] = (target.current[stat] || 0) + amount;
+    if (!state.party && state.combat.playerAttackBonus) target.current.tamadasi_kepesseg -= state.combat.playerAttackBonus;
+    if (slot.party) slot.character = JSON.parse(JSON.stringify(slot.party.heroes[slot.party.active]));
+  }
   try {
     putSaves([slot, ...getSaves().filter(s => s.bookId !== slot.bookId)]);
   } catch { alert('A mentés nem sikerült (a böngésző tárhelye megtelt vagy le van tiltva).'); return false; }
@@ -3594,6 +3600,8 @@ function saveGame() {
 
 // There is no manual save: progress is written on every section, when the tab is hidden or closed,
 // and by "Mentés és kilépés". Finished or lost games never overwrite a playable save (see saveGame).
+function fightActive() { return !!state.combat && state.combat.phase !== 'ended'; }
+
 function autoSave() {
   if (!document.getElementById('screen-game').classList.contains('active') || !bookMeta || !sections) return false;
   return saveGame();
@@ -3601,7 +3609,7 @@ function autoSave() {
 
 function saveAndExit() {
   if (!document.getElementById('screen-game').classList.contains('active') || isTerminalSaveSection() || partyAllDown() ||
-      state.combat || saveGame()) showScreen('menu');
+      fightActive() || saveGame()) showScreen('menu');
 }
 
 // Saves made before an item got a slot (helmet, ring, amulet, shield, armour): the item already counts
@@ -3757,7 +3765,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-new-game')?.addEventListener('click', saveAndExit);
   // Closing or backgrounding the tab keeps the latest state, except in the middle of a fight
   // (the fight would restart from full foes, so the save from entering the section stands).
-  const saveOnHide = () => { if (!state.combat) autoSave(); };
+  const saveOnHide = () => { if (!fightActive()) autoSave(); };
   window.addEventListener('pagehide', saveOnHide);
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveOnHide(); });
   window.addEventListener('storage', event => {
