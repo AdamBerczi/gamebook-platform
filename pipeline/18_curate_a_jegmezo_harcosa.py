@@ -75,7 +75,7 @@ b.requires(161, 188, absent=HORNS)
 b.events(155, gain({"name": CUBS, "note": "Két kicsiny jegesmedve-bocs"}))
 b.events(265, lose(CUBS))
 b.requires(189, 115, req=[CUBS])
-b.events(259, gain({"name": BEAK, "note": "A legyőzött óriás bagoly csőre, bizonyíték a Baglyok főnökének"}))
+b.events(259, {**gain({"name": BEAK, "note": "A legyőzött óriás bagoly csőre, bizonyíték a Baglyok főnökének"}), "optional": True})
 b.requires(259, 291, req=[BEAK])
 b.requires(259, 40, absent=[BEAK])
 b.events(158, gain({"name": TIP, "note": "Tudod, hogyan hatástalaníthatók a Jégtorony csapdái"}))
@@ -89,16 +89,14 @@ AXE = {"name": "Mágikus csatabárd", "stat_bonus": {"tamadasi_kepesseg": 4}, "n
 b.events(42, gain(PLATE))
 b.events(84, gain(AXE))
 b.events(106, gain(PLATE), gain(AXE))
-FIRE = {"name": RING_FIRE, "slot": "ring", "note": "A tűz szimbólumával: megvéd a forró víztől"}
+FIRE = {"name": RING_FIRE, "slot": "ring", "no_auto_equip": True, "note": "A tűz szimbólumával: megvéd a forró víztől"}
 b.events(262, gain(FIRE),
          gain({"name": "Gyógyital", "note": "2d6 életerőpontot gyógyít"}),
          gain({"name": "Szerencseital", "note": "1-6 szerencsepontot ad vissza (a játék nem kezeli)"}))
-b.requires(52, 179, req=[RING_FIRE])
-b.requires(52, 91, absent=[RING_FIRE])
-b.requires(272, 179, req=[RING_FIRE])
-b.requires(272, 91, absent=[RING_FIRE])
-b.requires(197, 170, req=[RING_FIRE])
-b.requires(197, 45, absent=[RING_FIRE])
+for n, yes, no in [(52, 179, 91), (272, 179, 91), (197, 170, 45)]:
+    a, z = b.choice(n, yes), b.choice(n, no)
+    a.pop("requires", None); z.pop("requires_absent", None)
+    a["requires_equipped"] = [RING_FIRE]; z["requires_unequipped"] = [RING_FIRE]; z["keep_open"] = True
 b.events(64, gain({"name": RING_GUARD, "slot": "ring", "damage_reduction": 2,
                    "note": "Minden sebzésből 2 pontot levonhatsz, amíg viseled"}))
 b.events(92, gain({"name": "Gyógykenőcs", "note": "2d6 életerőpontot gyógyít"}))
@@ -187,4 +185,6 @@ for n, t in LOSE.items():
     else:
         c["defeat"] = True
 
+b.add_choice(48, "Ha megpróbálod kinyitni,", 279, index=0)
+b.add_choice(100, "Ha megpróbálod kinyitni,", 208)
 b.save()

@@ -2647,7 +2647,8 @@
           "target": 162,
           "requires": [
             "Madártoll"
-          ]
+          ],
+          "bypass_luck": true
         }
       ],
       "enemies": [],

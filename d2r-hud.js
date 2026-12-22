@@ -157,7 +157,7 @@
     if (['weapon', 'shield', 'armor', 'helmet', 'ring', 'amulet'].includes(item.slot)) return item.slot;
     if (['potion', 'gyorsito'].includes(action?.type)) return 'potion';
     if (action?.type === 'food') return 'food';
-    if (/arany|pénz/i.test(item.name)) return 'gold';
+    if (['Aranypénz','Ezüstpénz'].includes(item.name)) return 'gold';
     if (/kulcs/i.test(item.name)) return 'key';
     return 'item';
   }

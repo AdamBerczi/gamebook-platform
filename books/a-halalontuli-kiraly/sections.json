@@ -63,7 +63,8 @@
               "item": "Különleges páncél",
               "note": "Minden téged ért sebzésből 2 pontot elnyel",
               "slot": "armor",
-              "damage_reduction": 2
+              "damage_reduction": 2,
+              "magic_damage_reduction": 2
             }
           ]
         }

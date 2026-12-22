@@ -82,6 +82,13 @@ def main():
 
     # ── A Démon Szeme ────────────────────────────────────────────────────────
     path, d = load('a-demon-szeme')
+    for ev in section(d, 101).get("events", []):
+        if ev.get("kind") == "ITEM_GAIN":
+            for i in ev.get("items", []):
+                if i.get("name") == "Arany maszk": i["use_section"] = 151
+    evs = section(d, 151).setdefault("events", [])
+    if not any(e.get("kind") == "ITEM_LOSE" and "Arany maszk" in e.get("items", []) for e in evs):
+        evs.append({"kind": "ITEM_LOSE", "timing": "on_enter", "items": ["Arany maszk"]})
     for sid in (12, 86, 209, 257, 272):
         add_rule(section(d, sid), {'type': 'enemy_magic', 'target': 'Élőhalott öregember', 'mp': 30})
     add_rule(section(d, 125), {'type': 'enemy_magic', 'target': 'Halálhozó', 'mp': 20})

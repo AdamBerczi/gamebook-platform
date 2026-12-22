@@ -6,7 +6,8 @@
       "description": "Fizikai állapot. Ha nullára csökken, meghaltál.",
       "roll": "4d6 + 10",
       "min": 14,
-      "max": 34
+      "max": 34,
+      "reroll_ones_first": 4
     },
     "tamadasi_kepesseg": {
       "label": "Támadási képesség",
@@ -104,9 +105,10 @@
     },
     {
       "item": "Kard",
-      "note": "2-12 veszteséget okoz (hatosnál újradobható, lásd az Előzményeket)",
+      "note": "2d6 veszteség; ha az első két dobás egyike 6, még egyszer 2d6 hozzáadódik.",
       "slot": "weapon",
-      "damage": "2-12"
+      "damage": "2-12",
+      "bonus_damage_on_six": true
     },
     {
       "item": "Aranypénz",
@@ -116,6 +118,26 @@
       "item": "Ezüstpénz",
       "quantity": 5,
       "note": "1 arany = 10 ezüst"
+    },
+    {
+      "item": "Facövekek",
+      "quantity": 1
+    },
+    {
+      "item": "Tűzszerszám",
+      "quantity": 1
+    },
+    {
+      "item": "Sátor",
+      "quantity": 1
+    },
+    {
+      "item": "Kötél",
+      "quantity": 1
+    },
+    {
+      "item": "Zsineg",
+      "quantity": 1
     }
   ],
   "combat": {

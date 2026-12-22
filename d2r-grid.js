@@ -62,8 +62,9 @@ function initGridInventory() {
   const MIN_ROWS = 6, COLS = 10;
   const SLOT_LABEL = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak', ring: 'Gyűrű', amulet: 'Amulett' };
   const STAT_SHORT = { eletero: 'Életerő', tamadasi_kepesseg: 'Támadási képesség', vedettsegi_szint: 'Védettségi szint', szerencse: 'Szerencse', 'varazserő': 'Varázserő' };
-  const isGold = it => /arany|pénz/i.test(it.name);
-  let lastItemTap = 0, rows = MIN_ROWS, drag = null, tipEl = null, hlEl = null, busy = false;
+  const coinType = it => it.name === 'Aranypénz' ? 'gold' : it.name === 'Ezüstpénz' ? 'silver' : null;
+  const isCoin = it => Boolean(coinType(it));
+  let rows = MIN_ROWS, drag = null, tipEl = null, hlEl = null, busy = false;
 
   document.body.insertAdjacentHTML('afterbegin', DEFS);
 
@@ -117,7 +118,7 @@ function initGridInventory() {
     const c = state.character;
     c.layout = c.layout || {};
     const bagItems = [];
-    c.inventory.forEach((it, idx) => { if (!isGold(it) && !isEquipped(it)) bagItems.push({ it, idx }); });
+    c.inventory.forEach((it, idx) => { if (!isCoin(it) && !isEquipped(it)) bagItems.push({ it, idx }); });
     const occ = new Set();
     const fits = (x, y, w, h) => { if (x < 0 || y < 0 || x + w > COLS) return false; for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (occ.has(j * COLS + i)) return false; return true; };
     const take = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) occ.add(j * COLS + i); };
@@ -175,6 +176,8 @@ function initGridInventory() {
     if (it.qty > 1) { const q = document.createElement('span'); q.className = 'gi-q'; q.textContent = it.qty; b.append(q); }
     b.setAttribute('aria-label', it.name + (it.qty > 1 ? ` ×${it.qty}` : '') + (isEquipped(it) ? ', felszerelve' : ''));
     b.addEventListener('pointerdown', e => startDrag(e, idx, b));
+    // Only suppress the item’s own bubbling synthetic click, not the next intentional tap.
+    b.addEventListener('click', e => e.stopPropagation());
     b.addEventListener('contextmenu', e => { e.preventDefault(); quick(idx); });
     b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(e, it); });
     b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') moveTip(e); });
@@ -217,7 +220,8 @@ function initGridInventory() {
     const stats = (typeof rules === 'object' && rules?.stats) || {};
     const bonus = k => (typeof wornStatBonus === 'function' ? wornStatBonus(k) : 0);
     const race = typeof rules === 'object' && rules?.races?.[c.race]?.label;
-    const gold = c.inventory.filter(isGold).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+    const coinCount = type => c.inventory.filter(i => coinType(i) === type).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+    const gold = coinCount('gold'), silver = coinCount('silver');
     const dmgRed = typeof sumActive === 'function' ? sumActive('damage_reduction') : 0;
     const dmg = typeof getEquippedWeaponDamage === 'function' ? getEquippedWeaponDamage() : '';
     const eq = Object.values(c.equipped || {}).filter(Boolean).length;
@@ -247,6 +251,7 @@ function initGridInventory() {
     }
     el('hr');
     const g = el('div', 'gi-gold'); el('span', '', 'Arany', g); el('b', '', String(gold), g);
+    const s = el('div', 'gi-gold'); el('span', '', 'Ezüst', s); el('b', '', String(silver), s);
   }
 
   // ── Tooltip ──────────────────────────────────────────────────────────────
@@ -296,7 +301,6 @@ function initGridInventory() {
   const rowsOK = (y, h) => y + h <= rows + 3;
 
   function dropOn(el) {
-    if (performance.now() - lastItemTap < 500) return; // the click that follows a tap on an item
     const idx = selectedIndex();
     if (idx < 0) return;
     const ok = el.dataset.slot ? moveTo(idx, { slot: el.dataset.slot }) : moveTo(idx, { x: +el.dataset.x, y: +el.dataset.y });
@@ -338,7 +342,7 @@ function initGridInventory() {
     const onUp = ev => {
       window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
       if (!started) { // a tap: select, or move the selected item here
-        if (ev.type === 'pointerup') { lastItemTap = performance.now(); select(idx); }
+        if (ev.type === 'pointerup') { select(idx); }
         return;
       }
       const d = drag; d.g.remove(); clearTarget(); drag = null;

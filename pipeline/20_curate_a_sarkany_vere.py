@@ -57,7 +57,8 @@ b.events(83, hp(-2, reason="az ajtó szikrái"))
 for n in (40, 258):
     b.events(n, hp(10, reason="a nő üvegcséje"),
              gain({"item": "Védelem gyűrűje", "note": "A harcokban minden találatnál 3 ponttal kevesebb sebet kapsz",
-                   "slot": "ring", "damage_reduction": 3}))
+                   "slot": "ring", "damage_reduction": 3}),
+             gain({"item": "Harcos nő kardja", "slot": "weapon", "damage": "3-8", "note": "A harcos nő fegyvere: 3–8 ÉP sebzés."}))
 b.events(135, b.rest_to_base("eletero", "szerencse"), gain({"item": CHEESE, "quantity": 2,
          "note": "Az életerődet és a szerencséd az eredeti értékre állítja vissza (2 alkalom)"}))
 b.events(194, b.rest_to_base("eletero", "szerencse"))
@@ -96,13 +97,15 @@ for n, hit, miss in [(4, 261, 193), (52, 261, 193), (155, 261, 193), (183, 261, 
     b.requires(n, hit, req=[FLASK])
     b.requires(n, miss, absent=[FLASK])
 b.requires(176, 114, req=[FLASK])
+b.requires(176, 153, req=[CLOVER]); b.requires(176, 81, req=[MEDAL])
+b.choice(203, 176)["requires_any"] = [CLOVER, MEDAL, FLASK]
 b.requires(50, 33, req=[OINT]); b.requires(50, 190, absent=[OINT])
 for n, t in [(8, 171), (23, 171), (104, 171), (230, 297), (233, 198), (234, 297), (247, 198), (268, 198)]:
     b.requires(n, t, req=[FEATHER])
 for n, t in [(23, 104), (104, 55), (233, 44), (234, 105), (247, 65), (268, 44)]:
-    b.requires(n, t, absent=[FEATHER])
+    b.choice(n, t).pop("requires_absent", None); b.choice(n, t)["keep_open"] = True
 b.requires(65, 22, req=[FALCON]); b.requires(65, 253, absent=[FALCON])
-b.requires(105, 63, req=[FALCON]); b.requires(105, 149, absent=[FALCON])
+b.requires(105, 63, req=[FALCON]); b.choice(105, 149).pop("requires_absent", None); b.choice(105, 149)["keep_open"] = True
 for n, t in [(107, 53), (124, 53), (138, 256), (162, 256)]:
     b.requires(n, t, req=[CLAWS])
 b.requires(39, 223, req=[MEDAL]); b.requires(39, 185, absent=[MEDAL])
@@ -117,13 +120,17 @@ b.requires(165, 67, req=[CARPET]); b.requires(165, 86, absent=[CARPET])
 b.requires(215, 245, req=["Sebesült sólyom"]); b.requires(215, 52, absent=["Sebesült sólyom"])
 for n, t, alt in [(28, 141, 79), (258, 289, 43)]:
     b.choice(n, t)["requires_any"] = POTIONS
-    b.requires(n, alt, absent=POTIONS)
-b.events(68, gain({"item": "Sebesült sólyom", "note": "Sebesült sólyom, a vénember fia"}))
+    b.choice(n, t)["consume_any"] = POTIONS
+    b.choice(n, alt).pop("requires_absent", None); b.choice(n, alt)["keep_open"] = True
+b.choice(176, 296).pop("requires_absent", None); b.choice(176, 296)["keep_open"] = True
+b.events(28, gain({"item": "Sebesült sólyom", "note": "Sebesült sólyom, a vénember fia"}))
 b.events(258, gain({"item": "Sebesült sólyom", "note": "Sebesült sólyom, a vénember fia"}))
-b.events(43, lose("Sebesült sólyom"))
+for n in (43, 79, 160, 245, 289, 203):
+    b.events(n, lose("Sebesült sólyom"))
 b.requires(270, 239, req=[DRING])
 # the three keys: the door of sec 106 and the "three different keys" death of secs 87 / 276
 b.requires(106, 270, req=[K_ICE, K_SAND, K_SILVER])
+c = b.choice(106, 206); c.pop("requires_absent", None); c["requires_not_all"] = [K_ICE, K_SAND, K_SILVER]; c["keep_open"] = True
 for n in (87, 276):
     b.requires(n, 47, req=[K_ICE, K_SAND, K_SILVER])
 

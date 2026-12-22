@@ -157,7 +157,7 @@
   const origLoadSection = loadSection;
   loadSection = function (id, opts = {}) {
     if (!state.party) return origLoadSection(id, opts);
-    const kitForOthers = id === 1 && !opts.restore && !state.history.includes(1) && rules.starting_equipment?.length;
+    const kitForOthers = id === (rules.start_section || 1) && !opts.restore && !state.history.includes(id) && rules.starting_equipment?.length;
     diceAuto++;
     try { origLoadSection(id, opts); } finally { diceAuto--; }
     if (kitForOthers) {
