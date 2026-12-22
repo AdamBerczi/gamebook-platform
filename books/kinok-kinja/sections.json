@@ -4116,7 +4116,8 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [],
+      "repeat_combat": true
     },
     "168": {
       "id": 168,
