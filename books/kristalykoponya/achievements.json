@@ -1,0 +1,75 @@
+{
+ "book_id": "kristalykoponya",
+ "achievements": [
+  {
+   "id": "krokodilasszony",
+   "title": "A mocsár úrnője",
+   "desc": "Győzd le a krokodilasszonyt a tó partján.",
+   "icon": "🐊",
+   "spoiler": false,
+   "when": {
+    "win": "Krokodilasszony"
+   }
+  },
+  {
+   "id": "yamahrin",
+   "title": "Yamahrin bukása",
+   "desc": "Végezz a szarvas démonnal az üregben.",
+   "icon": "👹",
+   "spoiler": false,
+   "when": {
+    "win": "Yamahrin"
+   }
+  },
+  {
+   "id": "behemot",
+   "title": "Behemót a mocsárban",
+   "desc": "Győzd le a mocsári óriást.",
+   "icon": "🦣",
+   "spoiler": true,
+   "when": {
+    "win": "Behemót"
+   }
+  },
+  {
+   "id": "rejtvenyek",
+   "title": "A Rémkirály vendége",
+   "desc": "Válaszolj helyesen mindhárom találós kérdésre.",
+   "icon": "🔮",
+   "spoiler": true,
+   "when": {
+    "visit": 213
+   }
+  },
+  {
+   "id": "oltar",
+   "title": "Az oltár áldása",
+   "desc": "Hozd vissza mindhárom hiányzó oltárkövet a szentélybe.",
+   "icon": "🗿",
+   "spoiler": true,
+   "when": {
+    "visit": 99
+   }
+  },
+  {
+   "id": "golemek",
+   "title": "Elveszett varázslat",
+   "desc": "Szerezd meg a Gólemek Könyvét.",
+   "icon": "📖",
+   "spoiler": true,
+   "when": {
+    "item": "Gólemek Könyve"
+   }
+  },
+  {
+   "id": "kristalykoponya",
+   "title": "Kristálykoponya",
+   "desc": "Szerezd meg a Kristálykoponyát és szabadulj meg a megbízóidtól.",
+   "icon": "💀",
+   "spoiler": false,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}
