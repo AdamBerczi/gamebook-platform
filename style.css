@@ -1945,3 +1945,8 @@ body.dm-flipped { transform: rotate(180deg); transform-origin: center center; he
 .dice-pad-actions [data-act=ok] { flex: 1.4; }
 .dice-pad-overlay .dice-key { background: #3a2d1b none; box-shadow: none; text-shadow: none; }
 .dice-pad-overlay .dice-key:active:not(:disabled) { background: #6b4a1e none; }
+
+/* allies fighting at your side (Sólyomlovag 195) */
+.combat-allies { margin: .4rem 0 .6rem; padding: .4rem .6rem; border: 1px dashed rgba(120,200,120,.5); border-radius: 6px; }
+.combat-allies-title { font-size: .75rem; opacity: .8; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .2rem; }
+.combat-allies .combatant { margin: .3rem 0; }
