@@ -507,8 +507,9 @@ function showPrologue() {
 
   const btn = document.createElement('button');
   btn.className = 'choice-btn';
-  btn.innerHTML = `<span>Kaland kezdése</span><span class="choice-arrow">→ 1</span>`;
-  btn.addEventListener('click', () => loadSection(1));
+  const startSec = rules?.start_section || 1;
+  btn.innerHTML = `<span>Kaland kezdése</span><span class="choice-arrow">→ ${startSec}</span>`;
+  btn.addEventListener('click', () => loadSection(startSec));
   choices.appendChild(btn);
 
   wrap.classList.add('visible');
@@ -951,7 +952,7 @@ function loadSection(id, opts = {}) {
   if (state.flags) state.flags.bloodBurning = false;
   if (!data) { showSectionError(id); return; }
   state.currentSection = id;
-  if (id === FINAL_SECTION) markBookCompleted(bookMeta?.id);
+  if (id === (rules?.final_section || FINAL_SECTION)) markBookCompleted(bookMeta?.id);
   if (!restore) state.history.push(id);
   const firstVisit = !restore && state.history.filter(x => x === id).length === 1;
   if (firstVisit && data.gold_cost) deductGold(data.gold_cost);
@@ -1335,7 +1336,9 @@ function renderChoices(container, choices) {
 const HU_ALPHA_ORDER = ['A','Á','B','C','D','E','É','F','G','H','I','Í','J','K','L','M','N','O','Ó','Ö','Ő','P','Q','R','S','T','U','Ú','Ü','Ű','V','W','X','Y','Z'];
 
 function renderPuzzleBlock(container, data) {
-  const key        = rules?.puzzle_key || {};
+  let key          = rules?.puzzle_key || {};
+  // puzzle_unit_value: every letter counts the same (e.g. "count the letters of the name")
+  if (data.puzzle_unit_value !== undefined) key = Object.fromEntries(Object.keys(key).map(l => [l, data.puzzle_unit_value]));
   const failTarget = data.puzzle_fail_target ?? null;
   const multiplier = data.puzzle_multiplier ?? 1;
   const prevSection = state.history.length >= 2 ? state.history[state.history.length - 2] : null;
@@ -1383,7 +1386,7 @@ function renderPuzzleBlock(container, data) {
     navDiv.innerHTML  = '';
 
     // Navigate button — only when target is a valid in-book section
-    if (target >= 1 && target <= 300 && sections.sections[String(target)]) {
+    if (target >= 1 && target <= (sections.total_sections || 300) && sections.sections[String(target)]) {
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
       btn.innerHTML = `<span>Lapozz a ${target}. szakaszra!</span><span class="choice-arrow">→ ${target}</span>`;
@@ -1832,6 +1835,7 @@ function renderCombatBlock(container, data) {
       if (rule.type === 'permanent_damage')  obj._permanentDamage = true;
       if (rule.type === 'fixed_weapon_damage') obj._fixedWeaponDamage = rule.amount; // weapon hits always do exactly this much (spells unaffected)
       if (rule.type === 'only_magic')        obj._onlyMagic = true;           // hurt only by spells or a magic weapon
+      if (rule.type === 'survive_rounds')    obj._surviveRounds = rule.rounds; // the fight ends in victory once the player has lived through this many rounds
       if (rule.type === 'yield_at_hp')       obj._yieldHp = rule.hp;          // gives up at or below this many HP
       if (rule.type === 'enemy_magic')       { obj._mp = rule.mp; obj._fleeNoMp = !!rule.flee_when_empty; obj._magicRounds = rule.rounds || null; } // rounds: 'odd' | 'even' = casts only on those rounds
       if (rule.type === 'auto_hit')          obj._autoHit = rule.amount;       // every round it hurts you for exactly this much, no attack roll
@@ -3047,6 +3051,11 @@ async function resolveAllEnemiesAttack() {
 
   await new Promise(r => setTimeout(r, 400));
   if (!combatIsCurrent(combat)) return;
+  if (livingEnemies().some(le => combat.enemies[le.idx]._surviveRounds && combat.round >= combat.enemies[le.idx]._surviveRounds)) {
+    addCombatLog('Túlélted a harcot!');
+    combatVictory();
+    return;
+  }
   if (combat._flipPending) {
     combat._flipPending = false;
     combat.enemyStarted = true;
@@ -3286,7 +3295,7 @@ const COMPLETED_KEY = 'hk_completed';
 const FINAL_SECTION = 300;
 
 function isValidSave(slot) {
-  return slot && typeof slot === 'object' && Number.isInteger(slot.section) && slot.section >= 1 && slot.section <= FINAL_SECTION &&
+  return slot && typeof slot === 'object' && Number.isInteger(slot.section) && slot.section >= 1 && slot.section <= 999 &&
     slot.character?.current && Array.isArray(slot.character.inventory) && Array.isArray(slot.history);
 }
 
@@ -3424,7 +3433,7 @@ function loadSave(slot) {
   // Saves made before the spelling fix call the spellbook 'Varázskőnyv'
   for (const it of state.character.inventory) if (it.name === 'Varázskőnyv') it.name = 'Varázskönyv';
 
-  if (slot.section === FINAL_SECTION) markBookCompleted(bookMeta.id);
+  if (slot.section === (rules?.final_section || FINAL_SECTION)) markBookCompleted(bookMeta.id);
   buildGameSidebar();
   closeModal('saveload-modal');
   showScreen('game');

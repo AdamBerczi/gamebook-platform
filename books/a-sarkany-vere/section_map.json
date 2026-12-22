@@ -1,0 +1,4493 @@
+{
+  "book_id": "a-sarkany-vere",
+  "generated": "2026-12-22",
+  "summary": {
+    "total_sections": 302,
+    "reachable": 302,
+    "unreachable": 0,
+    "unexpected_dead_ends": 0,
+    "combat_missing_stats": 0,
+    "sections_with_issues": 1
+  },
+  "issue_index": {
+    "unreachable": [],
+    "unexpected_dead_ends": [],
+    "combat_missing_enemy_stats": [],
+    "all_sections_with_issues": {
+      "24": [
+        "no_incoming_edges"
+      ]
+    }
+  },
+  "sections": {
+    "1": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        161
+      ],
+      "incoming": [
+        265
+      ],
+      "issues": []
+    },
+    "2": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        260
+      ],
+      "issues": []
+    },
+    "3": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        209
+      ],
+      "incoming": [
+        149
+      ],
+      "issues": []
+    },
+    "4": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        261,
+        193
+      ],
+      "incoming": [
+        145
+      ],
+      "issues": []
+    },
+    "5": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        142
+      ],
+      "issues": []
+    },
+    "6": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [
+        273
+      ],
+      "incoming": [
+        48
+      ],
+      "issues": []
+    },
+    "7": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        159,
+        95
+      ],
+      "incoming": [
+        235
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Kőszobor",
+          "hp": 30,
+          "damage": "2-12"
+        }
+      ]
+    },
+    "8": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        48,
+        171,
+        123
+      ],
+      "incoming": [
+        34,
+        213
+      ],
+      "issues": []
+    },
+    "9": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        208
+      ],
+      "incoming": [
+        246
+      ],
+      "issues": []
+    },
+    "10": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        169,
+        266
+      ],
+      "incoming": [
+        150,
+        204,
+        259
+      ],
+      "issues": []
+    },
+    "11": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        300,
+        219
+      ],
+      "incoming": [
+        180,
+        278
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Kecskepásztor",
+          "hp": 20,
+          "damage": "1-6"
+        }
+      ]
+    },
+    "12": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        286
+      ],
+      "issues": []
+    },
+    "13": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        235,
+        159
+      ],
+      "incoming": [
+        197
+      ],
+      "issues": []
+    },
+    "14": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        156,
+        299
+      ],
+      "incoming": [
+        283
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Farkasember",
+          "hp": 25,
+          "damage": "4-9"
+        }
+      ]
+    },
+    "15": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        274,
+        87
+      ],
+      "incoming": [
+        118
+      ],
+      "issues": []
+    },
+    "16": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        61
+      ],
+      "incoming": [
+        300
+      ],
+      "issues": []
+    },
+    "17": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        298
+      ],
+      "issues": []
+    },
+    "18": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        151
+      ],
+      "issues": []
+    },
+    "19": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        42,
+        257,
+        61
+      ],
+      "incoming": [
+        188
+      ],
+      "issues": []
+    },
+    "20": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        83
+      ],
+      "issues": []
+    },
+    "21": {
+      "flags": [
+        "puzzle"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        134,
+        156
+      ],
+      "issues": []
+    },
+    "22": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        131,
+        97
+      ],
+      "incoming": [
+        65
+      ],
+      "issues": []
+    },
+    "23": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        171,
+        104
+      ],
+      "incoming": [
+        193,
+        261
+      ],
+      "issues": []
+    },
+    "24": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        32,
+        115
+      ],
+      "incoming": [],
+      "issues": [
+        "no_incoming_edges"
+      ]
+    },
+    "25": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        291,
+        212
+      ],
+      "incoming": [
+        107,
+        124
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Sámán",
+          "hp": 29,
+          "damage": "2-12"
+        }
+      ]
+    },
+    "26": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        77
+      ],
+      "incoming": [
+        267
+      ],
+      "issues": []
+    },
+    "27": {
+      "flags": [
+        "luck_test"
+      ],
+      "reachable": true,
+      "choices": [
+        152,
+        75
+      ],
+      "incoming": [
+        266
+      ],
+      "issues": []
+    },
+    "28": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        141,
+        79
+      ],
+      "incoming": [
+        40
+      ],
+      "issues": []
+    },
+    "29": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        61
+      ],
+      "incoming": [
+        257
+      ],
+      "issues": []
+    },
+    "30": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        150,
+        204
+      ],
+      "incoming": [
+        21
+      ],
+      "issues": []
+    },
+    "31": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        243,
+        82
+      ],
+      "incoming": [
+        59,
+        221
+      ],
+      "issues": []
+    },
+    "32": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        175,
+        298
+      ],
+      "incoming": [
+        24,
+        57,
+        115
+      ],
+      "issues": []
+    },
+    "33": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        230,
+        120
+      ],
+      "incoming": [
+        50
+      ],
+      "issues": []
+    },
+    "34": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        8
+      ],
+      "incoming": [
+        286
+      ],
+      "issues": []
+    },
+    "35": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        65
+      ],
+      "incoming": [
+        44
+      ],
+      "issues": []
+    },
+    "36": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        113,
+        205
+      ],
+      "incoming": [
+        61,
+        121,
+        288
+      ],
+      "issues": []
+    },
+    "37": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        107,
+        268
+      ],
+      "incoming": [
+        148
+      ],
+      "issues": []
+    },
+    "38": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        246
+      ],
+      "incoming": [
+        277
+      ],
+      "issues": []
+    },
+    "39": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        223,
+        185
+      ],
+      "incoming": [
+        161
+      ],
+      "issues": []
+    },
+    "40": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        160,
+        28
+      ],
+      "incoming": [
+        207
+      ],
+      "issues": []
+    },
+    "41": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        295,
+        179,
+        220,
+        62,
+        189,
+        251
+      ],
+      "incoming": [
+        62,
+        189,
+        220,
+        239,
+        251
+      ],
+      "issues": []
+    },
+    "42": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        300,
+        219
+      ],
+      "incoming": [
+        19
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Kecskepásztor",
+          "hp": 20,
+          "damage": "1-6"
+        }
+      ]
+    },
+    "43": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        103
+      ],
+      "incoming": [
+        258
+      ],
+      "issues": []
+    },
+    "44": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        35,
+        247
+      ],
+      "incoming": [
+        86,
+        233,
+        268,
+        284
+      ],
+      "issues": []
+    },
+    "45": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        277,
+        246
+      ],
+      "incoming": [
+        75,
+        152
+      ],
+      "issues": []
+    },
+    "46": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        96
+      ],
+      "incoming": [
+        122
+      ],
+      "issues": []
+    },
+    "47": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        87,
+        276
+      ],
+      "issues": []
+    },
+    "48": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        6,
+        94,
+        263,
+        255
+      ],
+      "incoming": [
+        8
+      ],
+      "issues": []
+    },
+    "49": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        64,
+        155
+      ],
+      "incoming": [
+        117
+      ],
+      "issues": []
+    },
+    "50": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        33,
+        190
+      ],
+      "incoming": [
+        234
+      ],
+      "issues": []
+    },
+    "51": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        254,
+        78
+      ],
+      "incoming": [
+        87,
+        125,
+        276
+      ],
+      "issues": []
+    },
+    "52": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        261,
+        193
+      ],
+      "incoming": [
+        215
+      ],
+      "issues": []
+    },
+    "53": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        165
+      ],
+      "incoming": [
+        107,
+        124
+      ],
+      "issues": []
+    },
+    "54": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        240
+      ],
+      "incoming": [
+        102
+      ],
+      "issues": []
+    },
+    "55": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        276
+      ],
+      "incoming": [
+        104
+      ],
+      "issues": []
+    },
+    "56": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        238,
+        90
+      ],
+      "incoming": [
+        129,
+        214,
+        290
+      ],
+      "issues": []
+    },
+    "57": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        229,
+        32
+      ],
+      "incoming": [
+        115
+      ],
+      "issues": []
+    },
+    "58": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        226
+      ],
+      "incoming": [
+        81,
+        153
+      ],
+      "issues": []
+    },
+    "59": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        31,
+        112
+      ],
+      "incoming": [
+        256,
+        262
+      ],
+      "issues": []
+    },
+    "60": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        115
+      ],
+      "incoming": [
+        109
+      ],
+      "issues": []
+    },
+    "61": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        36,
+        250
+      ],
+      "incoming": [
+        16,
+        19,
+        29,
+        130,
+        135,
+        154,
+        180,
+        188,
+        194,
+        254,
+        272,
+        278,
+        292
+      ],
+      "issues": []
+    },
+    "62": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        295,
+        41,
+        179,
+        220,
+        189,
+        251
+      ],
+      "incoming": [
+        41,
+        189,
+        220,
+        239,
+        251
+      ],
+      "issues": []
+    },
+    "63": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        126,
+        195
+      ],
+      "incoming": [
+        105
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Kapuőrző Démon",
+          "hp": 80,
+          "damage": "5-10"
+        }
+      ]
+    },
+    "64": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        49,
+        132
+      ],
+      "issues": []
+    },
+    "65": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        22,
+        253
+      ],
+      "incoming": [
+        35,
+        247
+      ],
+      "issues": []
+    },
+    "66": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        293,
+        192
+      ],
+      "incoming": [
+        113
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Rémkutya",
+          "hp": 10,
+          "damage": "1-6"
+        }
+      ]
+    },
+    "67": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        138,
+        221
+      ],
+      "incoming": [
+        165
+      ],
+      "issues": []
+    },
+    "68": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        207,
+        132
+      ],
+      "incoming": [
+        218
+      ],
+      "issues": []
+    },
+    "69": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        77
+      ],
+      "incoming": [
+        144
+      ],
+      "issues": []
+    },
+    "70": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        236,
+        128
+      ],
+      "incoming": [
+        158
+      ],
+      "issues": []
+    },
+    "71": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        129,
+        214,
+        290
+      ],
+      "issues": []
+    },
+    "72": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        281,
+        137
+      ],
+      "incoming": [
+        102
+      ],
+      "issues": []
+    },
+    "73": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [
+        239
+      ],
+      "incoming": [
+        270
+      ],
+      "issues": []
+    },
+    "74": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        264,
+        276
+      ],
+      "incoming": [
+        209
+      ],
+      "issues": []
+    },
+    "75": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        45,
+        238
+      ],
+      "incoming": [
+        27
+      ],
+      "issues": []
+    },
+    "76": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        236
+      ],
+      "issues": []
+    },
+    "77": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        201,
+        224
+      ],
+      "incoming": [
+        26,
+        69,
+        238
+      ],
+      "issues": []
+    },
+    "78": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        216,
+        163,
+        254
+      ],
+      "incoming": [
+        51
+      ],
+      "issues": []
+    },
+    "79": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        215
+      ],
+      "incoming": [
+        28
+      ],
+      "issues": []
+    },
+    "80": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        106,
+        287
+      ],
+      "incoming": [
+        136,
+        302
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Első kígyó",
+          "hp": 28,
+          "damage": "2-12"
+        },
+        {
+          "name": "Második kígyó",
+          "hp": 32,
+          "damage": "2-12"
+        }
+      ]
+    },
+    "81": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        58
+      ],
+      "incoming": [
+        114,
+        176
+      ],
+      "issues": []
+    },
+    "82": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        210,
+        139
+      ],
+      "incoming": [
+        31
+      ],
+      "issues": []
+    },
+    "83": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        279,
+        20
+      ],
+      "incoming": [
+        101,
+        140,
+        147,
+        301
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Ajtó",
+          "hp": 13,
+          "damage": "1-3"
+        }
+      ]
+    },
+    "84": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        249,
+        285
+      ],
+      "incoming": [
+        169
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Hószörny",
+          "hp": 36,
+          "damage": "3-8"
+        }
+      ]
+    },
+    "85": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        129,
+        208,
+        214
+      ],
+      "issues": []
+    },
+    "86": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        44
+      ],
+      "incoming": [
+        165
+      ],
+      "issues": []
+    },
+    "87": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        47,
+        169,
+        266,
+        51
+      ],
+      "incoming": [
+        15,
+        170,
+        196,
+        199
+      ],
+      "issues": []
+    },
+    "88": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        146,
+        119
+      ],
+      "incoming": [
+        110,
+        112,
+        158,
+        198,
+        210
+      ],
+      "issues": []
+    },
+    "89": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        164
+      ],
+      "incoming": [
+        200
+      ],
+      "issues": []
+    },
+    "90": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        166,
+        238
+      ],
+      "incoming": [
+        56
+      ],
+      "issues": []
+    },
+    "91": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        148
+      ],
+      "issues": []
+    },
+    "92": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        275,
+        178
+      ],
+      "incoming": [
+        216
+      ],
+      "issues": []
+    },
+    "93": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        196,
+        217
+      ],
+      "incoming": [
+        236
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Törpe",
+          "hp": 22,
+          "damage": "2-7"
+        }
+      ]
+    },
+    "94": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [
+        273
+      ],
+      "incoming": [
+        48
+      ],
+      "issues": []
+    },
+    "95": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        7,
+        197
+      ],
+      "issues": []
+    },
+    "96": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        242,
+        286
+      ],
+      "incoming": [
+        46,
+        187
+      ],
+      "issues": []
+    },
+    "97": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        22,
+        228
+      ],
+      "issues": []
+    },
+    "98": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        164
+      ],
+      "issues": []
+    },
+    "99": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        271,
+        120
+      ],
+      "incoming": [
+        103,
+        294
+      ],
+      "issues": []
+    },
+    "100": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        186
+      ],
+      "issues": []
+    },
+    "101": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        83,
+        241
+      ],
+      "incoming": [
+        159
+      ],
+      "issues": []
+    },
+    "102": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        54,
+        72
+      ],
+      "incoming": [
+        265
+      ],
+      "issues": []
+    },
+    "103": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        260,
+        99
+      ],
+      "incoming": [
+        43,
+        171,
+        201,
+        224,
+        226
+      ],
+      "issues": []
+    },
+    "104": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [
+        171,
+        55
+      ],
+      "incoming": [
+        23
+      ],
+      "issues": []
+    },
+    "105": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        63,
+        149
+      ],
+      "incoming": [
+        230,
+        234,
+        297
+      ],
+      "issues": []
+    },
+    "106": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        270,
+        206
+      ],
+      "incoming": [
+        80,
+        225
+      ],
+      "issues": []
+    },
+    "107": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        25,
+        124,
+        53
+      ],
+      "incoming": [
+        37
+      ],
+      "issues": []
+    },
+    "108": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        286
+      ],
+      "incoming": [
+        242
+      ],
+      "issues": []
+    },
+    "109": {
+      "flags": [
+        "luck_test"
+      ],
+      "reachable": true,
+      "choices": [
+        60,
+        269
+      ],
+      "incoming": [
+        298
+      ],
+      "issues": []
+    },
+    "110": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        88,
+        158
+      ],
+      "incoming": [
+        151
+      ],
+      "issues": []
+    },
+    "111": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        214
+      ],
+      "issues": []
+    },
+    "112": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        88,
+        158
+      ],
+      "incoming": [
+        59,
+        221
+      ],
+      "issues": []
+    },
+    "113": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        265,
+        66
+      ],
+      "incoming": [
+        36
+      ],
+      "issues": []
+    },
+    "114": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        153,
+        81,
+        296
+      ],
+      "incoming": [
+        176
+      ],
+      "issues": []
+    },
+    "115": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        57,
+        229,
+        32
+      ],
+      "incoming": [
+        24,
+        60,
+        133
+      ],
+      "issues": []
+    },
+    "116": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        246
+      ],
+      "incoming": [
+        277
+      ],
+      "issues": []
+    },
+    "117": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        49,
+        237
+      ],
+      "incoming": [
+        168
+      ],
+      "issues": []
+    },
+    "118": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        15,
+        274
+      ],
+      "incoming": [
+        293
+      ],
+      "issues": []
+    },
+    "119": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        231,
+        146
+      ],
+      "incoming": [
+        88
+      ],
+      "issues": []
+    },
+    "120": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        33,
+        99,
+        190,
+        271
+      ],
+      "issues": []
+    },
+    "121": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        36
+      ],
+      "incoming": [
+        250
+      ],
+      "issues": []
+    },
+    "122": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        187,
+        46
+      ],
+      "incoming": [
+        144
+      ],
+      "issues": []
+    },
+    "123": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        273
+      ],
+      "incoming": [
+        8
+      ],
+      "issues": []
+    },
+    "124": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        25,
+        53,
+        284
+      ],
+      "incoming": [
+        107
+      ],
+      "issues": []
+    },
+    "125": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        169,
+        51,
+        266
+      ],
+      "incoming": [
+        140,
+        147,
+        279,
+        301
+      ],
+      "issues": []
+    },
+    "126": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        209
+      ],
+      "incoming": [
+        63
+      ],
+      "issues": []
+    },
+    "127": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        207,
+        237
+      ],
+      "issues": []
+    },
+    "128": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        196,
+        217
+      ],
+      "incoming": [
+        70
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Törpe",
+          "hp": 25,
+          "damage": "2-7"
+        }
+      ]
+    },
+    "129": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        85,
+        71,
+        56,
+        214
+      ],
+      "incoming": [
+        290
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Rabló",
+          "hp": 13,
+          "damage": "1-6"
+        }
+      ]
+    },
+    "130": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        61,
+        177
+      ],
+      "incoming": [
+        194
+      ],
+      "issues": []
+    },
+    "131": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        151,
+        228
+      ],
+      "incoming": [
+        22
+      ],
+      "issues": []
+    },
+    "132": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        64,
+        155
+      ],
+      "incoming": [
+        68
+      ],
+      "issues": []
+    },
+    "133": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        115
+      ],
+      "incoming": [
+        202
+      ],
+      "issues": []
+    },
+    "134": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        21
+      ],
+      "incoming": [
+        191
+      ],
+      "issues": []
+    },
+    "135": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        61
+      ],
+      "incoming": [
+        300
+      ],
+      "issues": []
+    },
+    "136": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        225,
+        80
+      ],
+      "incoming": [
+        174,
+        196
+      ],
+      "issues": []
+    },
+    "137": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        72
+      ],
+      "issues": []
+    },
+    "138": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        256,
+        162,
+        262,
+        221
+      ],
+      "incoming": [
+        67
+      ],
+      "issues": []
+    },
+    "139": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        82,
+        243
+      ],
+      "issues": []
+    },
+    "140": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        83,
+        125
+      ],
+      "incoming": [
+        241
+      ],
+      "issues": []
+    },
+    "141": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        215
+      ],
+      "incoming": [
+        28
+      ],
+      "issues": []
+    },
+    "142": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        5,
+        272
+      ],
+      "incoming": [
+        163
+      ],
+      "issues": []
+    },
+    "143": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        197
+      ],
+      "incoming": [
+        229
+      ],
+      "issues": []
+    },
+    "144": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        69,
+        122
+      ],
+      "incoming": [
+        267
+      ],
+      "issues": []
+    },
+    "145": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        222,
+        4
+      ],
+      "incoming": [
+        218
+      ],
+      "issues": []
+    },
+    "146": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        170,
+        217
+      ],
+      "incoming": [
+        88,
+        119
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Törpe",
+          "hp": 25,
+          "damage": "2-7"
+        }
+      ]
+    },
+    "147": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        83,
+        125
+      ],
+      "incoming": [
+        241
+      ],
+      "issues": []
+    },
+    "148": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        37,
+        91
+      ],
+      "incoming": [
+        181
+      ],
+      "issues": []
+    },
+    "149": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        3,
+        195
+      ],
+      "incoming": [
+        105
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Az alvilág őre",
+          "hp": 80,
+          "damage": "5-10"
+        }
+      ]
+    },
+    "150": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        10
+      ],
+      "incoming": [
+        30
+      ],
+      "issues": []
+    },
+    "151": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        18,
+        110
+      ],
+      "incoming": [
+        131
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Jégóriás",
+          "hp": 35,
+          "damage": "2-12"
+        }
+      ]
+    },
+    "152": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        45
+      ],
+      "incoming": [
+        27
+      ],
+      "issues": []
+    },
+    "153": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        58
+      ],
+      "incoming": [
+        114,
+        176
+      ],
+      "issues": []
+    },
+    "154": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        61,
+        188
+      ],
+      "incoming": [
+        178,
+        199,
+        216,
+        275
+      ],
+      "issues": []
+    },
+    "155": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        261,
+        193
+      ],
+      "incoming": [
+        49,
+        132
+      ],
+      "issues": []
+    },
+    "156": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        21
+      ],
+      "incoming": [
+        14
+      ],
+      "issues": []
+    },
+    "157": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        186
+      ],
+      "issues": []
+    },
+    "158": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        88,
+        70
+      ],
+      "incoming": [
+        110,
+        112,
+        198,
+        210
+      ],
+      "issues": []
+    },
+    "159": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        101,
+        241
+      ],
+      "incoming": [
+        7,
+        13,
+        235
+      ],
+      "issues": []
+    },
+    "160": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        215
+      ],
+      "incoming": [
+        40
+      ],
+      "issues": []
+    },
+    "161": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        39,
+        173
+      ],
+      "incoming": [
+        1,
+        240
+      ],
+      "issues": []
+    },
+    "162": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        256,
+        262,
+        221
+      ],
+      "incoming": [
+        138
+      ],
+      "issues": []
+    },
+    "163": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        142,
+        199
+      ],
+      "incoming": [
+        78,
+        178,
+        216,
+        275
+      ],
+      "issues": []
+    },
+    "164": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        186,
+        98
+      ],
+      "incoming": [
+        89,
+        200
+      ],
+      "issues": []
+    },
+    "165": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        67,
+        86
+      ],
+      "incoming": [
+        53,
+        212
+      ],
+      "issues": []
+    },
+    "166": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        238
+      ],
+      "incoming": [
+        90
+      ],
+      "issues": []
+    },
+    "167": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        208
+      ],
+      "incoming": [
+        246
+      ],
+      "issues": []
+    },
+    "168": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        237,
+        117
+      ],
+      "incoming": [
+        222
+      ],
+      "issues": []
+    },
+    "169": {
+      "flags": [
+        "luck_test"
+      ],
+      "reachable": true,
+      "choices": [
+        84,
+        227
+      ],
+      "incoming": [
+        10,
+        87,
+        125,
+        276
+      ],
+      "issues": []
+    },
+    "170": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        87,
+        302
+      ],
+      "incoming": [
+        146
+      ],
+      "issues": []
+    },
+    "171": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        103
+      ],
+      "incoming": [
+        8,
+        23,
+        104
+      ],
+      "issues": []
+    },
+    "172": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        264,
+        276
+      ],
+      "incoming": [
+        209
+      ],
+      "issues": []
+    },
+    "173": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        248
+      ],
+      "incoming": [
+        161
+      ],
+      "issues": []
+    },
+    "174": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        231,
+        136
+      ],
+      "incoming": [
+        196
+      ],
+      "issues": []
+    },
+    "175": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        298
+      ],
+      "incoming": [
+        32
+      ],
+      "issues": []
+    },
+    "176": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        153,
+        81,
+        114,
+        296
+      ],
+      "incoming": [
+        203
+      ],
+      "issues": []
+    },
+    "177": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        292,
+        219
+      ],
+      "incoming": [
+        130
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Kecskepásztor",
+          "hp": 20,
+          "damage": "1-6"
+        }
+      ]
+    },
+    "178": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        163,
+        154
+      ],
+      "incoming": [
+        92
+      ],
+      "issues": []
+    },
+    "179": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        282,
+        200
+      ],
+      "incoming": [
+        41,
+        62,
+        189,
+        220,
+        239,
+        251
+      ],
+      "issues": []
+    },
+    "180": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        61,
+        11,
+        244
+      ],
+      "incoming": [
+        232
+      ],
+      "issues": []
+    },
+    "181": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        148,
+        233
+      ],
+      "incoming": [
+        249
+      ],
+      "issues": []
+    },
+    "182": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        191
+      ],
+      "issues": []
+    },
+    "183": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        261,
+        193
+      ],
+      "incoming": [
+        273
+      ],
+      "issues": []
+    },
+    "184": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        197
+      ],
+      "incoming": [
+        229
+      ],
+      "issues": []
+    },
+    "185": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        39
+      ],
+      "issues": []
+    },
+    "186": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        100,
+        157
+      ],
+      "incoming": [
+        164
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Varázsló",
+          "hp": 11,
+          "damage": "1-6"
+        }
+      ]
+    },
+    "187": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        96
+      ],
+      "incoming": [
+        122
+      ],
+      "issues": []
+    },
+    "188": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        232,
+        19,
+        61
+      ],
+      "incoming": [
+        154,
+        254,
+        272
+      ],
+      "issues": []
+    },
+    "189": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        295,
+        41,
+        179,
+        220,
+        62,
+        251
+      ],
+      "incoming": [
+        41,
+        62,
+        220,
+        239,
+        251
+      ],
+      "issues": []
+    },
+    "190": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        230,
+        120
+      ],
+      "incoming": [
+        50
+      ],
+      "issues": []
+    },
+    "191": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        134,
+        182
+      ],
+      "incoming": [
+        248
+      ],
+      "issues": []
+    },
+    "192": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        66
+      ],
+      "issues": []
+    },
+    "193": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [
+        23
+      ],
+      "incoming": [
+        4,
+        52,
+        155,
+        183,
+        280
+      ],
+      "issues": []
+    },
+    "194": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        61,
+        130
+      ],
+      "incoming": [
+        257
+      ],
+      "issues": []
+    },
+    "195": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        63,
+        149
+      ],
+      "issues": []
+    },
+    "196": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        136,
+        174,
+        87
+      ],
+      "incoming": [
+        93,
+        128
+      ],
+      "issues": []
+    },
+    "197": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        13,
+        95
+      ],
+      "incoming": [
+        143,
+        184
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Kőszobor",
+          "hp": 30,
+          "damage": "2-12"
+        }
+      ]
+    },
+    "198": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        88,
+        158
+      ],
+      "incoming": [
+        233,
+        247,
+        268
+      ],
+      "issues": []
+    },
+    "199": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        216,
+        154,
+        87
+      ],
+      "incoming": [
+        163
+      ],
+      "issues": []
+    },
+    "200": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        164,
+        89
+      ],
+      "incoming": [
+        179
+      ],
+      "issues": []
+    },
+    "201": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        103
+      ],
+      "incoming": [
+        77
+      ],
+      "issues": []
+    },
+    "202": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        133,
+        211
+      ],
+      "incoming": [
+        298
+      ],
+      "issues": []
+    },
+    "203": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        176,
+        296
+      ],
+      "incoming": [
+        245,
+        289
+      ],
+      "issues": []
+    },
+    "204": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        10
+      ],
+      "incoming": [
+        30
+      ],
+      "issues": []
+    },
+    "205": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        36
+      ],
+      "issues": []
+    },
+    "206": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        106
+      ],
+      "issues": []
+    },
+    "207": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        40,
+        127
+      ],
+      "incoming": [
+        68
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Harcos nő",
+          "hp": 20,
+          "damage": "3-8"
+        }
+      ]
+    },
+    "208": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        290,
+        85
+      ],
+      "incoming": [
+        9,
+        167
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Rabló",
+          "hp": 14,
+          "damage": "1-6"
+        }
+      ]
+    },
+    "209": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        172,
+        74
+      ],
+      "incoming": [
+        3,
+        126
+      ],
+      "issues": []
+    },
+    "210": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        88,
+        158
+      ],
+      "incoming": [
+        82,
+        243
+      ],
+      "issues": []
+    },
+    "211": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        202
+      ],
+      "issues": []
+    },
+    "212": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        165
+      ],
+      "incoming": [
+        25
+      ],
+      "issues": []
+    },
+    "213": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        8
+      ],
+      "incoming": [
+        242
+      ],
+      "issues": []
+    },
+    "214": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        85,
+        71,
+        56,
+        111
+      ],
+      "incoming": [
+        129
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Rabló",
+          "hp": 12,
+          "damage": "3-8"
+        }
+      ]
+    },
+    "215": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        245,
+        52
+      ],
+      "incoming": [
+        79,
+        141,
+        160
+      ],
+      "issues": []
+    },
+    "216": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        92,
+        163,
+        154
+      ],
+      "incoming": [
+        78,
+        199
+      ],
+      "issues": []
+    },
+    "217": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        93,
+        128,
+        146
+      ],
+      "issues": []
+    },
+    "218": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        68,
+        145
+      ],
+      "incoming": [
+        273
+      ],
+      "issues": []
+    },
+    "219": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        11,
+        42,
+        177
+      ],
+      "issues": []
+    },
+    "220": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        295,
+        41,
+        179,
+        62,
+        189,
+        251
+      ],
+      "incoming": [
+        41,
+        62,
+        189,
+        239,
+        251
+      ],
+      "issues": []
+    },
+    "221": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        31,
+        112
+      ],
+      "incoming": [
+        67,
+        138,
+        162
+      ],
+      "issues": []
+    },
+    "222": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        168,
+        280
+      ],
+      "incoming": [
+        145
+      ],
+      "issues": []
+    },
+    "223": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        248
+      ],
+      "incoming": [
+        39
+      ],
+      "issues": []
+    },
+    "224": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [
+        103
+      ],
+      "incoming": [
+        77
+      ],
+      "issues": []
+    },
+    "225": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        106
+      ],
+      "incoming": [
+        136,
+        302
+      ],
+      "issues": []
+    },
+    "226": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        103
+      ],
+      "incoming": [
+        58,
+        296
+      ],
+      "issues": []
+    },
+    "227": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        249,
+        285
+      ],
+      "incoming": [
+        169
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Hószörny",
+          "hp": 36,
+          "damage": "2-7"
+        }
+      ]
+    },
+    "228": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        97
+      ],
+      "incoming": [
+        131
+      ],
+      "issues": []
+    },
+    "229": {
+      "flags": [
+        "luck_test"
+      ],
+      "reachable": true,
+      "choices": [
+        143,
+        184
+      ],
+      "incoming": [
+        57,
+        115
+      ],
+      "issues": []
+    },
+    "230": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        105,
+        297
+      ],
+      "incoming": [
+        33,
+        190
+      ],
+      "issues": []
+    },
+    "231": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        119,
+        174
+      ],
+      "issues": []
+    },
+    "232": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        180,
+        278
+      ],
+      "incoming": [
+        188
+      ],
+      "issues": []
+    },
+    "233": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        198,
+        44
+      ],
+      "incoming": [
+        181
+      ],
+      "issues": []
+    },
+    "234": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        50,
+        297,
+        105
+      ],
+      "incoming": [
+        271
+      ],
+      "issues": []
+    },
+    "235": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        7,
+        159
+      ],
+      "incoming": [
+        13
+      ],
+      "issues": []
+    },
+    "236": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        76,
+        93
+      ],
+      "incoming": [
+        70
+      ],
+      "issues": []
+    },
+    "237": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        258,
+        127
+      ],
+      "incoming": [
+        117,
+        168
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Harcos nő",
+          "hp": 20,
+          "damage": "3-8"
+        }
+      ]
+    },
+    "238": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        267,
+        77
+      ],
+      "incoming": [
+        56,
+        75,
+        90,
+        166,
+        266
+      ],
+      "issues": []
+    },
+    "239": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        41,
+        179,
+        220,
+        62,
+        189,
+        251
+      ],
+      "incoming": [
+        73,
+        270
+      ],
+      "issues": []
+    },
+    "240": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        161
+      ],
+      "incoming": [
+        54,
+        281
+      ],
+      "issues": []
+    },
+    "241": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        140,
+        301,
+        147
+      ],
+      "incoming": [
+        101,
+        159,
+        279
+      ],
+      "issues": []
+    },
+    "242": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        213,
+        108
+      ],
+      "incoming": [
+        96
+      ],
+      "issues": []
+    },
+    "243": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        210,
+        139
+      ],
+      "incoming": [
+        31
+      ],
+      "issues": []
+    },
+    "244": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        257
+      ],
+      "incoming": [
+        180,
+        278
+      ],
+      "issues": []
+    },
+    "245": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        203
+      ],
+      "incoming": [
+        215
+      ],
+      "issues": []
+    },
+    "246": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        9,
+        167
+      ],
+      "incoming": [
+        38,
+        45,
+        116
+      ],
+      "issues": []
+    },
+    "247": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        198,
+        65
+      ],
+      "incoming": [
+        44
+      ],
+      "issues": []
+    },
+    "248": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        191,
+        283
+      ],
+      "incoming": [
+        173,
+        223
+      ],
+      "issues": []
+    },
+    "249": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        181,
+        285
+      ],
+      "incoming": [
+        84,
+        227
+      ],
+      "issues": []
+    },
+    "250": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        121,
+        288
+      ],
+      "incoming": [
+        61
+      ],
+      "issues": []
+    },
+    "251": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        295,
+        41,
+        179,
+        220,
+        62,
+        189
+      ],
+      "incoming": [
+        41,
+        62,
+        189,
+        220,
+        239
+      ],
+      "issues": []
+    },
+    "252": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        283
+      ],
+      "issues": []
+    },
+    "253": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        65
+      ],
+      "issues": []
+    },
+    "254": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        188,
+        61
+      ],
+      "incoming": [
+        51,
+        78
+      ],
+      "issues": []
+    },
+    "255": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        273
+      ],
+      "incoming": [
+        48
+      ],
+      "issues": []
+    },
+    "256": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        59
+      ],
+      "incoming": [
+        138,
+        162
+      ],
+      "issues": []
+    },
+    "257": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        194,
+        29
+      ],
+      "incoming": [
+        19,
+        244
+      ],
+      "issues": []
+    },
+    "258": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        289,
+        43
+      ],
+      "incoming": [
+        237
+      ],
+      "issues": []
+    },
+    "259": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        10
+      ],
+      "incoming": [
+        21
+      ],
+      "issues": []
+    },
+    "260": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        2,
+        294
+      ],
+      "incoming": [
+        103
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Sivatagi szellem",
+          "hp": 30,
+          "damage": "4"
+        }
+      ]
+    },
+    "261": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        23
+      ],
+      "incoming": [
+        4,
+        52,
+        155,
+        183,
+        280
+      ],
+      "issues": []
+    },
+    "262": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        59
+      ],
+      "incoming": [
+        138,
+        162
+      ],
+      "issues": []
+    },
+    "263": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [
+        273
+      ],
+      "incoming": [
+        48
+      ],
+      "issues": []
+    },
+    "264": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        74,
+        172
+      ],
+      "issues": []
+    },
+    "265": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        1,
+        102
+      ],
+      "incoming": [
+        113,
+        274
+      ],
+      "issues": []
+    },
+    "266": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        27,
+        238
+      ],
+      "incoming": [
+        10,
+        87,
+        125
+      ],
+      "issues": []
+    },
+    "267": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        26,
+        144
+      ],
+      "incoming": [
+        238
+      ],
+      "issues": []
+    },
+    "268": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        198,
+        44
+      ],
+      "incoming": [
+        37
+      ],
+      "issues": []
+    },
+    "269": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        109
+      ],
+      "issues": []
+    },
+    "270": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        73,
+        239
+      ],
+      "incoming": [
+        106
+      ],
+      "issues": []
+    },
+    "271": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        234,
+        120
+      ],
+      "incoming": [
+        99
+      ],
+      "issues": []
+    },
+    "272": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        188,
+        61
+      ],
+      "incoming": [
+        142
+      ],
+      "issues": []
+    },
+    "273": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        218,
+        183
+      ],
+      "incoming": [
+        6,
+        94,
+        123,
+        255,
+        263
+      ],
+      "issues": []
+    },
+    "274": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        265
+      ],
+      "incoming": [
+        15,
+        118,
+        293
+      ],
+      "issues": []
+    },
+    "275": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        163,
+        154
+      ],
+      "incoming": [
+        92
+      ],
+      "issues": []
+    },
+    "276": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        47,
+        51,
+        169
+      ],
+      "incoming": [
+        55,
+        74,
+        172
+      ],
+      "issues": []
+    },
+    "277": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        38,
+        116
+      ],
+      "incoming": [
+        45
+      ],
+      "issues": []
+    },
+    "278": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        61,
+        11,
+        244
+      ],
+      "incoming": [
+        232
+      ],
+      "issues": []
+    },
+    "279": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        241,
+        125
+      ],
+      "incoming": [
+        83
+      ],
+      "issues": []
+    },
+    "280": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        261,
+        193
+      ],
+      "incoming": [
+        222
+      ],
+      "issues": []
+    },
+    "281": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        240
+      ],
+      "incoming": [
+        72
+      ],
+      "issues": []
+    },
+    "282": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        179
+      ],
+      "issues": []
+    },
+    "283": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        14,
+        252
+      ],
+      "incoming": [
+        248
+      ],
+      "issues": []
+    },
+    "284": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        44
+      ],
+      "incoming": [
+        124
+      ],
+      "issues": []
+    },
+    "285": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        84,
+        227,
+        249
+      ],
+      "issues": []
+    },
+    "286": {
+      "flags": [
+        "combat"
+      ],
+      "reachable": true,
+      "choices": [
+        34,
+        12
+      ],
+      "incoming": [
+        96,
+        108
+      ],
+      "issues": [],
+      "enemies": [
+        {
+          "name": "Rukh fióka",
+          "hp": 12,
+          "damage": "1-6"
+        }
+      ]
+    },
+    "287": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        80
+      ],
+      "issues": []
+    },
+    "288": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        36
+      ],
+      "incoming": [
+        250
+      ],
+      "issues": []
+    },
+    "289": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        203
+      ],
+      "incoming": [
+        258
+      ],
+      "issues": []
+    },
+    "290": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        129,
+        71,
+        56
+      ],
+      "incoming": [
+        208
+      ],
+      "issues": []
+    },
+    "291": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        25
+      ],
+      "issues": []
+    },
+    "292": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        61
+      ],
+      "incoming": [
+        177
+      ],
+      "issues": []
+    },
+    "293": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        118,
+        274
+      ],
+      "incoming": [
+        66
+      ],
+      "issues": []
+    },
+    "294": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        99
+      ],
+      "incoming": [
+        260
+      ],
+      "issues": []
+    },
+    "295": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        41,
+        62,
+        189,
+        220,
+        251
+      ],
+      "issues": []
+    },
+    "296": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        226
+      ],
+      "incoming": [
+        114,
+        176,
+        203
+      ],
+      "issues": []
+    },
+    "297": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        105
+      ],
+      "incoming": [
+        230,
+        234
+      ],
+      "issues": []
+    },
+    "298": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        17,
+        202,
+        109
+      ],
+      "incoming": [
+        32,
+        175
+      ],
+      "issues": []
+    },
+    "299": {
+      "flags": [
+        "ending"
+      ],
+      "reachable": true,
+      "choices": [],
+      "incoming": [
+        14
+      ],
+      "issues": []
+    },
+    "300": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        135,
+        16
+      ],
+      "incoming": [
+        11,
+        42
+      ],
+      "issues": []
+    },
+    "301": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        83,
+        125
+      ],
+      "incoming": [
+        241
+      ],
+      "issues": []
+    },
+    "302": {
+      "flags": [
+        "normal"
+      ],
+      "reachable": true,
+      "choices": [
+        225,
+        80
+      ],
+      "incoming": [
+        170
+      ],
+      "issues": []
+    }
+  }
+}

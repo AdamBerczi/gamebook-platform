@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / 'books'
 
 # "Ha nincs," "Ha már nincs," "Ha egyik sincs nálad," "Ha nincs nálad," "Ha nem tudsz," ...
-ITEMLESS = re.compile(r'^\s*Ha\s+(már\s+)?(egyik\s+sincs|nincs(en)?|nem\s+tudsz)\b', re.I)
+ITEMLESS = re.compile(r'^\s*Ha\s+(már\s+)?(egyik\s+sincs|nincs(en)?(?!\s+meg\s+mind)|nem\s+tudsz)\b', re.I)
 
 # book -> [(section, target of the choice, field, value)]
 EXPLICIT = {
