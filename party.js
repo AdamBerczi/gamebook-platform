@@ -109,7 +109,7 @@
       bar.addEventListener('click', e => {
         if (e.target.closest('#party-trade-btn')) { openTrade(); return; }
         if (e.target.closest('#party-pace-btn')) {
-          localStorage.setItem('hk_party_pace', localStorage.getItem('hk_party_pace') === 'fast' ? 'slow' : 'fast');
+          (window.familyStorage || localStorage).setItem('hk_party_pace', (window.familyStorage || localStorage).getItem('hk_party_pace') === 'fast' ? 'slow' : 'fast');
           renderPartyBar(); return;
         }
         const b = e.target.closest('[data-hero]');
@@ -131,7 +131,7 @@
     }).join('');
     bar.insertAdjacentHTML('beforeend', `<div class="party-tools">
       <button type="button" class="party-tool" id="party-trade-btn">⇄ Leltár${state.party.heroes.length > 1 ? " (mindenki)" : ""}</button>
-      <button type="button" class="party-tool" id="party-pace-btn" title="A harc tempója">⏱ ${localStorage.getItem('hk_party_pace') === 'fast' ? 'gyors harc' : 'lassú harc'}</button>
+      <button type="button" class="party-tool" id="party-pace-btn" title="A harc tempója">⏱ ${(window.familyStorage || localStorage).getItem('hk_party_pace') === 'fast' ? 'gyors harc' : 'lassú harc'}</button>
     </div>`);
     const badge = $('race-badge');
     if (badge) badge.textContent = `${heroName(state.character)} · ${rules.races[state.character.race]?.label ?? '—'}`;
@@ -435,7 +435,7 @@
 
   // pace of a party fight: the beats in game.js are written for the slow setting; 'fast' halves them
   const paceKey = 'hk_party_pace';
-  window.partyBeat = ms => Math.round(ms * (localStorage.getItem(paceKey) === 'fast' ? 0.5 : 1));
+  window.partyBeat = ms => Math.round(ms * ((window.familyStorage || localStorage).getItem(paceKey) === 'fast' ? 0.5 : 1));
   window.partyAnnounce = (html, cls) => banner(html, cls);
 
   function banner(html, cls = '') {

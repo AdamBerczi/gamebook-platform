@@ -1,9 +1,17 @@
 name = "gamebook-platform"
 compatibility_date = "2026-12-21"
 workers_dev = true
-# Keep version URLs off when Workers Builds deploys master.
 preview_urls = false
+main = "family-worker.mjs"
 
 [assets]
 directory = "."
-html_handling = "auto-trailing-slash"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+[[d1_databases]]
+binding = "FAMILY_DB"
+database_name = "gamebook-family-auth"
+database_id = "939f10b0-798f-4ae1-be7c-273ebc62ccc8"
+
