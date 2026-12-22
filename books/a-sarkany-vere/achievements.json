@@ -1,0 +1,79 @@
+{
+ "book_id": "a-sarkany-vere",
+ "achievements": [
+  {
+   "id": "kulcsok",
+   "title": "Három kulcs",
+   "desc": "Gyűjtsd össze a jég-, homokkő- és ezüstkulcsot.",
+   "icon": "🗝",
+   "spoiler": false,
+   "when": {
+    "item": [
+     "Jégkulcs",
+     "Homokkőkulcs",
+     "Ezüstkulcs"
+    ]
+   }
+  },
+  {
+   "id": "kapuor",
+   "title": "Kapuőrző",
+   "desc": "Győzd le a kapuőrző démont.",
+   "icon": "😈",
+   "spoiler": false,
+   "when": {
+    "win": "Kapuőrző Démon"
+   }
+  },
+  {
+   "id": "alvilag",
+   "title": "Az alvilág őre",
+   "desc": "Győzd le az alvilág őrét.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Az alvilág őre"
+   }
+  },
+  {
+   "id": "jegoriás",
+   "title": "Jégóriás",
+   "desc": "Győzd le a jégóriást.",
+   "icon": "❄",
+   "spoiler": false,
+   "when": {
+    "win": "Jégóriás"
+   }
+  },
+  {
+   "id": "talany",
+   "title": "A boszorkány neve",
+   "desc": "Fejtsd meg a talányt a boszorkány nevéről.",
+   "icon": "🔤",
+   "spoiler": true,
+   "when": {
+    "visit": 30
+   }
+  },
+  {
+   "id": "solyom",
+   "title": "Sólyomalak",
+   "desc": "Hajtsd fel a sólyommá változtató italt a démon ellen.",
+   "icon": "🦅",
+   "spoiler": true,
+   "when": {
+    "visit": 63
+   }
+  },
+  {
+   "id": "vege",
+   "title": "A Sárkány vére",
+   "desc": "Szerezd meg a Sárkány Vérét.",
+   "icon": "🩸",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}

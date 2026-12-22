@@ -99,6 +99,24 @@ Designed for personal use and as a learning project. Built step by step — ask 
 - Generic engine additions: `rules.start_section`, `rules.final_section`, saves up to section 999, puzzle navigation bounded by `total_sections`, section `puzzle_unit_value` (every letter counts the same), combat rule `survive_rounds` (victory once the player has lived through N rounds); `generate_section_map.py` starts its search at `rules.start_section`; the inverse of the three-key requirement is explicit (`requires_not_all`)
 - Simplifications: the winged amulet's three returns and the sec 104 flask check are text only, sec 241's three luck tests are text only, the "three keys" death route of secs 87 / 276 stays an open choice when the keys are held, cheese and the healing potions of secs 226 / 275 are notes
 
+**Achievements (Dec 2026, `achievements.js` + `achievements.css`, loaded after party.js)** — every book has `books/<id>/achievements.json` with exactly **7** book-specific trophies (no death screens, no counters, no "% of sections" types). Entry: `{id, title, desc, icon, spoiler, when}`; `when` keys (all must hold): `visit` (section or list, from `state.history`), `item` (name, list, or `{name, qty}`, carried by any hero), `win` (a fight was just won against a foe whose name contains the text), `finish` (current section is `rules.final_section`). `spoiler: true` entries show as "???" until unlocked. Unlocks live in `localStorage.hk_achievements` (`{bookId: {achId: timestamp}}`), checked after `loadSection`, `addItemToInventory` and `combatVictory` (wrapped, game.js untouched). UI: toast, a floating 🏆 button in the game screen (the D2R theme hides the sidebar buttons), a `🏆 n/7` chip on each book card. A new book needs its own `achievements.json` (7 entries; item and enemy names must match the data exactly).
+
+**A mágus küldetése** (vol. 25) — William MacGregor, Cherubion 1998
+- 300 numbered sections, 300/300 reachable counting the sec 116 riddle (GÖDÖR: G2+Ö22+D3+Ö22+R8 = 57, "add hozzá 100-at" = sec 157, the Lovag fight; fail 129). Read straight from the scan, transcribed, `10_apply_rescan.py` + `21_curate_a_magus_kuldetese.py`. `pipeline/17_audit_item_choices.py --report` is at 0 changes.
+- Rules pages equal Megmérgezve's (4d6+10 with the "reroll a 1 once" rule / 2d6+6 / 2d6+6 / 1d6+6 / 4d6+6; races Barbár, Oggun, Ork, Tündér (+ Ember); spell tables, damage table, kit with 5 torches). The riddle key table is this book's own (H = 7, Ó = 19; the book's worked example "H 26, Ó 29" contradicts it and is left as printed).
+- The hero is Elmérna, a female mage apprentice. Skills ("jártasságok": Vakharc, Rejtőzés, Tündér nyelv ismerete, Csapdakeresés, Nyomolvasás) and story state the Kalandlap would hold ("Követted a kopaszt", "Elmondtad a templomban a házat", "Jártál az őrszobán", "Kérdeztél a rablókról", "Kővé dermedtél", "A harmadik pap megszökött", "Migafren megölte a harmadik papot") are note items that only gate branches.
+- Generic engine addition: section field `puzzle_offset` (riddle target = letter sum × multiplier + offset; `generate_section_map.py` follows it). Game.html `game.js` version bumped.
+- Companions are not simulated in combat: Migafren (bone horn `Csontkürt`, four blows: sec 23, then secs 34 / 194 each consume one, sec 128 breaks it) and Dorina (secs 92 / 93 / 119 / 228) only open their printed branches; sec 34 is two kobolds instead of the pack, sec 175 (tiger vs priest) is a 1d6 check, sec 194 has no fight.
+- Simplifications: six kobolds fighting four at a time = four slots with 36 / 36 / 18 / 18 life; the Lovag (attacks every second round) has halved damage; Légy does not destroy magic items; giant spider luck-on-hit = 2d6 = 7 kills; "Jégpajzs" (secs 8 / 31 / 282) is the table's Jégfal (6 VE), Krill Pajzsa (sec 271) 4 VE, no activation roll; sec 69's three throws are one 1d6 check; sec 263's door-or-sword is a 50 % check; the Óriáserő ital, the sec 145 weapon price and the Gyógyital doses have no own action; the luck potion (sec 71) is drunk at the spot only.
+- Printed oddities left as printed: "lapozz 98-ra / 105-re / 238-ra / 232-re" without article (secs 39 / 11 / 64 / 126, `10_apply_rescan.py` accepts it now), "a 58-ra" / "a 52-re" / "az 265-re", secs 14 and 18 are near-duplicates, sec 60 asks for "1-3 koboldot kockadobással", sec 93 repeats the sec 16 chase luck test.
+
+**Sólyomlovag** (vol. 30) — William MacGregor, Cherubion 1999
+- 300 numbered sections, 299/300 reachable by printed links; **sec 100 ("Legyőzöd az emlékfalót") has no incoming link in the printed book** (secs 97 / 287 send the win to 162), left as printed. Read straight from the scan, transcribed, `10_apply_rescan.py` + `22_curate_solyomlovag.py`. `rules.json` is Megmérgezve's (same rolls, races, spells, damage table, kit; sword 1-6) with this book's prologue.
+- Story: the sword Yvorl teleports the hero to Mytherón / Miterónia to hunt the snake mage Aspis; companions (Huarr, the three fire-camp adventurers) are marker items (`Huarr (társ)`, `Három kalandor (társak)`, `Tábortűznél találkoztál velük`, `Ujjatlan férfi (megismerted)`, `Katonákkal már harcoltál`, `Égő mécses`, `Sárkány pecsét`) used by the printed "ha veled van / ha már találkoztál" branches (secs 3, 73, 84, 158, 171, 213, 237, 244, 251, 290).
+- Generic engine addition: `dice_check.add_stat` (stat key added to the roll, e.g. 2d6 + támadási képesség against a printed defence): secs 74 / 89 / 101 "harci dobás" (threshold = defence + 1).
+- Simplifications: companions do not fight (sec 286 uses the hero's share of 2 soldiers, sec 195 simulates only the ogre); the Emlékfaló is a plain 25 HP fight (per-round luck tests not simulated; losing = amnesia ending 43); the sec 28 priest's sparks are a d6+4 first-round loss; the Árnyék (sec 120) has doubled HP instead of halved sword damage and drains 2 TK per hit; sec 263's TK −5 is permanent (healing does not undo it); luck / invisibility potions and the fire-damage ring are notes; secs 49, 134 stay open choices.
+- Printed oddities left as printed: "az 104-re" / "a 54-re" grammar slips; sec 74 gives the ghost hand "támadási képesség 15" (used as its defence); sec 136's failed luck test leads to 7; sec 189 and 227 describe the wand differently.
+
 **Engine additions for these three books** (all generic, no styling or layout touched): combat rules `mental_drain` (psionic strike: even d6 = every stat but luck −1 for good) and `fixed_weapon_damage`; `chase.race` (round-by-round race with `target`, `lead`, `gap`, `fall_rate`, `escaped_idx`); section `random_jump` (3d6, even → base − sum, odd → base + sum); events `DRAIN_START` / `DRAIN_STOP` (life lost on every new paragraph, e.g. a cursed dagger); `STAT_CHANGE` options `set_to` and `mirror_sign`; combat defeat links also match "legyőztek".
 
 
@@ -300,16 +318,11 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 - Multi-enemy: target selection step inserted after confirm
 - Replaces the old random 2d6 roll mechanic
 
-### Save / Load system
-- **One save per book** (`saveGame()` overwrites it; older multi-save lists are reduced to the newest per book on read, the raw old list is kept once in `hk_saves_backup`). HUD button `quick` (lightning icon, bottom bar) calls `quickSave()`; defeat and ending screens offer "Mentés betöltése".
-- **Completed books**: reaching section 300 stores the book id in `localStorage.hk_completed`; the menu card is greyed with a ✓ badge.
-- (older notes below)
-- Sidebar button opens modal
-- Save: type a name (pre-filled with current section), click Mentés
-- Saves stored in `localStorage` key `hk_saves` (max 10 slots, newest first)
-- Each slot records: name, bookId, bookTitle, section, timestamp, full character + inventory
-- Load: click Betöltés on any slot (only works if matching book is loaded)
-- Delete: click Törlés on any slot
+### Save system
+- **No manual saves.** One save per book in `localStorage.hk_saves` (`saveGame()` overwrites it; the raw old multi-save list is kept once in `hk_saves_backup`). `autoSave()` runs on every `renderSection`, and on `pagehide` / tab hidden (not mid-fight). The HUD / sidebar "Mentés és kilépés" button (`saveAndExit()`) saves and returns to the book list, where "Folytatás" resumes.
+- `saveGame()` refuses to write after a defeat, a lost party or an ending, so a finished game never overwrites a playable save. Saves carry `dm` and `party`.
+- Starting a new game over an existing save asks for confirmation; the old save is replaced when section 1 opens. Defeat and ending screens offer "Mentés betöltése".
+- **Completed books**: reaching the final section stores the book id in `localStorage.hk_completed`; the menu card is greyed with a ✓ badge.
 
 ### Luck test system
 - Detects `has_luck_test` sections, shows 2d6 roll UI
@@ -699,3 +712,10 @@ Full schema per section:
   Remaining 31 unreachable sections documented above under Known Issues.
 
 **Dec 22 follow-up integrity:** the scan-verified base HP reroll-once metadata and additional starting equipment for #22, #23, #24, #26, #44, #47 are documented in AGENTS.md. #44 Ordinis sword's extra roll and armor's direct spell absorption are implemented. Dragon §24 now grants the kit, §106 correctly handles partial keys, falcon ownership and both weapon rewards follow the text, and refusal choices stay available. Jégmező §§48/100 restored, fire-ring requires wearing it, beak pickup optional. Őserők §124 takes the feather route without a luck roll. Démon mask can be used via inventory with dynamic return. Save protection, transient bonuses, current-HP healing and exact gold/silver inventory handling are regression-tested via tools/qa/integrity.cjs. Printed 6–16 / 2d6+2 discrepancy and third black stone remain documented without invented corrections; the remaining five original rules chapters were not independently checked.
+
+**Engine fields added by Codex (Dec 22, PR 41/45)** — all generic data fields, read in `game.js`:
+- Rules: stat `reroll_ones_first: N` (the first N dice that roll a 1 are rerolled once, `rollFormulaG`); `rules.start_section` decides where the starting kit is granted.
+- Choices: `requires_equipped` / `requires_unequipped` (item must be worn / not worn; the choices refresh when gear changes), `requires_not_all` (hidden when the player owns every listed item; inverse of `requires`), `consume_any` (spends one of the listed items when the choice is taken), `bypass_luck` (on a luck-test section, with `requires`: the choice replaces the roll when the item is held), `keep_open` (voluntary refusal, skipped by the item-branch audit).
+- Items: `use_section` (inventory "Használom" button jumps to that section, return is dynamic via history), `magic_damage_reduction` (absorbs foe spell damage), `bonus_damage_on_six` (weapon rolls 2d6, a 6 on either die adds another 2d6 once). Saves restore these fields from the book data.
+- Coins are matched by exact item name (`Aranypénz`, `Ezüstpénz`), never by substring. Ending and defeat screens never overwrite a save (`isTerminalSaveSection`).
+- QA: `node tools/qa/integrity.cjs` and `node tools/qa/party-inventory.cjs` (Playwright; set `PLAYWRIGHT_MODULE` / `BROWSER_PATH`; the sandbox is switched off automatically when running as root, or with `PW_NO_SANDBOX=1`).

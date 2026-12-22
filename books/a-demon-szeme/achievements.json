@@ -1,0 +1,75 @@
+{
+ "book_id": "a-demon-szeme",
+ "achievements": [
+  {
+   "id": "szablya",
+   "title": "Bajnok fegyvere",
+   "desc": "Szerezd meg a Bajnokok Szablyáját.",
+   "icon": "🗡",
+   "spoiler": false,
+   "when": {
+    "item": "Bajnokok Szablyája"
+   }
+  },
+  {
+   "id": "trofea",
+   "title": "Trófeavadász",
+   "desc": "Készíts trófeát az Ayrabdirból.",
+   "icon": "🏆",
+   "spoiler": false,
+   "when": {
+    "item": "Ayrabdir trófea"
+   }
+  },
+  {
+   "id": "alakvaltó",
+   "title": "Alakváltó legyőzve",
+   "desc": "Győzd le a regenerálódó alakváltót.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Alakváltó"
+   }
+  },
+  {
+   "id": "lovag",
+   "title": "A fekete lovag",
+   "desc": "Győzd le a fekete lovagot.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Fekete lovag"
+   }
+  },
+  {
+   "id": "oregember",
+   "title": "Nyugodjék békében",
+   "desc": "Győzd le az élőhalott öregembert.",
+   "icon": "💀",
+   "spoiler": true,
+   "when": {
+    "win": "Élőhalott öregember"
+   }
+  },
+  {
+   "id": "xinaf",
+   "title": "Xinaf titka",
+   "desc": "Szerezd meg Xinaf könyvét.",
+   "icon": "📖",
+   "spoiler": true,
+   "when": {
+    "item": "Xinaf könyve"
+   }
+  },
+  {
+   "id": "vege",
+   "title": "A Démon Szeme",
+   "desc": "Teljesítsd a küldetést.",
+   "icon": "👁",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}

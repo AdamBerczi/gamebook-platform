@@ -1,0 +1,80 @@
+{
+ "book_id": "viharuzok",
+ "achievements": [
+  {
+   "id": "broydron",
+   "title": "Broydron-győző",
+   "desc": "Győzd le a Broydront, az 50 életerejű szörnyet.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Broydron"
+   }
+  },
+  {
+   "id": "roc",
+   "title": "Szárnyas zsarnok",
+   "desc": "Győzd le a Rocot.",
+   "icon": "🦅",
+   "spoiler": false,
+   "when": {
+    "win": "Roc"
+   }
+  },
+  {
+   "id": "wyvern",
+   "title": "Wyvern-ölő",
+   "desc": "Győzd le a wyvernt.",
+   "icon": "🐉",
+   "spoiler": false,
+   "when": {
+    "win": "Wyvern"
+   }
+  },
+  {
+   "id": "troll",
+   "title": "Trollverő",
+   "desc": "Győzd le a trollt.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Troll"
+   }
+  },
+  {
+   "id": "sarkany",
+   "title": "Sárkányharcos",
+   "desc": "Szállj szembe a sárkánnyal.",
+   "icon": "🐲",
+   "spoiler": true,
+   "when": {
+    "win": "Sárkány"
+   }
+  },
+  {
+   "id": "felszereles",
+   "title": "Teljes felszerelés",
+   "desc": "Szerezd meg a pallost, a sisakot, a gyűrűt és az erőnövelő csuklópántot a csontok közül.",
+   "icon": "🛡",
+   "spoiler": false,
+   "when": {
+    "item": [
+     "Pallos",
+     "Sisak",
+     "Oltalmazó gyűrű",
+     "Erőnövelő csuklópánt"
+    ]
+   }
+  },
+  {
+   "id": "vege",
+   "title": "A vihar után",
+   "desc": "Fejezd be a könyvet.",
+   "icon": "⚡",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}

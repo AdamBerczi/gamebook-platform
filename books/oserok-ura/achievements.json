@@ -1,0 +1,75 @@
+{
+ "book_id": "oserok-ura",
+ "achievements": [
+  {
+   "id": "viz",
+   "title": "A Víz mestere",
+   "desc": "Teljesítsd a Víz birodalmát.",
+   "icon": "💧",
+   "spoiler": false,
+   "when": {
+    "visit": 46
+   }
+  },
+  {
+   "id": "fold",
+   "title": "A Föld mestere",
+   "desc": "Teljesítsd a Föld birodalmát.",
+   "icon": "⛰",
+   "spoiler": false,
+   "when": {
+    "visit": 279
+   }
+  },
+  {
+   "id": "levego",
+   "title": "A Levegő mestere",
+   "desc": "Teljesítsd a Levegő birodalmát.",
+   "icon": "🌬",
+   "spoiler": false,
+   "when": {
+    "visit": 280
+   }
+  },
+  {
+   "id": "tuz",
+   "title": "A Tűz mestere",
+   "desc": "Teljesítsd a Tűz birodalmát.",
+   "icon": "🔥",
+   "spoiler": false,
+   "when": {
+    "visit": 118
+   }
+  },
+  {
+   "id": "tuzdemon",
+   "title": "Tűzdémon",
+   "desc": "Győzd le a tűzdémont.",
+   "icon": "😈",
+   "spoiler": false,
+   "when": {
+    "win": "Tűzdémon"
+   }
+  },
+  {
+   "id": "szelek",
+   "title": "Szelek Ura",
+   "desc": "Győzd le a Szelek Urát.",
+   "icon": "🌪",
+   "spoiler": true,
+   "when": {
+    "win": "Szelek Ura"
+   }
+  },
+  {
+   "id": "vege",
+   "title": "Őserők ura",
+   "desc": "Fejezd be a könyvet.",
+   "icon": "🌋",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}

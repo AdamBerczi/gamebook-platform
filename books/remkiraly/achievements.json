@@ -1,0 +1,75 @@
+{
+ "book_id": "remkiraly",
+ "achievements": [
+  {
+   "id": "remkutya",
+   "title": "Rémkutya",
+   "desc": "Győzd le a 99 életerejű rémkutyát.",
+   "icon": "🐕",
+   "spoiler": false,
+   "when": {
+    "win": "Rémkutya"
+   }
+  },
+  {
+   "id": "golem",
+   "title": "Kőgólem",
+   "desc": "Győzd le a gólemet.",
+   "icon": "🗿",
+   "spoiler": false,
+   "when": {
+    "win": "Gólem"
+   }
+  },
+  {
+   "id": "lovag",
+   "title": "A fekete lovag",
+   "desc": "Győzd le a fekete lovagot.",
+   "icon": "⚔",
+   "spoiler": false,
+   "when": {
+    "win": "Fekete lovag"
+   }
+  },
+  {
+   "id": "kisertet",
+   "title": "Kísértet",
+   "desc": "Győzd le a kísértetet.",
+   "icon": "👻",
+   "spoiler": false,
+   "when": {
+    "win": "Kísértet"
+   }
+  },
+  {
+   "id": "gyuru",
+   "title": "Repülés",
+   "desc": "Szerezd meg a Repülés gyűrűt.",
+   "icon": "💍",
+   "spoiler": false,
+   "when": {
+    "item": "Repülés gyűrű"
+   }
+  },
+  {
+   "id": "medalion",
+   "title": "Kék medalion",
+   "desc": "Szerezd meg a kék medaliont.",
+   "icon": "🔵",
+   "spoiler": true,
+   "when": {
+    "item": "Kék medalion"
+   }
+  },
+  {
+   "id": "vege",
+   "title": "A kapu előtt",
+   "desc": "Fejezd be a könyvet.",
+   "icon": "🚪",
+   "spoiler": true,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}
