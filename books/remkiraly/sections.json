@@ -287,15 +287,16 @@
     },
     "15": {
       "id": 15,
-      "text": "Csábít a lehetőség, s mivel úgy véled, elég időd maradt a kiút megkeresésére, először a szarkofágot veszed szemügyre. Zárva van, mi több, le is szegelték, ám egy igazi kincskereső részére ez aligha jelent akadályt. Sorra kifeszíted a szegeket, majd a trükkös zárszerkezetet is sikerül megoldanod, hogy egy szemvillanással később felpattanjon a szarkofág teteje. Bár ne tette volna... Igazából levegőt venni sincs idő, mivel a szarkofágból egy beesett pofájú rémség emelkedik fel, és ökölbe szorított kézzel az arcodba sújt. (Veszítesz 8 életerőt.)\nLícs: életerő 27, támadási képesség 18, védettségi szint 27, varázserő 30. A lícs 1-6 életerőpont veszteséget okoz sikeres támadás esetén, és minden második körben a varázserejével próbál elpusztítani.\nHa győztél, lapozz a 115-re!\nHa téged győztek le, lapozz a 232-re!",
+      "text": "Csábít a lehetőség, s mivel úgy véled, elég időd maradt a kiút megkeresésére, először a szarkofágot veszed szemügyre. Zárva van, mi több, le is szegelték, ám egy igazi kincskereső részére ez aligha jelent akadályt. Sorra kifeszíted a szegeket, majd a trükkös zárszerkezetet is sikerül megoldanod, hogy egy szemvillanással később felpattanjon a szarkofág teteje. Bár ne tette volna... Igazából levegőt venni sincs idő, mivel a szarkofágból egy beesett pofájú rémség emelkedik fel, és ökölbe szorított kézzel az arcodba sújt. (Veszítesz 8 életerőt.)\nLícs: életerő 27, támadási képesség 18, védettségi szint 27, varázserő 30. A lícs 1-6 életerőpont veszteséget okoz sikeres támadás esetén, és minden második körben a varázserejével próbál elpusztítani.\nHa győztél, lapozz a 232-re!\nHa téged győztek le, lapozz a 115-re!",
       "choices": [
         {
           "text": "Ha győztél,",
-          "target": 115
+          "target": 232
         },
         {
           "text": "Ha téged győztek le,",
-          "target": 232
+          "target": 115,
+          "defeat": true
         }
       ],
       "enemies": [
@@ -1537,15 +1538,16 @@
     },
     "75": {
       "id": 75,
-      "text": "Kísértet: életerő 29, támadási képesség 13, védettségi szint 20, varázserő 20. Valahányszor a kísértet eltalál téged, 1-6 életerőpont szív el tőled maradandóan.\nHa győztél, lapozz a 9-re!\nHa téged győztek le, lapozz a 112-re!",
+      "text": "Kísértet: életerő 29, támadási képesség 13, védettségi szint 20, varázserő 20. Valahányszor a kísértet eltalál téged, 1-6 életerőpont szív el tőled maradandóan.\nHa győztél, lapozz a 112-re!\nHa téged győztek le, lapozz a 9-re!",
       "choices": [
         {
           "text": "Ha győztél,",
-          "target": 9
+          "target": 112
         },
         {
           "text": "Ha téged győztek le,",
-          "target": 112
+          "target": 9,
+          "defeat": true
         }
       ],
       "enemies": [
@@ -3706,7 +3708,8 @@
         },
         {
           "text": "Ha téged győztek le,",
-          "target": 269
+          "target": 269,
+          "survive_defeat": 1
         }
       ],
       "enemies": [
@@ -3955,7 +3958,8 @@
         },
         {
           "text": "Ha már majdnem legyőztek,",
-          "target": 168
+          "target": 168,
+          "survive_defeat": 1
         }
       ],
       "enemies": [

@@ -66,6 +66,7 @@ Designed for personal use and as a learning project. Built step by step — ask 
 **Rémkirály** (vol. 41) — Alex R. Wermin, Cherubion 2001
 - 300 numbered sections, 300/300 reachable; sec 104 is a random jump (`random_jump`: 3d6, even → 104 − sum, odd → 104 + sum); sec 96 prints no route for being caught
 - `14_curate_remkiraly.py`: cursed dagger (sec 42, `DRAIN_START`: 1 life per new paragraph), the knight's key and the Repülés ring gate choices, genie wishes (secs 13/120/200/229), spell-casting foes (`enemy_magic`), `only_magic` golems, magic-immune skeleton warriors, sand horror (`fixed_weapon_damage` 1), regenerating werewolf, sec 81 stripped state (VS set to 6, restored in sec 93)
+- Printed link errors corrected (checked on the scan): secs 15 and 75 print win/defeat the wrong way round (15: win 115, defeat 232; 75: win 9, defeat 112, where 115 and 9 are the deaths), so the targets are swapped in `14_curate_remkiraly.py`. Secs 184 and 195 print a non-lethal defeat (wake up at the gate / rescued): choice `survive_defeat: 1` continues at 269 / 168 with 1 life point instead of the defeat screen (generic engine field, used by `showDefeat`)
 - Simplifications: spider poison (secs 23/142) not simulated, the Lícs casts every round (printed: every second), genie wishes are repeatable, +3 luck is not capped at 12
 
 **A Halálontúli Király** (vol. 44) — Wallace G. Archer, Cherubion 2002

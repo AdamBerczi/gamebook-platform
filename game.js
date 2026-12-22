@@ -2872,7 +2872,7 @@ function revertCombatPenalties() {
 
 // Explicit metadata wins over older wording-based defeat detection.
 function isDefeatChoice(c) {
-  return c.defeat === true || c.requires_hp === 'dead' || /téged győztek le|veszít|legyőztek|meghaltál/i.test(c.text || '');
+  return c.defeat === true || c.survive_defeat !== undefined || c.requires_hp === 'dead' || /téged győztek le|veszít|legyőztek|meghaltál/i.test(c.text || '');
 }
 
 function combatVictory() {
@@ -2911,6 +2911,14 @@ function showDefeat(data, combatLoss = false) {
   resetCombatControls();
   revertCombatPenalties();
   state.combat = null;
+  // A printed defeat that is not death (knocked out, rescued): `survive_defeat: N` continues at the target with N life points
+  const survive = combatLoss ? (data?.choices || []).find(c => c.survive_defeat !== undefined) : null;
+  if (survive && sections.sections[String(survive.target)]) {
+    state.character.current.eletero = Math.max(1, Number(survive.survive_defeat) || 1);
+    renderStats();
+    loadSection(survive.target);
+    return;
+  }
   state.character.current.eletero = Math.min(0, state.character.current.eletero);
   const choices = data?.choices || [];
   const explicit = choices.filter(c => c.requires_hp === 'dead' || c.defeat === true);

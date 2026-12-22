@@ -101,4 +101,18 @@ for n in (194, 299):
 b.events(299, combat({"type": "enemy_first_round"}))
 b.events(236, combat({"type": "enemy_regenerate", "amount": 5, "target": "Farkasember"}))
 
+# ── Defeat links ─────────────────────────────────────────────────────────────
+# Secs 15 and 75 print their win / defeat links the wrong way round (checked on the scan: 15 win -> 115,
+# defeat -> 232; 75 win -> 9, defeat -> 112). 115 and 9 are the death passages and 232 / 112 read as victories,
+# so the targets are swapped here. Secs 184 and 195 print a defeat that is NOT death (the player wakes up /
+# is rescued): `survive_defeat` makes the engine continue there with that many life points instead of ending.
+for n, win, lose in ((15, 232, 115), (75, 112, 9)):
+    sec = b.sec(n)
+    sec["choices"][0]["target"], sec["choices"][1]["target"] = win, lose
+    sec["choices"][1]["defeat"] = True
+    head, _, _ = sec["text"].rpartition("\nHa győztél,")
+    sec["text"] = head + f"\nHa győztél, lapozz a {win}-re!\nHa téged győztek le, lapozz a {lose}-re!"
+for n in (184, 195):
+    b.sec(n)["choices"][1]["survive_defeat"] = 1
+
 b.save()
