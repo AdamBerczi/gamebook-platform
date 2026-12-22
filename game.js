@@ -1779,17 +1779,18 @@ function showPlayerTurn() {
   if (canCastSpell()) {
     actions.innerHTML = `
       <div class="combat-action-row">
-        <button class="btn-roll" id="btn-attack">⚔ Kard</button>
+        <button class="btn-roll" id="btn-attack"></button>
         <button class="btn-roll btn-magic" id="btn-spell">✦ Varázslat</button>
       </div>`;
-    document.getElementById('btn-attack').addEventListener('click', () =>
-      multiTarget ? showTargetButtons('sword') : resolvePlayerAttackOn(alive[0].idx));
     document.getElementById('btn-spell').addEventListener('click', () => showSpellPicker(multiTarget));
   } else {
-    actions.innerHTML = `<button class="btn-roll" id="btn-attack">⚔ Támadás</button>`;
-    document.getElementById('btn-attack').addEventListener('click', () =>
-      multiTarget ? showTargetButtons('sword') : resolvePlayerAttackOn(alive[0].idx));
+    actions.innerHTML = `<button class="btn-roll" id="btn-attack"></button>`;
   }
+  // The attack button carries the name of the equipped weapon
+  const attackBtn = document.getElementById('btn-attack');
+  attackBtn.textContent = `⚔ ${state.character.equipped?.weapon || 'Támadás'}`;
+  attackBtn.addEventListener('click', () =>
+    multiTarget ? showTargetButtons('sword') : resolvePlayerAttackOn(alive[0].idx));
 }
 
 function showTargetButtons(mode) {

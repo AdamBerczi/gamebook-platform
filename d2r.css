@@ -177,7 +177,10 @@ button.d2-hot.d2-empty:hover { box-shadow: none; background: transparent; }
 .d2-inv { width: min(880px,100%); max-height: calc(100dvh - 24px); overflow: auto; padding: .6rem .9rem 1rem; border-width: 33px; color: var(--d2-ink); }
 .d2-inv-head { position: relative; display: flex; align-items: center; justify-content: center; padding: 0 0 .7rem; margin-bottom: .9rem; box-shadow: 0 1px 0 #6b6a67, 0 2px 0 #0c0c0c, 0 3px 0 #0c0c0c, 0 4px 0 #5a5956; }
 .d2-inv h2 { margin: 0; font-size: 1.35rem; }
-.d2-inv .d2-close { position: absolute; right: 4px; top: -2px; }
+.d2-inv-head { gap: .6rem; }
+.d2-inv .d2-close { position: static; flex: none; margin-top: -2px; }
+.d2-inv-head h2 { margin-inline-end: auto; }
+.d2-inv-head #btn-visited-mode { margin-inline-start: 0; flex: none; white-space: nowrap; }
 .d2-inv-body { display: grid; grid-template-columns: minmax(240px,320px) minmax(0,1fr); gap: 1.1rem; align-items: start; }
 .d2-doll {
   position: relative; aspect-ratio: 320 / 420; background: radial-gradient(ellipse at 50% 55%,#e0bb6a26,transparent 62%), #0000004d;
@@ -194,6 +197,8 @@ button.d2-hot.d2-empty:hover { box-shadow: none; background: transparent; }
 .d2-eq[data-slot="helmet"] { left: 36%; top: 6%; width: 28%; height: 18%; }
 .d2-eq[data-slot="armor"]  { left: 36%; top: 30%; width: 28%; height: 24%; background: #0a0a0aa8; }
 .d2-eq[data-slot="shield"] { right: 4%; top: 24%; width: 24%; height: 36%; }
+.d2-eq[data-slot="amulet"] { left: 4%; top: 4%; width: 24%; height: 16%; }
+.d2-eq[data-slot="ring"]   { right: 4%; top: 4%; width: 24%; height: 16%; }
 .d2-eq:not(.is-empty) { background: #2a2a6a73; color: #ecebe8; }
 .d2-eq:not(.is-empty):hover { box-shadow: 0 0 0 1px #e0dfdc, 0 0 0 2px #0b0b0b, 0 0 0 3px #3d3c3a, 0 0 14px #8c88e880; }
 .d2-eq.is-empty { color: #77736c; cursor: default; }
@@ -264,5 +269,5 @@ button.d2-hot.d2-empty:hover { box-shadow: none; background: transparent; }
   .d2r-on :is(.item-toast,.gold-toast) { bottom: calc(53vw + 12px + var(--bottom)); }
 }
 
-#btn-visited-mode { margin-inline-start: auto; width: auto; padding: .35rem .55rem; font-size: .75rem; }
+#btn-visited-mode { width: auto; padding: .35rem .55rem; font-size: .75rem; }
 #btn-visited-mode[aria-pressed="true"] { color: #e7d4a0; border-color: #9c8450; }

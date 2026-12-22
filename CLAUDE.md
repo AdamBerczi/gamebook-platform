@@ -243,7 +243,10 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 
 ### Combat defeat links and dev mode
 - A choice can carry `defeat: true` to mark the printed "if you lost" link; otherwise it is recognised by wording (veszít / legyőztek / téged győztek le). Marked in A Démon Szeme secs 2/187/211 and Mágusok Tornya secs 152/268.
-- Developer mode (section jump) is switched off by `DEV_MODE_ENABLED = false` at the top of the dev-mode block in `game.js`.
+- Developer mode (section jump) was removed entirely (code, buttons, CSS, HUD slot).
+
+### Equipment slots
+- Slots: weapon, shield, armor, helmet, ring, amulet (doll on the inventory screen). Most book data has no `slot`: `inferItemSlot` derives it from the item name (`SLOT_NAME_RULES`); old saves are migrated on load (`migrateItemSlots`). The item panel's Felszerel / Lerak button equips and unequips. Combat attack button shows the equipped weapon's name; the HUD bottom bar has no combat Kard / Varázslat buttons.
 
 ### Spellbook viewer
 - Sidebar button opens modal with Támadó / Védő tabs
