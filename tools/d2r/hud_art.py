@@ -303,19 +303,17 @@ def centre_bar(x0=440,x1=1125):
     t+=f'<rect x="{x0+18}" y="128" width="228" height="60" fill="#0d0c0b" stroke="#55524c"/>'
     t+=f'<rect x="{x0+24}" y="133" width="216" height="17" fill="#050505" stroke="#3a3833"/>'
     t+=f'<text id="d2-stats-d" x="{x0+132}" y="145.5" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="#e9c46a" letter-spacing=".8"></text>'
-    for i,(n,l,hid) in enumerate([('book','Varázskönyv','spell'),('save','Mentés / Betöltés','save'),('scroll','Új kaland','new'),('gear','Dev mód','dev')]):
+    for i,(n,l,hid) in enumerate([('book','Varázskönyv','spell'),('save','Mentés / Betöltés','save'),('scroll','Új kaland','new'),('bolt','Gyorsmentés','quick')]):
         bx=x0+24+i*54.5
         t+=rect_btn(bx,155,51,28,n); hot('d',hid,bx,155,51,28,l)
-    t+=red_slot(x0+250,126,60,62,'eye','Szerencse','ex-only')
-    t+=red_slot(x0+250,126,60,62,'sword','Kard','cb-only'); hot('d','luck',x0+250,126,60,62,'Szerencse','ex'); hot('d','attack',x0+250,126,60,62,'Kard','cb')
+    t+=red_slot(x0+250,126,60,62,'eye','Szerencse'); hot('d','luck',x0+250,126,60,62,'Szerencse')
     cx=x0+314
     t+=f'<rect x="{cx}" y="124" width="58" height="66" fill="#16140f" stroke="#000"/><rect x="{cx}" y="124" width="58" height="66" fill="none" stroke="#5f5a50" stroke-width="5" filter="url(#carve)"/>'
     for dx,dy in ((6,130),(46,130),(6,178),(46,178)):
         t+=f'<circle cx="{cx+dx+3}" cy="{dy+3}" r="4" fill="#5f5a50" filter="url(#carve)"/>'
     t+=f'<rect x="{cx+13}" y="141" width="32" height="32" fill="url(#redslot)" stroke="#c9952f" stroke-width="1.5"/>'+icon('armor',cx+17,145,24)
     hot('d','inv',cx,124,58,66,'Leltár')
-    t+=red_slot(x0+376,126,60,62,'book','Varázskönyv','ex-only')
-    t+=red_slot(x0+376,126,60,62,'bolt','Varázslat','cb-only'); hot('d','spell2',x0+376,126,60,62,'Varázskönyv','ex'); hot('d','magic',x0+376,126,60,62,'Varázslat','cb')
+    t+=red_slot(x0+376,126,60,62,'book','Varázskönyv'); hot('d','spell2',x0+376,126,60,62,'Varázskönyv')
     t+=belt_frames('d',x0+442,128,W-456,60)
     return t
 
@@ -339,16 +337,9 @@ def hud_mobile():
         t+=f'<text id="d2-{k}-m-txt" x="{x}" y="66" text-anchor="middle" font-family="Cinzel,serif" font-size="14" fill="#fff" stroke="#000" stroke-width="3" style="paint-order:stroke"></text>'
     hot('m','hp',59,27,70,70,'Életerő','info'); hot('m','mp',261,27,70,70,'Varázserő','info')
     t+=belt_frames('m',131,52,128,36)
-    t+='<g class="ex-only">'
-    for i,(n,l,hid) in enumerate([('armor','Leltár','inv'),('book','Varázskönyv','spell'),('save','Mentés','save'),('scroll','Új kaland','new'),('gear','Dev','dev')]):
+    for i,(n,l,hid) in enumerate([('armor','Leltár','inv'),('book','Varázskönyv','spell'),('save','Mentés / Betöltés','save'),('scroll','Új kaland','new'),('bolt','Gyorsmentés','quick')]):
         bx=8+i*75.6
-        t+=rect_btn(bx,104,70,50,n); hot('m',hid,bx,104,70,50,l if l!='Mentés' else 'Mentés / Betöltés','ex')
-    t+='</g><g class="cb-only">'
-    t+=red_slot(8,104,118,50,'sword','Kard'); hot('m','attack',8,104,118,50,'Kard','cb')
-    t+=red_slot(132,104,118,50,'bolt','Varázslat'); hot('m','magic',132,104,118,50,'Varázslat','cb')
-    t+=rect_btn(256,104,60,50,'armor'); hot('m','inv',256,104,60,50,'Leltár','cb')
-    t+=rect_btn(322,104,60,50,'book'); hot('m','spell',322,104,60,50,'Varázskönyv','cb')
-    t+='</g>'
+        t+=rect_btn(bx,104,70,50,n); hot('m',hid,bx,104,70,50,l)
     t+='<rect x="8" y="164" width="374" height="32" fill="#050505" stroke="#3a3833"/>'
     t+='<text id="d2-stats-m" x="195" y="185" text-anchor="middle" font-family="Cinzel,serif" font-size="12" fill="#e9c46a" letter-spacing=".8"></text>'
     return t+'</svg>'

@@ -71,6 +71,8 @@
         <div class="d2-inv-body">
           <div class="d2-doll">
             <svg class="d2-doll-figure" viewBox="0 0 200 470" aria-hidden="true" focusable="false"><use href="#d2-knight" fill="url(#d2steel)" stroke="#000"/></svg>
+            <button type="button" class="d2-eq" data-slot="amulet"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
+            <button type="button" class="d2-eq" data-slot="ring"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
             <button type="button" class="d2-eq" data-slot="helmet"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
             <button type="button" class="d2-eq" data-slot="weapon"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
             <button type="button" class="d2-eq" data-slot="armor"><span class="d2-eq-icon"></span><span class="d2-eq-name"></span></button>
@@ -113,18 +115,7 @@
     if (id === 'spell' || id === 'spell2') return clickId('btn-spellbook');
     if (id === 'save') return clickId('btn-save-load');
     if (id === 'new') return clickId('btn-new-game');
-    if (id === 'dev') return clickId('btn-dev-mode-sidebar') || clickId('btn-dev-mode-mobile');
-    if (id === 'attack') {
-      const btn = ['btn-attack', 'btn-initiative', 'btn-enemy-turn'].map($).find(Boolean)
-        || document.querySelector('#combat-actions .target-btn');
-      if (btn) btn.click(); else $('combat-block')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      return;
-    }
-    if (id === 'magic') {
-      if (focusDefensePicker()) return;
-      if (!clickId('btn-spell')) $('combat-block')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      return;
-    }
+    if (id === 'quick') return quickSave();
     if (id === 'luck') return;
     if (id.startsWith('belt')) {
       const idx = Number(el.dataset.itemIndex);
@@ -163,7 +154,7 @@
 
   function itemType(item) {
     const action = typeof getItemAction === 'function' ? getItemAction(item) : null;
-    if (['weapon', 'shield', 'armor', 'helmet'].includes(item.slot)) return item.slot;
+    if (['weapon', 'shield', 'armor', 'helmet', 'ring', 'amulet'].includes(item.slot)) return item.slot;
     if (['potion', 'gyorsito'].includes(action?.type)) return 'potion';
     if (action?.type === 'food') return 'food';
     if (/arany|pénz/i.test(item.name)) return 'gold';
@@ -231,11 +222,9 @@
       });
     }
 
-    // combat mode and magic availability
+    // combat mode
     const combat = inCombat();
     hud.classList.toggle('d2-cb', combat);
-    const canMagic = !!$('btn-spell');
-    hud.querySelectorAll('[data-hot="magic"]').forEach(el => el.classList.toggle('d2-off', !canMagic));
 
     updateBelt();
     if (!invOverlay.hidden) updateInventoryWindow();
@@ -276,7 +265,7 @@
       const slot = b.dataset.slot;
       const idx = equippedIndex(slot);
       const item = idx >= 0 ? c.inventory[idx] : null;
-      const label = { weapon: 'Fegyver', armor: 'Páncél', shield: 'Pajzs', helmet: 'Sisak' }[slot];
+      const label = { weapon: 'Fegyver', armor: 'Páncél', shield: 'Pajzs', helmet: 'Sisak', ring: 'Gyűrű', amulet: 'Amulett' }[slot];
       const key = item ? item.name : '';
       if (b.dataset.key === key) return;
       b.dataset.key = key;

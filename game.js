@@ -14,7 +14,7 @@ let state = {
     base: {}, current: {}, max: {},
     race: null,
     inventory: [],
-    equipped: { weapon: null, shield: null, armor: null, helmet: null },
+    equipped: { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null },
   },
   history: [],
   combat: null,
@@ -71,73 +71,6 @@ function damageFormulaForRange(range) {
   return entry ? entry.formula : null;
 }
 
-// ── DEVELOPER MODE ────────────────────────────────────────────────────────────
-
-// Developer tools (section jump / step back) are switched off; set to true to bring the toggle button back
-const DEV_MODE_ENABLED = false;
-let devMode = DEV_MODE_ENABLED && localStorage.getItem('hk_devmode') === 'true';
-
-function toggleDevMode() {
-  if (!DEV_MODE_ENABLED) return;
-  devMode = !devMode;
-  localStorage.setItem('hk_devmode', devMode);
-  updateDevModeUI();
-}
-
-function updateDevModeUI() {
-  const toolbar = document.getElementById('dev-toolbar');
-  if (!toolbar) return;
-  toolbar.classList.toggle('hidden', !devMode);
-  document.querySelectorAll('.dev-mode-toggle-btn').forEach(b =>
-    b.classList.toggle('dev-active', devMode));
-  const main = document.getElementById('main');
-  if (main) main.style.paddingBottom = devMode ? '54px' : '';
-  updateDevBackBtn();
-}
-
-function updateDevBackBtn() {
-  const btn = document.getElementById('dev-back-btn');
-  if (btn) btn.disabled = state.history.length < 2;
-}
-
-function devGoBack() {
-  if (state.history.length < 2) return;
-  state.history.pop();
-  const prevId = state.history[state.history.length - 1];
-  state.combat = null;
-  state.currentSection = prevId;
-  const data = sections?.sections[String(prevId)];
-  if (data) { renderSection(data); renderStats(); }
-  document.getElementById('main')?.scrollTo({ top: 0, behavior: 'smooth' });
-  updateDevBackBtn();
-}
-
-function devJumpTo() {
-  const input = document.getElementById('dev-section-input');
-  const n = parseInt(input.value);
-  if (!sections || isNaN(n) || n < 1) return;
-  input.value = '';
-  loadSection(n);
-}
-
-function initDevMode() {
-  if (!DEV_MODE_ENABLED) {
-    devMode = false;
-    localStorage.removeItem('hk_devmode');
-    document.querySelectorAll('.dev-mode-toggle-btn').forEach(b => { b.hidden = true; b.style.display = 'none'; });
-    updateDevModeUI();
-    return;
-  }
-  document.querySelectorAll('.dev-mode-toggle-btn').forEach(btn =>
-    btn.addEventListener('click', toggleDevMode));
-  document.getElementById('dev-jump-btn')?.addEventListener('click', devJumpTo);
-  document.getElementById('dev-section-input')?.addEventListener('keydown', e => {
-    if (e.key === 'Enter') devJumpTo();
-  });
-  document.getElementById('dev-back-btn')?.addEventListener('click', devGoBack);
-  updateDevModeUI();
-}
-
 // ── MAIN MENU ──────────────────────────────────────────────────────────────
 
 async function init() {
@@ -162,6 +95,7 @@ function buildBookMenu(books) {
     card.innerHTML = `
       <div class="book-card-cover">
         <img src="${book.cover}" alt="${book.title}" loading="lazy">
+        <span class="book-card-done" hidden title="Kijátszott könyv" aria-label="Kijátszott könyv">✓</span>
       </div>
       <div class="book-card-info">
         <div class="book-card-series">${book.series} · ${book.volume}. kötet</div>
@@ -343,7 +277,7 @@ function startGame() {
   state.character.max     = { ...modified };
   state.character.race      = state.selectedRace;
   state.character.inventory = [];   // filled on first visit to section 1
-  state.character.equipped  = { weapon: null, shield: null, armor: null, helmet: null };
+  state.character.equipped  = { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null };
 
   state.currentSection = 1;
   state.history = [];
@@ -457,7 +391,9 @@ function renderDrawerStats() {
 function getItemTooltip(item) {
   const parts = [];
   if (item.note) parts.push(item.note);
-  if (item.stat_bonus) {
+  const noteText = item.note || '';
+  const bonusInNote = item.stat_bonus && Object.values(item.stat_bonus).every(v => noteText.includes(`${v > 0 ? '+' : ''}${v}`));
+  if (item.stat_bonus && !bonusInNote) {
     const STAT_NAMES = { eletero: 'Életerő', tamadasi_kepesseg: 'Támadás', vedettsegi_szint: 'Védettség', szerencse: 'Szerencse', 'varazserő': 'Varázserő' };
     parts.push(Object.entries(item.stat_bonus).map(([k, v]) => `+${v} ${STAT_NAMES[k] ?? k}`).join(', '));
   }
@@ -466,6 +402,8 @@ function getItemTooltip(item) {
 
 // Original line icons; item data is never interpolated into SVG or HTML.
 const HUD_ITEM_PATHS = {
+  ring: 'M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm-3-3 1.5-3h3L15 6l-3 3zm3 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4',
+  amulet: 'M12 3v4m-5 0h10M7 7l3 7h4l3-7M12 14v3m0 0 3 2-3 2-3-2z',
   weapon: 'm14 4 6-1-1 6-9 9-4-4zm-9 9 6 6m-4-1-3 3-1-1 3-3',
   shield: 'M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6zm0 4v9m-4-5h8',
   helmet: 'M5 14a7 7 0 0 1 14 0v2H5zm0 2v3h4v-3m6 0v3h4v-3M12 7v4',
@@ -497,7 +435,7 @@ function renderInventory() {
   state.character.inventory.forEach((item, idx) => {
     const action = getItemAction(item);
     const isEquipped = item.slot && state.character.equipped?.[item.slot] === item.name;
-    const type = ['weapon', 'shield', 'armor', 'helmet'].includes(item.slot) ? item.slot
+    const type = ['weapon', 'shield', 'armor', 'helmet', 'ring', 'amulet'].includes(item.slot) ? item.slot
       : ['potion', 'gyorsito'].includes(action?.type) ? 'potion'
       : action?.type === 'food' || action?.type === 'eat' ? 'food'
       : /arany|pénz/i.test(item.name) ? 'gold' : /kulcs/i.test(item.name) ? 'key' : 'item';
@@ -576,14 +514,10 @@ function toggleItemPanel(idx, item, action, button) {
 function renderItemPanel(panel, item, action, idx) {
   if (action.type === 'equip') {
     const isEquipped = state.character.equipped?.[action.slot] === item.name;
-    const slotLabel  = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak', ring: 'Gyűrű' }[action.slot] ?? action.slot;
-    const dmgLine    = item.damage ? `<div class="item-panel-label">Sebzés: ${item.damage}</div>` : '';
-    const bonusLine  = item.stat_bonus
-      ? `<div class="item-panel-label">${Object.entries(item.stat_bonus).map(([k,v]) => `+${v} ${k}`).join(', ')}</div>`
-      : '';
+    const slotLabel  = { weapon: 'Fegyver', shield: 'Pajzs', armor: 'Páncél', helmet: 'Sisak', ring: 'Gyűrű', amulet: 'Amulett' }[action.slot] ?? action.slot;
+    // the stat bonus is already listed once under the item name (getItemTooltip), so it is not repeated here
     panel.innerHTML = `
-      <div class="item-panel-label">${slotLabel}${item.damage ? ' · ' + item.damage : ''}</div>
-      ${bonusLine}
+      <div class="item-panel-label">${slotLabel}${item.damage ? ' · Sebzés: ' + item.damage : ''}</div>
       <button class="item-panel-btn ${isEquipped ? 'btn-unequip' : ''}" id="item-equip-${idx}">
         ${isEquipped ? '✓ Felszerelve — Lerak' : 'Felszerel'}
       </button>
@@ -726,12 +660,20 @@ function unequipItem(slot) {
   renderStats();
 }
 
-// Hats and helmets have no explicit slot in older book data; recognise them by name.
+// Most book data has no explicit slot: recognise wearable items by name (first match wins).
 const HELMET_NAME_RE = /sisak|sapka|kalap(?!ács)|sisakrostély/i;
+const SLOT_NAME_RULES = [
+  ['helmet', HELMET_NAME_RE],
+  ['ring',   /gyűrű/i],
+  ['amulet', /^amulett|nyaklánc|medál/i],
+  ['shield', /pajzs/i],
+  ['armor',  /páncél|vért/i],
+];
 function inferItemSlot(name, slot) {
-  return slot ?? (HELMET_NAME_RE.test(name || '') ? 'helmet' : null);
+  if (slot) return slot;
+  const n = name || '';
+  return SLOT_NAME_RULES.find(([, re]) => re.test(n))?.[0] ?? null;
 }
-
 // Extra item fields beyond name/qty/note/stat_bonus/slot/damage that the engine reads
 const ITEM_EXTRA_KEYS = ['damage_reduction', 'magic', 'damage_bonus', 'hit_drain_enemy_tk',
   'spell_halve', 'spell_negate_once', 'no_auto_equip', 'action'];
@@ -833,6 +775,7 @@ function loadSection(id, opts = {}) {
   if (state.flags) state.flags.bloodBurning = false;
   if (!data) { showSectionError(id); return; }
   state.currentSection = id;
+  if (id === FINAL_SECTION) markBookCompleted(bookMeta?.id);
   if (!restore) state.history.push(id);
   const firstVisit = !restore && state.history.filter(x => x === id).length === 1;
   if (firstVisit && data.gold_cost) deductGold(data.gold_cost);
@@ -863,7 +806,6 @@ function loadSection(id, opts = {}) {
 
   renderSection(data);
   renderStats();
-  updateDevBackBtn();
   document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1330,6 +1272,8 @@ function renderEnding(container) {
   btn.style.marginTop = '1rem';
   btn.textContent = 'Új kaland kezdése';
   btn.addEventListener('click', () => showScreen('menu'));
+  const saved = latestBookSave(bookMeta?.id);
+  if (saved) container.appendChild(loadButton(saved));
   container.appendChild(btn);
 }
 
@@ -1835,17 +1779,18 @@ function showPlayerTurn() {
   if (canCastSpell()) {
     actions.innerHTML = `
       <div class="combat-action-row">
-        <button class="btn-roll" id="btn-attack">⚔ Kard</button>
+        <button class="btn-roll" id="btn-attack"></button>
         <button class="btn-roll btn-magic" id="btn-spell">✦ Varázslat</button>
       </div>`;
-    document.getElementById('btn-attack').addEventListener('click', () =>
-      multiTarget ? showTargetButtons('sword') : resolvePlayerAttackOn(alive[0].idx));
     document.getElementById('btn-spell').addEventListener('click', () => showSpellPicker(multiTarget));
   } else {
-    actions.innerHTML = `<button class="btn-roll" id="btn-attack">⚔ Támadás</button>`;
-    document.getElementById('btn-attack').addEventListener('click', () =>
-      multiTarget ? showTargetButtons('sword') : resolvePlayerAttackOn(alive[0].idx));
+    actions.innerHTML = `<button class="btn-roll" id="btn-attack"></button>`;
   }
+  // The attack button carries the name of the equipped weapon
+  const attackBtn = document.getElementById('btn-attack');
+  attackBtn.textContent = `⚔ ${state.character.equipped?.weapon || 'Támadás'}`;
+  attackBtn.addEventListener('click', () =>
+    multiTarget ? showTargetButtons('sword') : resolvePlayerAttackOn(alive[0].idx));
 }
 
 function showTargetButtons(mode) {
@@ -2506,7 +2451,7 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
       if (livingEnemies().length === 0) { combatVictory(); return; }
     }
   } else {
-    addCombatLog(`Kihagytad ${enemy.name}-t.`);
+    addCombatLog(`Elhibáztad: ${enemy.name}.`);
   }
 
   // Gyorsító ital: second swing this round (only once per round)
@@ -2907,6 +2852,14 @@ function defeatNarration(text) {
     }).filter(Boolean).join(" ")).join("\n").trim();
 }
 
+function loadButton(slot) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn-primary'; b.style.marginTop = '1rem';
+  b.textContent = `Mentés betöltése (${slot.section}. szakasz)`;
+  b.addEventListener('click', () => loadSave(slot));
+  return b;
+}
+
 function showDefeat(data, combatLoss = false) {
   resetCombatControls();
   revertCombatPenalties();
@@ -2940,6 +2893,8 @@ function showDefeat(data, combatLoss = false) {
   back.type = 'button'; back.id = 'btn-defeat-menu'; back.className = 'btn-secondary';
   back.textContent = 'Vissza a könyvekhez';
   back.addEventListener('click', () => showScreen('menu'));
+  const saved = latestBookSave(bookMeta?.id);
+  if (saved) actions.append(loadButton(saved));
   actions.append(back);
   wrap.classList.add('visible');
   renderStats();
@@ -3013,23 +2968,55 @@ function renderSpellbookTab(tab) {
 
 // ── SAVE / LOAD SYSTEM ────────────────────────────────────────────────────────
 
+const COMPLETED_KEY = 'hk_completed';
+const FINAL_SECTION = 300;
+
+function isValidSave(slot) {
+  return slot && typeof slot === 'object' && Number.isInteger(slot.section) && slot.section >= 1 &&
+    slot.character?.current && Array.isArray(slot.character.inventory) && Array.isArray(slot.history);
+}
+
+// One save per book: when older versions left several saves for a book, only the newest is kept.
 function getSaves() {
   try {
-    const saves = JSON.parse(localStorage.getItem(SAVES_KEY) || '[]');
-    return Array.isArray(saves) ? saves.filter(slot => slot && typeof slot === 'object') : [];
+    const raw = JSON.parse(localStorage.getItem(SAVES_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    const newest = new Map();
+    for (const slot of raw) {
+      if (!slot || typeof slot !== 'object') continue;
+      const prev = newest.get(slot.bookId);
+      if (!prev || (Number(slot.timestamp) || 0) > (Number(prev.timestamp) || 0)) newest.set(slot.bookId, slot);
+    }
+    const saves = [...newest.values()].sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+    if (saves.length < raw.length && !localStorage.getItem(SAVES_KEY + '_backup'))
+      localStorage.setItem(SAVES_KEY + '_backup', localStorage.getItem(SAVES_KEY)); // keep the old multi-save list once
+    return saves;
   } catch { return []; }
 }
 
 function latestBookSave(bookId, saves = getSaves()) {
-  return saves.reduce((latest, slot) => {
-    if (slot.bookId !== bookId || !Number.isInteger(slot.section) || slot.section < 1 ||
-        !slot.character?.current || !Array.isArray(slot.character.inventory) || !Array.isArray(slot.history)) return latest;
-    return !latest || (Number(slot.timestamp) || 0) > (Number(latest.timestamp) || 0) ? slot : latest;
-  }, null);
+  const slot = saves.find(s => s.bookId === bookId);
+  return isValidSave(slot) ? slot : null;
+}
+
+function getCompletedBooks() {
+  try {
+    const list = JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]');
+    return Array.isArray(list) ? list : [];
+  } catch { return []; }
+}
+
+function markBookCompleted(bookId) {
+  const list = getCompletedBooks();
+  if (!bookId || list.includes(bookId)) return;
+  list.push(bookId);
+  localStorage.setItem(COMPLETED_KEY, JSON.stringify(list));
+  refreshBookActions();
 }
 
 function refreshBookActions() {
   const saves = getSaves();
+  const completed = getCompletedBooks();
   document.querySelectorAll('#book-grid [data-book-id]').forEach(card => {
     const hasSave = Boolean(latestBookSave(card.dataset.bookId, saves));
     const resume = card.querySelector('[data-continue]');
@@ -3039,6 +3026,9 @@ function refreshBookActions() {
     start.classList.toggle('btn-secondary', hasSave);
     start.classList.toggle('btn-primary', !hasSave);
     start.classList.toggle('book-card-btn', !hasSave);
+    const done = completed.includes(card.dataset.bookId);
+    card.classList.toggle('completed', done);
+    card.querySelector('.book-card-done').hidden = !done;
   });
 }
 
@@ -3047,12 +3037,13 @@ function putSaves(saves) {
   refreshBookActions();
 }
 
-function saveGame(name) {
-  const saves = getSaves();
-  const slot  = {
-    name,
-    bookId:    bookMeta?.id ?? 'unknown',
-    bookTitle: bookMeta?.title ?? '—',
+// Writes the single save slot of the current book (replacing the old one).
+function saveGame() {
+  if (!state.character || !bookMeta || state.character.current.eletero <= 0) return false;
+  const slot = {
+    name:      'Mentés',
+    bookId:    bookMeta.id,
+    bookTitle: bookMeta.title ?? '—',
     section:   state.currentSection,
     timestamp: Date.now(),
     character: JSON.parse(JSON.stringify(state.character)),
@@ -3062,21 +3053,31 @@ function saveGame(name) {
   // A fight in progress is not saved: take its temporary penalties off again (they are re-applied when the fight restarts)
   for (const [stat, amount] of Object.entries(state.combat?.tempPenalties || {}))
     slot.character.current[stat] = (slot.character.current[stat] || 0) + amount;
-  // Same save names in different books are independent.
-  const idx = saves.findIndex(s => s.bookId === slot.bookId && s.name === name);
-  if (idx >= 0) saves[idx] = slot;
-  else saves.unshift(slot);
-  putSaves(saves.slice(0, 10)); // max 10 saves
+  try {
+    putSaves([slot, ...getSaves().filter(s => s.bookId !== slot.bookId)]);
+  } catch { alert('A mentés nem sikerült (a böngésző tárhelye megtelt vagy le van tiltva).'); return false; }
+  return true;
 }
 
-// Saves made before the helmet slot: a helmet picked up earlier already counts its bonus,
-// so just move it into the slot without applying the bonus a second time.
-function migrateHelmetSlot(character) {
-  if (!('helmet' in character.equipped)) character.equipped.helmet = null;
+function quickSave() {
+  if (!document.getElementById('screen-game').classList.contains('active') ||
+      document.getElementById('screen-game').classList.contains('defeat-screen')) return false;
+  const ok = saveGame();
+  if (ok) showItemToast(`Mentve (${state.currentSection}. szakasz)`, true);
+  return ok;
+}
+
+// Saves made before an item got a slot (helmet, ring, amulet, shield, armour): the item already counts
+// its bonus, so just move it into the slot (or, if the slot is taken, take its bonus off as a spare).
+function migrateItemSlots(character) {
+  for (const slot of ['weapon', 'shield', 'armor', 'helmet', 'ring', 'amulet'])
+    if (!(slot in character.equipped)) character.equipped[slot] = null;
   for (const it of character.inventory) {
-    if (it.slot || !HELMET_NAME_RE.test(it.name)) continue;
-    it.slot = 'helmet';
-    if (!character.equipped.helmet) character.equipped.helmet = it.name;
+    if (it.slot) continue;
+    const slot = inferItemSlot(it.name, null);
+    if (!slot) continue;
+    it.slot = slot;
+    if (!character.equipped[slot]) character.equipped[slot] = it.name;
     else revertItemStatBonusOn(character, it);
   }
 }
@@ -3094,8 +3095,8 @@ function loadSave(slot) {
     return;
   }
   state.character     = JSON.parse(JSON.stringify(slot.character));
-  if (!state.character.equipped) state.character.equipped = { weapon: null, shield: null, armor: null };
-  migrateHelmetSlot(state.character);
+  if (!state.character.equipped) state.character.equipped = { weapon: null, shield: null, armor: null, helmet: null, ring: null, amulet: null };
+  migrateItemSlots(state.character);
   state.history       = [...slot.history];
   state.currentSection = slot.section;
   state.combat        = null;
@@ -3103,6 +3104,7 @@ function loadSave(slot) {
   // Saves made before the spelling fix call the spellbook 'Varázskőnyv'
   for (const it of state.character.inventory) if (it.name === 'Varázskőnyv') it.name = 'Varázskönyv';
 
+  if (slot.section === FINAL_SECTION) markBookCompleted(bookMeta.id);
   buildGameSidebar();
   closeModal('saveload-modal');
   showScreen('game');
@@ -3112,7 +3114,6 @@ function loadSave(slot) {
   if (!state.history.length && slot.section === 1) showPrologue();
   else renderSection(sections.sections[String(slot.section)]);
   renderStats();
-  updateDevBackBtn();
   document.getElementById('main').scrollTo({ top: 0 });
   window.scrollTo({ top: 0 });
 }
@@ -3125,39 +3126,32 @@ function showSaveLoadModal() {
 function renderSaveLoadBody() {
   const body  = document.getElementById('saveload-body');
   const saves = getSaves();
-  const inGame = document.getElementById('screen-game').classList.contains('active');
+  const inGame = document.getElementById('screen-game').classList.contains('active') &&
+    !document.getElementById('screen-game').classList.contains('defeat-screen');
+  const current = latestBookSave(bookMeta?.id, saves);
+  const fmt = s => new Date(s.timestamp).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-  let saveSection = '';
-  if (inGame) {
-    saveSection = `
+  const saveSection = inGame ? `
       <div class="saveload-section">
         <div class="saveload-section-title">Játék mentése</div>
-        <div class="save-input-row">
-          <input class="save-name-input" id="save-name-input" type="text"
-            placeholder="Mentés neve..." maxlength="32"
-            value="Szakasz ${state.currentSection}">
-          <button class="btn-primary save-btn" id="btn-do-save">Mentés</button>
-        </div>
+        <div class="saveload-note">Könyvenként egy mentés van; az új mentés felülírja a régit.</div>
+        <button class="btn-primary save-btn" id="btn-do-save" type="button">Mentés (${state.currentSection}. szakasz)</button>
       </div>
-      <div class="sidebar-divider" style="margin:1rem 0"></div>`;
-  }
+      <div class="sidebar-divider" style="margin:1rem 0"></div>` : '';
 
   const slotRows = saves.length === 0
     ? '<div class="saveload-empty">Még nincsenek mentett játékok.</div>'
-    : saves.map((s, i) => {
-        const date = new Date(s.timestamp).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-        return `
+    : saves.map((s, i) => `
           <div class="save-slot">
             <div class="save-slot-info">
-              <div class="save-slot-name">${s.name}</div>
-              <div class="save-slot-meta">${s.bookTitle} · ${s.section}. szakasz · ${date}</div>
+              <div class="save-slot-name">${s.bookTitle}</div>
+              <div class="save-slot-meta">${s.section}. szakasz · ${fmt(s)}</div>
             </div>
             <div class="save-slot-actions">
               <button class="item-panel-btn" data-load="${i}">Betöltés</button>
               <button class="item-panel-btn danger" data-delete="${i}">Törlés</button>
             </div>
-          </div>`;
-      }).join('');
+          </div>`).join('');
 
   body.innerHTML = `
     ${saveSection}
@@ -3167,17 +3161,16 @@ function renderSaveLoadBody() {
     </div>`;
 
   body.querySelector('#btn-do-save')?.addEventListener('click', () => {
-    const name = document.getElementById('save-name-input').value.trim() || `Szakasz ${state.currentSection}`;
-    saveGame(name);
+    if (current && !confirm('Felülírod a könyv meglévő mentését?')) return;
+    saveGame();
     renderSaveLoadBody();
   });
-
   body.querySelectorAll('[data-load]').forEach(btn => {
     btn.addEventListener('click', () => loadSave(saves[parseInt(btn.dataset.load)]));
   });
-
   body.querySelectorAll('[data-delete]').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (!confirm('Biztosan törlöd ezt a mentést?')) return;
       const updated = getSaves();
       updated.splice(parseInt(btn.dataset.delete), 1);
       putSaves(updated);
@@ -3283,6 +3276,5 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   initDrawer();
   initModals();
-  initDevMode();
   init();
 });
