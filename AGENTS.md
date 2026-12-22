@@ -235,3 +235,4 @@ fixed until separately tested. Remove the old Gamebook-only Cloudflare
 Access app after Adam explicitly confirms the final cutover; verify direct
 book/API access is denied unauthenticated. The repository is public; no
 secret values, source scans or private progress belong in commits.
+- Foe turns are journaled (`jrBegin`/`jrNext`/`jrPush`/`jrandom`): every die, DM pick, defence decision or random choice made while a foe acts must go through them, or a closed tab could dodge or re-roll it (CLAUDE.md, Save system; `tools/qa/saves.cjs`).
