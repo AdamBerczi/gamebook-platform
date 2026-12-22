@@ -2066,7 +2066,8 @@
             {
               "type": "enemy_regenerate",
               "amount": 2,
-              "target": "Jéggólem"
+              "target": "Jéggólem",
+              "per_round": true
             }
           ]
         }

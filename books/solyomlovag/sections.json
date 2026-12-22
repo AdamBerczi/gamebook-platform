@@ -4272,6 +4272,10 @@
               "type": "enemy_magic",
               "mp": 16,
               "target": "A nő"
+            },
+            {
+              "type": "attacks_last",
+              "target": "A csatabárdos"
             }
           ]
         }
@@ -5354,8 +5358,15 @@
           "special_rules": [
             {
               "type": "enemy_regenerate",
+              "target": "Majomember",
               "amount": 1,
-              "target": "Majomember"
+              "per_round": true
+            },
+            {
+              "type": "luck_on_hit",
+              "target": "Majomember",
+              "stat": "tamadasi_kepesseg",
+              "amount": 1
             }
           ]
         }

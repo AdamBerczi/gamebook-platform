@@ -1324,7 +1324,20 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "ally_damage",
+              "target": "Oroszlán",
+              "every": 2,
+              "amount": 4,
+              "name": "A sárkány"
+            }
+          ]
+        }
+      ]
     },
     "66": {
       "id": 66,
@@ -1913,6 +1926,14 @@
               "target": "Óriáspók",
               "stat": "tamadasi_kepesseg",
               "amount": 1
+            },
+            {
+              "type": "player_combat_penalty",
+              "stats": {
+                "vedettsegi_szint": 3,
+                "tamadasi_kepesseg": 5
+              },
+              "reason": "a pókháló akadályoz"
             }
           ]
         }

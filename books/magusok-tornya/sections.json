@@ -3574,7 +3574,26 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "ally_damage",
+              "target": "Démon",
+              "every": 1,
+              "roll": "2d6",
+              "name": "A társaid"
+            },
+            {
+              "type": "attacks_you_on",
+              "target": "Démon",
+              "die": 6,
+              "min": 5
+            }
+          ]
+        }
+      ]
     },
     "180": {
       "id": 180,
