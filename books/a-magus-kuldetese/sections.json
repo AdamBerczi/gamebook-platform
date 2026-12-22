@@ -617,6 +617,12 @@
           "special_rules": [
             {
               "type": "enemy_first_round"
+            },
+            {
+              "type": "enemy_first_attack",
+              "target": "Rejtőzködő alak",
+              "tk": 12,
+              "damage_mult": 2
             }
           ]
         }
@@ -1140,7 +1146,8 @@
           "eletero": 20,
           "tamadasi_kepesseg": 22,
           "vedettsegi_szint": 12,
-          "damage": "6-11"
+          "damage": "6-11",
+          "note": "hátulról támad: +2 Tám, +4 sebzés"
         }
       ],
       "is_ending": false,
@@ -3632,34 +3639,68 @@
           "eletero": 16,
           "tamadasi_kepesseg": 9,
           "vedettsegi_szint": 10,
-          "damage": "1-6"
+          "damage": "1-3"
         },
         {
           "name": "Pap 2",
           "eletero": 16,
           "tamadasi_kepesseg": 9,
           "vedettsegi_szint": 10,
-          "damage": "1-6"
+          "damage": "1-3"
         },
         {
           "name": "Pap 3",
           "eletero": 16,
           "tamadasi_kepesseg": 9,
           "vedettsegi_szint": 10,
-          "damage": "1-6"
+          "damage": "1-3"
         },
         {
           "name": "Pap 4",
           "eletero": 16,
           "tamadasi_kepesseg": 9,
           "vedettsegi_szint": 10,
-          "damage": "1-6"
+          "damage": "1-3"
         }
       ],
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "charged_attack",
+              "target": "Pap 1",
+              "name": "Ártó kéz",
+              "damage": "2-7",
+              "charges": 2
+            },
+            {
+              "type": "charged_attack",
+              "target": "Pap 2",
+              "name": "Ártó kéz",
+              "damage": "2-7",
+              "charges": 2
+            },
+            {
+              "type": "charged_attack",
+              "target": "Pap 3",
+              "name": "Ártó kéz",
+              "damage": "2-7",
+              "charges": 2
+            },
+            {
+              "type": "charged_attack",
+              "target": "Pap 4",
+              "name": "Ártó kéz",
+              "damage": "2-7",
+              "charges": 2
+            }
+          ]
+        }
+      ]
     },
     "159": {
       "id": 159,
@@ -3835,7 +3876,8 @@
           "special_rules": [
             {
               "type": "enemy_regenerate",
-              "amount": 1
+              "amount": 1,
+              "per_round": true
             },
             {
               "type": "multi_attack",
@@ -5406,7 +5448,8 @@
           "special_rules": [
             {
               "type": "enemy_regenerate",
-              "amount": 1
+              "amount": 1,
+              "per_round": true
             },
             {
               "type": "multi_attack",
@@ -6612,8 +6655,9 @@
           "special_rules": [
             {
               "type": "enemy_magic",
+              "target": "Halállovag",
               "mp": 30,
-              "target": "Halállovag"
+              "also_weapon": true
             }
           ]
         }
@@ -6710,7 +6754,8 @@
           "eletero": 20,
           "tamadasi_kepesseg": 22,
           "vedettsegi_szint": 12,
-          "damage": "4-9"
+          "damage": "4-9",
+          "note": "hátulról támad: +2 Tám, +2 sebzés"
         }
       ],
       "is_ending": false,

@@ -1215,31 +1215,73 @@ function stripShopList(text, data) {
 // Rule-type classes that the combat window shows (enemyRuleNotes). A foe-ability sentence is only hidden from
 // the text when every kind of rule it mentions is covered by a rule of that class in the section's COMBAT event.
 const ENEMY_RULE_CLASSES = [
-  [/maradand|szív(ja)? el|nem gyógyítható|csökkent/i, ['stat_drain', 'permanent_damage', 'permanent_part', 'max_hit_drain', 'periodic_attack', 'mental_drain']],
-  [/mági|varázs/i,                                    ['enemy_magic', 'no_magic', 'reflect_spells', 'only_magic', 'fixed_weapon_damage']],
-  [/regenerál/i,                                      ['enemy_regenerate']],
-  [/második kör|automatikus|újra ő támad|kör végén|minden körben/i, ['periodic_attack', 'extra_attack_on_max', 'auto_hit', 'multi_attack', 'enemy_magic_rounds']],
-  [/elsőként|először támad|első kör|kezdeményez/i,    ['first_after_hit', 'enemy_first_round', 'player_first_round', 'enemy_magic']],
+  [/maradand|szív(ja)? el|nem gyógyítható|csökkent/i, ['stat_drain', 'permanent_damage', 'permanent_part', 'max_hit_drain', 'periodic_attack', 'mental_drain', 'luck_on_hit']],
+  [/mági|varázs(?:lat|er|ol|lás)/i,                   ['enemy_magic', 'no_magic', 'reflect_spells', 'only_magic', 'fixed_weapon_damage', 'charged_attack']],
+  [/regenerál|gyógyul/i,                              ['enemy_regenerate']],
+  [/második kör|automatikus|újra ő támad|kör végén|minden körben(?![^.]*(?:varázsl|mági))|kétkörönként/i, ['periodic_attack', 'extra_attack_on_max', 'auto_hit', 'multi_attack', 'enemy_magic_rounds', 'ally_damage', 'attacks_last', 'regen_round']],
+  [/minden körben[^.]*(?:varázsl|mági)/i,             ['enemy_magic']],
+  [/elsőként|először|első kör|első csap|első támad|kezdeményez|utoljára/i, ['first_after_hit', 'enemy_first_round', 'player_first_round', 'enemy_magic', 'enemy_first_attack', 'charged_attack', 'player_pre_damage', 'attacks_last']],
   [/meghalsz/i,                                       ['death_roll']],
-  [/méreg|mérgez/i,                                   ['poison_on_hit']],
+  [/mérgező|mérgez|bekezdés/i,                        ['poison_on_hit']],
+  [/vonj le(?![^.]*regenerál)|vonnod|sebezték|sebez rajta/i, ['player_damage_penalty', 'ally_damage']],
+  [/szerencseprób/i,                                  ['luck_on_hit']],
+  [/hátad mögül|hátulról/i,                           ['enemy_note']],
+  [/kire támad|társaidat/i,                           ['attacks_you_on']],
+  [/kétszer|háromszor|négyszer|két feje|\d\s*,\s*\d+\s*[-–]\s*\d+|\d\s*\/\s*\d/i, ['multi_attack', 'attack_damages']],
 ];
+
+// Rules about the player's own penalties in a fight (shown as ⚠ lines in the combat log)
+const PLAYER_PENALTY_TYPES = ['player_combat_penalty', 'player_stat_penalty', 'player_damage_penalty', 'player_stunned'];
 
 function stripEnemyStats(text, enemies, ruleTypes) {
   if (!text || !enemies?.length) return text;
   const types = new Set(ruleTypes || []);
-  const statBlock = /(^|(?<=[.!?…»”"]\s)|(?<=\n))[A-ZÁÉÍÓÖŐÚÜŰ][^.:\n]{0,60}:\s*(?:életerő|ÉLETERŐ|Életerő)\s*\d+[^.\n]*?védett\p{L}*\s*szint\s*\d+[^.\n]*\.[ \t]*/gu;
+  if (enemies.some(e => e.note)) types.add('enemy_note');
+  // "Name: [(note)] életerő 20, támadási képesség 20, védettségi szint 12[, varázserő 16]." (spelling variants of the OCR included)
+  const statBlock = /(^|(?<=[.!?…»”"]\s)|(?<=\n))[A-ZÁÉÍÓÖŐÚÜŰ][^.:\n]{0,70}:\s*(?:\([^)]*\)[,\s]*)?(?:életerő|ÉLETERŐ|Életerő)\p{L}*\s*:?\s*\d+[^.\n]*?véd\p{L}*\s*szint\p{L}*\s*:?\s*\d+[^.\n]*\.[ \t]*/gu;
   text = text.replace(statBlock, (m, pre) => pre || '');
+  const hasPlayerPenalty = PLAYER_PENALTY_TYPES.some(t => types.has(t));
+  // Parentheses that only repeat a penalty the combat log already lists ("(támadási szinted 10 ponttal csökken)")
+  if (hasPlayerPenalty) {
+    text = text.replace(/[ \t]*\((?=[^()]*(?:támad|védett))(?=[^()]*(?:csökken|rosszabb|vonj le|vonnod|adj hozzá|hozzáadsz))[^()]*\)/giu, '');
+  }
   // Foe-ability sentences (damage, regeneration, immunity, spell use…). The combat window shows the damage
   // range and a note per rule, so these are hidden when it can show everything the sentence says.
   const damageOk = enemies.every(e => e.damage);
-  const ability = /\d+(?:\s*[-–]\s*\d+)?\s*(?:életerő\p{L}*|ÉP)\s+(?:veszteség\p{L}*\s+)?(?:okoz|sebez|szív)|(?:okoz|sebez)\p{L}*\s+\d|regenerál|immúnis|fizikai sebzés|m[áa]gi[áa]j?[áa]?val (?:támad|harcol)|előbb mágiával|varázserej\p{L}* (?:fogja )?használ|varázsereje segítségével/iu;
-  const playerEvent = /veszít(?:esz|ek)|vonj le magadtól|szerencs|lapozz|\?/iu;
-  const out = text.replace(/\(?[^.!?\n]*?[.!?]+[)”"]?[ \t]*/gu, sent => {
-    if (!damageOk || /\.\.\.|…/.test(sent) || playerEvent.test(sent) || !ability.test(sent)) return sent;
-    const covered = ENEMY_RULE_CLASSES.every(([re, kinds]) => !re.test(sent) || kinds.some(k => types.has(k)));
+  const ability = new RegExp([
+    String.raw`\d+(?:\s*[-–]\s*\d+)?\s*(?:\([^)]*\)\s*)?(?:életerő\p{L}*|ÉP)\s+(?:\p{L}+\s+)?(?:veszteség\p{L}*\s+)?(?:okoz|sebez|szív)`,
+    String.raw`(?:okoz|sebez)\p{L}*\s+\d`,
+    String.raw`veszteség\p{L}*\s+\d+(?:\s*[-–]\s*\d+)?\s*(?:életerő|ÉP)`,
+    String.raw`\d+(?:\s*[-–]\s*\d+)?(?:,\s*\d+(?:\s*[-–]\s*\d+)?)*\s+veszteség\p{L}*\s+okoz`,
+    String.raw`veszteség(?:e|ük)?\s+\d`,
+    String.raw`regenerál|gyógyul|immúnis|fizikai sebzés|kétkörönként|hátad mögül|(?:vonj le|vonnod)[^.]*(?:okozott|sebez)|okozott[^.]*vonj le|sebezték`,
+    String.raw`\d+(?:\s*[-–]\s*\d+)?\s+egyenként\s+életerő|főértéked[^.]*csökken|szerencsepróbát kell tenni|szédelegni`,
+    String.raw`m[áa]gi[áa]j?[áa]?val (?:támad|harcol)|előbb mágiával|varázserej\p{L}* (?:fogja )?használ|varázsereje segítségével`,
+    String.raw`első támadásakor|mindenképpen utoljára|kire támad|ártó kéz|varázslataikat használják|támadó dobás szükséges`,
+  ].join('|'), 'iu');
+  const playerEvent = /veszít(?:esz|ek)|vonj le magadtól|lapozz|\?/iu;
+  // a sentence may hold whole parenthetical groups, even with full stops inside them
+  const out = text.replace(/\([^)]{0,400}?[.!?]+\)[ \t]*|(?:\([^)]{0,400}\)?|[^.!?\n(])*?[.!?]+[)”"]?[ \t]*/gu, sent => {
+    // a short sentence that only states the penalty already listed in the combat log ("…ezért a támadási értékedből le kell vonnod 2-t!")
+    if (hasPlayerPenalty && sent.length < 170 && /(?:támad\p{L}*|védett\p{L}*)[^.!?]*?(?:csökken|rosszabb|vonnod|vonj le)/iu.test(sent) && !playerEvent.test(sent)) return '';
+    // explanations in parentheses ("(…akkor bekezdésenként veszítesz 5 ÉP-t…)") belong to the rule they follow
+    const bare = sent.replace(/\([^)]*\)?/g, '').trim();
+    const core = bare.length > 15 ? bare : sent;
+    if (!damageOk || playerEvent.test(core) || !ability.test(sent)) return sent;
+    const covered = ENEMY_RULE_CLASSES.every(([re, kinds]) => !re.test(core) || kinds.some(k => types.has(k)));
     return covered ? '' : sent;
   });
   return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+// Rule types of a section's COMBAT event, plus a few derived ones that the text-hiding classes ask for
+function combatRuleTypes(data) {
+  return (getCombatEvents(data)?.special_rules || []).flatMap(r => {
+    const t = [r.type];
+    if (r.type === 'enemy_magic' && r.rounds) t.push('enemy_magic_rounds');
+    if (r.type === 'enemy_regenerate' && r.per_round) t.push('regen_round');
+    return t;
+  });
 }
 
 function renderSection(data) {
@@ -1267,7 +1309,7 @@ function renderSection(data) {
   if (partyAllDown()) { showDefeat(data, Boolean(data.enemies?.length)); return; }
   if (data.is_ending) { renderEnding(choicesEl); wrap.classList.add('visible'); return; }
   // combat: the victory/defeat buttons repeat the printed 'Ha győztél, lapozz a N-re!' lines, so hide them too
-  if (data.enemies?.length > 0) { textEl.textContent = stripEnemyStats(stripChoiceLines(data.text, data.choices), data.enemies, (getCombatEvents(data)?.special_rules || []).flatMap(r => r.type === 'enemy_magic' && r.rounds ? [r.type, 'enemy_magic_rounds'] : [r.type]));
+  if (data.enemies?.length > 0) { textEl.textContent = stripEnemyStats(stripChoiceLines(data.text, data.choices), data.enemies, combatRuleTypes(data));
     // choices marked before_combat ("Ha van nálad X, ezt teszed helyette") are offered above the fight instead of after the win
     renderChoices(choicesEl, (data.choices || []).filter(c => c.before_combat));
     renderCombatBlock(choicesEl, data); wrap.classList.add('visible'); return; }
@@ -1976,7 +2018,13 @@ function renderCombatBlock(container, data) {
     const obj = { ...e, currentHp: e.eletero };
     for (const rule of specialRules) {
       if (rule.target && rule.target !== e.name) continue;
-      if (rule.type === 'enemy_regenerate')  obj._regenerate = rule.amount;
+      if (rule.type === 'enemy_regenerate')  { if (rule.per_round) obj._regenRound = rule.amount; else obj._regenerate = rule.amount; } // per_round: heals every round instead of after each hit taken
+      if (rule.type === 'ally_damage')       obj._allyDamage = rule;           // companions wound it: every N rounds it loses `amount` (or a `roll`) life points
+      if (rule.type === 'attacks_you_on')    obj._attacksYouOn = rule;         // solo: it attacks you only when a die roll reaches `min` (otherwise your companions)
+      if (rule.type === 'enemy_first_attack') obj._firstAttack = rule;         // its very first attack uses `tk` and multiplies the damage by `damage_mult`
+      if (rule.type === 'charged_attack')    obj._charged = { name: rule.name || 'Különleges támadás', damage: rule.damage, left: rule.charges }; // the first N attacks use this damage (e.g. spells), then the normal weapon
+      if (rule.type === 'luck_on_hit')       obj._luckOnHit = rule;            // every hit it lands forces a luck test; failing costs a stat for the rest of the fight
+      if (rule.type === 'attacks_last')      obj._attacksLast = true;          // strikes after the other foes each round
       if (rule.type === 'multi_attack')      obj._multiAttack = rule.count;
       if (rule.type === 'stat_drain')        obj._statDrain = { stat: rule.stat, amount: rule.amount };
       if (rule.type === 'mental_drain')      obj._mentalDrain = true;         // psionic strike instead of a weapon attack: d6 even = every stat but luck -1 for good
@@ -1985,7 +2033,7 @@ function renderCombatBlock(container, data) {
       if (rule.type === 'only_magic')        obj._onlyMagic = true;           // hurt only by spells or a magic weapon
       if (rule.type === 'survive_rounds')    obj._surviveRounds = rule.rounds; // the fight ends in victory once the player has lived through this many rounds
       if (rule.type === 'yield_at_hp')       obj._yieldHp = rule.hp;          // gives up at or below this many HP
-      if (rule.type === 'enemy_magic')       { obj._mp = rule.mp; obj._fleeNoMp = !!rule.flee_when_empty; obj._magicRounds = rule.rounds || null; } // rounds: 'odd' | 'even' = casts only on those rounds
+      if (rule.type === 'enemy_magic')       { obj._magicAlso = !!rule.also_weapon; obj._mp = rule.mp; obj._fleeNoMp = !!rule.flee_when_empty; obj._magicRounds = rule.rounds || null; } // rounds: 'odd' | 'even' = casts only on those rounds
       if (rule.type === 'auto_hit')          obj._autoHit = rule.amount;       // every round it hurts you for exactly this much, no attack roll
       if (rule.type === 'periodic_attack')   obj._periodic = rule;             // extra strike every N rounds (damage / stat loss, optional attack roll)
       if (rule.type === 'death_roll')        obj._deathRoll = rule.total;      // each hit: 2d6 equal to total = instant death
@@ -2023,7 +2071,7 @@ function renderCombatBlock(container, data) {
     noFlee: specialRules.some(r => r.type === 'no_flee'),
     noMagic: specialRules.some(r => r.type === 'no_magic'),
     enemyFirstRound: specialRules.some(r => r.type === 'enemy_first_round'),
-    playerFirstRound: specialRules.some(r => r.type === 'player_first_round'),
+    playerFirstRound: specialRules.some(r => r.type === 'player_first_round') || (enemies.length > 0 && enemies.every(e => e._attacksLast)),
     playerDamagePenalty: specialRules.filter(r => r.type === 'player_damage_penalty').reduce((n, r) => n + (r.amount || 0), 0),
     round: 0,
     playerAttackCount: 0,
@@ -2092,8 +2140,18 @@ function enemyRuleNotes(e) {
   const st = k => STAT_LABELS[k] || k;
   if (state.combat?.noMagic) n.push('mágiára immúnis');
   if (e._onlyMagic) n.push('csak varázslat vagy mágikus fegyver sebzi');
-  if (e._mp) n.push(`varázserővel támad (${e._mp} VE)${e._magicRounds ? ' csak ' + (e._magicRounds === 'odd' ? 'páratlan' : 'páros') + ' körökben, egyébként fegyverrel' : ', amíg el nem fogy, utána fegyverrel'}${e._fleeNoMp ? ' vagy elmenekül' : ''}`);
+  if (e._mp && e._magicAlso) n.push(`minden körben varázslatot is mond (${e._mp} VE), mellette fegyverrel is támad`);
+  else if (e._mp) n.push(`varázserővel támad (${e._mp} VE)${e._magicRounds ? ' csak ' + (e._magicRounds === 'odd' ? 'páratlan' : 'páros') + ' körökben, egyébként fegyverrel' : ', amíg el nem fogy, utána fegyverrel'}${e._fleeNoMp ? ' vagy elmenekül' : ''}`);
   if (e._regenerate) n.push(`minden találat után ${e._regenerate} ÉP-t regenerál`);
+  if (e._regenRound) n.push(`minden körben ${e._regenRound} ÉP-t gyógyul`);
+  if (e._allyDamage) { const a = e._allyDamage; n.push(`${a.every > 1 ? 'minden ' + a.every + '. körben' : 'minden körben'} a társaid ${a.roll ? '(' + a.roll + ')' : a.amount} ÉP-t sebeznek rajta`); }
+  if (e._attacksYouOn && !state.party) n.push(`csak ${e._attacksYouOn.min || 5}-től felfelé (d${e._attacksYouOn.die || 6}) téged támad, különben a társaidat`);
+  if (e._firstAttack) n.push(`első támadása: ${e._firstAttack.tk !== undefined ? 'Tám ' + e._firstAttack.tk : ''}${e._firstAttack.damage_mult ? ', ' + e._firstAttack.damage_mult + '× sebzés' : ''}`.replace(': ,', ':'));
+  if (e._charged && e._charged.left > 0) n.push(`előbb ${e._charged.left}× ${e._charged.name} (${e._charged.damage}), utána a fegyvere`);
+  if (e._luckOnHit) n.push(`minden találata után szerencsepróba: ha elvéted, ${STAT_LABELS[e._luckOnHit.stat || 'tamadasi_kepesseg'] || e._luckOnHit.stat} −${e._luckOnHit.amount || 1} a harc végéig`);
+  if (e._attacksLast) n.push('mindig a kör végén támad');
+  if (e.note) n.push(e.note);
+  if (state.combat?.playerDamagePenalty) n.push(`az általad okozott sebzésből ${state.combat.playerDamagePenalty} pont levonódik`);
   if (e._multiAttack > 1) n.push(`körönként ${e._multiAttack}× támad`);
   if (e._statDrain) n.push(`minden találata ${e._statDrain.amount || 1} ponttal csökkenti a(z) ${st(e._statDrain.stat)} értékedet`);
   if (e._permanentDamage) n.push('sebzése maradandó');
@@ -2968,8 +3026,8 @@ async function resolveAllEnemiesAttack() {
   // Check if all died from DoT
   if (livingEnemies().length === 0) { combatVictory(); return; }
 
-  // ── Each living enemy attacks ──
-  for (const e of livingEnemies()) {
+  // ── Each living enemy attacks (attacks_last foes come after the others) ──
+  for (const e of livingEnemies().sort((x, y) => (combat.enemies[x.idx]._attacksLast ? 1 : 0) - (combat.enemies[y.idx]._attacksLast ? 1 : 0))) {
     const enemy = combat.enemies[e.idx];
     await combatPause(600);
     if (!combatIsCurrent(combat)) return;
@@ -2982,6 +3040,15 @@ async function resolveAllEnemiesAttack() {
       updateEnemyStatusBadges(e.idx);
       addCombatLog(`${enemy.name} fuldokol — kihagyja a kört! (még ${enemy.skipTurns})`);
       continue;
+    }
+
+    // attacks_you_on: when you fight alongside companions, a die decides whom the foe attacks (solo play only; party heroes are the companions)
+    if (enemy._attacksYouOn && !state.party) {
+      const { die = 6, min = 5 } = enemy._attacksYouOn;
+      diceLabel = `${enemy.name}: kit támad? (d${die}, ${min}+ = téged)`;
+      const target = await runDiceP(d6G());
+      if (target < min) { addCombatLog(`${enemy.name} (${target}) a társaidat támadja, rád nem.`); continue; }
+      addCombatLog(`${enemy.name} (${target}) téged támad!`);
     }
 
     // skip_first_round: e.g. a beggar who still has to get up
@@ -3007,28 +3074,31 @@ async function resolveAllEnemiesAttack() {
           enemy._mp -= spell.cost;
           addCombatLog(`${enemy.name} ${spell.name} varázslatot mond rád!`);
           // Fekete ékköves nyaklánc: cancels one spell cast at you
+          let blocked = false;
           const ward = state.character.inventory.find(i => i.spell_negate_once);
           if (ward) {
             addCombatLog(`${ward.name}: a varázslat hatástalan, a tárgy elhasználódott.`);
             removeItemByName(ward.name);
-            continue;
+            blocked = true;
+          } else {
+            blocked = await offerDefenseSpell(spell, enemy);
+            if (!combatIsCurrent(combat)) return;
           }
-          const defended = await offerDefenseSpell(spell, enemy);
-          if (!combatIsCurrent(combat)) return;
-          if (defended) continue;
-          let dmg = parseInt(spell.damage) || 6; // special effects are simplified to a 6-point hit
-          // Ékköves homlokpánt: life-draining spells do half damage (rounded up)
-          if (activeItems().some(i => i.spell_halve)) { dmg = Math.ceil(dmg / 2); addCombatLog(`Ékköves homlokpánt: a varázslat hatása felére csökken.`); }
-          const spellAbsorb = sumActive('magic_damage_reduction');
-          if (spellAbsorb) { dmg = Math.max(0, dmg - spellAbsorb); addCombatLog(`Varázssebzés-csökkentés: −${spellAbsorb}.`); }
-          player.eletero -= dmg;
-          addCombatLog(`${enemy.name} ${spell.name} varázslatot küld rád: −${dmg} ÉL (neki ${enemy._mp} VE marad).`);
-          renderStats(); updatePlayerHpBar();
-          if (state.party) { partyAnnounce(`✨ ${enemy.name} varázslata: ${esc(state.character.name)} <b>−${dmg} életerő</b> &nbsp;(marad: ${Math.max(0, player.eletero)})`, 'dmg'); await combatPause(2000); if (!combatIsCurrent(combat)) return; }
-          if (player.eletero <= 0 && heroFell()) return;
-          continue;
-        }
-        enemy._mp = 0;
+          if (!blocked) {
+            let dmg = parseInt(spell.damage) || 6; // special effects are simplified to a 6-point hit
+            // Ékköves homlokpánt: life-draining spells do half damage (rounded up)
+            if (activeItems().some(i => i.spell_halve)) { dmg = Math.ceil(dmg / 2); addCombatLog(`Ékköves homlokpánt: a varázslat hatása felére csökken.`); }
+            const spellAbsorb = sumActive('magic_damage_reduction');
+            if (spellAbsorb) { dmg = Math.max(0, dmg - spellAbsorb); addCombatLog(`Varázssebzés-csökkentés: −${spellAbsorb}.`); }
+            player.eletero -= dmg;
+            addCombatLog(`${enemy.name} ${spell.name} varázslatot küld rád: −${dmg} ÉL (neki ${enemy._mp} VE marad).`);
+            renderStats(); updatePlayerHpBar();
+            if (state.party) { partyAnnounce(`✨ ${enemy.name} varázslata: ${esc(state.character.name)} <b>−${dmg} életerő</b> &nbsp;(marad: ${Math.max(0, player.eletero)})`, 'dmg'); await combatPause(2000); if (!combatIsCurrent(combat)) return; }
+            if (player.eletero <= 0 && heroFell()) return;
+          }
+          // also_weapon: the foe casts AND strikes with its weapon in the same round
+          if (!enemy._magicAlso) continue;
+        } else enemy._mp = 0;
       }
       if (enemy._mp <= 0 && enemy._fleeNoMp) {
         addCombatLog(`${enemy.name} varázspontjai elfogytak, menekülőre fogja.`);
@@ -3067,24 +3137,31 @@ async function resolveAllEnemiesAttack() {
       await combatPause(atk > 0 ? 500 : 0);
       if (!combatIsCurrent(combat)) return;
 
+      // enemy_first_attack: its opening strike has other stats; charged_attack: the first N strikes use a special damage (spells…)
+      const firstAtk = enemy._firstAttack && !enemy._firstAttackUsed ? enemy._firstAttack : null;
+      const atkTk = firstAtk?.tk ?? enemy.tamadasi_kepesseg;
+      const charged = enemy._charged && enemy._charged.left > 0 ? enemy._charged : null;
+      if (charged) { charged.left--; addCombatLog(`${enemy.name}: ${charged.name} (${charged.left} maradt).`); }
       let roll = 0, power = 0;
       if (enemy._autoHit === undefined) {
         diceLabel = state.party ? `${enemy.name} támad: ${state.character.name} (védettség ${player.vedettsegi_szint})` : `${enemy.name} támadása`;
         kidsRoll = !!state.party;   // party mode: the DM throws the foe's attack
         roll  = await runDiceP(roll2d6G());
-        power = roll + enemy.tamadasi_kepesseg;
-        addCombatLog(`${enemy.name}: ${roll} + ${enemy.tamadasi_kepesseg} = ${power} vs ${player.vedettsegi_szint}`);
-        if (state.party) { partyAnnounce(`👹 ${enemy.name} dob: ${roll} + ${enemy.tamadasi_kepesseg} = <b>${power}</b> &nbsp;↔&nbsp; ${esc(state.character.name)} védettsége <b>${player.vedettsegi_szint}</b>`, 'enemy'); await combatPause(1600); if (!combatIsCurrent(combat)) return; }
+        power = roll + atkTk;
+        addCombatLog(`${enemy.name}: ${roll} + ${atkTk} = ${power} vs ${player.vedettsegi_szint}`);
+        if (state.party) { partyAnnounce(`👹 ${enemy.name} dob: ${roll} + ${atkTk} = <b>${power}</b> &nbsp;↔&nbsp; ${esc(state.character.name)} védettsége <b>${player.vedettsegi_szint}</b>`, 'enemy'); await combatPause(1600); if (!combatIsCurrent(combat)) return; }
       } else {
         power = Infinity;
         addCombatLog(`${enemy.name} automatikusan sebez.`);
       }
 
+      if (firstAtk) enemy._firstAttackUsed = true;
       if (power > player.vedettsegi_szint) {
         if (state.party) { partyAnnounce(`💥 ${enemy.name} <b>TALÁLT</b> — ${esc(state.character.name)} megsebesült!`, 'enemy'); await combatPause(1100); if (!combatIsCurrent(combat)) return; }
-        const attackRange = enemy._attackDamages?.[atk] ?? enemy.damage;
+        const attackRange = charged ? charged.damage : (enemy._attackDamages?.[atk] ?? enemy.damage);
         diceLabel = `${enemy.name} sebzése`;
         let dmg = enemy._autoHit !== undefined ? enemy._autoHit : await runDiceP(calcDamageG(attackRange));
+        if (firstAtk?.damage_mult && dmg > 0) { dmg *= firstAtk.damage_mult; addCombatLog(`Első támadás: a sebzés ${firstAtk.damage_mult}-szeres!`); }
         const rawDmg = dmg;
         const rangeHi = parseInt(String(attackRange || '').replace(/[–—]/g, '-').split('-')[1]);
         // Items with damage_reduction (e.g. Karpánt) absorb part of every hit
@@ -3107,6 +3184,22 @@ async function resolveAllEnemiesAttack() {
           addCombatLog(`Találat! ${dmg} életerőt veszítesz. (marad: ${Math.max(0, player.eletero)})`);
         }
         enemy._hitStreak = (enemy._hitStreak || 0) + 1;
+        // luck_on_hit: every hit it lands forces a luck test; failing costs a stat for the rest of the fight
+        if (enemy._luckOnHit && player.eletero > 0) {
+          const lk = enemy._luckOnHit;
+          diceLabel = `${enemy.name}: szerencsepróba`;
+          const lr = await runDiceP(roll2d6G());
+          const luckNow = player.szerencse || 0;
+          player.szerencse = Math.max(0, luckNow - 1);
+          if (lr <= luckNow) addCombatLog(`Szerencsepróba (${lr} vs ${luckNow}): sikerült.`);
+          else {
+            const st = lk.stat || 'tamadasi_kepesseg', amt = lk.amount || 1;
+            player[st] = Math.max(0, (player[st] || 0) - amt);
+            combat.tempPenalties[st] = (combat.tempPenalties[st] || 0) + amt;
+            addCombatLog(`Szerencsepróba (${lr} vs ${luckNow}): nem sikerült — ${STAT_LABELS[st] || st} −${amt} a harc végéig.`);
+          }
+          renderStats();
+        }
         if (enemy._permanentPart) {
           const lost = Math.min(dmg, enemy._permanentPart);
           state.character.max.eletero = Math.max(0, (state.character.max.eletero || 0) - lost);
@@ -3173,6 +3266,13 @@ async function resolveAllEnemiesAttack() {
       }
     }
 
+    // enemy_regenerate with per_round: it heals every round, hit or not
+    if (enemy._regenRound && enemy.currentHp > 0 && enemy.currentHp < enemy.eletero) {
+      enemy.currentHp = Math.min(enemy.eletero, enemy.currentHp + enemy._regenRound);
+      addCombatLog(`${enemy.name} regenerálódik: +${enemy._regenRound} ÉL (marad: ${enemy.currentHp})`);
+      updateEnemyHpBar(e.idx);
+    }
+
     // periodic_attack: a second weapon (tail, spike…) strikes every N rounds
     const per = enemy._periodic;
     if (per && combat.round % (per.every || 2) === 0 && player.eletero > 0 && enemy.currentHp > 0) {
@@ -3227,6 +3327,24 @@ async function resolveAllEnemiesAttack() {
         updateEnemyStatLine(e.idx);
       }
       updateEnemyStatusBadges(e.idx);
+    }
+  }
+
+  // ally_damage: companions (or another monster) wound the foe every N rounds
+  for (const e of livingEnemies()) {
+    const enemy = combat.enemies[e.idx];
+    const ad = enemy._allyDamage;
+    if (!ad || combat.round % (ad.every || 1) !== 0) continue;
+    diceLabel = `${enemy.name}: a társaid sebzése`;
+    const amt = ad.roll ? await runDiceP(rollDamageG(ad.roll)) : (ad.amount || 0);
+    if (!combatIsCurrent(combat)) return;
+    enemy.currentHp -= amt;
+    addCombatLog(`${ad.name || 'A társaid'} sebzése: ${enemy.name} −${amt} ÉL (marad: ${Math.max(0, enemy.currentHp)}).`);
+    updateEnemyHpBar(e.idx);
+    if (enemy.currentHp <= 0) {
+      addCombatLog(`${enemy.name} elesett!`);
+      markEnemyDead(e.idx);
+      if (livingEnemies().length === 0) { combatVictory(); return; }
     }
   }
 

@@ -2865,7 +2865,16 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "attacks_last"
+            }
+          ]
+        }
+      ]
     },
     "137": {
       "id": 137,

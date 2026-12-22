@@ -4435,7 +4435,17 @@
       "is_ending": false,
       "has_combat": true,
       "has_luck_test": false,
-      "events": []
+      "events": [
+        {
+          "kind": "COMBAT",
+          "special_rules": [
+            {
+              "type": "player_damage_penalty",
+              "amount": 3
+            }
+          ]
+        }
+      ]
     },
     "208": {
       "id": 208,

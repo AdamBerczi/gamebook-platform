@@ -4776,7 +4776,8 @@
             {
               "type": "enemy_regenerate",
               "amount": 5,
-              "target": "Farkasember"
+              "target": "Farkasember",
+              "per_round": true
             }
           ]
         }
