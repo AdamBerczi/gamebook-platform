@@ -94,6 +94,11 @@ Designed for personal use and as a learning project. Built step by step — ask 
 
 **Item-branch audit (Dec 2026)** — `pipeline/17_audit_item_choices.py` (idempotent, run last, after 10–16) makes the printed "Ha van nálad X / Ha nincs" branches exclusive in all books. Generic choice fields: `requires_any`, `requires_mp`, `requires_mp_lack`, and `requires_absent` entries may be `{item, qty}`. `renderChoices` hides a locked item branch when its itemless twin is printed next to it. Added items: Fekete üvegcse (A Halálontúli Király secs 251/293). Not covered: A Fekete Lovag sec 88 (horse is story state, not an item), A Halálontúli Király secs 59/157 (count of magic items), Viharűzők sec 99 (Semlegesítés is not in that book's spell list).
 
+
+**DM mode (Dec 2026)** — new-book button asks solo / Mesélő (DM) mode (`state.dm`, saved in the slot as `dm`). The DM reads, the kids choose and roll real dice, the DM taps them in on an on-screen dice pad (`openDicePad`), "Gép dob" lets the computer roll. A button turns the page 180° (`body.dm-flipped`) so the kids opposite can read the HUD; the pad un-flips while open.
+- **Dice rule for engine code:** every roll goes through the generators `rollDiceG` / `d6G` / `roll2d6G` / `rollFormulaG` / `rollDamageG` / `rollFormulaDetailedG` / `calcDamageG` (`yield*`), driven by `runDice(gen)` from a click handler or timer (`runDiceP` inside async code). Outside DM mode a generator finishes synchronously with a computer roll, so solo play is unchanged. Set `diceLabel` first to name the roll on the pad. Never add `Math.random()` dice.
+- The sync wrappers `rollDamage` / `rollFormula` / `calcDamage` / `rollDice` use a browser `prompt()` in DM mode. They are only for places that cannot wait (STAT_CHANGE formulas on entering a section, combat set-up rolls).
+
 ---
 
 ## Project Structure

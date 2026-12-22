@@ -23,13 +23,62 @@ let state = {
 
 // ── DICE ───────────────────────────────────────────────────────────────────
 
-// Every game dice roll goes through rollDice(). In DM mode (state.dm) the Dungeon Master types in what the
-// kids rolled with real dice (an empty answer lets the computer roll), otherwise the computer rolls.
+// Every game dice roll goes through the generator functions rollDiceG / rollFormulaG / rollDamageG / calcDamageG.
+// Outside DM mode they finish at once with a computer roll. In DM mode (state.dm) they yield a request: the DM taps in
+// what the kids rolled with real dice on the on-screen dice pad (or lets the computer roll) and the game goes on.
+// runDice() drives such a generator; the plain functions below (rollDice, rollDamage, ...) are for the few places
+// that cannot wait (events on entering a section, fight set-up) and ask with a browser prompt() in DM mode.
 let diceLabel = '';
 let dmInstantCancels = 0;
 
-function askPhysicalDice(count, sides) {
-  const what = diceLabel || 'Dobás';
+function randomDice(count, sides) {
+  return Array.from({ length: count }, () => Math.floor(Math.random() * sides) + 1);
+}
+
+function* rollDiceG(count, sides) {
+  if (count <= 0) return [];
+  if (state.dm) {
+    const label = diceLabel;
+    diceLabel = '';
+    const typed = yield { count, sides, label };
+    if (typed) return typed;
+  }
+  return randomDice(count, sides);
+}
+function sumOf(arr) { return arr.reduce((a, b) => a + b, 0); }
+
+function* d6G()  { return (yield* rollDiceG(1, 6))[0]; }
+function* roll2d6G() { return sumOf(yield* rollDiceG(2, 6)); }
+
+function* rollFormulaG(formula) {
+  const m = formula.match(/(\d+)d(\d+)\s*([+-]\s*\d+)?/);
+  if (!m) return 0;
+  const [, count, sides, modifier] = m;
+  let total = sumOf(yield* rollDiceG(parseInt(count), parseInt(sides)));
+  if (modifier) total += parseInt(modifier.replace(/\s/g, ''));
+  return total;
+}
+
+// Runs a dice generator. Without DM mode it completes before returning. In DM mode it waits for the dice pad.
+function runDice(gen, onDone) {
+  const step = input => {
+    const r = gen.next(input);
+    if (r.done) { if (onDone) onDone(r.value); return; }
+    openDicePad(r.value, step);
+  };
+  step();
+}
+function runDiceP(gen) { return new Promise(resolve => runDice(gen, resolve)); }
+
+// Same, but blocking: the browser prompt() asks for the dice (used where the caller cannot wait)
+function runDiceSync(gen) {
+  let r = gen.next();
+  while (!r.done) r = gen.next(askPhysicalDice(r.value.count, r.value.sides, r.value.label));
+  return r.value;
+}
+
+function askPhysicalDice(count, sides, label) {
+  const what = label || 'Dobás';
   const hint = count === 1 ? `1 db ${sides}-oldalú kocka` : `${count} db ${sides}-oldalú kocka`;
   let note = '';
   for (;;) {
@@ -47,43 +96,87 @@ function askPhysicalDice(count, sides) {
   }
 }
 
-function rollDice(count, sides) {
-  if (count <= 0) return [];
-  if (state.dm) {
-    const phys = askPhysicalDice(count, sides);
-    diceLabel = '';
-    if (phys) return phys;
-  }
-  return Array.from({ length: count }, () => Math.floor(Math.random() * sides) + 1);
+// ── Dice pad: the DM types in what the kids rolled ──
+let dicePadOpen = null;
+function openDicePad(req, done) {
+  const { count, sides, label } = req;
+  const wasFlipped = document.body.classList.contains('dm-flipped');
+  if (wasFlipped) setDmFlipped(false);          // the pad is for the DM, so it must read the right way up
+  const values = [];
+  const overlay = document.createElement('div');
+  overlay.className = 'dice-pad-overlay';
+  overlay.innerHTML = `
+    <div class="dice-pad" role="dialog" aria-modal="true" aria-label="Kockadobás beírása">
+      <div class="dice-pad-title"></div>
+      <div class="dice-pad-sub"></div>
+      <div class="dice-pad-slots"></div>
+      <div class="dice-pad-keys"></div>
+      <div class="dice-pad-actions">
+        <button type="button" class="btn-secondary" data-act="back">⌫ Töröl</button>
+        <button type="button" class="btn-secondary" data-act="computer">🎲 Gép dob</button>
+        <button type="button" class="btn-primary" data-act="ok" disabled>Kész</button>
+      </div>
+    </div>`;
+  const $ = sel => overlay.querySelector(sel);
+  $('.dice-pad-title').textContent = label || 'Dobás';
+  $('.dice-pad-sub').textContent = `${count} db ${sides}-oldalú kocka`;
+  const small = sides <= 12;
+  $('.dice-pad-keys').innerHTML = small
+    ? Array.from({ length: sides }, (_, i) => `<button type="button" class="dice-key" data-v="${i + 1}">${i + 1}</button>`).join('')
+    : `<input type="number" class="dice-num" inputmode="numeric" min="1" max="${sides}" placeholder="1-${sides}"><button type="button" class="dice-key" data-add="1">Hozzáad</button>`;
+  const total = () => values.length ? ` = ${sumOf(values)}` : '';
+  const refresh = () => {
+    $('.dice-pad-slots').innerHTML = Array.from({ length: count }, (_, i) =>
+      `<span class="dice-slot${i === values.length ? ' next' : ''}${i < values.length ? ' filled' : ''}">${i < values.length ? values[i] : ''}</span>`).join('') +
+      (count > 1 ? `<span class="dice-total">${total()}</span>` : '');
+    $('[data-act=ok]').disabled = values.length !== count;
+    $('[data-act=back]').disabled = values.length === 0;
+    overlay.querySelectorAll('.dice-key[data-v]').forEach(b => { b.disabled = values.length >= count; });
+  };
+  const finish = result => {
+    overlay.remove();
+    dicePadOpen = null;
+    if (wasFlipped) setDmFlipped(true);
+    done(result);
+  };
+  overlay.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.v && values.length < count) values.push(parseInt(b.dataset.v));
+    else if (b.dataset.add) {
+      const inp = $('.dice-num'), v = parseInt(inp.value);
+      if (v >= 1 && v <= sides && values.length < count) { values.push(v); inp.value = ''; }
+    } else if (b.dataset.act === 'back') values.pop();
+    else if (b.dataset.act === 'computer') { finish(null); return; }
+    else if (b.dataset.act === 'ok' && values.length === count) { finish([...values]); return; }
+    refresh();
+  });
+  document.body.appendChild(overlay);
+  dicePadOpen = overlay;
+  refresh();
 }
-function sumOf(arr) { return arr.reduce((a, b) => a + b, 0); }
 
-function d6()  { return rollDice(1, 6)[0]; }
+// Blocking versions for callers that cannot wait (prompt() in DM mode)
+function rollDice(count, sides) { return runDiceSync(rollDiceG(count, sides)); }
+function d6()  { return runDiceSync(d6G()); }
 function d6x(n){ return sumOf(rollDice(n, 6)); }
-function roll2d6() { return d6x(2); }
+function roll2d6() { return runDiceSync(roll2d6G()); }
+function rollFormula(formula) { return runDiceSync(rollFormulaG(formula)); }
+function rollDamage(formula) { return runDiceSync(rollDamageG(formula)); }
 
-function rollFormula(formula) {
-  const m = formula.match(/(\d+)d(\d+)\s*([+-]\s*\d+)?/);
-  if (!m) return 0;
-  const [, count, sides, modifier] = m;
-  let total = sumOf(rollDice(parseInt(count), parseInt(sides)));
-  if (modifier) total += parseInt(modifier.replace(/\s/g, ''));
-  return total;
-}
-
-function rollDamage(formula) {
+function* rollDamageG(formula) {
   formula = formula.trim();
   // max(Xd6, Yd6) — advantage roll: take the higher result
   const maxMatch = formula.match(/^max\(([^,]+),\s*([^)]+)\)$/i);
-  if (maxMatch) return Math.max(rollDamage(maxMatch[1]), rollDamage(maxMatch[2]));
+  if (maxMatch) { const a = yield* rollDamageG(maxMatch[1]); const b = yield* rollDamageG(maxMatch[2]); return Math.max(a, b); }
   if (formula.includes('*')) {
     const [f, mul] = formula.split('*');
-    return rollDamage(f) * parseInt(mul);
+    return (yield* rollDamageG(f)) * parseInt(mul);
   }
   if (formula.includes('/')) {
     const [f, div] = formula.split('/');
     const parts = div.split('+');
-    const base  = Math.round(rollDamage(f) / parseInt(parts[0]));
+    const base  = Math.round((yield* rollDamageG(f)) / parseInt(parts[0]));
     return base + (parts[1] ? parseInt(parts[1]) : 0);
   }
   // Sum of signed terms: dice (NdM or dM) and plain numbers, e.g. "2d6+2", "d6+d6-1", "1d10-2"
@@ -92,7 +185,7 @@ function rollDamage(formula) {
     found = true;
     let part = num !== undefined ? parseInt(num) : 0;
     if (sides !== undefined)
-      part += sumOf(rollDice(parseInt(count || '1'), parseInt(sides)));
+      part += sumOf(yield* rollDiceG(parseInt(count || '1'), parseInt(sides)));
     total += sign === '-' ? -part : part;
   }
   return found ? total : 0;
@@ -250,16 +343,19 @@ const STAT_LABELS = {
 
 let rolledStats = {};
 
-function rollStats() {
-  for (const [key, stat] of Object.entries(rules.stats))
-    { diceLabel = `Karakter: ${STAT_LABELS[key] || key} (${stat.roll})`; rolledStats[key] = rollFormula(stat.roll); }
+function* rollStatsG() {
+  for (const [key, stat] of Object.entries(rules.stats)) {
+    diceLabel = `Karakter: ${STAT_LABELS[key] || key} (${stat.roll})`;
+    rolledStats[key] = yield* rollFormulaG(stat.roll);
+  }
 }
 
 function buildCharacterCreation() {
-  rollStats();
-  buildRaceGrid();
-  renderStatRolls();
-  wireCreationButtons();
+  runDice(rollStatsG(), () => {
+    buildRaceGrid();
+    renderStatRolls();
+    wireCreationButtons();
+  });
 }
 
 function buildRaceGrid() {
@@ -344,7 +440,7 @@ function wireCreationButtons() {
   const reroll = document.getElementById('btn-reroll');
   const start  = document.getElementById('btn-start');
   const back   = document.getElementById('btn-back-to-menu');
-  reroll.onclick = () => { rollStats(); renderStatRolls(); };
+  reroll.onclick = () => runDice(rollStatsG(), renderStatRolls);
   start.onclick  = startGame;
   back.onclick   = () => showScreen('menu');
 }
@@ -617,13 +713,14 @@ function renderItemPanel(panel, item, action, idx) {
         ${full ? 'Életerőd már teljes' : 'Megiszom'}
       </button>
     `;
-    document.getElementById(`item-drink-${idx}`).addEventListener('click', () => {
+    document.getElementById(`item-drink-${idx}`).addEventListener('click', () => runDice((function* () {
+      diceLabel = `${item.name}: gyógyítás (${action.heal})`;
       const healAmount = action.heal === 'max' ? max
-        : /d/.test(String(action.heal)) ? rollDamage(String(action.heal))
+        : /d/.test(String(action.heal)) ? yield* rollDamageG(String(action.heal))
         : parseInt(action.heal);
       state.character.current.eletero = Math.min(max, cur + healAmount);
       consumeItem(idx);
-    });
+    })()));
   } else if (action.type === 'bloodburn') {
     // Vérégetés: only at 0 varázserő — each life point given buys one temporary varázserő point
     const ve = state.character.current['varazserő'];
@@ -1436,11 +1533,11 @@ function showSectionError(id) {
 // ── DICE ANIMATION ────────────────────────────────────────────────────────────
 
 // Roll "NdM(+K)" die by die so each die can be shown; anything fancier becomes one total tile.
-function rollFormulaDetailed(formula) {
+function* rollFormulaDetailedG(formula) {
   const m = (formula || '1d6').trim().match(/^(\d*)d(\d+)\s*([+-]\s*\d+)?$/i);
-  if (!m) return { dice: [], total: rollDamage(formula || '1d6'), sides: 6 };
+  if (!m) return { dice: [], total: yield* rollDamageG(formula || '1d6'), sides: 6 };
   const count = parseInt(m[1] || '1'), sides = parseInt(m[2]);
-  const dice = rollDice(count, sides);
+  const dice = yield* rollDiceG(count, sides);
   const mod = m[3] ? parseInt(m[3].replace(/\s/g, '')) : 0;
   return { dice, mod, sides, total: dice.reduce((a, b) => a + b, 0) + mod };
 }
@@ -1488,9 +1585,10 @@ function renderLuckTestBlock(container, data) {
     <div class="roll-result hidden" id="luck-result"></div>
   `;
   container.appendChild(block);
-  document.getElementById('btn-luck-roll').addEventListener('click', () => {
+  document.getElementById('btn-luck-roll').addEventListener('click', () => runDice((function* () {
     document.getElementById('btn-luck-roll').disabled = true;
-    const dice   = (diceLabel = 'Szerencsepróbá', rollDice(2, 6));
+    diceLabel = 'Szerencsepróba';
+    const dice   = yield* rollDiceG(2, 6);
     const roll   = dice[0] + dice[1];
     const luck   = state.character.current.szerencse;
     const passed = roll <= luck;
@@ -1507,7 +1605,7 @@ function renderLuckTestBlock(container, data) {
         else renderChoices(container, data.choices);
       }, 1300);
     });
-  });
+  })()));
 }
 
 // ── CHASE / ESCAPE MECHANIC ───────────────────────────────────────────────────
@@ -1536,18 +1634,18 @@ function renderChaseBlock(container, data) {
     const race = chase.race;
     const escIdx = chase.escaped_idx ?? 1;
     block.querySelector('#btn-chase-roll').textContent = 'Futás!';
-    block.querySelector('#btn-chase-roll').addEventListener('click', () => {
+    block.querySelector('#btn-chase-roll').addEventListener('click', () => runDice((function* () {
       let pos = race.lead || 0, chaser = 0, rounds = 0, escaped = null;
       const lines = [];
       while (escaped === null && rounds < 100) {
         rounds++;
         diceLabel = `Futás, ${rounds}. kör (te)`;
-        const pr = d6();
+        const pr = yield* d6G();
         pos += pr;
         let line = `${rounds}. kör: +${pr} (${pos} m)`;
         if (race.gap !== undefined) {
           diceLabel = `Futás, ${rounds}. kör (üldöződ)`;
-          const cr = d6();
+          const cr = yield* d6G();
           chaser += cr;
           line += `, üldöződ +${cr} (${chaser})`;
         }
@@ -1566,16 +1664,16 @@ function renderChaseBlock(container, data) {
         const target = data.choices[escaped ? escIdx : (escIdx === 0 ? 1 : 0)];
         if (target) loadSection(target.target);
       }, 2600);
-    });
+    })()));
     return;
   }
 
-  block.querySelector('#btn-chase-roll').addEventListener('click', () => {
+  block.querySelector('#btn-chase-roll').addEventListener('click', () => runDice((function* () {
     let playerTotal = 0, enemyTotal = 0;
     diceLabel = 'Menekülés (te)';
-    playerTotal = sumOf(rollDice(pRolls, sides));
+    playerTotal = sumOf(yield* rollDiceG(pRolls, sides));
     diceLabel = 'Menekülés (ellenfél)';
-    enemyTotal  = sumOf(rollDice(eRolls, sides));
+    enemyTotal  = sumOf(yield* rollDiceG(eRolls, sides));
     const escaped = enemyTotal <= playerTotal;
 
     const resultEl = block.querySelector('#chase-result');
@@ -1591,7 +1689,7 @@ function renderChaseBlock(container, data) {
         if (target) loadSection(target.target);
       }, 1300);
     });
-  });
+  })()));
 }
 
 // ── RANDOM JUMP (printed "roll 3d6: even → subtract from this paragraph, odd → add") ─────────────
@@ -1606,10 +1704,11 @@ function renderRandomJumpBlock(container, data) {
     <div class="roll-result hidden" id="random-jump-result"></div>
   `;
   container.appendChild(block);
-  block.querySelector('#btn-random-jump').addEventListener('click', () => {
+  block.querySelector('#btn-random-jump').addEventListener('click', () => runDice((function* () {
     const btn = block.querySelector('#btn-random-jump');
     btn.disabled = true;
-    const r = rollFormulaDetailed(rj.formula);
+    diceLabel = `Ugrás (${rj.formula})`;
+    const r = yield* rollFormulaDetailedG(rj.formula);
     const sum = r.total;
     const target = sum % 2 === 0 ? rj.base - sum : rj.base + sum;
     const resultEl = block.querySelector('#random-jump-result');
@@ -1618,7 +1717,7 @@ function renderRandomJumpBlock(container, data) {
       resultEl.insertAdjacentHTML('beforeend', `<span class="roll-vs">= ${sum}, ${sum % 2 === 0 ? 'páros: ' + rj.base + ' − ' + sum : 'páratlan: ' + rj.base + ' + ' + sum}</span><span class="roll-outcome success">→ ${target}</span>`);
       setTimeout(() => loadSection(target), 1500);
     });
-  });
+  })()));
 }
 
 // ── DICE CHECK MECHANIC ───────────────────────────────────────────────────────
@@ -1656,17 +1755,20 @@ function renderDiceCheckBlock(container, data) {
     showItemToast(`Életerő −${check.fail_damage}`, false);
   };
 
-  block.querySelector('#btn-dice-check').addEventListener('click', () => {
+  block.querySelector('#btn-dice-check').addEventListener('click', () => runDice((function* () {
     const btn = block.querySelector('#btn-dice-check');
     const resultEl = block.querySelector('#dice-check-result');
     btn.disabled = true;
     const formula = check.formula || '1d6';
-    diceLabel = `Próba (${formula})`;
     const tileOf = r => ({ value: r.total, max: r.dice.length ? r.sides * r.dice.length + (r.mod || 0) : 18 });
 
     if (trials > 1) {
       // Several rolls, each failure costs life; the route is the same in the end
-      const rolls = Array.from({ length: trials }, () => rollFormulaDetailed(formula));
+      const rolls = [];
+      for (let t = 0; t < trials; t++) {
+        diceLabel = `Próba (${formula})${trials > 1 ? `, ${t + 1}. dobás` : ''}`;
+        rolls.push(yield* rollFormulaDetailedG(formula));
+      }
       animateDice(resultEl, rolls.map(tileOf), () => {
         const els = [...resultEl.querySelectorAll('.die')];
         rolls.forEach((r, i) => {
@@ -1684,7 +1786,8 @@ function renderDiceCheckBlock(container, data) {
       return;
     }
 
-    const r = rollFormulaDetailed(formula);
+    diceLabel = `Próba (${formula})`;
+    const r = yield* rollFormulaDetailedG(formula);
     const result = r.total;
     const passed = isPass(result);
     // show the individual dice, plus the total when there is more than one die or a modifier
@@ -1704,7 +1807,7 @@ function renderDiceCheckBlock(container, data) {
       }
       setTimeout(() => goTo(passed ? goIdx : failIdx), 1400);
     });
-  });
+  })()));
 
   // Choices that are not the success / failure route remain normal buttons
   const extra = (data.choices || []).filter((c, i) => i !== goIdx && i !== failIdx);
@@ -1910,9 +2013,10 @@ function livingEnemies() {
   return state.combat.enemies.map((e, i) => ({ ...e, idx: i })).filter(e => e.currentHp > 0);
 }
 
-function rollInitiative() {
+function rollInitiative() { runDice(rollInitiativeG()); }
+function* rollInitiativeG() {
   diceLabel = 'Kezdeményezés (te, ellenfél)';
-  const [playerRoll, enemyRoll] = rollDice(2, 6);
+  const [playerRoll, enemyRoll] = yield* rollDiceG(2, 6);
   const names = livingEnemies().map(e => e.name).join(' & ');
   addCombatLog(`Kezdeményezés: te ${playerRoll}, ${names} ${enemyRoll}`);
   if (state.combat.playerFirstRound) {
@@ -2069,10 +2173,11 @@ function defenseSpellsAgainst(spell) {
 }
 
 // Casting a defense spell: VE is spent whether or not it works; it works on a d6 within `activation_roll` (e.g. "1-4")
-function castDefenseSpell(def) {
+function* castDefenseSpellG(def) {
   const player = state.character.current;
   player['varazserő'] = Math.max(0, player['varazserő'] - def.cost);
-  const roll = d6();
+  diceLabel = `${def.name} (aktiválás)`;
+  const roll = yield* d6G();
   const limit = parseInt(String(def.activation_roll || '1-6').split('-')[1]) || 6;
   renderStats();
   return { roll, limit, ok: roll <= limit };
@@ -2107,9 +2212,9 @@ function offerDefenseSpell(spell, enemy) {
       defense: true,
       cancelLabel: 'Nem védekezem',
       onCancel: () => finish(false),
-      onConfirm: def => {
+      onConfirm: def => runDice((function* () {
         if (!combatIsCurrent(combat)) { finish(false); return; }
-        const result = castDefenseSpell(def);
+        const result = yield* castDefenseSpellG(def);
         addCombatLog(def.name + ': ' + result.roll + ' / ' + result.limit + ' · ' +
           (result.ok ? 'a varázslat hatástalan!' : 'nem sikerült.'));
         if (result.ok && def.heal && spell.name === 'Halálvarázs') {
@@ -2119,15 +2224,16 @@ function offerDefenseSpell(spell, enemy) {
           renderStats(); updatePlayerHpBar();
         }
         finish(result.ok);
-      }
+      })())
     });
   });
 }
 
 // Healing defense spells (Élet Vize, Gyógyító Kéz) cast outside of combat, from the spellbook
-function castHealingSpell(def) {
+function castHealingSpell(def) { runDice(castHealingSpellG(def)); }
+function* castHealingSpellG(def) {
   const p = state.character.current;
-  const r = castDefenseSpell(def);
+  const r = yield* castDefenseSpellG(def);
   if (r.ok) {
     p.eletero = Math.min(state.character.max.eletero, p.eletero + def.heal);
     showItemToast(`${def.name}: +${def.heal} életerő`, true);
@@ -2400,7 +2506,8 @@ function showSpellPicker(multiTarget) {
   });
 }
 
-function resolveSpellDamage(spell, cost, targetIdx) {
+function resolveSpellDamage(spell, cost, targetIdx) { runDice(resolveSpellDamageG(spell, cost, targetIdx)); }
+function* resolveSpellDamageG(spell, cost, targetIdx) {
   document.getElementById('combat-actions').replaceChildren();
   const enemy  = state.combat.enemies[targetIdx];
   const player = state.character.current;
@@ -2408,7 +2515,8 @@ function resolveSpellDamage(spell, cost, targetIdx) {
   renderStats();
 
   if (enemy._reflectSpells) {
-    const rr = d6();
+    diceLabel = `${enemy.name}: varázsvisszaverés`;
+    const rr = yield* d6G();
     addCombatLog(`${enemy.name} visszaverheti a varázslatot: dobás ${rr} (1-3: rád fordul).`);
     if (rr <= 3) {
       const back = parseInt(spell.damage) || 6;
@@ -2573,9 +2681,10 @@ function updateEnemyStatusBadges(idx) {
   el.innerHTML = badges.join('');
 }
 
-function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
+function resolvePlayerAttackOn(targetIdx, secondAttack = false) { runDice(resolvePlayerAttackOnG(targetIdx, secondAttack)); }
+function* resolvePlayerAttackOnG(targetIdx, secondAttack = false) {
   diceLabel = 'Támadás (te)';
-  const roll   = roll2d6();
+  const roll   = yield* roll2d6G();
   const combat = state.combat;
   const enemy  = combat.enemies[targetIdx];
   const player = state.character.current;
@@ -2598,7 +2707,7 @@ function resolvePlayerAttackOn(targetIdx, secondAttack = false) {
 
   if (power > enemy.vedettsegi_szint) {
     diceLabel = 'Sebzés (te)';
-    let dmg = calcDamage(getEquippedWeaponDamage());
+    let dmg = yield* calcDamageG(getEquippedWeaponDamage());
     // Items with damage_bonus (e.g. a bracer) add to every weapon hit
     dmg = Math.max(0, dmg + sumActive('damage_bonus') - (combat.playerDamagePenalty || 0));
     if (firstStrike?.damage_mult) { dmg *= firstStrike.damage_mult; addCombatLog(`Meglepett ellenfél: a találat ${firstStrike.damage_mult}-szeres!`); }
@@ -2720,7 +2829,7 @@ async function resolveAllEnemiesAttack() {
         let spell = null;
         for (let tries = 0; tries < 4 && !spell; tries++) {
           diceLabel = `${enemy.name} varázslata`;
-          const castRoll = roll2d6();
+          const castRoll = await runDiceP(roll2d6G());
           const s = (rules.attack_spells || []).find(x => x.roll === castRoll);
           const cost = s ? (s.cost === 'mind' ? (s.cost_min ?? enemy._mp) : s.cost) : 99;
           if (s && cost <= enemy._mp) spell = { ...s, cost: s.cost === 'mind' ? enemy._mp : s.cost };
@@ -2761,7 +2870,7 @@ async function resolveAllEnemiesAttack() {
     // mental_drain: the foe strikes the mind each round; on an even d6 every stat except luck drops by 1 permanently
     if (enemy._mentalDrain) {
       diceLabel = `${enemy.name}: elmetámadás`;
-      const mroll = d6();
+      const mroll = await runDiceP(d6G());
       if (mroll % 2 === 0) {
         for (const k of ['eletero', 'tamadasi_kepesseg', 'vedettsegi_szint', 'varazserő']) {
           player[k] = Math.max(0, (player[k] || 0) - 1);
@@ -2788,7 +2897,7 @@ async function resolveAllEnemiesAttack() {
       let roll = 0, power = 0;
       if (enemy._autoHit === undefined) {
         diceLabel = `${enemy.name} támadása`;
-        roll  = roll2d6();
+        roll  = await runDiceP(roll2d6G());
         power = roll + enemy.tamadasi_kepesseg;
         addCombatLog(`${enemy.name}: ${roll} + ${enemy.tamadasi_kepesseg} = ${power} vs ${player.vedettsegi_szint}`);
       } else {
@@ -2799,7 +2908,7 @@ async function resolveAllEnemiesAttack() {
       if (power > player.vedettsegi_szint) {
         const attackRange = enemy._attackDamages?.[atk] ?? enemy.damage;
         diceLabel = `${enemy.name} sebzése`;
-        let dmg = enemy._autoHit !== undefined ? enemy._autoHit : calcDamage(attackRange);
+        let dmg = enemy._autoHit !== undefined ? enemy._autoHit : await runDiceP(calcDamageG(attackRange));
         const rawDmg = dmg;
         const rangeHi = parseInt(String(attackRange || '').replace(/[–—]/g, '-').split('-')[1]);
         // Items with damage_reduction (e.g. Karpánt) absorb part of every hit
@@ -2847,7 +2956,8 @@ async function resolveAllEnemiesAttack() {
           addCombatLog(`${enemy.name} mérge lelassít: mostantól ő támad először.`);
         }
         if (enemy._deathRoll) {
-          const dr = roll2d6();
+          diceLabel = `${enemy.name}: marás`;
+          const dr = await runDiceP(roll2d6G());
           addCombatLog(`${enemy.name} marása: dobás ${dr}${dr === enemy._deathRoll ? ' — azonnali halál!' : ''}`);
           if (dr === enemy._deathRoll) { player.eletero = 0; renderStats(); updatePlayerHpBar(); combatDeath(); return; }
         }
@@ -2890,7 +3000,8 @@ async function resolveAllEnemiesAttack() {
     if (per && combat.round % (per.every || 2) === 0 && player.eletero > 0 && enemy.currentHp > 0) {
       let hits = true;
       if (per.needs_hit) {
-        const pr = roll2d6();
+        diceLabel = `${per.name || 'Különleges támadás'}`;
+        const pr = await runDiceP(roll2d6G());
         hits = pr + enemy.tamadasi_kepesseg > player.vedettsegi_szint;
         addCombatLog(`${per.name || 'Különleges támadás'}: ${pr} + ${enemy.tamadasi_kepesseg} vs ${player.vedettsegi_szint}`);
       }
@@ -2946,15 +3057,15 @@ async function resolveAllEnemiesAttack() {
   showPlayerTurn();
 }
 
-function calcDamage(damageRange) {
-  if (!damageRange) return rollDamage('d6');
+function* calcDamageG(damageRange) {
+  if (!damageRange) return yield* rollDamageG('d6');
   // OCR often produces en-dash, em-dash, or box-drawing chars instead of hyphen
   const range = damageRange.replace(/[–—─―─-╿]/g, '-').trim();
   const formula = damageFormulaForRange(range);
   if (formula) {
     // a printed N-M range never rolls outside N..M (the table's rounding can give 0 for 1-2)
     const b = range.match(/^(\d+)-(\d+)$/);
-    const v = rollDamage(formula);
+    const v = yield* rollDamageG(formula);
     return b ? Math.min(parseInt(b[2]), Math.max(parseInt(b[1]), v)) : v;
   }
   // Range not in damage table: roll uniformly within stated N-M bounds
@@ -2962,10 +3073,12 @@ function calcDamage(damageRange) {
   if (m) {
     const lo = parseInt(m[1]), hi = parseInt(m[2]);
     diceLabel = diceLabel || 'Sebzés';
-    return lo - 1 + rollDice(1, hi - lo + 1)[0];
+    return lo - 1 + (yield* rollDiceG(1, hi - lo + 1))[0];
   }
-  return rollDamage('d6');
+  return yield* rollDamageG('d6');
 }
+
+function calcDamage(damageRange) { return runDiceSync(calcDamageG(damageRange)); }
 
 function updateEnemyHpBar(idx) {
   const enemy = state.combat.enemies[idx];
