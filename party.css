@@ -56,36 +56,44 @@ body.party-mode .dm-flip { display: none !important; }
 .party-tools { display: grid; gap: .35rem; align-content: center; }
 .party-tool { padding: .4rem .7rem; border: 1px solid #5a5854; border-radius: 6px; background: #1d1b19; color: #dcd9d2; font: inherit; font-size: .9rem; cursor: pointer; }
 
-/* two inventories */
-.party-trade { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.78); display: flex; align-items: center; justify-content: center; padding: .6rem; }
-.pt-panel { width: min(1100px, 100%); max-height: 100%; display: flex; flex-direction: column; background: #1b1917; border: 2px solid #77746f; border-radius: 10px; color: #dcd9d2; overflow: hidden; }
-.pt-head { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1rem; border-bottom: 1px solid #5a5854; }
-.pt-head h2 { margin: 0; font-family: var(--d2-cinzel, serif); color: var(--d2-gold, #c7a76a); font-size: 1.3rem; }
-.pt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; padding: .7rem; overflow: auto; }
-.pt-col { border: 2px solid #3a3835; border-radius: 8px; padding: .6rem; background: #23211f; transition: border-color .15s, background .15s; }
-.pt-col.drop { border-color: #e9c46a; background: #3a3020; }
-.pt-col h3 { margin: 0 0 .4rem; font-family: var(--d2-cinzel, serif); color: var(--d2-gold, #c7a76a); }
-.pt-col h3 small { font-size: .8rem; color: #a39e93; font-family: inherit; margin-left: .4rem; }
-.pt-zone { margin-bottom: .5rem; padding: .35rem; border: 1px dashed #4a4844; border-radius: 6px; min-height: 4.6rem; }
-.pt-zone-title { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: #8d887d; margin-bottom: .25rem; }
-.pt-grid { display: flex; flex-wrap: wrap; gap: .4rem; }
-.pt-empty { color: #6d695f; font-size: .9rem; }
-.pt-item { width: 5.2rem; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .3rem; background: #15130f; border: 1px solid #4a4844; border-radius: 6px; color: #dcd9d2; font: inherit; cursor: grab; touch-action: none; user-select: none; }
-.pt-item.worn { border-color: #8c88e8; }
-.pt-item.sel { border-color: #e9c46a; box-shadow: 0 0 0 2px #e9c46a88; }
-.pt-item.drag { opacity: .35; }
-.pt-art { width: 3rem; height: 3rem; display: block; pointer-events: none; }
-.pt-art svg { width: 100%; height: 100%; }
-.pt-name { font-size: .72rem; text-align: center; line-height: 1.1; pointer-events: none; }
-.pt-ghost { position: fixed; z-index: 3000; pointer-events: none; transform: translate(-50%, -50%) scale(1.1); opacity: .92; }
-.pt-gold { display: flex; justify-content: space-between; align-items: center; }
-.pt-gbtn { padding: .3rem .6rem; background: #1d1b19; color: #dcd9d2; border: 1px solid #5a5854; border-radius: 6px; font: inherit; }
+/* two inventory screens (the grid inventory once per hero) */
+.party-trade { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.82); display: flex; align-items: flex-start; justify-content: center; padding: .5rem; overflow: auto; }
+.party-inv.d2-inv { width: min(100%, 1240px); max-height: none; margin: auto; }
+.party-inv .d2-inv-head { margin-bottom: .6rem; }
+.pt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.party-inv .pt-col.gi-main { display: block; --gi-cell: min(31px, 7.6cqi); padding: .5rem .6rem; }
+.party-inv .pt-col .gi-doll { width: calc(var(--gi-cell) * 10); height: calc(var(--gi-cell) * 8.4); margin: 0 auto .6rem; }
+.party-inv .pt-col > h3 { margin-top: .4rem; }
+.party-inv .pt-col .gi-bag { margin: 0 auto; }
+.party-inv .gi-name { margin-bottom: .4rem; }
+.pt-vitals { display: flex; flex-wrap: wrap; gap: .2rem 1rem; justify-content: center; margin-bottom: .6rem; font: .85rem var(--d2-label, serif); color: var(--d2-dim, #a39e93); }
+.pt-vitals b { color: #ecebe8; font-family: var(--d2-cinzel, serif); font-weight: 500; }
+.pt-col.drop { outline: 2px solid #e9c46a; }
+.pt-gold { display: flex; justify-content: space-between; align-items: center; margin-top: .6rem; font: .95rem var(--d2-label, serif); color: var(--d2-dim, #a39e93); }
+.pt-gold b { font: 500 1.15rem var(--d2-cinzel, serif); color: #f3d27a; margin-left: .3rem; }
+.pt-gbtn { padding: .3rem .7rem; background: #1d1b19; color: #dcd9d2; border: 1px solid #5a5854; border-radius: 6px; font: inherit; cursor: pointer; }
 .pt-gbtn:disabled { opacity: .4; }
-.pt-bar { padding: .7rem 1rem; border-top: 1px solid #5a5854; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; min-height: 3.4rem; }
+.pt-bar { margin-top: .7rem; padding: .6rem .3rem 0; border-top: 1px solid #5a5854; display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; min-height: 3rem; color: #dcd9d2; }
+.pt-bar button { width: auto; flex: none; }
 .pt-hint, .pt-note { color: #a39e93; font-size: .9rem; }
-@media (max-width: 720px) { .pt-cols { grid-template-columns: 1fr; } .party-bar { grid-template-columns: 1fr 1fr; } .party-tools { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .pt-cols { grid-template-columns: 1fr; } .party-inv .pt-col.gi-main { --gi-cell: min(40px, 9cqi); } }
 .party-combat .btn-cpu { background: #23223d; border-color: #8c88e8; color: #d6d4ff; }
 .party-combat { scroll-margin-top: 7rem; }
 .pt-bar button { width: auto; flex: none; }
 .party-combat .combat-actions { margin: 0 0 .7rem; }
 .party-combat .combat-log { max-height: 9rem; min-height: 6rem; }
+
+/* more air in the fight labels */
+.party-combat .party-turn { letter-spacing: .05em; word-spacing: .12em; line-height: 1.45; padding: .9rem 1.2rem; font-size: 1.5rem; display: block; text-align: center; }
+.party-combat .party-turn b { margin: 0 .1em; }
+.party-combat .combatant { padding: .8rem 1rem; }
+.party-combat .combatant-name { letter-spacing: .1em; margin-bottom: .45rem; }
+.party-combat .combatant-hp { gap: .9rem; margin-bottom: .3rem; }
+.party-combat .combatant-stat { word-spacing: .35em; letter-spacing: .04em; line-height: 1.7; }
+.party-combat .combatant-notes { line-height: 1.6; margin-top: .4rem; }
+.party-combat .combat-log { letter-spacing: .03em; word-spacing: .2em; }
+.party-combat .combat-log .log-line { padding: .3rem 0; }
+.party-combat .btn-roll { letter-spacing: .1em; word-spacing: .3em; }
+.party-combat .target-label { letter-spacing: .12em; margin-bottom: .5rem; }
+.party-fight { gap: 1rem; }
+.party-heroes { gap: .8rem; }
