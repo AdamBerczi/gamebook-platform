@@ -1,0 +1,82 @@
+{
+ "book_id": "a-rettegesek-erdeje",
+ "achievements": [
+  {
+   "id": "vadkan",
+   "title": "Vadkanvadász",
+   "desc": "Győzd le az erdei disznót, és vágd ki az agyarát.",
+   "icon": "🐗",
+   "spoiler": false,
+   "when": {
+    "item": "Vaddisznóagyar"
+   }
+  },
+  {
+   "id": "talalos",
+   "title": "Találós mesterek",
+   "desc": "Fejtsd meg a sárkány három találós kérdését.",
+   "icon": "🧩",
+   "spoiler": true,
+   "when": {
+    "visit": 53
+   }
+  },
+  {
+   "id": "aery",
+   "title": "Az úrnő kegyeltje",
+   "desc": "Szerezd meg Aery kardját.",
+   "icon": "🌿",
+   "spoiler": true,
+   "when": {
+    "item": "Aery kardja"
+   }
+  },
+  {
+   "id": "oriasolo",
+   "title": "Óriásölő",
+   "desc": "Győzd le az óriást, aki a fenyőtörzset cipeli.",
+   "icon": "🪓",
+   "spoiler": false,
+   "when": {
+    "win": "Óriás"
+   }
+  },
+  {
+   "id": "sarkanyolo",
+   "title": "Sárkányölő",
+   "desc": "Győzd le a barlang sárkányát.",
+   "icon": "🐉",
+   "spoiler": false,
+   "when": {
+    "win": "Sárkány"
+   }
+  },
+  {
+   "id": "trofeak",
+   "title": "Hat trófea",
+   "desc": "Hordd magadnál mind a hat trófeát.",
+   "icon": "🏆",
+   "spoiler": false,
+   "when": {
+    "item": [
+     "Vaddisznóagyar",
+     "Sárkánykarom",
+     "Rubinszobor",
+     "Óriás fülbevalója",
+     "Kentaur pajzsa",
+     "Fehérarany nyakék"
+    ]
+   }
+  },
+  {
+   "id": "szabad",
+   "title": "Szabad ember",
+   "desc": "Állj ki az istenítéletet, és szerezd vissza a szabadságod.",
+   "icon": "🔓",
+   "spoiler": false,
+   "when": {
+    "finish": true
+   }
+  }
+ ]
+}
