@@ -745,3 +745,5 @@ Full schema per section:
 - Items: `use_section` (inventory "Használom" button jumps to that section, return is dynamic via history), `magic_damage_reduction` (absorbs foe spell damage), `bonus_damage_on_six` (weapon rolls 2d6, a 6 on either die adds another 2d6 once). Saves restore these fields from the book data.
 - Coins are matched by exact item name (`Aranypénz`, `Ezüstpénz`), never by substring. Ending and defeat screens never overwrite a save (`isTerminalSaveSection`).
 - QA: `node tools/qa/integrity.cjs` and `node tools/qa/party-inventory.cjs` (Playwright; set `PLAYWRIGHT_MODULE` / `BROWSER_PATH`; the sandbox is switched off automatically when running as root, or with `PW_NO_SANDBOX=1`).
+
+**Loop-back protection (Dec 22)** — a won fight is stored in `state.flags.defeatedFoes[sectionId]` (`combatVictory`); on a revisit `renderSection` shows a note plus the victory choices instead of the fight (section field `repeat_combat: true` opts out). Item / gold / stat events were already first-visit only; a revisit now toasts "Itt már jártál". Fled fights are not marked. `tools/qa/revisit.cjs`. Intake rule in AGENTS.md.
