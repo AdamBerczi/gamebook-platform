@@ -1,0 +1,1648 @@
+=== 000 ELŐZMÉNYEK ===
+Előzmények
+
+Gerondar északkeleti részén, a Hóbarbár királyságban élsz, amióta az eszedet tudod. Törzsed, mely a hét törzs közül a hatodik legnagyobb, a Jégróka nevet viseli, és a Jégóriások területeivel határos részeket uralja. Feladatod már lassan húsz éve a törzs főnökének, Wugruffnak, a Tigriskarmúnak védelme, hiszen a testőrségének vezetője vagy. Na, nem mintha szüksége lenne rá, de egy uralkodónak adnia kell a formaságokra. Néhány nappal ezelőtt sámánotok különös jeleket észlelt a törzs tagjai között.
+
+Sokan betegedtek meg különleges, eddig nem látott betegségekben. Legyengültek és látásukat is elveszítették. Az ételre gyanakodtatok először, bár eddig még soha nem fordult elő ilyesmi. A sámánotok gonosz szellemeket okolt a történtekért.
+
+Előző nap reggelén az egyik hírnökötök tudatta veled, hogy néhány nappal ezelőtt egy hajó szállt partra a közeli sziklás partszakaszon. Néhány kalandor egy varázstudó társaságában.
+
+Miután tudattad a hírt Wugruffal, a törzs vénei megtanácskozták és megvitatták az ügyet. A döntésük pedig az volt, hogy egy harcos induljon útnak, keresse meg a kalandorokat, és derítsen fényt a jövetelük céljára. Minthogy vezéretek is kezdte rosszul érezni magát, számos jó harcos mellett te maradtál az, akit az a megtiszteltetés ért, hogy felkutathatod az idegeneket, akik felelősek lehetnek a furcsaságokért. Mielőtt elindulsz, sámánotok atyailag figyelmeztet, hogy óvakodj a varázslótól vagy legyen az bármiféle szerzet, és tiszteld hatalmát, s ne a gyűlölet vezéreljen, ami egész törzsedet áthatja a mágia iránt. Nekivágsz hát a fagyos szélben a végtelen jégmezőknek...
+
+=== 001 ===
+Hideg szelek fújnak arcodba, miközben töretlenül haladsz előre a jégmezőkön keresztül. Miután eléred azt a sziklás partszakaszt, ahol a felderítő utoljára látta a jövevényeket, alaposan körbenézel, és egy kisebb hajót látsz a sziklától néhány méterre lebegni a vízen. Már önmagában is csoda, hogy itt valaki ki tudott kötni, de az, hogy a hajót a hatalmas hullámok nem csapták a sziklához, ez megint rejtély számodra.
+Ha leereszkedsz, hogy szétnézz, lapozz az 50-re!
+Ha itt fent nézel szét, lapozz a 200-ra!
+
+=== 002 ===
+Nem igazán kívánsz most találkozni ezzel a varázslóval és kísérőivel, ameddig nem tisztázod a körülményeket a többi törzzsel. Jókora távolságban elkerülöd a táborukat, és tovább haladsz a Szürke Baglyok felé.
+Folytatod utadat a szomszédos törzs felé, és azon tűnődsz, miként fognak fogadni. Már egy ideje bent jársz a vadászterületeiken, de minden békésnek tűnik.
+Ha a dombnál végignézted a táborban zajló szertartást, lapozz a 191-re!
+Ha nem nézted meg, mert hamarabb tovább indultál, lapozz a 285-re!
+
+=== 003 ===
+– Inkább maradnék! – szólsz vissza a sárkánynak, miközben fegyveredet kezedbe veszed. – Jó itt a felhozatal. – Nézel körbe a sok drágaságon.
+A sárkány hátrarántja a fejét, és egy hatalmas jégcsóvát zúdít rád. Veszítesz 3-18 életerőpontot.
+Ha túlélted, lapozz a 204-re!
+Ha nem, lapozz a 30-ra!
+
+=== 004 ===
+Megállsz, és kezedet magasra emeled. Még időben ahhoz, hogy a vörös hajú fickó visszafoghassa azt a varázslatot, amit utánad akart küldeni. Visszainvitálnak, és a nő belekezd abba, hogy hová is kerültél. Elmondja, hogy a Káosz világának leghatalmasabb varázslóinak a tanácstermére bukkantál rá, aminek soha nem szabad kiderülnie.
+– Most várj a sarokban, ameddig döntünk a sorsod felől – közli veled.
+Ha vársz, lapozz a 156-ra!
+Ha nekik támadsz, lapozz a 15-re!
+
+=== 005 ===
+Meg tudod ugyan mozdítani a ládát, azonban túl nagy zajt csapsz, és az ajtó kinyílik még az előtt, hogy el tudtad volna torlaszolni. A két harcos lép ki rajta, majd amikor megpillantanak, fegyvert húznak és gonosz mosollyal körözni kezdenek körülötted.
+– Már megint te vagy az? – kérdezi gúnyosan az, akivel harcoltál. – Megint fürdeni akarsz?
+(Akivel már küzdöttél, az sérülten száll harcba ugyanazokkal az értékekkel, melyekkel az előző harc után rendelkezett.) Küzdj meg velük!
+Első harcos eredeti értékei: életerő 23, támadó képesség 16, védettségi szint 15. Fegyverével 2-7 életerőpont veszteséget okoz.
+Második harcos: életerő 22, támadó képesség 15, védettségi szint 16. Fegyverével 1-6 életerőpontot veszteséget okoz.
+Ha legyőzted őket, lapozz a 255-re!
+Ha nem sikerült, lapozz a 22-re!
+
+=== 006 ===
+Bemászol a barlangba, ahol bár a szag nem túl kellemes, azonban elég meleg van ahhoz, hogy egy kicsit megpihenhess.
+Ha még nem kutattad át a barlangot, és most megteszed, lapozz a 262-re!
+Ha csak pihensz, majd odébb állsz, lapozz a 105-re!
+
+=== 007 ===
+Lesújtasz, és végzel a törzs bajnokával. A körülöttetek álló harcosok mind felmordulnak, és dühösen feléd indulnak. Nagyon úgy néz ki, hogy itt helyben felkoncolnak. A főnök határozott hangjára azonban visszavonulnak.
+– Tisztességes volt a harc, és legyőzték a Szürke Baglyok bajnokát. Nos! – fordul feléd. – Nem sok mindent sikerült kideríteni, de az bizonyos, hogy egy kígyópap az, aki valamit keres itt a környéken.
+Bölcsen hallgatsz, és megjegyzed az információkat. Miután érdeklődsz a kígyópapok felől, a vezér elmondja, hogy szinte semmit sem tudnak róluk, de próbálkozz az óriásoknál vagy a Sólymoknál. Most pedig hagyd el a falut, mert nem tudja a biztonságodat garantálni.
+Ha az óriásoknál már voltál, és most a Sólymokhoz indulsz, lapozz a 10-re!
+Ha az óriásokhoz, lapozz a 142-re!
+
+=== 008 ===
+Sikerül legyőznöd az óriást, hiszen nagyon lassú és ezáltal könnyen sebezhető volt. Sikerült elkerülnöd, hogy komolyabban meg tudjon sebezni, hiszen egy nagyobb találattal a csontjaidat törhette volna.
+Ha átkutatod, lapozz a 92-re!
+Ha tovább indulsz, lapozz a 213-ra!
+Ha a medvéket magaddal viszed, lapozz a 155-re!
+
+=== 009 ===
+Már eléred a völgyet és közeledsz a Kétfejűek falujához, amikor egy kétfejű óriás ugrik eléd. A hátasod megrémül, és lelök a nyeregből. A kétfejű láthatólag ellenséges szándékkal közelít feléd. Küzdj meg vele!
+Kétfejű óriás: életerő 30, támadó képesség 15, védettségi szint 16. Támadásával 2-7, 2-7 életerőpont veszteséget okoz, s kétszer támad egy körön belül.
+Ha legyőzted, lapozz a 60-ra!
+Ha nem, lapozz a 102-re!
+
+=== 010 ===
+Elindulsz a Fekete Sólymokhoz, hátha sikerül tőlük is valami fontos információt megtudnod. A végtelen hó területét felváltja a gejzírek földje, amin igen veszélyes az átkelés, hiszen kiszámíthatatlan időben tör a felszínre a meleg víz a föld mélyéről. Megpróbálhatod elkerülni a helyet, de akkor a tengeren kell valahogy megközelítened a Sólymokat.
+Ha a tengeren próbálkozol, lapozz a 118-ra!
+Ha a gejzírek földjén, lapozz a 216-ra!
+
+=== 011 ===
+Megpróbálod szétfeszíteni a köteleidet. Hamarosan sikerül kiszabadítanod a kezedet. Felállsz, és megpróbálsz kisétálni a sátorból. Óvatosan kilesel a bejáratnál, de abban a pillanatban a varázsló lép be rajta. Azonnal a fegyveredhez kapsz, ám csak most veszed észre, hogy mindet elvették tőled.
+Ha megpróbálsz rátámadni a mágusra, lapozz a 297-re!
+Ha megvárod, mit akar mondani, lapozz a 148-ra!
+
+=== 012 ===
+Folytatod utadat a szomszédos törzs felé, és azon tűnődsz, miképpen fognak fogadni. Már egy ideje bent jársz a vadászterületeiken, de minden békésnek tűnik.
+Ha a dombon végignézted a táborban lévő szertartást, lapozz a 191-re!
+Ha nem nézted, mert hamarabb tovább indultál, lapozz a 285-re!
+
+=== 013 ===
+Elfogadod a feladatot, és úgy ítéled meg, hogy talán még összefüggésben lehet a mostani küldetéseddel. Miután rábólintasz, a szellem elmondja neked, hogy a zafír, melyet meg kell keresned, különleges tisztaságú és mágikus tulajdonsággal rendelkezik. Fellelhetőségéről annyit tud, hogy a közelben érzi a jelenlétét. Valahol a királyságban. Magaddal viheted a botot, de ne háborgasd többet, csak ha megszerezted, amit kért.
+Ha a ládákat vizsgálod meg ezek után, lapozz a 95-re!
+Ha a hajót elhagyod, lapozz a 17-re!
+Ha mielőtt elhagyod, elsüllyesztetted, lapozz a 207-re!
+Ha még nem kutattad át a legyőzött harcosokat, és most ezt megteszed, lapozz a 149-re!
+
+=== 014 ===
+A négy harcos nem finomkodik és hamarosan kifárasztanak. Nagyon ügyesen váltják egymást harc közben, aki fáradtabb vagy sebesült, az mindig hátrahúzódik. Egyik ütés ér a másik után, néhány perc csupán, és a havon fekszel. A mágus közben zavartalanul végzi a rituálét, s ebben még a mellkasába fúródott nyílvessző sem akadályozza. Kalandod véget ért!
+
+=== 015 ===
+Jobbnak látod, ha fegyvereddel vágod ki magadat erről a helyről. Csatabárdodat meglengetni sincs idő, amikor egy lángoszlop csap le rád, amit úgy látsz, mintha csak egy hatalmas, vörös sárkány szájából jönne, aki éppen veled szemben áll, mellette egy sellőt pillantasz meg. Most látod csak, kiket akartál legyőzni.
+Kalandod véget ért!
+
+=== 016 ===
+Nem vesztegeted az időt azzal, hogy lemászol a létrán, egyszerűen lecsúszol. Alant a raktérben csak sűrű sötét fogad az egyik sarkot kivéve, ahol egy ajtó állhat, mögüle halvány fény szivárog elő. Amíg oda eljutsz, néhány nagy ládát kell kikerülnöd.
+Ha a ládákat vizsgálod meg, lapozz a 95-re!
+Ha az ajtót, lapozz a 237-re!
+
+=== 017 ===
+Elhagyod a hajót, a hozzá kötözött csónakot használod erre a célra és a szárazabbik ruhádat öltöd magadra (ha szükséges!). Azt, hogy merről érkezett ide ezzel a csónakkal a harcos, akit láttál, nem tudod megállapítani.
+Ha megszerezted a térképet, lapozz a 65-re!
+Ha nem, lapozz a 193-ra!
+
+=== 018 ===
+Meglehetősen nehéz mutatvány lesz felmászni a barlangba, de megpróbálod. A veszélye fennáll, hogy nem lesz kellemes újra a vízbe csapódni. Tegyél szerencsepróbát minden egyes kísérletnél!
+Ha sikerült, lapozz a 103-ra!
+Ha elvéted, lapozz a 248-ra!
+
+=== 019 ===
+Tőröddel letöröd a pecsétet, és egy másodpercig a lélegzeted is visszatartod, várod, hogy milyen szörnyű mágia fog lesújtani rád. Semmi sem történik. Felemelve a láda fedelét, egy női testet pillantasz meg benne. Fegyveredet azonnal előrántod, de nincs rá szükséged, hiszen mozdulatlanul fekszik. Szemét és száját hasonló pecsétek zárják le, mint a ládát.
+Ha ezeket is feltöröd, lapozz a 284-re!
+Ha a többi ládát vizsgálod meg, lapozz a 177-re!
+
+=== 020 ===
+Sikerül legyőznöd az óriást, hiszen nagyon lassú és ezáltal könnyen sebezhető volt. Sikerült elkerülnöd, hogy komolyabban meg tudjon sebezni, hiszen egy nagyobb találattal a csontjaidat törhette volna.
+Ha átkutatod, lapozz a 92-re!
+Ha tovább indulsz, lapozz a 213-ra!
+
+=== 021 ===
+Körbejárod a termet, és alaposan megnézel minden sarkot, azonban semmilyen érdekes dolgot nem találsz. Sehol egy ajtó, sehol egy kijárat. Mintha csak ideiglenes tárgyalóterem lenne. De kiké? Itt, a semmi közepén?
+Ha megnézed a székeket és a jeleket, lapozz a 144-re!
+Ha inkább elhagyod a helyet, és felfelé mászol, lapozz a 218-ra!
+
+=== 022 ===
+A két harcos igen nagy elszántsággal veti magát a küzdelembe, és hamarosan bármennyire is meglepted őket, felül kerekednek. Átveszik a kezdeményezést a harcban és felőrlik az erődet. Fegyvereik sorra csapódnak csatabárdodnak, ami hamarosan eltörik, és védtelenül állsz a végső csapás előtt.
+Kalandod véget ért!
+
+=== 023 ===
+Sikerül felmásznod a kürtő tetejére, és egy vékonyabb jégpáncélt kell ahhoz széttörnöd, hogy a felszínre törhess. Amikor kimászol, a barlangtól nem messze találod magadat. Amit furcsállsz, hogy a jég, amit kitörtél ahhoz, hogy felmászhass, szinte azonnal összefagy, újra teljesen befedve a lyukat.
+Ha bemész a barlangba pihenni, lapozz a 6-ra!
+Ha tovább indulsz, lapozz a 105-re!
+
+=== 024 ===
+A két ragadozó nagymacska hatalmas fogaival már szinte széttépáznak, amikor egy forró vizű gejzír tör fel nem messze tőletek, amitől úgy látszik, teljesen megijednek és elszaladnak. Nem messze felfedezed a barlangjukat, ahol meghúzódhatsz te is a hideg elől néhány órára.
+Ha megpihensz egy kicsit, lapozz a 6-ra!
+Ha inkább folytatod az utadat, lapozz a 105-re!
+
+=== 025 ===
+Felmászol a barlangokhoz, és csak az egyiket ítéled olyannak, melyben egy óriás kényelmesen tud közlekedni. Azonban nem úgy tűnik, mint amit sűrűn használnának.
+Ha bemész, lapozz a 121-re!
+Ha inkább tovább állsz, lapozz a 94-re!
+
+=== 026 ===
+Amikor az anyja teste alól próbálod kirángatni a mellvértet, a kis sárkány szemei összeszűkölnek és a feje hátrahajlik, mintha nagy levegőt venne. A következő pillanatban egy jégcsóva zúdul rád a szájából, és veszítesz 3-18 életerőpontot.
+Ha életben vagy, lapozz a 110-re!
+Ha nem, lapozz a 30-ra!
+
+=== 027 ===
+Nem sikerült legyőznöd ezt a harcost, hamar lefegyverezett és néhány kisebb vágás után végzetesen megsebesített. Hamarosan ennek a hajónak a hideg és nedves padlóján végzed. Kalandod véget ért!
+
+=== 028 ===
+Jó néhány órán át vársz, de nem hagyja el senki sem a hajót. Sem időd, sem türelmed nincs továbbvárni.
+Ha megpróbálsz mégis átúszni, lapozz a 202-re!
+Ha más megoldás után nézel, lapozz a 193-ra!
+
+=== 029 ===
+Megpróbálsz bekiabálni a két harcosnak és kikérdezni őket, hogy hányan vannak még rajtuk kívül, de csak szidalmakkal válaszolnak. Amikor azonban újabb ládákkal erősíted meg a torlaszodat, hajlandónak mutatkoznak a párbeszédre abban az esetben, ha kiengeded őket. Addig annyit árulnak el, hogy összesen tizen vannak, akik ideérkeztek.
+Ha ezek után kiengeded őket, lapozz a 215-re!
+Ha nem, és a ládákat vizsgálod át, lapozz a 95-re!
+Ha elhagyod a hajót, lapozz a 17-re!
+Ha mielőtt elhagyod, megpróbálod elsüllyeszteni, lapozz a 207-re!
+
+=== 030 ===
+Hatalmas jégcsóvát zúdít rád a szájából, ami azonnal jéggé fagyasztja az izmaidat. Utána már nem volt nehéz dolga, hogy harapásával és karmaival szétszabdaljon. Még egy ilyen kicsi sárkánnyal sem bírtál el, mi lett volna, ha az anyja még él, amikor ide betévedsz. Kalandod véget ért!
+
+=== 031 ===
+Kikerülöd a dombot, így könnyebben tudsz tovább haladni. Hamarosan azonban egy kisebb tábort veszel észre nem messze tőled. Néhány harcost fedezel fel.
+Ha megnézed közelebbről őket, lapozz a 228-ra!
+Ha lehasalva veszed szemügyre őket, lapozz a 271-re!
+
+=== 032 ===
+Hárman egy ellen, nem volt túl sok esélyed. Mielőtt a végső csapást megadnák, a főnök leállítja az embereit, és miközben a földön fekszel, mosolyogva mondja:
+– Kedvező alkut kötöttem a mágussal, aki a fiamért cserébe, akinek állítólag különleges adottságai vannak, biztosítja nekem, hogy a környező törzsek annyira meggyengüljenek, hogy uralmam alá hajtsam őket. Még te sem tudsz ebben megakadályozni! – Ezek után törét a mellkasodba döfi. Kalandod véget ért!
+
+=== 033 ===
+A varázsló körül elhelyezkedő kövek felett képek jelennek meg. Mindegyiken egy állat ül. A hét törzs jelképeit látod magad előtt. Ott van a róka, ami a ti szent állatotok. Néhány perc múlva a róka előtt egy dimenziókapu nyílik. A kapuból három darab farkasszerű lény ugrik ki, akiknek vicsorgó agyaraik közül zöldes nyál csöpög. A mágus egyetlen intésére eliramodnak egyenesen a falud felé.
+Ha megpróbálsz eléjük vágni, lapozz a 123-ra!
+Ha a Szürke Baglyokhoz mégy tovább, lapozz a 12-re!
+
+=== 034 ===
+Mielőtt belekezdenél a jöveteled céljának ismertetésébe, a főnök engedélyét kéred, hogy kihívhasd a törzs bajnokát. A harcosok és a főnök szemében is öröm csillog. A várakozás és a harc öröme. Kimentek a sátor elé, és eléd lép egy majd' két méter magas, széles vállú fiatal harcos, aki alig harminc tavaszt láthatott még. Két, egykezes csatabárdot tart a kezében és azzal támad rád.
+Bajnok: életerő 27, támadó képesség 16, védettségi szint 16. Csatabárdjával 2-7, 2-7 életerőpont veszteséget okoz.
+Ha sikerült legyőznöd, lapozz a 206-ra!
+Ha nem, lapozz a 145-re!
+
+=== 035 ===
+Nem sikerül kiszabadulnod a kötelékeid fogságából, és menthetetlenül elsüllyedsz. Hamarosan szétfeszíti tüdődet a légszomj, és megfulladsz.
+Kalandod véget ért!
+
+=== 036 ===
+Miután jó barátodként tünteted fel a kígyómágust, a sámán ujjaival a hátad mögé mutat.
+– Keresd fel a Jégtoronyban, ahol mostanság a dolgait intézi.
+Ezek után nem hajlandó semmiről beszélni és fontosabb dolgaira hivatkozva kitessékel a sátrából.
+Ha a Jégtorony felé mégy, lapozz a 89-re!
+Ha még a főnököt is meglátogatod, lapozz a 136-ra!
+
+=== 037 ===
+Megpróbálsz kimászni ebből a székből is, de nem sikerül. A hatalmas nyomás, amit úgy érzel, hogy a válladra nehezedik, belenyom a székbe. Hamarosan egy alak materializálódik a szemközti széken, melyen a tűz jelei voltak. Látszólag egy tündér, akinek vörös színű haja a derekáig ér és arca tele van tetoválásokkal. Amikor megpillant, a mosoly lehervad az arcáról és szigorúan néz rád.
+– Ki vagy? És mit keresel itt? – kérdezi.
+Miközben elmondod neki, hogy ki vagy és hogyan kerültél ide, egy újabb alak jelenik meg. Egy nő, aki a víz székben jelenik meg. Ő ember és haja kék színű. Kezében egy hosszú kacskaringós szarvat tart. Egy biccentéssel üdvözli a vörös hajút. Majd valami ismeretlen nyelven beszélni kezdenek.
+Ha beleszólsz, lapozz a 108-ra!
+Ha csendben vársz, lapozz a 240-re!
+
+=== 038 ===
+Megvárod, amíg a szertartás lezajlik, és a sámán elmondja a varázsigéket, amitől neked feláll a szőr a hátadon. Amikor befejezte, hatalmas morgással óriási víztömegek indulnak meg a föld alatt, és gejzírek törnek magasba a falu körül. Szinte egy időben azokkal az óriási, ősi szárnyas lényekkel, melyek a falu felé tartanak, hogy megtámadjanak és megegyenek titeket. A forró vízsugarak azonban ártalmatlanná teszik őket.
+Miután elmúlt a veszély, a sámán a saját sátrában fogad. A főnök meghalt az utóbbi napok csatáiban, és most új főnököt kell választani, meséli el a sámán, aki szívesen lát.
+Ha nálad van a bot a hajó hátuljából, lapozz a 128-ra!
+Ha nem találkoztál még vele, lapozz a 195-re!
+
+=== 039 ===
+Bólogatsz, hiszen láttad már azt a teleportkaput, amiről szó esik. Talán a mögött lesz a megoldás, vagy legalábbis a hajón. A mágus mostanára már biztosan visszatért oda.
+Ha először elkéred a zafírt, mert úgy hiszed, hogy a bot talán segíthet a kutatásban, lapozz a 72-re!
+Ha inkább nélküle indulsz útnak, lapozz a 139-re!
+
+=== 040 ===
+Nem viselkednek valami barátságosan a baglyok törzsének tagjai. Ahhoz, hogy kivívd a megbecsülésüket, le kell győznöd a törzs bajnokát.
+Ha kihívod viadalra, lapozz a 34-re!
+Ha nem teszed, lapozz a 269-re!
+
+=== 041 ===
+Azonnal megjelenik a bot szelleme, és elégedett arccal néz rád.
+– Hát megszerezted! – mondja. – Mit szeretnél? Úgy látom, kicsit szorult helyzetben vagy – állapítja meg, miközben szétnéz.
+– Azonnal vigyél el innen, ha tudsz – sziszeged fogaid között.
+– Hová? – kérdez vissza.
+Ha még nem voltál a baglyoknál vagy az óriásoknál, lapozz a 112-re!
+Ha már voltál mind a két helyen, lapozz a 203-ra!
+
+=== 042 ===
+Komoly erőfeszítésedbe telik, amíg kirángatod a sárkány teste alól a mellvértet, és magadra öltöd. Itt-ott már behorpadt és a színe is megfakult egy kicsit. Amikor azonban felcsatolod magadra, egy jeges fuvallat kezd el körözni a vért körül és pillanatok alatt csillogóvá varázsolja azt. Szebb, mint újkorában. Egy arc jelenik meg előtted a semmiből. Egy fagydémon arca.
+– Köszönöm, hogy végre kiszabadítottál. Ez a sárkány már régóta bebörtönözve tart és megfosztott attól, hogy csatákba indulhassak – hálálkodik. – Majd meglátod, milyen jó küzdelmeket fogunk együtt átélni.
+(Ameddig magadon tartod, minden második körben, naponta háromszor egy jégcsóvát zúdíthatsz az ellenfélre, melyet a démon hoz létre a parancsodra. A csóva sebzése 2-7 életerőpont. A védettségi szinted nő 3 ponttal.)
+Ha a fegyvert is megvizsgálod, mert ezt még nem tetted meg, lapozz a 84-re!
+Ha elhagyod a barlangot, lapozz a 94-re!
+Ha mind a kettőt megvizsgáltad, lapozz a 163-ra!
+
+=== 043 ===
+Túléled a csontfagyasztó jégcsóvát és az azt követő kisebb esést, amikor lezuhansz a belső terem padlójára. Miközben körülnézel, egy kisebb termet látsz, ahol több asztalon mindenféle zavaros varázskomponensek sorakoznak, látszólag érintetlenül. Lenézel a lépcsőn, ami idevezet, de a bejáraton kívül semmit sem látsz. Itt csak felfelé haladhatsz.
+A lépcsőn tovább haladva a végében egy bejáratot látsz, ami mögött sötét van. A bejárat előtt két szobor áll. Mind a kettő valami barbárt ábrázol. Az egyik harcos, a másik sámán.
+Ha belépsz, lapozz az 59-re!
+Ha inkább átvizsgálod, lapozz a 87-re!
+
+=== 044 ===
+Átvizsgálod a termet, és egy hosszúkás ládát találsz, melyben egy bélelt tokban különös bot fekszik. Látszólag csontból van kifaragva, de különleges, hiszen teljesen vörös a színe és egy kék drágakő ékeskedik az egyik végén. A másik oldalán látszólag hiányzik egy hasonló.
+Ha kiveszed a tokból, lapozz a 184-re!
+Ha elzárod, és magadhoz veszed, lapozz a 73-ra!
+
+=== 045 ===
+Mielőtt kimenekülhetnél a körzetéből, a forró víz leforráz. (Veszítesz 3-8 életerőpontot.) Ezek után már semmi kellemetlenség sem ér, mielőtt a Fekete Sólymok területére érnél.
+Amikor megérkezel a faluba, szinte senkit sem látsz. Sehol egy őr vagy egy szaladgáló gyermek. Hamarosan a főterén megtalálod az egész falut, amint valami szertartást végeznek.
+Ha minél hamarabb a főnökkel akarsz beszélni, lapozz a 133-ra!
+Ha kivárod a végét, lapozz a 38-ra!
+
+=== 046 ===
+Sikerül leráznod az üldözőidet, akik elmaradnak mögötted és láthatólag nagyon dühösek.
+Ha továbbmész a Szürke Baglyokhoz, lapozz a 12-re!
+Ha szemmel tartod a tábort, lapozz a 271-re!
+
+=== 047 ===
+Az óriás nagyon dühös, s bár lassú és könnyű megsebezni, de hatalmas ütéseivel igazán megrendítő tud lenni. Gyakorlatilag egyetlen ütésétől csontjaid szilánkosra törnek és hamarosan laposra ver. A medve mamával ellentétben téged nem sirat senki.
+Kalandod véget ért!
+
+=== 048 ===
+Amikor megérinted az ajtót, különös derengéssel felizzik egy rúna az ajtó közepén, mely cirkalmas vonásaival behálózza a zárszerkezetet.
+Ha megpróbálod kinyitni, lapozz a 279-re
+Ha inkább a testet kutatod át, lapozz a 98-ra!
+Ha a rakrészhez mégy hátra, lapozz a 165-re!
+
+=== 049 ===
+Átkutatod a testet, és egy nyakláncot, egy pálcát és két gyűrűt találsz nála. Azonban amikor el akarod venni őket, mind porrá omlik a kezedben. A helyiségben még megtalálod a hét ládát, amelyből hatban emberek feküsznek és láthatólag halottak, vagy valami méreggel el vannak kábítva. A hetedik láda még üres. Egyre nagyobb a hangzavar odakint, ezért lemész, hogy megnézd, kik lehetnek azok.
+Lapozz a 161-re!
+
+=== 050 ===
+Óvatosan megpróbálsz leereszkedni a sziklafalon, ami teljesen nedves a rácsapódó hullámoktól, ám szerencsére nem fagyos és síkos. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 244-re!
+Ha nem, lapozz a 111-re!
+
+=== 051 ===
+Nem sikerül elég mélyre merülnöd és nem sikerült elég hamar fedezékbe jutnod. Több nyílvessző csapódik a testedbe mély sebeket ejtve. Fájdalmaid olyan erősek, hogy nincs erőd tovább úszni és felkapaszkodni a hajóra. Percek alatt a tenger mélyére süllyedsz.
+Kalandod véget ért!
+
+=== 052 ===
+A nyílás egyenesen egy föld alatti termál tóba nyílik, amelyből a gejzírek táplálkoznak. Ez melegíthette a nagymacskák barlangját. Neked szerencséd volt, hiszen sikerült megkapaszkodnod egy sziklába, amiről egyszerűen leereszkedsz a tóba.
+Ha megtaláltad a tűz jelével ellátott gyűrűt, és rajtad van, lapozz a 179-re!
+Ha nincs, lapozz a 91-re!
+
+=== 053 ===
+Hatalmas ökleivel megrendítő ütéseket mér rád a gólem, melyek szinte a csontjaidat törik darabokra. Az ütéseid bár hatásosak, de csak jégdarabokat tudnak leszakítani róla, amelyeket szinte azonnal beregenerál a környező jégfalból. Menekülni sincs már esélyed.
+Kalandod véget ért!
+
+=== 054 ===
+A kabinokhoz vezető ajtóhoz lépsz, amikor az szélesre tárul előtted, és a már látott alak lép ki rajta, aki a csónakkal érkezett. Egy pillanatra mind a ketten meglepődtök, de ő talán egy pillanattal hamarabb eszmél föl, és öklével az arcodba vág. Visszaugrik a kabinba, és fegyvert ragad, miközben mintha valamit mormogna az orra alatt. Meg kell küzdened vele!
+Prémruhás harcos: életerő 23, támadó képesség 16, védettségi szint 15. Fegyverével 2-7 életerőpontot veszteséget okoz.
+Ha legyőzted, lapozz a 132-re!
+Ha nem, lapozz a 256-ra!
+
+=== 055 ===
+Vagy nagyon bátor vagy, esetleg nagyon megijedhettél és mozdulni sem bírtál, mindenesetre a nő előtted ül és eddig kék színű szemei érdekes villózásba kezdenek, majd tűz csap ki belőlük, amely egyenesen a mellkasodat veszi célba, mintha csak a szívedet akarná kiégetni a helyéből. Szűnni nem akaró láng ez. Próbálsz védekezni ellene, de így is veszítesz 3-18 életerőpontot!
+A nő folyamatosan sikoltozik, és amikor befejeződik a lángoszlop, ugyanúgy ül egyhelyben, de a szemei teljesen kifolytak a helyükről és az arca össze van égve. Kezével vadul csapkod, ahogyan keres téged, de persze nem lát.
+Ha már vizsgáltad az ajtót, amely alól a fény szűrődött ki, lapozz a 126-ra!
+Ha még nem, lapozz a 210-re!
+
+=== 056 ===
+– Jó barátokat biztosan szívesen fogad! – állapítja meg a vezér, majd elmondja, hogy a Jégtoronyban találhatod meg, a sámánjuk régi szállásán.
+Miközben elbúcsúztok, egy fiatalabb, nagyjából tízéves fiúcska lép be az ajtón, és apjaként üdvözli a főnököt. A fiú arca elég furcsa számodra. Szemei egy kicsit sárgásak és olyan hüllőszerű kinézete van. Olyan, mint egy kígyó!
+Ha a Jégtoronyhoz mégy, lapozz a 89-re!
+Ha a sámánt látogatod meg, lapozz a 292-re!
+
+=== 057 ===
+A sámánnak valami védelme lehetett, amit mágikus tárgyak biztosítottak neki, hiszen nem tudtál rajta igazán súlyos sebet ejteni. Mágiája viszont, talán a zafírnak köszönhetően, nagyon erős volt, és sikerült legyőznie téged. A harc végére berontottak a sátorba a harcosok is, és segítettek a sámánjuknak befejezni a piszkos munkát. Kalandod véget ért!
+
+=== 058 ===
+Nem hagyod ott a bocsokat az óriásoknál. Kellemes társaságok és már megszoktad őket. Majd valahol szabadon engeded őket.
+Elhagyod az óriások barlangjait, és a végtelen havas mezőn jársz, amikor két óriás jön szembe veled. Látszólag nem foglalkoznának veled, de amikor megpillantják a medvéket, megállítanak.
+– Honnan vannak azok a bocsok, Jéglakó? – kérdezi az egyikőjük.
+– Kimúlt az anyjuk és hozzám szegődtek – válaszolod.
+– Hazudsz! Megölted Ruzhurt! Ezek az ő bocsai voltak.
+A két óriás rád támad. Küzdj meg velük!
+Óriások: életerő 27, támadó képesség 13, védettségi szint 14. Támadásukkal külön-külön 3-9 életerőpont veszteséget okoznak. Egy körben csak az egyik tud hozzád férni. A másik körben a másik.
+Ha legyőzted őket, lapozz a 214-re!
+Ha nem, lapozz a 86-ra!
+
+=== 059 ===
+Amikor átlépsz a sötétségen, egy mély lyukba zuhansz, melynek nem tudod, hol a vége. Földet érve valami puhára esel, amin nem zúzod össze magadat. Amikor a szemed hozzászokott a sötéthez, egy hatalmas szörnyeteget látsz magad előtt, akinek a barlangjában lehetsz. Nagyjából három méter magas lehet, ám a háta erősen hajlott. Hatalmas feje tele van fekélyekkel és kezei karmokban végződnek. Küzdj meg vele!
+Óriás Ettrik: életerő 32, támadó képesség 13, védettségi szint 12. Támadásával 2-12 életerőpont veszteséget okoz.
+Ha sikerült legyőznöd, lapozz a 168-ra!
+Ha nem, lapozz a 198-ra!
+
+=== 060 ===
+Miután legyőzöd a félelmetes ellenfelet, egy óriásokból álló csoport válik ki a fák közül. Zömmel egyfejűek és egy közülük díszes ruhába öltözött. Amikor közelebb érnek, felelőségre vonnak a harcért. Miután tisztázod magadat és elmondod, hogy ő támadott rád, miközben a főpaptól kapott hatással érkeztél, az uralkodó feléd fordul.
+– Én Fagytörő Huarr vagyok, az óriások uralkodója. Ki küldött, Jéglakó? – kérdezi mennydörgő, ám szelíd hangon.
+Miután felfeded a jöveteled célját, a király elmondja, hogy tudomása szerint valamilyen szertartást készít elő az a mágus, aki ide érkezett. Sajnos, hogy mifélét, nem tudja, de főpapja szerint kihatással van az ő népére és a ti népetekre is. Egy csontkürtöt ad át neked.
+– Ha ezt megfújod, akkor segítségedre sietünk. De csak akkor szólíts, ha már tudod, mit és miért kell megakadályozni!
+Ha a Szürke Baglyokhoz mégy, lapozz a 239-re!
+Ha a Baglyoknál már voltál, és most a Fekete Sólymokhoz mégy, lapozz a 10-re!
+
+=== 061 ===
+A sárkány láthatólag még türelmesen viselkedik, és nem torolja meg azt sem, hogy az anyja teste alól húzod ki a mellvértet és felveszed a csatabárdot. Láthatólag vár valakit.
+Ha itt veszed fel a mellvértet, és próbálod ki a csatabárdot, lapozz a 275-re!
+Ha elhagyod a barlangot, és ezt ott teszed meg, lapozz a 106-ra!
+
+=== 062 ===
+Amikor megszólal, a mágus villás nyelve, mint a kígyónak csapdos ki és be a szájából.
+– Mit keresel erre, Rókaember? – sziszegi az arcodba. – Utánam kémkedsz? Vagy meguntad az életedet? – kérdezi. – Mit keresz nálad a botom? De még hálász isz lehetek, hogy elhosztad, hiszen úgyis a Szólymokhoz tartok a hiányszó részéért! Veled késébb foglalkozok.
+Ezek után elhagyja a sátrat. Amikor kikémlelsz a sátorból, egy szertartást pillantasz meg. A mágus körül kövek helyezkednek el, rajta a hét törzs totemállata. Néhány perc múlva a róka előtt egy dimenziókapu nyílik. A kapuból három darab farkasszerű lény ugrik ki, akiknek vicsorgó agyarai közül zöldes nyál csöpög. A mágus intésére eliramodnak egyenesen a falud felé.
+Idő közben azt veszed észre, hogy a mágikus béklyód megszűnik. Valószínűleg a mágus annyira el van foglalva, hogy nem marad energiája ezt fenntartani. Kihasítod a sátor hátulját.
+Ha megpróbálsz a szörnyek elé vágni, lapozz a 123-ra!
+Ha a Szürke Baglyokhoz mégy tovább, lapozz a 12-re!
+
+=== 063 ===
+Mielőtt lesújtanál a fegyvereddel, észreveszed, hogy az óriás nem bántja a medvéket, hanem ellenkezőleg simogatja őket. Mintha a házi állatai lennének.
+Ha inkább csendben tovább mégy, lapozz a 213-ra!
+Ha megszólítod, lapozz a 205-re!
+
+=== 064 ===
+Felhúzod a kis ujjadra a gyűrűt, és a tested körül egy átlátszó energiaburok keletkezik, amely pillanatokon belül láthatatlanná válik. (Minden téged ért sebzésből levonhatsz két életerőpontot, ameddig a gyűrű rajtad van.) Éppen felhúzod a gyűrűt, amikor harcosok lépnek be, hogy bemutassák az új főnököt a sámánnak, akinek bele kell egyeznie a döntésükbe.
+Ha megpróbálod kivágni magadat, lapozz a 131-re!
+Ha a zafírért ugrasz, lapozz a 80-ra!
+
+=== 065 ===
+Az egyik idegen zsebében talált térkép szerint fontos szerepet tölthet be a Jégóriások és a Szürke Baglyok törzsének területe. Hasznosnak találod meglátogatni valamelyiket. A Jégóriásokkal békében éltek, ám eléggé kiszámíthatatlanok. A Szürke Baglyok pedig mindig is ellenséget láttak bennetek. Olyanokat, akik a területükre törnek, pedig jól tudod, vezéreteknek nem voltak ilyen céljai.
+Ha az óriások földjére mégy, lapozz a 142-re!
+Ha a Baglyokéra, lapozz a 239-re!
+
+=== 066 ===
+Megérinted az egyik jelet a falon, de semmi különöset sem érzékelsz. Tovább lépsz, és egy másikat is meg érintesz, de annál sem tapasztalsz semmit. Ezek csak jelek a falon, állapítod meg.
+Ha kipróbálsz egy széket is, lapozz a 212-re!
+Ha visszafordulsz és felfelé mászol, lapozz a 218-ra!
+
+=== 067 ===
+Visszafordulsz, így sikerül elkerülnöd azt, hogy kilyuggassanak a nyílvesszőikkel. Vaktában lőnek néhányat, de ezek a halálos lövedékek csak melletted csapódnak a hideg vízbe.
+Partot érsz, majd dideregve elgondolkozol azon, mit is kezdhetnél most. Minthogy semmiféle nyomot nem sikerült találnod, így tapodtat sem haladtál előre az üggyel kapcsolatban. El kell menned a legközelebbi törzsekhez információt szerezni. A Szürke Baglyok ellenségeiknek tekintenek benneteket, olyanoknak, akiktől félteniük kell a területeiket, pedig nagyobb törzs a tiétek. A Fekete Sólymokkal már jó ideje megszakadtak a kereskedések és a tárgyalások. Nem kerestétek egymás barátságát. Igaz, közöttetek terül el a Gejzírek földje, ahol az átjárás igen veszélyes. A harmadik a Jégóriások földje, akik ugyan nem ellenségek, de meglehetősen kiszámíthatatlanok. A Sólymok vannak a legmesszebb, ezért őket hagyod utoljára.
+Ha a Szürke Baglyokhoz mégy, lapozz a 239-re!
+Ha a Jégóriásokhoz, lapozz a 142-re!
+
+=== 068 ===
+Sikerül legyőznöd a négy harcost, miközben a varázsló előtt a róka szobra egyre nagyobbra nő és egy kis dimenziókapu nyílik meg előtte. A kapuból három darab farkasszerű lény ugrik ki, akiknek vicsorgó agyarai közül zöldes nyál csöpög. A mágus egyetlen intésére eliramodnak egyenesen a falud felé.
+Ha megpróbálsz eléjük vágni, lapozz a 123-ra!
+Ha a Szürke Baglyokhoz mégy tovább, lapozz a 12-re!
+Ha a mágust figyeled tovább, lapozz a 242-re!
+
+=== 069 ===
+Nem törődsz tovább a hajójával, biztosan csak valami eltömítette a lyukat. Majd idővel a hullámok megteszik a dolgukat. Száraz ruhát öltesz magadra. Azt, hogy merről érkezett ide ezzel a csónakkal a harcos, akit láttál, nem tudod megállapítani.
+Ha megszerezted a térképet, lapozz a 65-re!
+Ha nem, lapozz a 193-ra!
+
+=== 070 ===
+Megpróbálod kinyitni az ajtót, de egy jel izzik fel rajta és pulzálni kezd. A háló, amely körbefonja a zárat, kidülled az ajtóból, mintha csak egy verőér lenne, amely élettel táplálja azt. Egyre vastagabb lesz, és hamarosan elválik az ajtótól. Egy kígyó támad rád. Szemei vörösen izzanak és a bőre mintha valami drágakőből lenne. Küzdj meg vele!
+Smaragd piton: életerő 25, támadó képesség 13, védettségi szint 17. Támadásával 1-2 életerőpont veszteséget okoz. Minden egyes sikeres támadása után dobj egy hatoldalú kockával! Ha páros, akkor nem történik semmi. Ha páratlan, akkor további 2-7 életerőpontot veszítesz a méreg hatásától.
+Ha legyőzted, be tudsz lépni az ajtón, lapozz a 243-ra!
+Ha nem, lapozz a 104-re!
+
+=== 071 ===
+Amikor átlépsz a teleportkapun, hirtelen elszédülsz, és mintha hatalmas távolságokat tennél meg egy pillanat alatt. Amikor magadhoz térsz, a parton találod magad a hajótól nem messze. A csónak a hajóhoz van kikötve, amivel a harcos érkezett. Azt, hogy merről érkezett ide ezzel a csónakkal a harcos, akit láttál, nem tudod megállapítani.
+Ha megszerezted a térképet, lapozz a 65-re!
+Ha nem, lapozz a 193-ra!
+
+=== 072 ===
+Kicsit udvariatlanul talán, de félbeszakítod a sámánt. Az izgalomtól nem tudsz várni, még addig sem, ameddig ezt a mondatot befejezi. Rámutatsz a zafírra, és érdeklődsz felőle. Elmondja, hogy ez a kő egy igen erős mágikus fókuszáló, különleges tisztaságú kincs. Még nem elég tapasztalt ahhoz, hogy teljesen kihasználhassa, de már sikerült komoly varázslatokhoz segítségül hívnia.
+Ha megmondod neki, hogy mire kell, lapozz a 253-ra!
+Ha úgy döntesz, erővel veszed el, lapozz a 125-re!
+
+=== 073 ===
+Elteszed a tokot, melyben a különleges botot találtad, és további kutatásba kezdesz, de semmiféle jelentősebb dolgot sem találsz.
+Ha ezek után a ládákat kutatod át, lapozz a 95-re!
+Ha a legyőzött ellenfeledet, mert még ezt nem tetted meg, lapozz a 149-re!
+Ha inkább elhagyod a hajót, lapozz a 17-re!
+Ha mielőtt elhagyod, elsüllyesztetted, lapozz a 207-re!
+
+=== 074 ===
+Mivel a lángnyelveket formázó szék túl forró, a csontvázakat formázó túl bizarr, a levegő szinte láthatatlan, ezért a maradék néhány közül a barnára ülsz le. Amikor beleülsz, vállaid megrogynak, és mintha csak az egész kontinenst kellett volna fölvenned, olyan súlyt érzel rajtuk.
+Ha megpróbálsz innen is kimászni, lapozz a 37-re!
+Ha inkább vársz, lapozz a 93-ra!
+
+=== 075 ===
+Nem vesztegeted az időt azzal, hogy lemászol a létrán, egyszerűen lecsúszol. Alant a raktérben csak sűrű sötét fogad az egyik sarkot kivéve, ahol egy ajtó állhat, mögüle halvány fény szivárog elő. Amíg oda eljutsz, néhány nagy ládát kell kikerülnöd.
+Az ajtóhoz odaérve megragadod a kilincset, és egy határozott mozdulattal kinyitod. Rémülten ugrik fel egy harcos az asztal mellől, amely egyedüli berendezését képviseli a szobának. A fickó olyannyira kapkod, hogy nem tudja megragadni fegyverét, amit maga mellé támasztott. A kard egyszerűen felborul. Az első támadás a tiéd, ő vissza sem tud ütni. Küzdj meg vele!
+Második harcos: életerő 22, támadó képesség 15, védettségi szint 16. Fegyverével 1-6 életerőpont veszteséget okoz.
+Ha legyőzted, és utána a ládákat vizsgálod meg, lapozz a 95-re!
+Ha átkutatod a szobát, lapozz a 44-re!
+Ha nem győzted le, lapozz a 27-re!
+
+=== 076 ===
+Néhány órán keresztül megfigyelés alatt tartod a hajót. Hamarosan egy kis csónak közeledik egy távolabbi partszakasz felől. Egy vastag prémbe burkolózott ember ül benne. Hatalmas evezőcsapásokkal közelít, majd felmászik a hajóra, ahol egy társa bukkan elő. Valószínűleg ő őrizte a hajót.
+Ha megpróbálsz átúszni, lapozz a 202-re!
+Ha megvárod, amíg az alak újra elhagyja a hajót, lapozz a 28-ra!
+
+=== 077 ===
+Az óriás bagoly úgy szed szét téged, mint egy kis rágcsálót. Hatalmas szárnyaival teljesen betakar és szinte lehetetlenné teszi, hogy csatabárdodat meg tud lendíteni. Hatalmas fegyvertény lehetett volna ennek a bagolynak a legyőzése, ha sikerült volna. Most azonban vacsoraként végzed, kinek csontjait hajnalban visszaöklendezik majd. Kalandod véget ért!
+
+=== 078 ===
+– Sajnálom, jövetelem célját csak a királynak fedhetem föl – mondod határozottan.
+– Akkor nincs más megoldás, minthogy utána megy a Kétfejűek völgyébe, vagy esetleg megvárja itt. Két nap múlva itt lesz – javasolja a főpap.
+Két nap az talán túl késő, állapítod meg.
+Ha megpróbálsz valami segítséget kérni, hogy eljuss a királyhoz, lapozz a 172-re!
+Ha megvárod a királyt, lapozz a 235-re!
+
+=== 079 ===
+Lefelé ereszkedsz, és hamarosan egy kisebb barlangban találod magadat, aminek a másik végén egy hatalmas, négy méter magas kovácsolt vasajtó áll. Eben fekete színével teljesen elüt a környezetétől és apró mintáin a lehető legkülönfélébb mágikus jeleket látod.
+Ha nem igazán akarsz közelebbi kapcsolatba kerülni vele, és inkább felfelé mászol, lapozz a 218-ra!
+Ha megpróbálod kinyitni, lapozz a 208-ra!
+
+=== 080 ===
+Odaugrasz a zafírhoz, és beleilleszted a bot végébe, amibe azonnal beleilleszkedik, mintha csak belefaragták volna. A bot egy pillanatra felfénylik.
+Ha végeztél már a szellemmel, ami benne lakozott, lapozz a 250-re!
+Ha nem, lapozz a 41-re!
+
+=== 081 ===
+Hosszú órák múlva éred el a jégkúpok földjét, ahol a szokásosnál is sokkal nagyobb a szél és a közelgő tenger felől vízpárát hord a vidékre. Ez eredményezhette a hosszú évek alatt kialakuló hatalmas hegy nagyságú kúpokat, amelyek a vízpárának köszönhetően inkább jég, mint hó. A bölcsek azt mondják, hogy amikorra annyira megdagadnak a kúpok, hogy egybefüggően elzárják a szél útját, a tenger is idáig fog érni. Felmászol az egyik jégkúpra, amennyire csak képes vagy, és szétnézel a környéken. Egy néhány fős óriás csapatot látsz, akik valószínűleg vadásznak vagy horgásznak.
+Ha odamégy hozzájuk, lapozz a 217-re!
+Ha inkább elkerülöd őket, lapozz a 295-re!
+
+=== 082 ===
+A hatalmas, mágikus jégcsóva megdermeszti a csontjaidat, és amikor bezuhansz a padlóra, szinte szilánkokra robbannak. Nem tudsz többé felállni.
+Kalandod véget ért!
+
+=== 083 ===
+Nem tudod, miért, de inkább elfutsz, minthogy megvárd ezt a négy harcost. Ők utánad eredet. Láthatólag el akarnak kapni. Dobj négy darab hatoldalúval kétszer! Add össze a két sorozat értékeit!
+Ha az elsőé volt több, lapozz a 264-re!
+Ha a másodiké, lapozz a 46-ra!
+
+=== 084 ===
+Fegyvert a kezedbe véve azt tapasztalod, hogy bár sokkal nagyobb, mint a régi csatabárdod, mégis kisebb a súlya és könnyebb forgatni. Valószínűleg mágikus lehet. (A támadó képességed nő 4 ponttal.)
+Ha a vértet veszed elő, lapozz a 42-re!
+Ha inkább elhagyod a barlangot, lapozz a 94-re!
+Ha már mind a kettőt megvizsgáltad, lapozz a 163-ra!
+
+=== 085 ===
+Elindulsz a lépcsőn lefelé. Egy kis előtérbe érsz, ahol a padlón jeleket látsz apró téglalapokra felírva. A jelek kékek és pirosak. A másik oldalon egy ajtó áll.
+Ha a kékeken indulsz el, lapozz a 97-re!
+Ha a pirosakon, lapozz a 183-ra!
+
+=== 086 ===
+Bár könnyű eltalálni az óriásokat, azonban a hatalmas ütéseik még vértezeten keresztül is megrendítő. Egy sikeres találat, és csontok törnek össze szilánkosan. Ezután már nincs menekvés. Kalandod véget ért!
+
+=== 087 ===
+Megvizsgálod a szobrokat, és apró jeleket vagy réseket keresel, amivel az esetleges csapdákat felderítheted, melyek rád leselkednek. Mind a két szobron egy kicsiny kart találsz, melyeket be lehet nyomni.
+Ha benyomod a karokat, lapozz a 192-re!
+Ha inkább belépsz mellettük, lapozz az 59-re!
+
+=== 088 ===
+Amikor megérinted az ajtót, különös derengéssel felizzik egy rúna az ajtó közepén, mely cirkalmas vonásaival behálózza a zárszerkezetet.
+Ha megpróbálod kinyitni, lapozz a 279-re!
+Ha nem bolygatod, és elhagyod a hajót, lapozz a 17-re!
+
+=== 089 ===
+Elindulsz a Jégtorony felé, és hamarosan meg is pillantod a távolban. Messze a táj fölé magasodik, azonban ezt csak igen közelről lehet észrevenni, hiszen teljesen terepszínű. A szél mintha feltámadt volna és egy kisebb hófúvás is nehezíti a dolgodat. Már látod a bejáratot.
+Ha elfogadtad a sámán ajánlatát, lapozz a 199-re!
+Ha nem, lapozz a 166-ra!
+
+=== 090 ===
+Sikerül legyőznöd a bestiát, így legalább az egyiktől megkíméled a faludat. Amikor visszafordulsz, a varázsló már éppen összeszedi a köveket, és (ha élnek a harcosok, akkor velük, különben nélkülük) a harcosokkal együtt távozni készül egy dimenziókapun keresztül.
+Ha nálad van a bot, amiből hiányzik a zafír az egyik oldalán, lapozz a 167-re!
+Ha nincs, a mágus távozik a kapun keresztül, és tovább indulsz a Szürke Baglyok felé, lapozz a 12-re!
+
+=== 091 ===
+Beleesel a forró vízbe, és néhány másodperccel később felhólyagosodott bőrrel üvöltesz a fájdalomtól. Tehetetlen vagy. Nem tudod már megfejteni az idegenek titkát, miért is jöttek ide, és nem is harcoshoz méltó harcban esel el, hanem megfősz ebben a hatalmas, forró vizű tóban. Kalandod véget ért!
+
+=== 092 ===
+A hatalmas fegyveren kívül csak egy adag gyógykenőcsöt és élelmet találsz. (A kenőcstől, ha bekened vele a sebeidet, gyógyulhatsz 2-12 életerőpontot.)
+Ha tovább indulsz, lapozz a 213-ra!
+Ha a medve mama kimúlt és a bocsokat magaddal viszed, lapozz a 155-re!
+
+=== 093 ===
+Miközben ülsz a székben és vársz, egy alak materializálódik a szemközti széken, melyen a tűz jelei voltak. Látszólag egy tündér, vörös színű haja a derekáig ér, és arca tele van tetoválásokkal. Amikor megpillant, a mosoly lehervad az arcáról és szigorúan néz rád.
+– Ki vagy? És mit keresel itt? – kérdezi.
+Miközben elmondod neki, hogy ki vagy és hogyan kerültél ide, egy újabb alak jelenik meg. Egy nő, aki a víz székben jelenik meg. Ő ember és haja kék színű. Kezében egy hosszú kacskaringós szarvat tart. Egy biccentéssel üdvözli a vörös hajút. Majd valami ismeretlen nyelven beszélni kezdenek.
+Ha beleszólsz, lapozz a 108-ra!
+Ha csendben vársz, lapozz a 240-re!
+
+=== 094 ===
+Elhagyod a barlangot. Hosszú utat teszel még meg, amikor egy hatalmas hegy előtt állsz, melyen sok barlang bejáratát látod. A barlangok előtt óriások mozognak. Jó helyen jársz, állapítod meg, amikor egy mély hang szólít meg.
+– Ki vagy és mit akarsz?
+Miután bemutatkozol és elmondod, miért jöttél, az óriás azt a felvilágosítást adja, hogy a király a Kétfejűek völgyébe ment, most csak a főpappal beszélhetsz.
+Ha elindulsz vissza a völgy felé, lapozz a 289-re!
+Ha a főpappal beszélsz előtte, lapozz a 225-re!
+
+=== 095 ===
+Odalépsz a legközelebbi ládához, és megpróbálod felnyitni a fedelét, ám nem sikerül. Amikor alaposabban megnézed, észreveszed, hogy egy pecséttel van mindegyik lezárva, melyen egy spirális vonal látható. Vagy egy kígyó lenne?!
+Ha letöröd a pecsétet, lapozz a 19-re!
+Ha inkább a hajót hagyod el, lapozz a 17-re!
+Ha mielőtt elhagyod, elsüllyesztetted, lapozz a 207-re!
+Ha az ajtót vizsgálod meg, amely mögül fény szűrődik ki, mert még ezt nem tetted meg, lapozz a 237-re!
+
+=== 096 ===
+Megragadod a vasat, és nagy erővel rántod fel az ajtót. Mielőtt azonban feltárulhatna előtted a mögöttes tér, egy villanás kíséretében egy jéggólem lép ki a falból, aki hatalmas öklével feléd sújt. Küzdj meg vele!
+Jéggólem: életerő 30, támadó képesség 15, védettségi szint 14. Támadásával 3-8 életerőpont veszteséget okoz. Minden egyes körben regenerálódik 2 életerőpontot.
+Ha sikerült legyőznöd, lapozz a 249-re!
+Ha nem, lapozz az 53-ra!
+
+=== 097 ===
+A kék jeleken haladsz tovább, és eléred az ajtót. Belépsz az ajtó mögötti szobába, ahol egyenesen szembe találod magadat a kígyómágussal. Csuklyás köpenye alatt kígyószerű arcot látsz és villás nyelvével sziszeg rád.
+– Hát végre elértél hosszám? – mosolyodik el.
+– Mit keresel itt és mit akarsz a népemtől – kérdezed.
+– Csak egy apró megállapodást teljesítek. A törzsfőnök fiáért megígértem neki, hogy egy kicit meg gyengítelek titeket. Ennyi az egész, de ennek már úgyszem veszed hasznát – mondja, miközben szemei vibrálni kezdenek és kezével mágikus mozdulatokba kezd.
+Nem vársz tovább, azonnal rá támadsz.
+Kígyómágus: életerő 30, támadó képesség 8, védettségi szint 14, varázserő 27. Támadásával 1-3 életerőpont veszteséget okoz. Elsősorban varázserejét használja és csak utána a törét. A csata legelső körében a szeméből egy vörös szikra csapódik ki, és veszítesz 4-9 életerőpontot.
+Ha legyőzted, lapozz a 180-ra!
+Ha nem, lapozz a 135-re!
+
+=== 098 ===
+A férfi zsebében hat aranyat és egy kicsiny térképet találsz. Amikor megvizsgálod, a királyság területeit látod feltüntetve benne, ahol a középpontban a törzsed van megjelölve. Körülötte két pont van fekete kereszttel megjelölve. Az egyik a Jégóriások földjén, a másik a szomszédos törzs, a Szürke Baglyok területén van.
+Ha átkutatod a kabint, lapozz a 267-re!
+Ha a hátsó raktérhez mégy, lapozz a 165-re!
+Ha kimész, és el akarod hagyni a hajót, lapozz a 17-re!
+
+=== 099 ===
+A madárember, aki nem kifejezetten ember lehetett, hanem valami démon, akit megidéztek ennek a kapunak az őrzésére, sikeresen vette fel a harcot ellened és megakadályozott abban, hogy át tudj lépni a kapun. Kalandod véget ért!
+
+=== 100 ===
+Túléled a zuhanást, és egy kisebb barlangban találod magadat. A másik végén egy hatalmas, négy méter magas kovácsolt vasajtó áll. Eben fekete színével teljesen elüt a környezetétől és apró mintáin a lehető legkülönfélébb mágikus jeleket látod.
+Ha nem igazán akarsz közelebbi kapcsolatba kerülni vele, és inkább felfelé mászol, lapozz a 218-ra!
+Ha megpróbálod kinyitni, lapozz a 208-ra
+
+=== 101 ===
+Miután átkokat és szitkokat szórnak a fejedre, hogy félbeszakítottad a szertartásukat, amivel a törzset menthették volna meg, fel akarnak koncolni, ezért jobbnak látod, ha azonnal eldobod a fegyveredet, és megadod magadat. Megkötözve elvezetnek, s a hóba lelökve vársz majd' félóráig, ám senki rád sem hederít.
+Hirtelen hatalmas zajt hallasz, és az égen három, hatalmas madárszerű szörny tűnik fel. Szárnyaik fesztávolsága nagyjából négy méter lehet és hatalmas karmos csőreikkel rávetik magukat a Fekete Sólymokra.
+Ha megpróbálsz megszökni, és segíteni nekik, lapozz a 185-re!
+Ha vársz, és fedezéket keresel, lapozz a 273-ra!
+
+=== 102 ===
+A kétfejű óriások tudomásod szerint vérengző harcosok és brutális kegyetlenségükről híresek. Ezt most megtapasztalhattad. Már a földön fekszel és ki vagy szolgáltatva az óriásnak, aki a végső csapást akarja rád mérni. A karját azonban egy másik kéz fogja le. Egy egyfejű óriás keze az.
+– Mit teszel ezzel a Jéglakóval? – kérdezi egy díszes ruhájú egyfejű, aki népes kíséret közepén áll.
+– Egy hátassal érkezett, amit biztos lopott – válaszolja a kétfejű.
+– Én Fagytörő Huarr vagyok, az óriások uralkodója. Ki küldött, Jéglakó? – fordul feléd a király.
+Miután felfeded a jöveteled célját, a király elmondja, hogy tudomása szerint valamilyen szertartást készít elő az a mágus, aki ide érkezett. Sajnos, hogy mifélét, nem tudja, de főpapja szerint kihatással van az ő népére és a ti népetekre is. Egy csontkürtöt ad át neked.
+– Ha ezt megfújod, akkor segítségedre sietünk. De csak akkor szólíts, ha már tudod, mit és miért kell megakadályozni!
+Ha a Szürke Baglyokhoz mégy, lapozz a 239-re!
+Ha a Baglyoknál már voltál, és most a Fekete Sólymokhoz indulsz, lapozz a 10-re!
+
+=== 103 ===
+Sikerül felmásznod, és keresel egy biztos pontot, amit nem fenyeget az a veszély, hogy leszakad. Bemászol a barlangba.
+Ha megpihensz egy kicsit, lapozz a 6-ra!
+Ha tovább indulsz, lapozz a 105-re!
+
+=== 104 ===
+A kígyó rendkívül gyors és szinte lehetetlen megsebezni. Amikor eltalált, mindig csak kisebb harapást éreztél a bőrödön, ám utána égető fájdalommal húzódtak össze az izmaid. A méreg, ami igen nagy mennyiségben jutott be a szervezetedbe, legyengített annyira, hogy nem tudtad irányítani a testedet, és lassan a kígyó köréd fonódva összeroppantott. Kalandod véget ért!
+
+=== 105 ===
+Rövid megszakítás után tovább haladsz a gejzírek földjén. Igyekszel minél hamarabb túljutni rajta és körültekintően kikerülni a veszélyes vizeket.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 280-ra!
+Ha nem, lapozz a 197-re!
+
+=== 106 ===
+Elhagyod a barlangot, mert nem akarod tovább feszíteni a húrt a sárkánynál. Kint a hidegben próbálod fel először a mellvértet. Itt-ott már behorpadt és a színe is megfakult egy kicsit. Amikor azonban felcsatolod magadra, egy jeges fuvallat kezd el körözni a vért körül, és pillanatok alatt csillogóvá varázsolja azt. Szebb, mint újkorában. Egy arc jelenik meg előtted a semmiből. Egy fagydémon arca.
+– Köszönöm, hogy végre kiszabadítottál. Ez a sárkány már régóta bebörtönözve tart, és megfosztott attól, hogy csatákba indulhassak – hálálkodik. – Majd meglátod, milyen jó küzdelmeket fogunk együtt átélni.
+(Ameddig magadon tartod, minden második körben, naponta háromszor egy jégcsóvát zúdíthatsz az ellenfélre, melyet a démon hoz létre a parancsodra. A csóva sebzése 2-7 életerőpont. A védettségi szinted nő 3 ponttal.)
+A fegyvert a kezedbe véve azt tapasztalod, hogy bár sokkal nagyobb, mint a régi csatabárdod, mégis kisebb a súlya és könnyebb forgatni. Valószínűleg mágikus lehet. (A támadó képességed nő 4 ponttal.)
+Ha tovább indulsz, lapozz a 94-re!
+Ha most már sokkal erősebbnek érzed magadat, és visszamégy a halászó óriásokhoz, lapozz a 217-re!
+
+=== 107 ===
+Sikerül legyőznöd a hatalmas, ősi bestiát, aminek már régen kihaltnak kellene lennie. Biztosan a varázsló műve ez az egész. Miután befejeztétek a harcot, visszakapod a fegyvereidet, és a sámán sátrába kísérnek. A főnök meghalt a csatában, és most új főnököt kell választani, meséli el a sámán, aki szívesen lát.
+Ha megszerezted a botot a hajó hátsó részéből, lapozz a 128-ra!
+Ha nem találkoztál még vele, lapozz a 195-re!
+
+=== 108 ===
+Megpróbálod felhívni magadra a figyelmet és beleszólsz a beszélgetésükbe. A vörös hajú sárgás szemei dühtől lángolnak fel, és kezéből egy lángcsóva száll feléd, amit a nő egy vízfallal olt ki, még mielőtt elérne.
+– Tudod, hová kerültél, és mit tettél? – kérdezi a nő higgadtan. Egyetlen intésére föl tudsz állni.
+Ha meghallgatod, lapozz a 294-re!
+Ha megtámadod őket, lapozz a 15-re!
+Ha inkább ki akarsz menekülni, lapozz a 231-re!
+
+=== 109 ===
+Nem sikerült legyőznöd ezt a szellemet, aki folyamatosan szívta el az erődet a boton keresztül, amit nem tudtál a harc közben elengedni a kezedből. Hamarosan már csak egy aszott tetem vagy, aki görcsösen markol egy csontbotot, melyet egy ördög gerincéből faragtak ki. Kalandod véget ért!
+
+=== 110 ===
+Túléled a jégcsóvát, és felveszed a harcot a sárkánnyal.
+Jégsárkány: életerő 40, támadó képesség 15, védettségi szint 17. Támadásával 1-2, 1-2, 1-6 veszteséget okoz. Háromszor támad egy körben. Kétszer a karmaival és egyszer a harapásával.
+Ha legyőzted, lapozz a 204-re!
+Ha nem, lapozz a 30-ra!
+
+=== 111 ===
+Megcsúszol a sziklafalon, és egyenesen a tengervízbe zuhansz. A felszerelésed teljesen átázik, még szerencse, hogy jó néhány évvel ezelőtt megtanultál úszni, így sikerül leküzdened a hatalmas vizet.
+Ha a hajó felé úszol, lapozz a 263-ra!
+Ha a part felé, lapozz a 186-ra!
+
+=== 112 ===
+A szellem kimenekít a harcosok közül, és a következő fél nap alatt eljutsz a Baglyokhoz és az óriásokhoz is. Ezen a két helyen semmilyen újabb információt nem tudsz meg, bár az óriások valami szertartásról beszéltek és nem hordozókról, mint a sólymok sámánja.
+Ezek után elteleportálsz a hajóhoz, ahol megkeresed a teleportkaput. Fegyveredet megmarkolva átlépsz a kapun. Szédülés tör rád, és mintha a világ forogna körülötted. Amikor kitisztul a kép, egy idegen tájon állsz. Itt is mindent hó takar, ezért bízol benne, hogy még a királyság területén vagy. Nem messze tőled egy kicsiny falut látsz, ahonnan füst száll a magasba.
+Ha a faluba indulsz, lapozz a 127-re!
+Ha az ellenkező irányban nézel szét, ahol mintha egy barlangot pillantanál meg, lapozz a 223-ra!
+
+=== 113 ===
+Fegyvereddel egyenesen a hasát veszed célba, ami köztudottan a sárkányok legsebezhetőbb pontja. Amikor lesújtasz, mélyen belevágsz a hasba, de semmilyen vér nem szivárog ki a sebből és a hatalmas test meg sem mozdul. A sárkány már halott. Hatalmas megkönnyebbülést érzel és már az értékesebb tárgyakat nézed, amikor egy nagyjából három méteres és öt méter hosszú kis sárkány áll előtted. Hatalmas mélykék szemével téged néz.
+Ha rá támadsz, lapozz a 288-ra!
+Ha felkészülsz a harcra, de nem támadsz rá, lapozz a 174-re!
+
+=== 114 ===
+Kézbe veszed a zafírt, és belehelyezed a botba. A kő pontosan beleillik a foglalatba, és a bot felfénylik egy pillanatra. Közben belépnek a sátorba a törzs harcosai, akik az új főnököt jöttek bemutatni.
+Ha már végeztél a bot szellemével, lapozz a 250-re!
+Ha nem ölted meg, lapozz a 41-re!
+
+=== 115 ===
+Mielőtt indulnál, a főpap felajánlja, hogy magukhoz fogadják a kis medvéket.
+Ha ott hagyod őket, lapozz a 265-re!
+Ha inkább magaddal viszed őket, lapozz az 58-ra!
+
+=== 116 ===
+Sikerül kiszakítani magadat a székből, igaz, a nadrágod fele ott maradt, de már előtte állsz. Vigyáznod kellett, nehogy a kezeddel is hozzáérj, mert az is hozzá ragadt volna.
+Ha kipróbálsz egy másik széket, lapozz a 74-re!
+Ha elindulsz visszafelé, és felmászol a kürtőn, lapozz a 218-ra!
+
+=== 117 ===
+Odalépsz az egyik ládához, és megpróbálod az ajtó elé tolni, ezzel eltorlaszolva a bejáratot.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 182-re!
+Ha nem, lapozz az 5-re!
+
+=== 118 ===
+Egy kis kitérőt teszel a tenger felé és megpróbálsz szerezni valami közlekedési eszközt, mellyel eljuthatsz a Sólymokig. Próbálkozásod nem sok sikerrel jár, hiszen nem találsz semmilyen halászfalut, ahonnan bérelhetnél egy kis hajót vagy csónakot és senki nem jár erre. Vissza kell térned a gejzírek földjére, ahol a legrövidebb az átjárás.
+Lapozz a 216-ra!
+
+=== 119 ===
+Nem sok ilyen erős ellenfeled volt, mint a lovag, de sikeresen túljutottál rajta, köszönhetően ez az új tárgyaidnak. Amikor holtan rogy össze, egy hatalmas erő ragadja el, egészen átröpítve a még mindig nyitva álló kapun. Ezek után a kapu bezárul. Most már nyugodtan elhagyhatod a barlangot, és tovább indulhatsz.
+Lapozz a 94-re!
+
+=== 120 ===
+Sok energiádat elszívott ez a szellem, és csak akkor veszed észre, hogy mindezt a boton keresztül tette, amikor sikerül őt legyőznöd, pontosabban a botot eldobnod, ami pontosan a tokjába esik vissza. Újra nyugodtan fekszik a tokjában.
+Ha ezek után a ládákat kutatod át, lapozz a 95-re!
+Ha a legyőzött ellenfeleket, mert még ezt nem tetted meg, lapozz a 149-re!
+Ha inkább elhagyod a hajót, lapozz a 17-re!
+Ha mielőtt elhagyod, elsüllyesztetted, lapozz a 207-re!
+
+=== 121 ===
+Amikor belépsz a barlangba, a levegő egy kicsit állott. Egy járatban folytatódik tovább és néhány természetesnek tűnő kanyar után egy hatalmas barlangba érsz. Az ereidben meghűl a vér, amikor megpillantod, hogy ki is a gazdája ennek a barlangnak. Egy hatalmas jégsárkány, aki mozdulatlanul fekszik barlangja közepén. Nagyjából öt méter magas fekve és harminc méter hosszúságúra becsülöd.
+Ha kimenekülsz a barlangból, amíg lehet, és tovább indulsz, lapozz a 94-re!
+Ha bent maradsz, lapozz a 224-re!
+
+=== 122 ===
+Belépsz a kapun, és egyetlen pillanat alatt hatalmas távolságot teszel meg. Amikor kilépsz az anyagi világba, a hőmérséklet sokkal magasabb, mint a barlangban. Egy tágas szobába jutsz, a falakon mágikus jelek. A szobában néhány köpönyeges alak áll, akiknek a feje inkább hasonlít egy kígyóhoz, mint emberéhez. Amikor megpillantanak, varázslatok özönét zúdítják feléd, és esélyed sincs az ellenállásra. Hamarosan, mint rabszolga folytatod életedet ennek a számító és gonosz istennek a szolgálatában. Kalandod véget ért!
+
+=== 123 ===
+Futással próbálsz a démoni lények elé vágni, hiszen tudod, hogy a legyengült törzsed nem lenne képes felvenni a harcot ezekkel a bestiákkal. Úgy tűnik, nem sikerül beérned őket. Csak legalább egyet elintézhetnél, fohászkodsz. Előveszed az íjadat és utánuk lősz. Az egyiket sikeresen eltalálod, és az dühösen feléd fordul. Az egyiket legalább elintézheted!
+Démonfarkas: életerő 26, támadó képesség 16, védettségi szint 17. Támadásával 1-6 életerőpont veszteséget okoz. Ha sikeresen megharap, akkor zöldes nyála belecsorog a sebedbe, és a támadó képességed csökken erre a harcra 2 ponttal.
+Ha győztél, lapozz a 90-re!
+Ha nem, lapozz a 260-ra!
+
+=== 124 ===
+Nem sikerül eltalálnod a varázslót, ám a harcosok figyelmét sikerül felkeltened, akik feléd iramodnak és fegyverrel a kezükben lerohannak. Még mielőtt odaérnek hozzád, két nyílvesszőt rájuk lőhetsz. Egyszerre csak ketten tudnak veled küzdeni. Ha valaki meghal, akkor egy másik lép a helyébe.
+Harcosok (azonosak az értékeik): életerő 23, támadó képesség 14, védettségi szint 13. Fegyvereikkel 1-6 életerőpont veszteséget okoznak.
+Ha legyőzted őket, lapozz a 68-ra!
+Ha nem sikerült, lapozz a 14-re!
+
+=== 125 ===
+Megpróbálod kihasználni, hogy a harcosok az új főnök megválasztásával vannak elfoglalva és a sámán is gyanútlan, ezért rátámadsz, hogy megszerezd a zafírt. Láthatólag megzavarod, de elszántan védekezik és felveszi a harcot.
+Sámán: életerő 22, támadó képesség 10, védettségi szint 16, varázserő 29. Támadásával 2-4 életerőpont veszteséget okoz. Először a mágiáját használja, ha ez elfogy, akkor a törével támad rád. A sámánt ért minden sebzésből vonj le két pontot.
+Ha legyőzted, lapozz a 299-re!
+Ha nem, lapozz az 57-re!
+
+=== 126 ===
+Miután már nem sok veszélyt jelent számodra a nő, egyetlen csapással végzel vele. Valahogy nincs már kedved a többi ládába zárt alakról letörni a pecséteket. Kik lehettek ezek? És miért üres a hetedik láda?
+Ha elhagyod a hajót, lapozz a 17-re!
+Ha elsüllyeszted, mielőtt elhagyod, lapozz a 207-re!
+
+=== 127 ===
+Besétálsz a faluba, és hamarosan kiderül, hogy a nem is olyan távoli Fókák törzséhez érkeztél. A Fókák nem túl békések és mindig harcolnak a szomszédos törzsek ellen. A törzs tagjaitól kideríted, hogy a főnök és a sámánjuk is a faluban tartózkodik, így bármelyiket felkeresheted.
+Ha a főnökhöz mégy, lapozz a 136-ra!
+Ha a sámánt keresed fel, lapozz a 292-re!
+
+=== 128 ===
+Miután elmondod a sámánnak, hogy mi járatban vagy, hosszan maga elé mered és valami érthetetlen szavakat mormol. Mögötte egy kicsiny emelvényen, valami oltár lehet, egy zafírt pillantasz meg. Szemed elkerekedik, hiszen épp olyan, mint amilyen abba a botba kell, amelyet megszereztél a hajón, és a tokjában őrizgetsz.
+Ha megpróbálod elkérni a sámántól, lapozz a 72-re!
+Ha vársz, ameddig befejezi a mondandóját, lapozz a 230-ra!
+
+=== 129 ===
+Utolsó erőddel sikerül széttörnöd az energiafalat, de ez is túl későnek bizonyult ahhoz, hogy sikerüljön túlélned a csapdát. Élettelenül rogysz össze az előtérben, és a kövecskék véresen simulnak vissza a helyükre. Kalandod véget ért!
+
+=== 130 ===
+Úgy döntesz, megmászod a dombot, hiszen jó kilátás nyílik a tájra a tetejéről. Jól döntöttél, hiszen nem messze egy kisebb tábort pillantasz meg. Harcosokat látsz és mintha egy köpenyes varázsló is lenne velük. Összesen nyolc embert számolsz össze.
+Ha tovább figyeled őket, lapozz a 138-ra!
+Ha megpróbálsz kerülő úton tovább haladni, lapozz a 2-re!
+
+=== 131 ===
+Rátámadsz a harcosokra, hogy kivágd magadat innen, de ez eleve öngyilkos ötlet volt. Harminc feldühödött barbárral nem bírhatsz el. Kalandod véget ért!
+
+=== 132 ===
+Sikerült legyőznöd a harcost, aki előtted hever. Egy rövid ideig hangtalanul figyelsz, hogy a hajón tartózkodó másik férfi nem hallotta-e meg a csatazajt, de úgy tűnik, ha hallotta is, nem közelít feléd.
+Ha átkutatod a harcost, lapozz a 98-ra!
+Ha körülnézel a kabinban, lapozz a 267-re!
+
+=== 133 ===
+Megpróbálsz a legközelebbi emberhez közeledni, hátha sikerül a figyelmét magadra felhívnod. Nagyon belevannak mélyedve a szertartásba, és lehunyt szemmel koncentrálnak. Mintha valaminek vagy valakinek az érkezését várnák. Pusztán a látványoddal és integetéssel nem sikerül felkeltened az érdeklődését, ezért apró mozdulatokkal próbálkozol. A melletted lévő fickó kinyitja a szemét, és nagyon morcosan néz feléd. Testtartása nem változik, csak a szemével próbál jelezni, hogy hagyd békén.
+Ha tovább próbálkozol, lapozz a 178-ra!
+Ha inkább vársz, lapozz a 38-ra!
+
+=== 134 ===
+Lendül a fegyvered, hiszen nem tudod tétlenül nézni, ahogy az óriás elpusztítja a medvebocsokat. Amikor belevágsz a combjába, hatalmasat ordít és kiejti a kezéből az egyik bocsot, akit éppen simogatott. Amikor meglátod, földbe gyökerezik a lábad, és már csak akkor térsz magadhoz, amikor egy hatalmas, embernyi bunkó zúg feléd. Az utolsó pillanatban hajolsz félre, de még a szelétől is bukfencezel kettőt. Küzdj meg az óriással!
+Óriás: életerő 30, támadó képesség 10, védettségi szint 9. Bunkójával 3-9 életerőpont veszteséget okoz.
+Ha legyőzted, lapozz a 20-ra!
+Ha nem, lapozz a 47-re!
+
+=== 135 ===
+Nagyon erős volt ez a mágus, nem véletlenül győzött le három törzset is. Az a mágikus sugár, ami a szeméből csapódott ki, különösen meglepett és sikerült a saját javára eldöntenie a csatát. Kalandod véget ért!
+
+=== 136 ===
+A főnököt az egyetlen kőből épült házban találod. Amikor az őrök beengednek, egy kicsiny előszobában találod magadat. A vezér néhány percen belül fogad. Kisebb termetű, idősebb, nagyjából veled egykorú férfi, aki valószínűleg nem a harci tudásával lépett a törzs élére. Mögötte viszont két megtermett harcos áll felfegyverezve. Miután köszöntöttétek egymást, elmondod, hogy a kígyómágust keresed. A főnök érdeklődik, hogy miért érdeklődsz utána.
+Ha elmondod az igazságot, lapozz a 140-re!
+Ha jó barátnak tünteted fel magadat, lapozz az 56-ra!
+
+=== 137 ===
+Túlerőben vannak a harcosok, és csak záporoznak rád az ütések. Úgy tűnik, élve kell elfogniuk, hiszen csak a fegyver markolattal ütnek rád. Amikor magadhoz térsz, minden tagod fáj és egy sátorban vagy megkötözve.
+Ha megpróbálsz kiszabadulni, lapozz a 11-re!
+Ha inkább vársz, lapozz a 234-re!
+
+=== 138 ===
+Lehasalva kísérted figyelemmel a domb tetején a tábort, ahol valami szertartásra vagy rituáléra készülnek. A harcosok fel s alá rohangálnak, a varázsló aprólékosan átnéz mindent. Hamarosan a harcosok eltávolodnak és csak a mágus áll már a tábor közepén. Körülötte hét darab kő pihen. Vörös színű energianyalábok szövik be a köveket és a mágus tenyerébe fókuszálódnak.
+Ha odarohansz megakadályozni, lapozz a 194-re!
+Ha tovább figyelsz, lapozz a 33-ra!
+
+=== 139 ===
+Hosszú fáradtságos, erőltetett gyaloglás után elérsz a hajóhoz, ami a sziklás parttól nem messze horgonyoz. Találsz egy kikötött csónakot, amivel átevezel a hajóra, és az első részén egy kabinban megtalálod azt az ajtót, ami feltehetőleg a teleportkabinba vezet.
+Ha jártál már bent a szobában, lapozz a 243-ra!
+Ha még nem, lapozz a 70-re!
+
+=== 140 ===
+Miközben meséled a történetet, már éppen a vége felé jársz, amikor egy fiatalabb, nagyjából tíz éves fiúcska lép be az ajtón, és apjaként üdvözli a főnököt. A fiú arca elég furcsa számodra. Szemei egy kicsit sárgásak és olyan hüllőszerű kinézete van. Olyan, mint egy kígyó!
+Sajnos, a történetből már túl sokat fecsegtél ki és a főnök eddigi rezzenéstelen arca is megváltozik látva a megdöbbenésedet.
+– Öljétek meg! – szól a harcosoknak.
+Harcosok (értékeik azonosak): életerő 23, támadó képesség 15, védettségi szint 14. Támadásukkal 2-7 életerőpont veszteséget okoznak. Mindketten rád támadnak. A főnök, aki összesen 10 varázserőponttal rendelkezik, megpróbál valami varázslatot rád mondani a második körben.
+Ha legyőzted őket, lapozz a 181-re!
+Ha nem, lapozz a 32-re!
+
+=== 141 ===
+Legyőzted a madárembert, aki inkább egy őrződémon lehetett, aki a kaput volt hivatott vigyázni. Miután elpusztult, nyom nélkül eltűnt. Ott áll előtted a térkapu. Hová vezethet? Biztosan ez is a mágussal lehet kapcsolatban.
+Ha belépsz, lapozz a 122-re!
+Ha inkább a faluhoz mégy, hátha ott megtudhatsz valami információt, lapozz a 127-re!
+
+=== 142 ===
+Elindulsz a Jégóriások földje felé, ami északra fekszik tőletek. Néhány órás út után egy kisebb jégvölgyben egy jegesmedve állja utadat. Amikor elé toppansz, és észreveszitek egymást ebben a fagyos, metsző szélben, az állat azonnal a két hátsó lábára áll és hatalmasat bömböl. Láthatólag el akar kergetni a területéről.
+Ha kardoddal vágsz utat magadnak, lapozz a 211-re!
+Ha csak kitérsz a támadásai elől, és megpróbálsz elmenni mellette, lapozz a 293-ra!
+
+=== 143 ===
+Közelebb mégy a madárhoz, aki egy percre sem fejezi be a körzést. Láthatólag nem ijed meg tőled. Egy pillanatra mintha megállna a tekintete rajtad, de nem tulajdonít neked nagyobb érdeklődést. Nem fél tőled! A sík terepen nem látsz semmi érdekeset.
+Ha megtámadod, lapozz a 274-re!
+Ha inkább leereszkedsz a sziklafalon, lapozz az 50-re!
+
+=== 144 ===
+A székek a legkülönfélébb formákat és színeket mutatják. Az egyik teljesen fekete és mintha csak csontokból lenne kifaragva. A másik vörös és lángnyelvek díszítik. A harmadik kékesfehér és jégből faragott. A negyedik kék és mintha csak a tengerek vize kavarogna előtted. Az ötödik sötétbarna és a föld mélyéből van kifaragva. A hatodik szinte átlátszó és csak a kezeddel tudod kitapintani és a hetedik hófehér szárnyas angyali díszekkel. A falakon a jelek hasonló szimbólumok, mint amiket a székeken látsz.
+Ha megérinted az egyik szimbólumot, lapozz a 66-ra!
+Ha beleülsz valamelyik székbe, lapozz a 212-re!
+Ha inkább elhagyod a szobát, és felfelé mászol, lapozz a 218-ra!
+
+=== 145 ===
+Már nagyon fáradt vagy, s a baglyok harcosa rendkívül tapasztalt és kitartó. Sikerül legyőznie, ám a végső csapás előtt megáll a keze, és felsegít a földről. A Bagoly harcosok hatalmas üdvrivalgásban törnek ki, és ünneplik a bajnokukat. A főnök most már sokkal nagyobb kedvvel fogad.
+Miután előadod jöveteled célját, elmondja, hogy nekik is különös természetfeletti lények támadásait kell visszaverniük az utóbbi időben. Nem sok mindent sikerült kideríteni, de az bizonyos, hogy egy kígyópap az, aki valamit keres itt a környéken. Bölcsen hallgatsz, és megjegyzed az információkat. Miután érdeklődsz a kígyópapok felől, a vezér elmondja, hogy szinte semmit sem tudnak róluk, de próbálkozz az óriásoknál vagy a Sólymoknál.
+Ha az óriásoknál voltál, és most a Sólymokhoz indulsz, lapozz a 10-re!
+Ha az óriásokhoz, lapozz a 142-re!
+
+=== 146 ===
+Elindulsz a hajó jobb oldalán a raktér felé, melyhez egy létra vezet lefelé. Amikor lenézel, senkit sem látsz és semmit sem hallasz odalentről.
+Ha leereszkedsz megnézni, mi van odalent, lapozz a 16-ra!
+Ha az orr résznél lévő kabint nézed meg mert ott még nem jártál, lapozz a 219-re!
+
+=== 147 ===
+Beleveted magadat a vízbe, és ismét úszni kezdesz. Mielőtt azonban elérnéd a hajót, felbukkan a korlátnál egy harcos, és észrevesz. Kiabálni kezd, mire az egyik társa is felbukkan mellette egy számszeríjjal.
+Ha tovább úszol feléjük, lapozz a 233-ra!
+Ha visszafordulsz, lapozz a 67-re!
+
+=== 148 ===
+Megvárod, amíg a mágus belép a sátorba, és kényelmesen elhelyezkedik veled szemben. Láthatólag ő sem erről a tájról származik. Hosszú, fekete haja a vállára omlik és egy fejpánt fogja össze a homlokán. Arcát egy régi forradás csúfítja el, ami a szemétől az államig húzódik.
+Ha nálad van a bot, melyből hiányzik a zafír, lapozz a 62-re!
+Ha nincs, lapozz a 201-re!
+
+=== 149 ===
+Kiforgatod a zsebeket, és összesen húsz aranyat találsz, valamint egy kicsiny térképet. Amikor megvizsgálod, a királyság területeit látod feltüntetve rajta, ahol a középpontban a törzsed van megjelölve. Körülötte két pont van fekete kereszttel kiemelve. Az egyik a Jégóriások földjén, a másik a szomszédos törzs, a Szürke Baglyok területén van.
+Ha elhagyod a hajót, lapozz a 17-re!
+Ha elhagyod, és elsüllyesztetted, lapozz a 207-re!
+Ha az orr résznél lévő kabinhoz mégy, mert ott még nem jártál, lapozz a 219-re!
+
+=== 150 ===
+A madárember, aki valószínűleg a kapu őre lehet, rád támad. Hatalmas ujjaival a szemedet akarja kikaparni.
+Madárember: életerő 30, támadó képesség 17, védettségi szint 16, varázserő 23. Támadásával 1-6, 1-6 életerőpont veszteséget okoz. Minden második körben varázslattal támad.
+Ha legyőzted, lapozz a 141-re!
+Ha nem, lapozz a 99-re!
+
+=== 151 ===
+Visszatérsz a fedélzetre, és átvizsgálod a hajót. Vigyáznod kell minden lépésednél, nehogy beleess a tengerbe, hiszen a stabilitása már nem az igazi ennek a hajónak. Azt tapasztalod, hogy az orr résznél lévő első kajüt szintjéig süllyedt csak a víz alá. Mintha csak mágia védelmezné azt az ajtót, melyet nem nyitottál ki.
+Ha most megteszed, lapozz a 88-ra!
+Ha inkább elhagyod a hajót, lapozz a 17-re!
+
+=== 152 ===
+Bölcsebb dolog volt várni, hiszen az óriás nem bántani akarta a medvéket, pusztán mintha házi állatok lennének, becézgeti és simogatja őket. Úgy határozol, vársz még egy kicsit. Telnek múlnak a percek, de nem akarja abbahagyni a játékát.
+Ha megszólítod, lapozz a 205-re!
+Ha tovább indulsz, lapozz a 213-ra!
+
+=== 153 ===
+Sikerül széttörnöd az energiafalat, ami hangtalanul tűnik el előled. Kiugrasz az előtérbe, ahol menedéket lelsz és a kövecskék is visszaállnak a helyükre. (Veszítettél 2-12 életerőpontot.)
+Ha nem élted túl, lapozz a 129-re!
+Ha túlélted, akkor a kék jeleken indulsz tovább, lapozz a 97-re!
+
+=== 154 ===
+Átkutatod a barlangot, ahol rengeteg kincset és tárgyat fedezel fel. Magadhoz veszel három értékesebb drágakövet és megtömöd arannyal az erszényedet. (5-30 aranyat raksz el, ezt dobd ki kockával!) A földön megpillantasz még egy kétkezes csatabárdot és a sárkány alá beszorulva egy mellvértet.
+Ha a vértet veszed ki, lapozz a 42-re!
+Ha a fegyvert veszed fel, lapozz a 84-re!
+
+=== 155 ===
+Elhagyod a kicsiny dombot magadhoz véve a kis medvebocsokat, és tovább indulsz a végtelennek tűnő havas földön. Amikor sötétség borul rád, lepihensz. Az éjszaka folyamán egy kisebb fajta hóvihart kell átvészelned. Amikor reggel elindulsz, nem érzed magad teljesen kipihentnek. Kora délelőtt egy belső tóhoz érsz, amelyet jó két napi járóföld megkerülni. El kell döntened, hogy a Kétfejű óriások völgye felé kerülöd meg vagy a jégkúpok földje felé.
+Ha a völgy felé tartasz, lapozz a 289-re!
+Ha a jégkúpok földje felé, lapozz a 81-re!
+
+=== 156 ===
+Leülnek a saját székükre, majd rövid várakozás után sorra jelennek meg a székek gazdái. A levegő ura egy dzsinn, a föld ura egy elementál herceg, a fény mestere egy angyallélek, a sötétség és csontok fejedelme egy démon úr, valamint a jegek ura egy ősz hajú ember, akit ismersz is. Ő a királyság egyik legismertebb varázslója, akit legalább százhúsz éve nem látott senki. Hamarosan döntésre jutnak, és egy rövid varázslat segítségével kitörlik az agyadból az idevezető utat, és a kardfogú nagymacskák barlangjában térsz magadhoz teljesen felgyógyulva.
+Ha megpihensz, lapozz a 6-ra!
+Ha tovább indulsz, lapozz a 105-re!
+
+=== 157 ===
+– Igen! – feleled határozottan, majd egy kicsiny követ húzol elő az erszényedből, ami ugyan drágakő, de értékesnek semmiféleképpen nem neveznéd.
+– Engem akarsz átejteni? – torzulnak el az arcvonásai. – Ami nekem kell, igazi színtiszta zafír és sokkal nagyobb ennél a szemétnél! – sikoltja kiütve a kezedből a követ, majd rád támad. Küzdj meg vele!
+Szellem: életerő 28, támadó képesség 16, védettségi szint 14. Minden egyes sikeres támadásával maradandóan csökken eggyel vagy az életerőd, vagy a támadó képességed, vagy a védettségi értéked. (Döntsd el kockadobással!) Ha bármelyik értéked nullára csökken, meghaltál!
+Ha legyőzted, lapozz a 120-ra!
+Ha nem, lapozz a 109-re!
+
+=== 158 ===
+Elfogadod a sámán ajánlatát, és meghallgatod a tornyát védő csapdák hatástalanításának a folyamatát. Megköszönöd a segítséget és biztosítod az együttműködésedről.
+Ha még mielőtt a toronyhoz indulsz, benézel a főnökhöz is, lapozz a 136-ra!
+Ha egyből a Jégtoronyhoz mégy, lapozz a 89-re!
+
+=== 159 ===
+Bár nagyon gyors volt a kígyó és szinte lehetetlen volt megsebezni, olyan vastag volt a bőre, mégis sikerült végezned vele. A méreg, amelyet a testedbe juttatott, nem volt halálos, csak az izmaidat bénította le egy időre, de szerencsédre sikerült ellenállnod neki. Miután legyőzted a lényt, az ajtó nyitva áll előtted. Legalábbis úgy tűnik. Bentről valami zúgást hallasz.
+Ha belépsz, lapozz a 227-re!
+Ha inkább elhagyod a hajót, lapozz a 17-re!
+
+=== 160 ===
+Miután visszafogod a végső csapást, amivel végezhetnél az ellenfeleddel, a körülöttetek álló harcosok felhördülnek, és miután felsegíted a fiatal harcost, a válladat veregetik. Bár nem túl boldogok, hogy legyőzték a bajnokukat, de sokkal nagyobb a megbecsülés irántad.
+A törzs vezére elmondja, hogy nekik is különös természetfeletti lények támadásait kell visszaverniük az utóbbi időben. Nem sok mindent sikerült kideríteni, de az bizonyos, hogy egy kígyópap az, aki valamit keres itt a környéken. Bölcsen hallgatsz, és megjegyzed az információkat. Miután érdeklődsz a kígyópapok felől, a vezér elmondja, hogy szinte semmit sem tudnak róluk, de próbálkozz az óriásoknál vagy Sólymoknál. Ha segítségre lenne szükséged, egy kürtöt adnak át neked, amit csak meg kell fújnod, és ők mihamarabb ott lenni.
+Ha az óriásoknál már jártál, és most a Sólymokhoz indulsz, lapozz a 10-re!
+Ha az óriásokhoz, lapozz a 142-re!
+
+=== 161 ===
+Kimégy megnézni, mi zajlik odakint. A Fókák törzsét látod teljes harci díszben. A főnök mosolyogva áll elöl.
+– Szóval sikerült legyőznöd – nyugtázza. – Így a legjobb. A fiam is megmarad, nem lesz hetedik áldozat, és a törzseket is leigázhatom.
+A sámán elfordítja a tekintetét, amikor segélykérően próbálsz ránézni.
+A harcosok a faludat veszélyeztetik, és te egyedül vagy mintegy száz harcos ellen.
+Ha nálad vannak az óriások kürtje vagy a Baglyok sípja, lapozz a 300-ra!
+Ha nincs, lapozz a 188-ra!
+
+=== 162 ===
+Sikerül elérned a hajót, és van elég időd felkapaszkodni, még mielőtt észrevennének. Amikor már a fedélzeten állsz fegyverrel a kezedben, a két harcost sehol sem találod.
+Két lejáratot látsz. Az egyik az orrnál, a másik a hátsó rakrésznél.
+Ha az orr részhez indulsz először, lapozz az 54-re!
+Ha a hátsó raktérhez mégy, lapozz a 165-re!
+
+=== 163 ===
+Már mind a két fegyvert megvizsgáltad, amikor egy dimenziókapu nyílik a barlang közepén, és egy lovag lép ki rajta. Páncélján és pajzsán a káosz emblémájával. Miután meglátja a két sárkány holttestét, dühtől izzó szemekkel rád mered.
+– Hogyan merészeltél kezet emelni a védencemre? – von kérdőre. De a válaszodra nem kíváncsi. Rád támad. – Kargor Del Monr, a Káoszlégió kapitánya! – mutatkozik be az első támadásakor, ahogy az egy lovaghoz illik. Te hasonlóképp cselekszel. Küzdj meg vele!
+Kargor Del Monr: életerő 25, támadó képesség 19, védettségi szint 20, mágikus erő 18. Támadásával 2-7 életerőpont veszteséget okoz. Amikor már a fele életerejét elveszíti, egy üvegcsét vesz elő, amelyet felhajtva visszagyógyul a maximumra. Ez idő alatt egy támadásból kimarad, és csak akkor sikerülhet, ha ez alatt a kör alatt nem szenved halálos sérülést.
+Ha legyőzted, lapozz a 119-re!
+Ha nem, lapozz a 229-re!
+
+=== 164 ===
+Sikerül legyőznöd a veszélyes ragadozókat, akik jókora sebeket ejtettek rajtad. Nem messze felfedezed a barlangjukat, ahol meghúzódhatsz te is a hideg elől néhány órára.
+Ha megpihensz egy kicsit, lapozz a 6-ra!
+Ha inkább folytatod az utadat, lapozz a 105-re!
+
+=== 165 ===
+Elindulsz a hajó jobb oldalán a raktér felé, melyhez egy létra vezet lefelé. Amikor lenézel, senkit sem látsz és semmit sem hallasz odalentről.
+Ha leereszkedsz megnézni, mi van odalent, lapozz a 75-re!
+Ha az orr résznél lévő kabint nézed meg, mert ott még nem jártál, lapozz a 219-re!
+
+=== 166 ===
+Egészen közel mégy a bejárathoz, de kilincset nem látsz rajta. Valószínűleg valami mágikus szóra nyílik. Nem akarsz nagy zajt csapni azzal, hogy esetleg szétvered, ezért az emeleti ablakkal próbálkozol. Felkapaszkodsz a síkos jégfalon a fegyvered segítségével, és megpróbálsz bemászni az ablakon. Amikor átugrasz rajta, egy jégcsóva zúdul a nyakadba. (Veszítesz 2-12 életerőpont.)
+Ha túlélted, lapozz a 43-ra!
+Ha nem, lapozz a 82-re!
+
+=== 167 ===
+A mágus mielőtt belépne a kapun, észreveszi a hátadra erősített tokot, melyet a hajó rakterében találtál és hiányzik belőle az egyik oldalán a drágakő. A varázsló határozott léptekkel feléd indul, majd amikor közel ér és te már fegyvereddel rohannád le, kezével feléd mutat.
+– Aludj! – harsogja feléd.
+Szemeid azonnal, mintha ólom nehezedne rájuk, lecsukódnak. A következő pillanatban egy sátorban térsz magadhoz összekötözve.
+Ha megpróbálsz megszökni, lapozz a 11-re!
+Ha vársz, lapozz a 234-re!
+
+=== 168 ===
+Legyőzöd a hatalmas bestiát, akinek fel sem tűnt, amikor csatabárdoddal belevágtál a húsába. Nagyon szívós volt, de szerencsére elég lassú ahhoz, hogy sikerüljön végezni vele. Ezek után felmászol azon a falon, ahol leestél, és visszamégy a folyosóra a két szobor mellé. Mivel nincs más út, elindulsz a lépcsőn lefelé.
+Egy kis előtérbe érsz, ahol a padlón jeleket látsz apró téglalapokra felírva. A jelek kékek és pirosak. A másik oldalon egy ajtó áll.
+Ha a kékeken indulsz el, lapozz a 97-re!
+Ha a pirosakon, lapozz a 183-ra!
+
+=== 169 ===
+Megpróbálod kiszedni a nagy sárkány teste alól a mellvértet. Lehajolsz, és meghúzod, de nem akar megmozdulni. Jobban neki kell készülnöd. Szemed sarkából figyeled a sárkány reakcióját.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 61-re!
+Ha nem, lapozz a 26-ra!
+
+=== 170 ===
+Bár a nyakadba ömlik a gejzír forró vize, azonban nem esik semmi bajod, hiszen a gyűrű védőpajzsot von eléd. Csupán vizes leszel egy kicsit. Ezek után már semmi kellemetlenség sem ér, mielőtt a Fekete Sólymok területére érnél.
+Amikor megérkezel a faluba, szinte senkit sem látsz. Sehol egy őr vagy egy szaladgáló gyermek. Hamarosan a főtéren megtalálod az egész falut, amint valami szertartást végeznek.
+Ha minél hamarabb a főnökkel akarsz beszélni, lapozz a 133-ra!
+Ha kivárod a végét, lapozz a 38-ra!
+
+=== 171 ===
+Bevárod a négy harcost. Láthatólag nem helybéliek, valami melegebb éghajlatról származhatnak. Amint melléd érnek, az egyikőjük valamit mond neked egy idegen nyelven, mosolyogva, majd fegyverének a markolatával arcon üt, úgy, hogy elájulsz. Amikor magadhoz térsz, egy sátorban találod magadat.
+Ha megpróbálsz kiszabadulni, lapozz a 11-re!
+Ha vársz, lapozz a 234-re!
+
+=== 172 ===
+Megpróbálsz valamiféle segítséget kérni a főpaptól, hogy minél hamarabb eljuthass a királyhoz. A főpap felajánl neked egy hátast. Némi gyanakvással kérdezed meg, hogy mi is az, és amikor megtudod, hogy egy maghamut, az óriások hátasállat, egy kicsit elszáll a bátorságod.
+Ha inkább maradsz, lapozz a 235-re!
+Ha elfogadod a hátast, lapozz a 241-re!
+
+=== 173 ===
+Nem sikerül széttörnöd az energiafalat a fegyvereddel. Hamarosan az apró kövecskék teljesen leforgácsolják rólad a húst. Kalandod véget ért!
+
+=== 174 ===
+Nem támadsz. A sárkány hamarosan egy átváltozáson megy keresztül, és egy fiatalember áll előtted, akinek szemei ugyanolyan kékek, mint az előbb a sárkányé. Ő az, emberi alakjában.
+– Jól döntöttél, hogy nem támadtál meg – szól hozzád nyugodt, mély hangján. – Bár még túl fiatal vagyok, de hamarosan segítségemre siet anyám lekötelezettje, Kargor Del Monr, a káoszlégió kapitánya. Vele nem érdemes újat húzni. Azt ajánlom, fogj néhány drágakövet és aranyat, utána azonnal hagyd el a barlangot. – Majd visszaváltozik.
+Ha így cselekszel, lapozz a 261-re!
+Ha inkább harcolsz, hiszen itt mérhetetlen kincs hever, lapozz a 3-ra!
+
+=== 175 ===
+Visszamászol a hajóra, és néhány percig óvatosan meglapulsz. Hamarosan azonban tovább kell menned, hiszen a jeges hideg a csontodig hatol és már a ruhád is kezd rád merevedni.
+Ha az elülső ajtóhoz mégy vissza, lapozz a 219-re!
+Ha a hátsó rakrészhez, lapozz a 146-ra!
+
+=== 176 ===
+Végigszaladsz a folyosón, ami idáig vezetett és levegő után kapkodva kezdesz el fölmászni a kürtőn. Úgy néz ki, nem üldöznek és nem foglalkoznak veled. Jobbnak látod, ha elfelejted ezt a helyet és nem beszélsz erről senkinek. Miközben ezekre gondolsz, egy hang szólal meg a fejedben.
+– Hasznos gondolatok! Érdemes megfogadni őket!
+Felfelé kezdesz el mászni a csúszós jégtömbön. Minden mozdulatodra vigyáznod kell, hiszen szinte nincs miben megkapaszkodnod, és alattad tátong a mélység. Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 23-ra!
+Ha nem, lapozz a 282-re!
+
+=== 177 ===
+A többi ládán is hasonló pecsétet találsz, és ezeket is feltöröd. Egyiknél sem történik semmi, és mindegyikben egy testet találsz lepecsételve. Négy férfi és két nő. Az utolsó láda üresen áll.
+Ha feltöröd valamelyik pecsétjét, lapozz a 284-re!
+Ha elhagyod a hajót, lapozz a 17-re!
+Ha mielőtt elhagyod, elsüllyesztetted, lapozz a 207-re!
+Ha az ajtót nézed meg, mert ezt még nem tetted meg, lapozz a 237-re!
+
+=== 178 ===
+Nem hagyod annyiban és tovább próbálod felhívni magadra a figyelmet, és megrázod a vállát. Láthatólag megszakad a koncentrációja, és dühösen ordibál rád valami törzsi nyelven. Hamarosan néhány mellette álló harcos is feléd fordul, és fegyverrel a kezükben próbálnak leteríteni.
+Ha ellenállsz, lapozz a 232-re!
+Ha megadod magadat, lapozz a 101-re!
+
+=== 179 ===
+Beleesel a hatalmas, forró vizű tóba, azonban csak apró jelekből tudod kikövetkeztetni, hogy milyen forró lehet, hiszen amikor hozzáérsz, egy vörös színű energiahéj vesz körbe és csak kellemes melegséget érzel. (A becsapódáskor veszítesz 2-4 életerőpontot.) Kiúszol a partjáig, és most veszed észre, hogy majd tíz métert zuhantál. Egy apró járat vezet tovább a sziklában.
+Ha arra mégy tovább, lapozz a 238-ra!
+Ha inkább megpróbálsz felmászni, lapozz a 18-ra!
+
+=== 180 ===
+Sikerült végezned a gyűlölt ellenséggel, aki holtában is mint egy féreg, tekergett a földön. Sok időd nincs gondolkozni, hiszen hangokat hallasz kintről, mintha nagyon sok ember gyülekezne a torony előtt.
+Ha még átkutatod a testet, lapozz a 49-re!
+Ha inkább megnézed, mi folyik kint, lapozz a 161-re!
+
+=== 181 ===
+Sikerült végezned a két harcossal még annak ellenére is, hogy a törzs vezetője mágiájával segítette őket. Miután előtted hever a két harcos élettelen teste, a főnök megpróbál elillanni a teremből. Útját állod, és csatabárdod a nyakához szegezve fenyegetően nézel rá.
+– Mi ez az egész? – kérdezed.
+– Elmondok mindent! – ígéri meg. – A fiamért cserébe azt az ajánlatot kaptam, hogy elintézi a környező törzseket és miután legyengítette őket, én beolvaszthatom azok területeit a saját törzseméhez. Megígérte, hogy nem lesz baja a fiamnak, csak tanulni viszi, mert tehetsége van. A mágus most a Jégtoronyban van, ahol a sámán lakott régen.
+Ha ezek után végzel vele, lapozz a 221-re!
+Ha futni hagyod, s a sámánhoz mégy, lapozz a 292-re!
+Ha futni hagyod, és a Jégtoronyhoz indulsz, lapozz a 89-re!
+
+=== 182 ===
+Sikerül egy nagyobb ládát az ajtó elé húzni, és eléggé nehéznek bizonyul ahhoz, hogy a következő pillanatban belülről nekirugaszkodó két harcos ne tudja kinyitni az ajtót.
+Ha ezek után megnézed a ládákat, lapozz a 95-re!
+Ha elhagyod a hajót, lapozz a 17-re!
+Ha mielőtt elhagyod, megpróbálod elsüllyeszteni, lapozz a 207-re!
+Ha megpróbálod őket kikérdezni, lapozz a 29-re!
+
+=== 183 ===
+Elindulsz a piros jeleken, de amikor rájuk lépsz, mintha csak egy szellő kerekedne a szűk helyiségben, ami gyorsan felerősödik, felkapja a kövecskéket és szédítő sebességgel kezdenek el keringeni körülötted. Mint egy méhraj, ami apró fullánkjaival halálra csipdes, úgy sebeznek a kövecskék. Szabadulni nem tudsz, mert egy láthatatlan energiafal az utadat állja. Fegyveredet hívod segítségül, és egy hatalmas ütést mérsz a falra.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 153-ra!
+Ha nem, lapozz a 173-ra!
+
+=== 184 ===
+Kezedet rákulcsolod a hideg csontra. Tenyered izzad a félelemtől, és szinte rádermed a kemény felületre. Amikor kiemeled, egy kisebb fajta forgószél kezd el körözni a bot körül, és mielőtt eldobhatnád, egy szellem áttetsző arca mered rád. A leírhatatlan arc elmosolyodik, majd kedvesen érdeklődik, hogy elhoztad-e neki a hiányzó drágakövet.
+Ha azt feleled, hogy igen, lapozz a 157-re!
+Ha nemmel válaszolsz, lapozz a 236-ra!
+
+=== 185 ===
+Sikerül kiszabadítanod a kezedet, és fegyvered híján, amit elvettek, felkapsz egy kardot, amit a sátor előtt találsz és azzal támadod meg az egyik szörnyet. Küzdj meg vele!
+Óriás ősmadár: életerő 27, támadó képesség 16, védettségi szint 12. Karmaival 2-12 életerőpont veszteséget okoz. A jelenlegi fegyvereddel nem harcolsz elég jól, ezért vonjál le 2 pontot a támadó képességedből.
+Ha legyőzted, lapozz a 107-re!
+Ha nem sikerült, lapozz a 209-re!
+
+=== 186 ===
+Sikerül kiúsznod a partra, és kimászol a jéghideg vízből. Zsákodból előveszed a gondosan becsomagolt száraz ruhádat, és gyorsan magadra öltöd, nehogy halálra fagyj.
+Ha megfigyeled a hajót, lapozz a 76-ra!
+Ha a környéken nézel szét, lapozz a 200-ra!
+
+=== 187 ===
+Meglepetésedre az öreg, aszott arcon vidámságot látsz és fokozott érdeklődést.
+– Szóval nem csak nekem van a bögyömben? – mormogja csak úgy magának. – Ez a mágus idejött néhány hete, és befészkelte magát a tornyomba. A törzs főnökét megvesztegette valamivel, és én tehetetlen voltam – magyarázza. – De ha segítesz nekem elűzni ezt a férget, akkor elárulom neked, hogyan védheted ki a torony csapdáit, és észrevétlenül bejuthatsz hozzá.
+Ha elfogadod, lapozz a 158-ra!
+Ha nem, és inkább a főnökhöz mégy, lapozz a 136-ra!
+
+=== 188 ===
+Nincs semmi segítséged és tanácstalanul állsz. A düh forr benned és rátámadsz a főnökökre. Hamarosan fölkoncolnak a harcosok. Mindent megtettél, hogy a falud megmeneküljön, sokakat magaddal vittél, most már nem rajtad múlik. Kalandod véget ért!
+
+=== 189 ===
+Miután elmondod neki jöveteled célját, felvilágosít, hogy nem kell a királyt terhelned ezzel a kérdéssel, hiszen bölcs uralkodójuk éppen őt bízta meg, hogy foglalkozzon ezzel a problémával. Annyi információt tud neked elmondani, hogy valamiféle szertartást készít elő egy mágus, aki ide érkezett. Azt, hogy mifélét, sajnos nem tudja, és nincs is ideje, hogy jobban utána járjon. Ezért, ha bármi közelebbit megtudsz ezzel kapcsolatban, ami őket is nagyon aggasztja, megkér, hogy tudasd velük. Egy sípot ad át neked.
+– Ha ezt megfújod, akkor segítségedre sietünk – magyarázza. – De csak akkor szólíts, ha már tudod, mit és miért kell megakadályozni! – figyelmeztet.
+Ha a Szürke Baglyokhoz mégy, lapozz a 239-re!
+Ha az óriásoknál már voltál, és most a Fekete Sólymokhoz, lapozz a 10-re!
+Ha a kis medvebocsokat magaddal hoztad, lapozz a 115-re!
+
+=== 190 ===
+Miközben átkutatod a sámánt, hallod, hogy kint a harcosok hosszas vita után megválasztották az új főnököt, akit nagy üdvrivalgás köszönt. Rövid keresgélés után egy gyűrűt és néhány varázskomponenst találsz a sámánnál.
+Ha felhúzod a gyűrűt, lapozz a 64-re!
+Ha elrakod, és a zafír után nézel, lapozz a 144-re!
+
+=== 191 ===
+Zavartalanul jutsz el egy falu határáig, ahol észreveszel néhány hullát és három óriás bagoly tetemét. Néhány lépés után három harcos fog körbe. Ruhájuk még tiszta vér.
+Miután bemutatkozol, a főnökhöz vezetnek. Megállapítod, hogy nem viselkednek valami barátságosan a baglyok törzsének tagjai. Ahhoz, hogy kivívd a megbecsülésüket, le kell győznöd a törzs bajnokát.
+Ha kihívod viadalra, lapozz a 34-re!
+Ha nem teszed, lapozz a 269-re!
+
+=== 192 ===
+Amikor mind a két kart benyomod, egy kicsiny ajtó nyílik meg melletted. Mögötte egy lépcsősor vezet lefelé.
+Ha a sötétbe lépsz be, lapozz az 59-re!
+Ha a lejáratot választod, lapozz a 85-re!
+
+=== 193 ===
+Minthogy semmiféle nyomot nem sikerült találnod, így tapodtat sem haladtál előre az üggyel kapcsolatban. El kell menned a legközelebbi törzsekhez információt szerezni.
+A Szürke Baglyok ellenségeiknek tekintenek benneteket, olyanoknak, akiktől félteniük kell a területeiket, pedig nagyobb törzs a tiéteknél. A Fekete Sólymokkal már jó ideje megszakadtak a kereskedések és a tárgyalások. Nem kerestétek egymás barátságát. Igaz, közöttetek terül el a Gejzírek földje, ahol az átjárás igen veszélyes. A harmadik a Jégóriások földje, akik ugyan nem ellenségek, de eléggé kiszámíthatatlanok. Minthogy a Sólymok vannak a legtávolabb, ezért a két másik közül választasz.
+Ha a Szürke Baglyokhoz mégy, lapozz a 239-re!
+Ha a Jégóriásokhoz, lapozz a 142-re!
+
+=== 194 ===
+Felpattansz a hóból, és lőtávolságon belülre érve előveszed a kis íjadat, majd megpróbálod lelőni a mágust. Közben a kövek felett, melyek körülötte helyezkednek el, képek jelennek meg. Mindegyiken egy állat ül. A hét törzs jelképeit látod magad előtt. Ott van a róka, ami a ti szent állatotok.
+Dobj egy harci dobást 18-as védettségi szint ellen!
+Ha sikerült, lapozz a 258-ra!
+Ha nem, lapozz a 124-re!
+
+=== 195 ===
+Miután elmondod a sámánnak, hogy mi járatban vagy, hosszan maga elé meredsz és valami érthetetlen szavakat mormol. Mögötte egy kicsiny emelvényen, valami oltár lehet, egy zafírt pillantasz meg. Amikor felemeli a fejét, hosszan meséli el az utóbbi napok szenvedéseit, melyet a törzsüknek kellett átélnie. Elmondja, hogy kiderítették a környéken felbukkanó mágusról, hogy mit is keres. Egy fiút, akit másik hét társával együtt, akiket már elfogott, el kell vinnie a rendje fellegvárába, ahol kígyópapokat nevelnek belőlük.
+Ha érdeklődsz a kígyópapok felől, hogy kik ők, lapozz a 220-ra!
+Ha tovább figyelsz, lapozz a 281-re!
+
+=== 196 ===
+Magyarázkodni próbálsz, de láthatólag semmilyen érv nem hat el az óriás maroknyi agyáig.
+Óriás: életerő 30, támadó képesség 10, védettségi szint 9. Bunkójával 3-9 életerőpont veszteséget okoz.
+Ha legyőzted, lapozz a 8-ra!
+Ha nem, lapozz a 47-re!
+
+=== 197 ===
+Hiába is igyekszel, nem tudod elkerülni, hogy egy óvatlan pillanatban a föld megremegjen alattad és kitör melletted a forró víz a föld mélyéből, elárasztva a környéket.
+Ha megtaláltad a tűz gyűrűjét, és rajtad van, lapozz a 170-re!
+Ha nincs, lapozz a 45-re!
+
+=== 198 ===
+Nem sikerült legyőznöd ezt a hatalmas bestiát, aki szinte szétmarcangolt. A csatabárdoddal okozott sebeket fel sem vette. Kalandod véget ért!
+
+=== 199 ===
+Eléred a bejáratot, és a megfelelő szóval kinyitod a kaput. Elindulsz a felsőszintre, és egy bejárathoz érsz, amelynél nincs ajtó, csak sötétség tátong mögötte. Két oldalt egy-egy totemoszlop, melyek harcost és sámánt ábrázolnak. Két kallantyút húzol meg a szobrokon, mire egy rejtekajtó nyílik meg oldalt a folyosón. Lefelé vezető lépcsők után egy kicsiny szobába jutsz, ahol a padlót apró kövecskék fedik, rajtuk jelekkel. Pirosak és kékek. Határozottan rálépsz a pirosakra, és elindulsz a mögötte lévő ajtóhoz. Valami nem stimmel, mert a kövek felemelkednek és őrületes sebességgel kezdenek el forogni körülötted. Mint dühöngő méhraj sebeznek minden egyes érintésnél. Menekülni nem tudsz, mert egy energiafal állja utadat. A kígyómágus arca jelenik meg előtted.
+– Csak nem képzelted, hogy minden csapdát úgy hagyok, ahogy a sámán itt hagyta? – kérdezi gúnyosan.
+Fegyvereddel neki esel a falnak.
+Tegyél szerencsepróbát!
+Ha sikerül, lapozz a 153-ra!
+Ha nem, lapozz a 173-ra!
+
+=== 200 ===
+Amikor körülnézel, a hófehér érintetlen havon kívül semmit sem látsz. Szemedet vakítaná, ha nem szoktál volna hozzá már gyermekkorod óta. Azonban ezen kívül semmi sem töri meg ezt a monotóniát. Némi változatosságot nyújt az ég kékje, amely szinte vonzza a tekintetedet.
+Ám hirtelen egy alacsonyan köröző jégmadarat látsz a közelben. Mintha csak szemmel tartaná a környéket. Valami felkeltette az érdeklődését.
+Ha megnézed, lapozz a 143-ra!
+Ha inkább leereszkedsz a sziklákról, lapozz az 50-re!
+
+=== 201 ===
+Amikor megszólal, a mágus villás nyelve, mint a kígyónak csapdos ki és be a szájából.
+– Mit keresel erre, rókaember? – sziszegi az arcodba. – Utánam kémkedsz? Vagy meguntad az életedet? – kérdezi. – Szerencséd, hogy moszt nincs rád időm, de majd visszatérünk rád isz.
+Ezek után elhagyja a sátrat. Amikor kikémlelsz a sátorból, egy szertartást pillantasz meg. A mágus körül kövek helyezkednek el, rajta a hét törzs totemállata. Néhány perc múlva a róka előtt egy dimenziókapu nyílik. A kapuból három darab farkasszerű lény ugrik ki, akiknek vicsorgó agyarai közül zöldes nyál csöpög. A mágus egyetlen intésére eliramodnak egyenesen a falud felé.
+Idő közben azt veszed észre, hogy a mágikus béklyód megszűnik. Valószínűleg a mágus annyira el van foglalva, hogy nem marad energiája ezt fenntartani. Kihasítod a sátor hátulját.
+Ha megpróbálsz a szörnyek elé vágni, lapozz a 123-ra!
+Ha a Szürke Baglyokhoz mégy tovább, lapozz a 12-re!
+
+=== 202 ===
+Már nincsen száraz ruhád az előző úszásodnak köszönhetően, de mégis megkockáztatod az átjutást.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 283-ra!
+Ha nem, lapozz a 147-re!
+
+=== 203 ===
+A szellem kimenekít a harcosok közül. Ezek után elteleportálsz a bot segítségével a hajóhoz, ahol megkeresed a teleportkaput. Fegyveredet megmarkolva átlépsz a kapun. Szédülés tör rád, és mintha a világ forogna körülötted. Amikor kitisztul a kép, egy idegen tájon állsz. Itt is mindent hó takar, ezért bízol benne, hogy még a királyság területén vagy. Nem messze tőled egy kis falut látsz, ahonnan füst száll a magasba.
+Ha a faluba indulsz, lapozz a 127-re!
+Ha az ellenkező irányban nézel szét, ahol mintha egy barlangot pillantanál meg, lapozz a 223-ra!
+
+=== 204 ===
+A hatalmas jégcsóva kellően meglepett és majdnem ledöntött a lábadról. Szerencsédre a sárkány még túl fiatal volt ahhoz, hogy mágiát használjon és a karmai sem voltak még igazán kemények. Az anyjával valószínűleg nem tudtál volna végezni.
+Ha az újabb meglepetések elkerülése érdekében elhagyod a barlangot, és tovább indulsz, lapozz a 94-re!
+Ha átkutatod a barlangot, lapozz a 154-re!
+
+=== 205 ===
+– Hé te! – kiabálsz felfelé.
+Az óriás megfordul, és lassan felfogja, hogy egy Jéglakóval beszél, ahogy ők neveznek titeket.
+– Mit akarsz – kérdezi.
+– Beszélni a néped királyával! – válaszolsz.
+– Eredj északnak! Most szerencsédre éppen itt tartózkodik a Kétfejűek völgye előtt.
+Ezek után nem foglalkozik veled. Tovább indulsz északnak.
+Lapozz a 213-ra!
+
+=== 206 ===
+Bár nagyon jó harcos az ellenfeled, de neked azért nagyobb a tapasztalatod. Sikerül legyőznöd őt. Kiütöd fegyvereit a kezéből és egy rúgással kisöpröd a lábát. A földre kerül.
+Ha lesújt a végső csapásod, lapozz a 7-re!
+Ha visszafogod, lapozz a 160-ra!
+
+=== 207 ===
+A legyőzöttek fegyvereivel szétvered a hajó aljának egy kis részét, ami éppen elég ahhoz, hogy a hajó lassan a tenger fenekére süllyedjen. Beülsz egy kis csónakba, és kievezel. A partra kiérve megdöbbenve tapasztalod, hogy a hajó félig merül csak el a hullámokban. Teljesen nem akar elsüllyedni.
+Ha visszamégy megnézni, lapozz a 151-re!
+Ha nem foglalkozol vele, lapozz a 69-re!
+
+=== 208 ===
+Odalépsz, hogy kinyisd az ajtót. Remeg a kezed a félelemtől és a várakozástól. Ha van, amiben nem igazán bízol meg és nem szívesen használod, az a mágia. Amikor megérinted az ajtót, egy száj jelenik meg rajta, és csak ennyit mond:
+– Ne lépj be ide, idegen, vagy olyanok haragját vonod magadra, kiknek nevétől kontinensek rettegnek!
+Ha nem törődsz vele, lapozz a 96-ra!
+Ha inkább felfelé mászol, lapozz a 218-ra!
+
+=== 209 ===
+Hatalmas ez az ősi madár, aminek már régóta kihaltnak kellene lennie, de ez is biztosan a varázsló átkának része, amivel a vidéket sújtja. Nem bírsz el vele egyedül, hiszen a két maradékkal is tucatnyi harcos küzd. Már éppen maga alá gyűrne, amikor sikerül a Fekete Sólymoknak legyőzniük a másik kettőt, és a segítségedre sietnek. (A szörny utolsó csapása nem talál el, így nem halsz meg).
+Miután befejeztétek a harcot, visszakapod a fegyvereidet, és a sámán sátrába kísérnek. A főnök meghalt a csatában, és most új főnököt kell választani, meséli el a sámán, aki szívesen lát.
+Ha nálad van a bot a hajó hátuljából, lapozz a 128-ra!
+Ha nem találkoztál még vele, lapozz a 195-re!
+
+=== 210 ===
+Már éppen végezni akarsz a nővel, amikor az ajtó mögül két harcos ront elő. Fegyverrel a kezükben rád támadnak. Szemmel láthatóan megrémülnek attól, amit látnak. Vagy nem tudták, mi van a ládákban vagy félnek, mert ki lettek nyitva. Küzdj meg velük!
+Első harcos értékei: életerő 23, támadó képesség 16, védettségi szint 15. Fegyverével 2-7 életerőpont veszteséget okoz.
+Második harcos: életerő 22, támadó képesség 15, védettségi szint 16. Fegyverével 1-6 életerőpont veszteséget okoz.
+Ha legyőzted őket, lapozz a 255-re!
+Ha nem sikerült, lapozz a 22-re!
+
+=== 211 ===
+Fegyvereddel levágod a medvét, aki néhány csapás után holtan rogy le véresre festve a fehér havat. Amikor tovább akarsz menni, észreveszel egy kisebb barlangot, ahol két kicsiny medve bocs húzódik be félve a sarokba. Miközben azon gondolkozol, mit is tehetnél, mögötted egy hatalmas test lépi át a kisebb dombot. Egy óriás az, aki nagyjából négy méter magas és a kezében egy kicsiny medvebocsot simogat. Amikor észreveszi, hogy mi történt, dühös kiáltásban tör ki és embernyi bunkót húz elő. Nagyon felmérgesítetted, valószínűleg ez volt a kedvenc háziállata.
+Ha megküzdesz vele, lapozz a 270-re!
+Ha magyarázkodni kezdesz, lapozz a 196-ra!
+
+=== 212 ===
+Elhatározod, hogy beleülsz egy székbe. Nem igazán tudod eldönteni, hogy melyik legyen az, így hát a hozzád legközelebb esőre esik a választásod, amely jégből faragott. Amikor beleülsz, nagyon hidegnek érzed, és szinte bele is fagysz az ülőkébe. Mozdulni sem bírsz.
+Ha megpróbálod magadat kiszakítani belőle, lapozz a 278-ra!
+Ha inkább vársz, hátha enged a szék, és letudsz szállni róla, lapozz a 93-ra!
+
+=== 213 ===
+Elhagyod a medvék barlangjait rejtő kicsiny dombot, és tovább indulsz a végtelennek tűnő havas földön. Amikor sötétség borul rád, lepihensz. Az éjszaka folyamán egy kisebb fajta hóvihart kell átvészelned. Amikor reggel elindulsz, nem érzed magad teljesen kipihentnek. Kora délelőtt egy belső tóhoz érsz, amelyet jó két napi járóföld megkerülni. El kell döntened, hogy a Kétfejű óriások völgye felé kerülöd meg vagy a jégkúpok földje felé.
+Ha a völgy felé tartasz, lapozz a 289-re!
+Ha a jégkúpok földje felé, lapozz a 81-re!
+
+=== 214 ===
+Szerencsére az óriások lassúak és könnyű őket eltalálni. A nagy méret különbség miatt nem találnak el könnyedén. Ez szerencse, hiszen egy sikeres találat is elég lenne ahhoz, hogy csontjaid darabokra törjenek. Miután legyőzted őket, jobbnak látod, mielőbb tovább állni és semmilyen személyes tárgyat nem elvenni tőlük, hiszen ki tudja, hány ismerős kószál még a környéken. Elindulsz a Szürke Baglyokhoz.
+Lapozz a 239-re!
+
+=== 215 ===
+Amikor elhúzgálod a ládákat, csak résnyire hagyod az ajtót megnyílni, és szólsz nekik, dobálják ki a fegyvereiket. Miután ezt megtették és a fegyvereket biztonságba helyezed, kinyitod az ajtót. A két férfi azonnal neked támad egy-egy kisebb késsel. Küzdj meg velük!
+Első harcos eredeti értékei: életerő 23, támadó képesség 16, védettségi szint 15. Késével 2-7 életerőpontot veszteséget okoz.
+Második harcos: életerő 22, támadó képesség 15, védettségi szint 16. Késével 1-6 életerőpont veszteséget okoz.
+Ha az egyiket sikerül legyőzni, lapozz a 266-ra!
+Ha nem sikerült, lapozz a 22-re!
+
+=== 216 ===
+A gejzírek földjét választod és bátran nekivágsz az útnak. Hamarosan nem is a víz, hanem két kardfogú párduc okoz neked fejfájást. Láthatóan éhesek és nem riadnak meg a kardodtól. Rád támadnak!
+Kardfogú párducok: életerő 25, támadó képesség 15, védettségi szint 16. Fogaikkal 1-6 életerőpont veszteséget okoznak.
+Ha legyőzted őket, lapozz a 164-re!
+Ha nem sikerült, lapozz a 24-re!
+
+=== 217 ===
+Amikor odamész az óriásokhoz, üdvözlöd őket. A magasból lenéznek rád, és láthatólag nem sokat törődnek veled. Még köszönni sem nagyon köszönnek.
+– Hol találkozhatok a királyotokkal? – kiabálsz fel hozzájuk. – Fontos üzenetet hozok a törzsünk főnökétől.
+– Rossz felé jársz, Jéglakó – veti oda az egyik. – A király a Kétfejűek völgyébe ment. Sietned kell, ha még ott akarod találni.
+Nem vagy túl vidám a hírtől, most egy jókora felesleges utat tettél meg.
+Ha visszafordulsz, és a másik utat választod, lapozz a 289-re!
+Ha leteszel erről az útról, és a Szürke Baglyokhoz mégy, lapozz a 239-re!
+
+=== 218 ===
+Felfelé kezdesz el mászni a csúszós jégtömbön. Minden mozdulatodra vigyáznod kell, hiszen szinte nincs miben megkapaszkodnod, és alattad tátong a mélység.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 23-ra!
+Ha nem, lapozz a 282-re!
+
+=== 219 ===
+Fegyverrel a kezedben rontasz be a kabinba, elkerülendő a meglepetéseket. Szemed elé a harci láz lila ködként ereszkedik, de hamarosan rá kell jönnöd, hogy senki sincs a kabinban. Csak a szemközti faajtót látod.
+Ha az ajtót vizsgálod meg, lapozz a 48-ra!
+Ha a hátsó rakrészt vizsgálod meg, lapozz a 146-ra!
+
+=== 220 ===
+Nagyon pontos információi nincsenek a sámánnak sem, de azért annyit el tud mondani róluk, hogy gonosz és számító lények, akik igen ősi mágiát birtokolnak és megérzik a hozzájuk hasonló „lelki társukat”, legyen az gyermek vagy felnőtt. Ezeket mindegyiket a rend központjába viszik, akár erőszakkal is. Valószínűleg ez a mágus is ezt akarja, de hogy ki az, akit itt keres és miért akarja elintézni a környező törzseket, nem tudja. Felderítőik szerint egy teleportkapun keresztül érkezett, ami valahol a hajóján lehet.
+Ha jártál már ott, és láttad, lapozz a 39-re!
+Ha még nem láttad, lapozz a 247-re!
+
+=== 221 ===
+Egyszerűen lecsapod a fejét, hiszen nem akarsz magad mögött hagyni egy ilyen köpönyegforgatót. Most pedig a mágusra lesz gondod.
+Ha a sámánt keresed fel előtte, lapozz a 292-re!
+Ha a Jégtoronyhoz mégy, lapozz a 89-re!
+
+=== 222 ===
+Sikerül kiszabadítanod magadat a köteleid fogságából, valószínűleg az egyiket nem elég alaposan csomózhatták meg. Szinte beleharapsz a levegőbe, amikor kirobbansz a vízből. Néhány pillanatig csak a légszomjadat csillapítod, és csak utána méred fel, merre is vagy. A hajó hátsó részénél bukkantál elő.
+Ha visszamászol a hajóra, lapozz a 175-re!
+Ha a partra mégy ki, lapozz a 268-ra!
+
+=== 223 ===
+Elsétálsz a barlangig, amelyet csak jó szemednek köszönhetően sikerült meglátnod. Nagyon jól van álcázva, igaz, teljesen természetes módszerrel. Valószínűleg egy olyan ember, aki nem ezen a tájon nőtt fel, észre sem vette volna, legfeljebb csak nagyon közelről. Bentről nem hallasz semmi zajt és természetes sötétséget látsz.
+Ha bemész, lapozz a 251-re!
+Ha inkább a faluba indulsz, lapozz a 127-re!
+
+=== 224 ===
+Szinte áhítattal figyeled a gigászi testet és minden pillanatban azt várod, hogy kinyissa a szemét, és rád nézzen. Egy ilyen lényt látni és meghalni! – Ezek az érzések járnak át. Szinte alig vetted észre azokat a kincseket, melyek a lény körül hevernek. A sárkány csak nem mozdul.
+Ha megpróbálod még álmában meglepni és legyőzni, lapozz a 113-ra!
+Ha körbejárod, és megpróbálsz egy pár értéket elcsenni, lapozz a 276-ra!
+
+=== 225 ===
+Bevezetnek a legfelső barlangba, ami kisebb városnak is beillik. Egy hatalmas teremben találkozhatsz a főpappal, közvetlenül a trónterem mellett. A főpap egyszerű öltözetben, nyakában tisztségének a jelképével fogad. Alig érsz fel a hasáig.
+– Miért akarsz találkozni a királlyal, Jéglakó? – kérdezi.
+Ha elmondod neki a küldetésedet, lapozz a 189-re!
+Ha csak a királynak szándékozol, lapozz a 78-ra!
+
+=== 226 ===
+Sikerül legyőznöd a harcosokat, bár az is közrejátszhatott, hogy ők csak a fegyverük markolatával próbáltak ártalmatlanná tenni, valószínűleg élve akartak elfogni.
+Ha ezek után tovább mégy a Szürke Baglyok törzséhez, lapozz a 12-re!
+Ha megpróbálod a tábort kilesni, lapozz a 271-re!
+
+=== 227 ===
+Óvatosan betolod a kezeddel az ajtót. Most már határozottan hallod belülről azt a zúgást. Egy kisebb kajütöt látsz magad előtt, aminek szinte semmiféle berendezése sincsen, csupán egy vibráló, ovális fényjelenség áll a közepén. Egy térkapu! Semmi nem látszik át rajta, hogy hová is nyithatták.
+Ha átlépsz rajta, lapozz a 71-re!
+Ha inkább elhagyod a hajót, lapozz a 17-re!
+
+=== 228 ===
+Megnézed közelebbről a társaságot, és amikor egészen közel érsz, fedezed fel, hogy egy varázsló is van a körükben. Amikor meglátnak, a mágus feléd mutat és valamit mond. Sajnos, nem hallod, minthogy annyira nem volt hangos. Négy harcos indul feléd fegyverrel a kezükben, ám nem tűnnek fenyegetőnek.
+Ha elfutsz, lapozz a 83-ra!
+Ha megvárod őket, lapozz a 171-re!
+
+=== 229 ===
+A káoszlégió kapitányát nem faragták akármilyen fából. Hatalmas csapásain kívül a mágiájával sem állt hadilábon. Hamarosan egy újabb csatában győzedelmeskedett. Amikor meghalsz, lelkedet egy kicsiny mágikus flaskába gyűjti, hogy Yvorlnak áldozhassa. Kalandod véget ért!
+
+=== 230 ===
+Amikor felemeli a fejét, hosszan meséli el az utóbbi napok szenvedéseit, melyet a törzsüknek kellett átélnie. Elmondja, hogy kiderítették az ezen a környéken felbukkanó mágusról, hogy mit is keres. Egy fiút, akit másik hét társával együtt, akiket már elfogott, el kell vinnie a rendje fellegvárába, ahol kígyópapokat nevelnek belőlük.
+Ha érdeklődsz a kígyópapok felől, hogy kik ők, lapozz a 220-ra!
+Ha tovább figyelsz, lapozz a 281-re!
+Ha a zafírt próbálod elkérni, lapozz a 72-re!
+
+=== 231 ===
+Ösztöneid azt súgják, hogy minél hamarabb menekülj ki a szobából. Azonnal hátat fordítasz nekik, és kiszaladsz.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 176-ra!
+Ha elhibáztad, lapozz a 290-re!
+
+=== 232 ===
+Fegyveredet előhúzod, és nem engeded, hogy a feldühödött Fekete Sólymok lefegyverezzenek. Amikor összecsapsz velük, mindegyikük átkokat és szitkokat szór a fejedre, amiért megzavartad a törzsi szertartást, amitől az életük függ. Hamarosan egyre több férfi válik ki a tömegből és mindannyian a fejedet követelik. Nem tudsz sokáig kitartani ekkora túlerővel szemben. Végeznek veled. Kalandod véget ért!
+
+=== 233 ===
+Tovább úszol feléjük megkockáztatva azt, hogy lelőjenek. Megpróbálsz minél lejjebb merülni. (Összesen háromszor tudnak rád lőni, mielőtt fedezékbe juthatnál. Dobj magad ellen harci dobást – 13-as támadó képességgel számolva! Minden egyes találat 2-7 életerőpontot sebez rajtad.)
+Ha túlélted, lapozz a 162-re!
+Ha nem, lapozz az 51-re!
+
+=== 234 ===
+Kivárod, amíg a mágus belép a sátorba. Addig megpróbálod kényelembe helyezni magadat, amennyire tudod. A varázsló hosszú, fekete haja a vállára omlik és egy fejpánt fogja össze a homlokán. Arcát egy régi forradás csúfítja el, ami a szemétől az álláig húzódik.
+Ha nálad van a bot, amelyből hiányzik a zafír, lapozz a 62-re!
+Ha nincs, lapozz a 201-re!
+
+=== 235 ===
+Nagyjából másfél napot vársz, amikor megérkezik a király. A főpap vezet el hozzá. Az uralkodó egy jégtrónon ül.
+– Én Fagytörő Huarr vagyok, az óriások uralkodója. Ki küldött, Jéglakó? – fordul feléd a király.
+Miután felfeded a jöveteled célját, a király elmondja, hogy tudomása szerint valamilyen szertartást készít elő az a mágus, aki ide érkezett. Sajnos, hogy mifélét, nem tudja, de főpapja szerint kihatással van az ő népére és a ti népetekre is. Egy csontkürtöt ad át neked.
+– Ha ezt megfújod, akkor segítségedre sietünk. De csak akkor szólíts, ha már tudod, mit és miért kell megakadályozni!
+Ha a Szürke Baglyokhoz mégy, lapozz a 239-re!
+Ha már voltál a Baglyoknál, és most a Fekete Sólymokhoz indulsz, lapozz a 10-re!
+
+=== 236 ===
+– Nnneem – dadogja félve. – Akkor hozd el azt nekem, és teljesítem kívánságodat, ha méltónak bizonyulsz rá, még talán hordozómmá is válhatsz.
+Ha beleegyezel, lapozz a 13-ra!
+Ha nem, lapozz a 246-ra!
+
+=== 237 ===
+Az ajtó mögül beszélgetést hallasz kiszűrődni. Feltehetőleg a két harcos az. Az egyik, aki a hajón őrködött, a másik, aki a csónakkal érkezett. Az ajtó láthatólag kifelé nyíllik.
+Ha megpróbálod eltorlaszolni egy nehezebb ládával, lapozz a 117-re!
+Ha berontasz, hogy végezz velük, lapozz a 286-ra!
+
+=== 238 ===
+Tovább haladsz a sziklajáratban, ami hamarosan jégtömbbé alakul. Itt is mindent beborít a hatalmas jégtömeg. Félelmetesek ezek a méretek, melyek között neked, mint egy kis hangyának kell haladnod. Egy elágazáshoz érsz, ami nem egyszerűen jobbra és balra, hanem fel- és lefelé halad.
+Ha leereszkedsz, lapozz a 79-re!
+Ha felfelé mászol, lapozz a 218-ra!
+
+=== 239 ===
+Elindulsz a Szürke Baglyok földje felé. Óvatosan kell haladnod és körültekintően, hiszen ez a törzs nem szívlel titeket. Nemsokára egy nagyobb domb mellett kell elhaladnod.
+Ha megkerülöd, lapozz a 31-re!
+Ha megmászod, lapozz a 130-ra!
+
+=== 240 ===
+Hamarosan a nő szól hozzád.
+– Most elmondom, hová is kerültél és utána a tanács fog dönteni a sorsod felől! – magyarázza.
+Ha megpróbálsz elmenekülni, lapozz a 231-re!
+Ha inkább meghallgatod, lapozz a 294-re!
+
+=== 241 ===
+A főpap utasítására elvezetnek a hátasodhoz, ami nagyobb, mint egy elefánt és a nyerget sem éppen hozzád szabták. Egy rövid magyarázat után elindítanak az utadon. Hatalmas léptekkel haladsz a Kétfejűek völgye felé. Számításod szerint nagyjából fél nap alatt eléred a célodat.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 289-re!
+Ha nem, lapozz a 9-re!
+
+=== 242 ===
+A mágus ezen kívül még a baglyok és a sólymok előtt is megáll, és hasonló ocsmány lényeket bocsát útjára, majd befejezve a szertartást összeszedi a köveket, és egy dimenzió átjárót nyit.
+Ha nálad van a bot, amiből hiányzik a zafír az egyik oldalán, lapozz a 167-re!
+Ha nincs, a mágus távozik a kapun keresztül és te tovább indulsz a Szürke Baglyok felé, lapozz a 12-re!
+
+=== 243 ===
+A szobában megpillantod a dimenziókat összekötő kaput, melyen nem tudsz átlátni és nem sejted, mi is lehet a túloldalon. Fegyveredet megmarkolva átlépsz a kapun. Szédülés tör rád, és mintha a világ forogna körülötted. Amikor kitisztul a kép, egy idegen tájon állsz. Itt is mindent hó takar, ezért bízol benne, hogy még a királyság területén vagy. Nem messze tőled egy kicsiny falut látsz, ahonnan füst száll a magasba.
+Ha a faluba mégy, lapozz a 127-re!
+Ha az ellenkező irányban nézel szét, ahol, mintha egy barlangot pillantanál meg, lapozz a 223-ra!
+
+=== 244 ===
+Sikerül leereszkedned a falon minden gond nélkül. A hajó távolabb ringatózik a vízen.
+Ha megfigyeled a hajót, lapozz a 76-ra!
+Ha a környéken nézel szét, lapozz a 200-ra!
+
+=== 245 ===
+Hatalmasat zuhansz, és amikor földet érsz, a hátadra esel. Fejed hátracsapódik és a tarkódat nagy erővel ütöd be a kemény jégbe. Egy pillanatig tartó éles fájdalmat érzel, azután körülölel a sötétség. Szinte azonnal belehalsz az ütésbe. Kalandod véget ért!
+
+=== 246 ===
+Nem vállalod ezt a küldetést, hiszen most sokkal fontosabb neked a törzsed által rád bízott küldetés. A szellem arca eltorzul, és azonnal rád támad:
+– Akkor pusztulj el háborgatásomért! – sikoltja. Küzdj meg vele!
+Szellem: életerő 28, támadó képesség 16, védettségi szint 14. Minden egyes sikeres támadásával maradandóan csökken eggyel vagy az életerőd, vagy a támadó képességed, vagy a védettségi értéked. (Döntsd el kockadobással!) Ha bármelyik értéked nullára csökken, meghaltál!
+Ha legyőzted, lapozz a 120-ra!
+Ha nem, lapozz a 109-re!
+
+=== 247 ===
+Nem találkoztál még azzal a teleportkapuval, azonban azt tudod, hogy egy hajóval érkezett a mágus ide. Kikérdezed a sámánt, hogy pontosan hol is horgonyoz az a hajó, és miután megtudod, elindulsz, hogy felkeresd, és végre pontot tehess ennek az ügynek a végére.
+Lapozz a 139-re!
+
+=== 248 ===
+Nem sikerül felmásznod. Visszaesel a tóba, és újból megütöd magad (2-4 életerőpontot veszteséget szereztél. Ahányszor újra próbálkozol, és beleesel, vond le a veszteséget!)
+Ha sikerült feljutnod, lapozz a 103-ra!
+Ha megunod, és a járatot választod, lapozz a 238-ra!
+Ha elfogyott az összes életerőd, kalandod véget ért!
+
+=== 249 ===
+Sikerült elbánnod a gólemmel, aki veszélyes ellenfélnek bizonyult. Hatalmas ütéseivel darabokat szakított ki a jégfalból, és a jég regenerálta az általad ejtett sebeket. Miután darabokra hullott, nyitva áll előtted az ajtó.
+Belépve egy nagyteremben találod magadat, aminek a falai nem jégből vannak és sokkal kellemesebb hőmérséklet uralkodik benne. A falakon összesen hét jel van felfestve és mindegyik előtt egy szék áll. Nem akármilyen székek ezek, hanem mindegyiknek más formája és alakja van. Középen egy hatalmas, kerek asztal áll.
+Ha alaposabban megnézed a jeleket és a székeket, lapozz a 144-re!
+Ha a teremben keresel valami másik kijáratot, lapozz a 21-re!
+
+=== 250 ===
+Itt állsz a világ egyik legerősebb varázstárgyával, amiért az ősmágusok a lelküket eladnák, ám te nem tudsz vele semmit kezdeni, mert a szellemét már megölted. A jelenlegi használhatósága a tudásoddal annyi, hogy ezzel vered be az első támadód fejét. A többi harminc barbárral azonban nincs esélyed elbánni. Kalandod véget ért!
+
+=== 251 ===
+Belépsz a barlangba, és a távolabbi sarkában egy hasonló dimenziókaput pillantasz meg, mint amelyen ide érkeztél. Csak ez egy kicsit nagyobb és határozott vörös fénnyel világít. Hát ennek soha nem lesz vége? Ez hová vezethet?
+Éppen ezen gondolkozol, amikor egy furcsa szerzet lép elő az árnyékból. Nagyon hosszú ujjai vannak és a feje is egy madárhoz hasonlít. Csőre van.
+– Takarodj innen, barbár! – sziszegi. Biztosan valami falusinak néz, aki rossz helyre tévedt.
+Ha elmégy a falut megnézni, lapozz a 127-re!
+Ha megküzdesz a szerzettel, lapozz a 150-re!
+
+=== 252 ===
+Csatabárdod engedelmesen simul a tenyeredbe, miközben az óriás felé közeledsz, aki háttal állva neked a medve barlangjában matat. Láthatólag nem vett észre.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 63-ra!
+Ha nem, lapozz a 134-re!
+
+=== 253 ===
+Megmutatod a botot a sámánnak, de amikor meg akarja fogni, figyelmezteted, hogy ne tegye, hiszen neked is majdnem az életedbe került, amikor megpróbáltad. Az emelvényen lévő zafír az, ami hiányzik a botból, tudatod. Láthatólag felkeltette a sámán érdeklődését a bot, és felajánlja, hogy a botért cserébe hajlandó bárhova eljuttatni és segítségedre lenni a küldetésedben, akár személyesen is.
+Ha elfogadod, lapozz a 296-ra!
+Ha nem, lapozz a 277-re!
+
+=== 254 ===
+Előre merészkedsz, és megpróbálod megszerezni a látott tárgyakat. Amikor odaérsz, egy kisebb sárkányt látsz magad előtt, magassága három, hosszúsága öt méter lehet. A vér meghűl benned egy pillanatra. Előtted egy kis sárkány, aki nagyon is ébren van, melletted egy hatalmas öreg sárkány, aki alszik, de ki tudja meddig.
+Ha azonnal elhagyod a barlangot, lapozz a 94-re!
+Ha akár harc árán is megszerzed a tárgyakat, lapozz a 26-ra!
+
+=== 255 ===
+Sikerül legyőznöd a két harcost, akik a vártnál keményebb ellenfélnek bizonyultak. Kicsit a szerencsédnek is köszönheted az életedet, de az a lényeg, hogy épségben megúsztad a dolgot.
+Ha átkutatod őket, lapozz a 149-re!
+Ha a ládákat vizsgálod meg a külső helyiségben, lapozz a 95-re!
+Ha a termet nézed át, lapozz a 44-re!
+
+=== 256 ===
+A kalandor nagyon jól harcol és szerencséje is van, hiszen sikerül leütnie. Amikor magadhoz térsz, egy székhez vagy kötözve és a két harcos áll előtted. Megpróbálják kiszedni belőled, hogy merre van a törzsetek lakhelye és hány harcos van közöttetek. Miután semmi hasznos információt nem tudnak kiszedni belőled, bedobnak a tengerbe székestől együtt.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 222-re!
+Ha nem, lapozz a 35-re!
+
+=== 257 ===
+Nem sikerül magadat kirángatni a székből, és beleragadsz. Nincs más megoldás várnod kell. Hamarosan egy alak materializálódik a szemközti széken, melyen a tűz jelei voltak. Látszólag egy tündér, akinek vörös színű haja a derekáig ér és arca tele van tetoválásokkal. Amikor megpillant, a mosoly lehervad az arcáról, és szigorúan néz rád.
+– Ki vagy? És mit keresel itt? – kérdezi.
+Miközben elmondod neki, hogy ki vagy és hogyan kerültél ide, egy újabb alak jelenik meg. Egy nő, aki a víz székben jelenik meg. Ő ember és haja kék színű. Kezében egy hosszú kacskaringós szarvat tart. Egy biccentéssel üdvözli a vörös hajút. Majd valami ismeretlen nyelven beszélni kezdenek.
+Ha beleszólsz, lapozz a 108-ra!
+Ha csendben vársz, lapozz a 240-re!
+
+=== 258 ===
+Sikerül eltalálnod a mágust, akinek a mellkasába beleállt a nyílvessződ, de még csak a szeme sem rebbent. Vele ellentétben a harcosok feléd rohannak, összesen négyen vannak. Harcolnod kell velük. Még mielőtt odaérnek hozzád, két nyílvesszőt rájuk lőhetsz. Egyszerre csak ketten tudnak veled küzdeni. Ha valaki meghal, akkor egy másik lép a helyébe.
+Harcosok (értékeik azonosak): életerő 23, támadó képesség 14, védettségi szint 13. Fegyvereikkel 1-6 életerőpont veszteséget okoznak.
+Ha legyőzted őket, lapozz a 68-ra!
+Ha nem sikerült, lapozz a 14-re!
+
+=== 259 ===
+Sikerül legyőznöd ezt a hatalmas baglyot, akinek szárnyai alig engedték, hogy használd a csatabárdodat, úgy beterítettek harc közben. Miután legyőzted, eldöntheted, hogy levágott csőrét magaddal viszed bizonyítékként, hogy végeztél vele.
+Tovább haladva eléred a falu határát, ahol észreveszel néhány hullát és a két másik bagoly tetemét. Néhány lépés után három harcos fog körbe. Ruhájuk még tiszta vér. Ám rajtad is látszik, hogy nem olyan rég harcoltál. Miután bemutatkozol, a főnökhöz vezetnek.
+Ha nálad van a csőr és megmutatod nekik, hogy te is legyőztél egy ilyen szörnyet, lapozz a 291-re!
+Ha nincs, lapozz a 40-re!
+
+=== 260 ===
+Nemcsak, hogy mind a hármat nem tudtad legyőzni, de még ezzel az egyel sem boldogultál. A törzsed sem fogja túlélni ezt a támadást. Gonosz mágiákat szabadítottak rátok. Rontást hozott ez a mágus a környékre. Démonfarkas tápláléka lettél. Kalandod véget ért!
+
+=== 261 ===
+Összeszed a három legnagyobb drágakövet, amit a környéken látsz, és megtömöd az erszényedet arannyal. (Dobj öt darab hatoldalú kockával, és ennyi aranyat írj fel a karakterlapodra!)
+Miközben nézelődsz, megpillantasz egy pompás mellvértet és egy kétkezes csatabárdot, ami felkelti az érdeklődésedet. A sárkány valószínűleg ezt már nem nézné jó szemmel, ha elvennéd, minthogy a páncél félig az anyja teteme alá van szorulva.
+Ha mégis megpróbálod elvenni, felkészülve akár a harcra is, lapozz a 169-re!
+Ha inkább elhagyod a barlangot, és tovább indulsz, lapozz a 94-re!
+
+=== 262 ===
+Átkutatod a barlangot, és mélyen bent a végénél több csontvázat is találsz. Néhány közülük állati eredetű, de van, ami emberé volt. Valószínűleg a ragadozók zsákmányaivá váltak. A tetemek mellett találsz egy zsákocskát, melyben két italt és egy gyűrűt fedezel fel. (Az italok egyike gyógyital, mely 2-12 életerőpontot ad vissza, a másik szerencseital, 1-6 szerencsepontot kaphatsz vissza.) Az italokat meg tudod állapítani milyenek, hiszen rájuk van vésve a gyógyítás és a szerencse jele, a gyűrűn pedig a tűz szimbólumát látod. Valószínűleg a tűztől véd. Itt az örök fagy földjén elég nagy ostobaságnak tartod, de ha akarod, húzd fel. A barlang legvégén egy kicsiny lyukat is megpillantasz, ahonnan határozottan meleget érzel kiáramlani.
+Ha megvizsgálod, lapozz a 287-re!
+Ha pihensz, majd útnak indulsz, lapozz a 105-re!
+
+=== 263 ===
+Tovább úszol a hajó felé, és hamarosan eléred azt. Felkapaszkodsz a fedélzetre, és körülnézel. Senkit sem látsz, csupán két lejáratot. Az egyik elöl helyezkedik el, a másik hátul a raktérnél.
+Ha az elülsőt nézed meg, lapozz az 54-re!
+Ha a hátsót, lapozz a 165-re!
+
+=== 264 ===
+Sikerül utolérniük a harcosoknak, és neked fel kell venni velük a harcot. Egyszerre csak kettővel harcolhatsz, azonban ha valamelyik kiesik, egy másik lép a helyébe.
+Harcosok: életerő 23, támadó képesség 14, védettségi szint 13. Fegyvereikkel 1-6 életerőpont veszteséget okoznak.
+Ha legyőzted őket, lapozz a 226-ra!
+Ha nem sikerült, lapozz a 137-re!
+
+=== 265 ===
+Ott hagyod az óriásoknál a kis medvéket, akik majd felnevelik, és háziasítani fogják őket. Nyugodt szívvel indulsz tovább, hogy újabb információkat szedj össze.
+Ha a Szürke Baglyokhoz mégy, lapozz a 239-re!
+Ha már voltál a Baglyoknál, és most a Fekete Sólymokhoz indulsz, lapozz a 10-re!
+
+=== 266 ===
+Amikor az egyiket sikeresen elintézed, a másik azonnal eldobja a fegyverét, a bátorsága láthatóan megcsappan és könyörögni kezd az életéért. Úgy döntesz, megkíméled, ha elmeséli a jövetelük célját. Elmondja, hogy egy különös varázstudót hoztak a hajóval, akit ő és társai sem láttak beszállni, csak az elülső kajütből nyíló ajtón keresztül érkezett. Őt kell szolgálniuk, s valami tárgyat keres a környéken és egy rituálét kell végrehajtania. A fickót ezek után egyszerűen leütöd.
+Ha szétnézel a belső kabinban, lapozz a 44-re!
+Ha az első kajütbe mégy megnézni azt az ajtót, lapozz a 279-re!
+
+=== 267 ===
+Amikor átkutatod a kabint, összesen öt fekvőhelyet találsz. Az egyik sarokban pedig egy kisebb ajtót pillantasz meg. A hétköznapi használati tárgyakon kívül semmi különöset nem találsz.
+Ha az ajtót nézed meg, lapozz a 48-ra!
+Ha a férfit kutatod át, lapozz a 98-ra!
+
+=== 268 ===
+Sikerül kiúsznod a partra, és azonnal a szárazabbik ruhádat öltöd magadra, nehogy jéggé fagyj. Nincs igazán támpontod a további kereséshez, hiszen nem tudod, hogy merről érkezett a csónakkal az a harcos, aki az imént kidobott a hajóról, oda pedig semmi kedved visszamenni.
+Minthogy semmiféle nyomot nem sikerült találnod, így tapodtat sem haladtál előre az üggyel kapcsolatban. El kell menned a legközelebbi törzsekhez információt szerezni. A Szürke Baglyok ellenségeiknek tekintenek benneteket, olyanoknak, akiktől félteniük kell a területeiket, pedig nagyobb törzs a tiéteknél. A Fekete Sólymokkal már jó ideje megszakadtak a kereskedések és a tárgyalások. Nem kerestétek egymás barátságát. Igaz, közöttetek terül el a Gejzírek földje, ahol az átjárás igen veszélyes. A harmadik a Jégóriások földje, akik ugyan nem ellenségek, de eléggé kiszámíthatatlanok. A Sólymok vannak a legtávolabb, ezért őket hagyod utoljára.
+Ha a Szürke Baglyokhoz mégy, lapozz a 239-re!
+Ha a Jégóriásokhoz, lapozz a 142-re!
+
+=== 269 ===
+Úgy döntesz, nem hívod ki a bajnokot, és inkább néma maradsz. A törzs vezére végighallgatja a mondandódat, majd válaszol neked.
+– Rókaharcos. Nem vagytok igazi harcosok, mint azt most is bebizonyítottad, hiszen volt alkalmad kihívni a bajnokunkat, de nem tetted meg. Nincs előttünk becsületed. – Ezek után egy intésére harcosai lefegyvereznek, és egy ketrecbe zárnak. Nem is szabadulsz, amíg egyszer majd törzsedből valaki ki nem szabadít. Ez nagyon sokára lesz. Kalandod véget ért!
+
+=== 270 ===
+Hát jó, gondolod. Egy kis testmozgás még talán fel is melegít, bár reméled, ez a fickó nem abból a törzsből való, akivel neked tárgyalnod kell.
+Óriás: életerő 30, támadó képesség 10, védettségi szint 9. Bunkójával 3-9 életerőpont veszteséget okoz.
+Ha legyőzted, lapozz a 8-ra!
+Ha nem, lapozz a 47-re!
+
+=== 271 ===
+Lehasalva kísérted figyelemmel a tábort, ahol valami szertartásra vagy rituáléra készülnek. A harcosok fel s alá rohangálnak, a varázsló aprólékosan átnéz mindent. Hamarosan a harcosok eltávolodnak és csak a mágus áll már a tábor közepén. Körülötte hét darab kő pihen. Vörös színű energianyalábok szövik be a köveket és a mágus tenyerébe fókuszálódnak.
+Ha odarohansz megakadályozni, lapozz a 194-re!
+Ha tovább figyelsz, lapozz a 33-ra!
+
+=== 272 ===
+Beszakad alattad a barlang, és a mélybe hullasz. Egyenesen egy föld alatti termál tóba, amelyből a gejzírek táplálkoznak. Ez melegíthette a nagymacskák barlangját. Hatalmas csobbanással esel bele a forró vízbe.
+Ha megtaláltad és felhúztad a tűz gyűrűjét, lapozz a 179-re!
+Ha nincs rajtad, lapozz a 91-re!
+
+=== 273 ===
+Bekúszol egy közeli sátor fedezékébe és csak néha pillantasz ki, hogyan áll a csata. A szárnyas szörnyek hatalmas pusztítást visznek végbe, és amikor az egyik a magasba emelkedik, kiszúr téged, és lecsap rád. Időd sincsen reagálni, a karmos lábak belemélyednek a válladba, és a magasba emelnek. A törzs néhány harcosa látja, amint elragadnak, de ügyet sem vetnek rá. Tehetetlen áldozat vagy. Kalandod véget ért!
+
+=== 274 ===
+Kicsiny íjat veszel elő, és célba veszed a madarat, majd lősz. Nyílvessződ egyenesen a kis teste felé száll, ám az utolsó pillanatban mintha egy láthatatlan erő vezérelné, elszáll mellette. Mielőtt újra lőhetnél, leszáll a madár, és egy bukfencet vet a hóban. A látványos mutatvány után egy szakállas sámán áll előtted, aki igen dühösen néz rád.
+– Ostoba! – förmed rád. – Én Hargrumm vagyok a Fekete Sólymok törzséből és ezt a hajót tartom megfigyelés alatt. Te pedig le akarsz lőni?
+Miután elnézését kéred, megkérdezed tőle, mit keres itt a tengerparton. Bosszúsan legyint, és nem válaszol a kérdésedre.
+– Inkább nézz szét azon a hajón! – utasít. – Én innen figyelek. Még találkozunk.
+Ha leereszkedsz a sziklán, lapozz az 50-re!
+Ha elgondolkozol, mit is tehetnél, lapozz a 193-ra!
+
+=== 275 ===
+Nekiállsz felvenni a vértet a barlangban. Már éppen lecsatolod magadról a régit, amikor a sárkány mellett materializálódik egy lovag. Pajzsát és páncélját a káosz szimbóluma díszíti. Kargor Del Monr az a Káoszlégió kapitánya.
+– Végezz vele! – szól oda neki a kis sárkány. – Megölte anyámat!
+Még mielőtt bármit cselekedhetnél, a lovag melléd lép, és te szinte teljesen védtelenül, páncél nélkül veszed fel vele a küzdelmet. Hamarosan végez veled. Nem voltál neki ellenfél. Kalandod véget ért!
+
+=== 276 ===
+Óvatosan elhaladsz a sárkány háta mögött, és három értékesebb drágakövet teszel el, valamint dobj öt darab hatoldalú kockával, ennyi aranyat tudtál az erszényedbe begyömöszölni. A sárkány feje előtt felkelti még az érdeklődésedet egy kétkezes csatabárd, valamint a teste alá beszorulva egy mellvért.
+Ha megpróbálod megszerezni őket, lapozz a 254-re!
+Ha nem vagy olyan ostoba, hogy ezt megkockáztasd, és elhagyod a barlangot, lapozz a 94-re!
+
+=== 277 ===
+Nem fogadod el az ajánlatot, hiszen sokkal értékesebbnek tartod ezt a botot annál, minthogy ennek a sámánnak átadd. Ezek után már nem mutatkozik olyan segítőkésznek irányodban.
+Ha mégis inkább elfogadod az ajánlatát, hiszen a küldetésedet így sikeresen megoldhatnád, lapozz a 296-ra!
+Ha inkább erővel veszed el, lapozz a 125-re!
+
+=== 278 ===
+Megpróbálsz először székestől felállni, de meg sem bírod mozdítani, olyan, mintha csak a padlóból nőne ki. Ezek után magadat próbálod belőle kirángatni.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz a 116-ra!
+Ha nem, lapozz a 257-re!
+
+=== 279 ===
+Megpróbálod kinyitni az ajtót, de a közepén lévő rúnajel egyre erősebben izzik, és már mintha pulzálni kezdene. A háló, amely körbefonja a zárat, kidülled az ajtóból, mintha csak egy verőér lenne, amely élettel táplálja azt. Egyre vastagabb, és hamarosan elválik az ajtótól.
+Egy kígyó támad rád. Szemei vörösen izzanak és a bőre mintha valami drágakőből lenne. Küzdj meg vele!
+Smaragd piton: életerő 25, támadó képesség 13, védettségi szint 17. Támadásával 1-2 életerőpont veszteséget okoz. Minden egyes sikeres támadása után dobj egy hatoldalú kockával! Ha páros, akkor nem történik semmi. Ha páratlan, akkor további 2-7 életerőpontot veszítesz a méreg hatásától!
+Ha legyőzted, lapozz a 159-re!
+Ha nem, lapozz a 104-re!
+
+=== 280 ===
+Minden kellemetlenség nélkül átjutsz a gejzírek földjén. Ezek után már semmi kellemetlenség sem ér, mielőtt a Fekete Sólymok területére érnél. Amikor megérkezel a faluba, szinte senkit sem látsz. Sehol egy őr vagy egy szaladgáló gyermek. Hamarosan a főtéren megtalálod az egész falut, amint valami szertartást végeznek.
+Ha minél hamarabb a főnökkel akarsz beszélni, lapozz a 133-ra!
+Ha kivárod a végét, lapozz a 38-ra!
+
+=== 281 ===
+A sámán még elmondja, hogy felderítőik szerint egy teleportkapun keresztül érkezett a mágus, ami valahol a hajóján lehet. Elhatározod, hogy fel fogod keresni a hajót.
+Ha elkéred a zafírt, mielőtt elindulsz, mert nálad van a bot, lapozz a 72-re!
+Ha jártál már a hajón, és láttad a teleportkaput, lapozz a 39-re!
+Ha még nem láttad, lapozz a 247-re!
+
+=== 282 ===
+Megcsúszol, és lezuhansz a mélybe. Amikor leesel, veszítesz 2-12 életerőpontot. (Vond le a karakter lapodról!)
+Ha túlélted, lapozz a 100-ra!
+Ha nem, lapozz a 245-re!
+
+=== 283 ===
+Eszedbe jut egy jó ötlet, és leveted a ruháidat, visszabújsz a nedvesbe. A szárazat gondosan elcsomagolod, és testedet bekened fókazsírral. Beleereszkedsz a vízbe, és átúszol a hajóhoz. Felkapaszkodsz a fedélzetre.
+Ha az orrnál nézed meg a kabinokhoz vezető ajtót, lapozz a 54-re!
+Ha a hátsó raktérhez mégy, lapozz a 165-re!
+
+=== 284 ===
+Lepattintod a nőnek a szeméről és a szájáról a pecsétet. Néhány pillanat elteltével a nő felül, és szájából villás nyelv kúszik elő, miközben rád sziszeg. Szemei mintha csak hullámzanának, és dühöt árasztanak magukból. Önkéntelenül is a menekülés fordul meg az agyadban.
+Ha maradsz, lapozz az 55-re!
+Ha elhagyod a hajót, lapozz a 17-re!
+
+=== 285 ===
+Zajokat hallasz magad mögül, és hamarosan három hatalmas baglyot látsz közeledni az égen. Szemükben gyűlöletet látsz és csőrük legalább kétszer akkora, mint a megszokott lenne. Nagyon félelmetes. Az egyik, mintha csak valami kis pocok lennél, úgy csap le rád. A madár szárnyai legalább két méter szélesek, amikor kitárja őket. A másik kettő tovább repül a falu felé.
+Óriás bagoly: életerő 28, támadó képesség 16, védettségi szint 12. Támadásával 1-2, 1-2, 1-6 életerőpont veszteséget okoz. Háromszor támad (kétszer a karmaival, egyszer a csőrével).
+Ha legyőzted, lapozz a 259-re!
+Ha nem, lapozz a 77-re!
+
+=== 286 ===
+Fegyvereddel azonnal lesújtasz az első utadba kerülőre, amikor berontasz az ajtón. A meglepő támadás miatt vissza sem tudnak rád támadni, így az első harci körben csak te támadhatsz. Az egyikőjük, akivel az első helyiségben harcoltál, még mindig sérült. Küzdj meg velük!
+Első harcos eredeti értékei: életerő 23, támadó képesség 16, védettségi szint 15. Fegyverével 2-7 életerőpont veszteséget okoz.
+Második harcos: életerő 22, támadó képesség 15, védettségi szint 16. Fegyverével 1-6 életerőpont veszteséget okoz.
+Ha legyőzted őket, lapozz a 255-re!
+Ha nem sikerült, lapozz a 22-re!
+
+=== 287 ===
+Odakúszol a szűk nyíláshoz, és megpróbálsz benézni. Semmi különöset nem látsz, csak sötétséget és az arcodba áramló meleget. Amikor megpróbálod egy kicsit kiszélesíteni a nyílást, mintha a föld indulna meg alattad. A mélybe zuhansz.
+Tegyél szerencsepróbát!
+Ha sikerült, lapozz az 52-re!
+Ha elhibáztad, lapozz a 272-re!
+
+=== 288 ===
+Fegyvered tovább lendül, és lesújtasz a sárkányra, aki megítélésed szerint semmiképpen sem lehet bébinek nevezni, de még nagyon fiatal. Küzdj meg vele!
+Jégsárkány: életerő 40, támadó képesség 15, védettségi szint 17. Támadásával 1-2, 1-2, 1-6 veszteséget okoz. Háromszor támad egy körben. Kétszer a karmaival és egyszer a harapásával. Az első körben jégcsóvát lehel feléd, ennek a vesztesége 3-18 életerőpontot.
+Ha legyőzted, lapozz a 204-re!
+Ha nem, lapozz a 30-ra!
+
+=== 289 ===
+Eléred a Kétfejűek völgyét, ahol azok a félelmetes óriások laknak, akiktől mindenki retteg a környéken. Hamarosan egy csapat óriásba botlasz, akik között a legtöbb egyfejű és egy díszes öltözetűt is látsz közöttük. Amikor találkoztok, bemutatkozol.
+– Én Fagytörő Huarr vagyok, az óriások uralkodója. Ki küldött, Jéglakó? – fordul feléd a díszes ruhás király.
+Miután felfeded a jöveteled célját, a király elmondja, hogy tudomása szerint valamilyen szertartást készít elő az a mágus, aki ide érkezett. Sajnos, hogy mifélét, nem tudja, de főpapja szerint kihatással van az ő népére és a ti népetekre is. Egy csontkürtöt ad át neked.
+– Ha ezt megfújod, akkor segítségedre sietünk. De csak akkor szólíts, ha már tudod, mit és miért kell megakadályozni!
+Ha a Szürke Baglyokhoz mégy, lapozz a 239-re!
+Ha már voltál a Baglyoknál, és most a Fekete Sólymokhoz indulsz, lapozz a 10-re!
+
+=== 290 ===
+Miközben kimenekülsz a helyiségből, hangokat hallasz magad mögül. A kék hajú nő kiáltja oda a férfinak, „nem hagyhatnak elmenekülni”.
+Ha inkább megállsz, mert nem akarod, hogy erőszakkal állítsanak meg, lapozz a 4-re!
+Ha tovább menekülsz, lapozz a 298-ra!
+
+=== 291 ===
+Miután beszámolsz a támadásról és megmutatod a madár csőrét, sokkal barátságosabban viselkednek veled. A törzs vezére elmondja, hogy nekik is különös természetfeletti lények támadásait kell visszaverniük az utóbbi időben. Nem sok mindent sikerült kideríteni, de az bizonyos, hogy egy kígyópap az, aki valamit keres itt a környéken. Bölcsen hallgatsz, s megjegyzed az információkat. Miután érdeklődsz a kígyópapok felől, a vezér elmondja, hogy szinte semmit sem tudnak róluk, de próbálkozz az óriásoknál vagy a Sólymoknál.
+Ha már voltál az óriásoknál, és most a sólymokhoz indulsz, lapozz a 10-re!
+Ha az óriásokhoz, lapozz a 142-re!
+
+=== 292 ===
+Amikor érdeklődsz, hogy merre találod a sámánt, elmondják, hogy szerencsédre az utóbbi napokban a faluban tartózkodik, mert általában a falu melletti Jégtoronyban él.
+Felkeresed a sámánt, aki gyanakodva fogad, s amikor megtudja, hogy a kígyómágus felől érdeklődsz, mintha harag csillogna a szemében.
+– Mit akarsz a kígyóembertől? – kérdezi. Szemét összehúzva várja válaszodat.
+Ha elmondod neki, hogy miket csinált a mágus a falutokkal, és számon akarod kérni, lapozz a 187-re!
+Ha barátodként tünteted fel, akivel feltétlenül beszélned kell, lapozz a 36-ra!
+
+=== 293 ===
+A medve megpróbál eltalálni, bár nem komolyak a szándékai. Láthatólag megpróbál inkább elkergetni, és ő is örülne annak, ha eltávolodnál. Néhány kisebb karcoláson kívül semmi bajod sem esik (veszítettél 2 életerőpontot).
+Sikerül kikerülnöd a medvét, és amikor elhagyod a kicsiny dombot, a túloldalt két kis medvebocsot látsz az egyik barlangban. Őket védelmezte az anyjuk. Már elhagyod a medvecsaládot, amikor egy hatalmas, négy méter magas óriás tűnik fel és egyenesen a medvék felé tart.
+Ha a medvék segítségére sietsz, lapozz a 252-re!
+Ha nem foglalkozol vele, mit akar, de mindenképpen beszélnél vele, lapozz a 152-re!
+
+=== 294 ===
+A kék hajú nő elmondja, hogy a Káosz világának leghatalmasabb varázslóinak a tanácstermére bukkantál rá, aminek soha nem szabad kiderülnie.
+– Most pedig várj a sarokban, ameddig döntünk a sorsod felől – közli veled.
+Ha vársz, lapozz a 156-ra!
+Ha nekik támadsz, lapozz a 15-re!
+
+=== 295 ===
+Elkerülöd őket, és elhagyod a tengerpartot. Hamarosan a tavat és a tengert összekötő folyón kelsz át. Segítségedre van ebben néhány hatalmas jégtömb, amely az évszaknak köszönhetően úszik lefelé a folyón. A túloldalt tovább haladva egy meglehetősen magas hegy felé tartasz, amelyen néhány barlangot pillantasz meg. Emlékeid szerint az óriások is valami hegyben laknak.
+Ha megnézed, lapozz a 25-re!
+Ha nem törődsz vele, és tovább mégy, lapozz a 94-re!
+
+=== 296 ===
+Elfogadod az ajánlatát, és a sámán belehelyezi a botba a zafírt, majd mágikus rajzolatokat ír a levegőbe, és elégedetten elmosolyodik.
+– Tehát hová kívánsz eljutni? – kérdezi. – Csak szólj, és én hallani foglak!
+Ha még nem voltál a baglyoknál vagy az óriásoknál, lapozz a 112-re!
+Ha már voltál, lapozz a 203-ra!
+
+=== 297 ===
+Megpróbálod leütni a mágust, de mielőtt megüthetnéd, kezének intésére, mintha csak gúzsba kötöznék a kezedet, egy láthatatlan energiafonál összeszorítja azokat. Ettől a kötéltől már nem szabadulhatsz meg ilyen könnyen.
+A varázsló kényelmesen helyet foglal veled szemben. Hosszú, fekete haja a vállára omlik és egy fejpánt fogja össze a homlokán. Arcát egy régi forradás csúfítja el, ami a szemétől az álláig húzódik.
+Ha nálad van a bot, melyből hiányzik a zafír, lapozz a 62-re!
+Ha nincs, lapozz a 201-re!
+
+=== 298 ===
+Megpróbálsz tovább menekülni, hátha sikerül egérutat nyerned. A vörös hajú férfi azonban egy hatalmas lángcsóvát fúj be a járatba, ami körbezár, s másodpercek alatt lángba borítja a testedet és a felszereléseidet. Még a csatabárdod is ég. Kínok között halsz meg. Kalandod véget ért!
+
+=== 299 ===
+Sikerül legyőznöd a sámánt, aki igen nehéz ellenfélnek bizonyult, hiszen csatabárdoddal nem tudtad rendesen megsebezni. Mintha csak egy energiafal védte volna. Miután legyőzted, szabaddá válik az út a zafírhoz, ami ott pihen a kis emelvényen.
+Ha átkutatod a sámánt, lapozz a 190-re!
+Ha a zafírt veszed el, lapozz a 114-re!
+
+=== 300 ===
+Előhúzod a kürtöt és a sípot, melyet az óriásoktól és a Baglyoktól kaptál, és megfújod azokat. Néhány pillanaton belül húsz óriás és harminc harcos áll melletted a Baglyok törzséből, akik rávetik magukat a Fókákra, akik elárulták a királyságot.
+Félórán belül győzelmet arattok, és az óriások királya, valamint a Baglyok főnöke is köszönetét fejezi ki neked és a törzsednek, örök hálájuk jeléül téged tekintenek ezek után a Rókák fejének, mert mint megtudod, azóta meghalt a törzsetek vezetője.
+Gratulálunk, teljesítetted a küldetésedet, s így megmentetted a törzsedet. Sőt még más törzsek életét is!
