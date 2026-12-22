@@ -170,6 +170,19 @@
       "description": "A király a Yvorl nevű varázskarddal Mytherónba teleportál, hogy levadássza Aspis kígyómágust. Egy idegen világban, ahol sárkányok, emlékfalók és elátkozott lovagok várnak rád, neked kell megtalálnod őt."
     },
     {
+      "id": "kinok-kinja",
+      "title": "Kínok Kínja",
+      "author": "William McGregor",
+      "year": 2002,
+      "series": "Harcos Képzelet",
+      "volume": 46,
+      "cover": "/books/kinok-kinja/images/cover.jpg",
+      "images": "/books/kinok-kinja/images",
+      "sections": "/books/kinok-kinja/sections.json",
+      "rules": "/books/kinok-kinja/rules.json",
+      "description": "Druida tanoncként kiszabadítottad társadat a fekete lovag fogságából, aki most bosszút esküdött. Hogy szembeszállhass vele, a Jidor-szigetekre hajózol Le Fleuer legendás kardjáért — de már a kikötőben orgyilkosok, vérfarkasok és sötét tündék várnak rád."
+    },
+    {
       "id": "kristalykoponya",
       "title": "Kristálykoponya",
       "author": "Alex R. Wermin",
