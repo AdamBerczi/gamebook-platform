@@ -1894,3 +1894,54 @@ body {
 .book-card.completed .book-card-actions { filter: none; opacity: 1; }
 .saveload-note { color: var(--text-muted, #aaa); font-size: .85rem; margin-bottom: .6rem; }
 .combatant-notes { font-size: .75rem; opacity: .8; font-style: italic; margin-top: .15rem; }
+
+/* ── DM mode (reader + kids sitting opposite) ── */
+.dm-flip { display: none; }
+body.dm-mode .dm-flip {
+  display: block; position: fixed; right: 10px; top: 10px; z-index: 9999;
+  padding: .7rem 1rem; font: 600 1rem/1 inherit; color: #f4e6c4; background: rgba(30,24,16,.92);
+  border: 1px solid #8a6d3b; border-radius: 10px; cursor: pointer; touch-action: manipulation;
+}
+body.dm-mode .dm-flip[aria-pressed="true"] { background: #6b4a1e; }
+body.dm-flipped { transform: rotate(180deg); transform-origin: center center; height: 100dvh; width: 100%; overflow: hidden; }
+.dm-choice { display: block; width: 100%; margin: .4rem 0; padding: .9rem 1rem; }
+.dm-choice-note { margin: 0 0 .8rem; opacity: .8; font-size: .9rem; }
+.dm-choose { z-index: 10000; }
+
+/* ── DM mode dice pad (the DM taps in the kids' real dice) ── */
+.dice-pad-overlay {
+  position: fixed; inset: 0; z-index: 10001; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(0, 0, 0, .6);
+}
+.dice-pad {
+  width: min(100%, 560px); box-sizing: border-box; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  background: #1c1710; color: #f4e6c4; border: 1px solid #8a6d3b; border-radius: 14px 14px 0 0;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, .6);
+}
+@media (min-height: 700px) and (min-width: 600px) {
+  .dice-pad-overlay { align-items: center; }
+  .dice-pad { border-radius: 14px; }
+}
+.dice-pad-title { font: 600 1.35rem/1.2 'Cinzel', serif; text-align: center; }
+.dice-pad-sub { text-align: center; opacity: .75; margin: .2rem 0 .8rem; }
+.dice-pad-slots { display: flex; justify-content: center; align-items: center; gap: .5rem; flex-wrap: wrap; min-height: 3.4rem; margin-bottom: .9rem; }
+.dice-slot {
+  width: 3.2rem; height: 3.2rem; display: flex; align-items: center; justify-content: center;
+  font: 700 1.6rem/1 inherit; border: 2px dashed #6b5a38; border-radius: 10px; background: #120f0a;
+}
+.dice-slot.next { border-color: #e0b95a; }
+.dice-slot.filled { border-style: solid; border-color: #b8934a; background: #2b2217; }
+.dice-total { font: 600 1.3rem/1 inherit; margin-left: .4rem; opacity: .9; }
+.dice-pad-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr)); gap: .5rem; margin-bottom: .9rem; }
+.dice-key {
+  min-height: 4rem; font: 700 1.7rem/1 inherit; color: #f4e6c4; background: #3a2d1b;
+  border: 1px solid #8a6d3b; border-radius: 12px; touch-action: manipulation; cursor: pointer;
+}
+.dice-key:active:not(:disabled) { background: #6b4a1e; }
+.dice-key:disabled { opacity: .35; }
+.dice-num { min-height: 4rem; font-size: 1.5rem; text-align: center; border-radius: 12px; }
+.dice-pad-actions { display: flex; gap: .5rem; }
+.dice-pad-actions button { flex: 1; min-height: 3.2rem; font-size: 1.05rem; }
+.dice-pad-actions [data-act=ok] { flex: 1.4; }
+.dice-pad-overlay .dice-key { background: #3a2d1b none; box-shadow: none; text-shadow: none; }
+.dice-pad-overlay .dice-key:active:not(:disabled) { background: #6b4a1e none; }
