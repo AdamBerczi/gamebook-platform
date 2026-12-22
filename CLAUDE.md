@@ -306,6 +306,11 @@ PDF, raw pages, OCR text are **gitignored** (copyright + regeneratable).
 ### Equipment slots
 - Slots: weapon, shield, armor, helmet, ring, amulet (doll on the inventory screen). Most book data has no `slot`: `inferItemSlot` derives it from the item name (`SLOT_NAME_RULES`); old saves are migrated on load (`migrateItemSlots`). The item panel's Felszerel / Lerak button equips and unequips. Combat attack button shows the equipped weapon's name; the HUD bottom bar has no combat Kard / Varázslat buttons.
 
+### Quickbar, DM mode, visited choices (Dec 22)
+- The bottom-bar belt holds potions and rations (inventory order, 4 slots, no numerals / hotkeys); one tap uses the item through its panel button, or opens the inventory on it when it cannot be used now. The numerals were removed from `hud_art.py` and from the realism art (`d2r-realism.js belt()`).
+- The old single-DM mode (kids roll every die, DM types them in) is no longer offered in the "Hogyan játszotok?" dialog; solo and 1-3 hero party remain. The engine path stays, so an old save with `dm: true` still loads and plays in that mode.
+- The "Látogatott utak" switch is gone; visited choices are always marked.
+
 ### Spellbook viewer
 - Sidebar button opens modal with Támadó / Védő tabs
 - Each spell shows: name, VE cost (badge), damage, full description

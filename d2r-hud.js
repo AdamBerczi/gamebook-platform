@@ -65,7 +65,6 @@
       <section class="d2-inv" role="dialog" aria-modal="true" aria-labelledby="d2-inv-title">
         <header class="d2-inv-head">
           <h2 id="d2-inv-title">Leltár</h2>
-          <button type="button" class="sidebar-action-btn" id="btn-visited-mode" aria-pressed="true">Látogatott utak</button>
           <button type="button" class="d2-close" id="d2-inv-close" aria-label="Bezárás">×</button>
         </header>
         <div class="d2-inv-body">
@@ -92,11 +91,6 @@
     if (list) $('d2-bag-grid').append(list);
     if (panel) $('d2-tip').append(panel);
 
-    updateVisitedModeButton();
-    $('btn-visited-mode').addEventListener('click', () => {
-      (window.familyStorage || localStorage).setItem('hk_mark_visited', visitedModeOn() ? '0' : '1');
-      updateVisitedModeButton();
-    });
     $('d2-inv-close').addEventListener('click', closeInventory);
     invOverlay.addEventListener('click', e => { if (e.target === invOverlay) closeInventory(); });
     invOverlay.addEventListener('keydown', e => { if (e.key === 'Escape') closeInventory(); });
@@ -117,8 +111,19 @@
     if (id === 'luck') return;
     if (id.startsWith('belt')) {
       const idx = Number(el.dataset.itemIndex);
-      if (Number.isInteger(idx)) { openInventory(); selectItem(idx); }
+      if (Number.isInteger(idx)) useBeltItem(idx);
     }
+  }
+
+  // Quickbar: one tap drinks the potion / eats the ration through the item's own panel button.
+  // If the item cannot be used right now (full life, speed potion outside a fight) the inventory opens on it instead.
+  function useBeltItem(idx) {
+    const btn = document.querySelector(`#inventory-list button[data-item-index="${idx}"]`);
+    if (!btn) return;
+    if (btn.getAttribute('aria-expanded') !== 'true') btn.click();
+    const use = $('hud-item-panel')?.querySelector('.item-panel-btn:not(:disabled)');
+    if (use) { use.click(); return; }
+    openInventory(); selectItem(idx);
   }
 
   function openInventory() {
@@ -233,8 +238,8 @@
 
   function updateBelt() {
     const c = ch();
-    const potions = [];
-    (c.inventory || []).forEach((item, idx) => { if (itemType(item) === 'potion') potions.push({ item, idx }); });
+    const potions = [];   // quickbar: potions and rations, in inventory order
+    (c.inventory || []).forEach((item, idx) => { if (['potion', 'food'].includes(itemType(item))) potions.push({ item, idx }); });
     for (const view of ['d', 'm']) {
       for (let i = 0; i < 4; i++) {
         const el = hud.querySelector(`.d2-view-${view} [data-hot="belt${i}"]`);
@@ -245,16 +250,19 @@
         el.dataset.key = key;
         if (!p) {
           el.innerHTML = ''; delete el.dataset.itemIndex; el.classList.add('d2-empty');
-          el.title = `Öv ${i + 1}`; el.setAttribute('aria-label', `Öv ${i + 1}: üres`);
+          el.title = `Gyorssáv ${i + 1}`; el.setAttribute('aria-label', `Gyorssáv ${i + 1}: üres`);
           continue;
         }
         el.classList.remove('d2-empty');
         el.dataset.itemIndex = p.idx;
+        const ration = itemType(p.item) === 'food';
         const blue = /gyorsító|varázs/i.test(p.item.name);
-        el.innerHTML = `<svg class="d2-potion ${blue ? 'is-blue' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5v2h-1v4.2l4.6 6.6A3.4 3.4 0 0 1 15.3 21H8.7a3.4 3.4 0 0 1-2.8-5.2L10.5 9.2V5h-1z"/><path class="liq" d="M7 15.5h10l.9 1.3A2.3 2.3 0 0 1 15.9 20H8.1a2.3 2.3 0 0 1-2-3.2z"/></svg>`
+        el.innerHTML = (ration
+          ? `<svg class="d2-potion d2-ration" viewBox="0 0 24 24" aria-hidden="true"><path d="${ITEM_PATHS.food || ''}"/></svg>`
+          : `<svg class="d2-potion ${blue ? 'is-blue' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5v2h-1v4.2l4.6 6.6A3.4 3.4 0 0 1 15.3 21H8.7a3.4 3.4 0 0 1-2.8-5.2L10.5 9.2V5h-1z"/><path class="liq" d="M7 15.5h10l.9 1.3A2.3 2.3 0 0 1 15.9 20H8.1a2.3 2.3 0 0 1-2-3.2z"/></svg>`)
           + (p.item.qty > 1 ? `<span class="d2-qty">${p.item.qty}</span>` : '');
         const label = p.item.name + (p.item.qty > 1 ? ` ×${p.item.qty}` : '');
-        el.title = label; el.setAttribute('aria-label', `Öv ${i + 1}: ${label}`);
+        el.title = label; el.setAttribute('aria-label', `Gyorssáv ${i + 1}: ${label}`);
       }
     }
   }
