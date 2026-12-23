@@ -1,5 +1,5 @@
 // Private family library. All requests pass through here before ASSETS.
-import {enabled,hasCorvusCookie,resolveCorvus,routeCorvus,corvusLogout} from './corvus-link.mjs';
+import {enabled,hasCorvusCookie,resolveCorvus,routeCorvus,corvusLogout,CORVUS_ONLY_PASSWORD} from './corvus-link.mjs';
 const enc = new TextEncoder();
 const out = (data, status=200, extra={}) => new Response(JSON.stringify(data), {status, headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff",...extra}});
 const fail = (code,status=400) => out({error:code},status);
@@ -34,7 +34,7 @@ async function limit(db,key,max){
 }
 async function user(req,db){
  const token=tokenOf(req);if(!token||!/^[a-f0-9]{64}$/.test(token))return null;
- return db.prepare("SELECT u.id,u.username,u.role FROM sessions s JOIN users u ON s.user_id=u.id WHERE s.token_hash=? AND s.expires>? AND u.disabled=0").bind(await hash(token),now()).first();
+ return db.prepare("SELECT u.id,u.username,u.role FROM sessions s JOIN users u ON s.user_id=u.id WHERE s.token_hash=? AND s.expires>? AND u.disabled=0 AND u.password_hash<>?").bind(await hash(token),now(),CORVUS_ONLY_PASSWORD).first();
 }
 async function session(db,u){
  const token=random(),ttl=60*60*24*14;
@@ -115,7 +115,7 @@ async function route(req,env){
      if(p==="/api/login"){
        const u=await db.prepare("SELECT * FROM users WHERE username=? AND disabled=0").bind(username).first();
        const computed=await derive(b.password,u?.salt||"invalid-user-salt",env.FAMILY_PEPPER);
-       if(!u||!equal(computed,u.password_hash))return fail("credentials",401);
+       if(!u||u.password_hash===CORVUS_ONLY_PASSWORD||!equal(computed,u.password_hash))return fail("credentials",401);
        return session(db,u);
      }
      if(typeof b.code!=="string"||!/^[a-f0-9]{64}$/.test(b.code))return fail("invite",403);

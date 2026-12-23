@@ -88,3 +88,55 @@ assert.match(await (await req('/signed-out?global=unconfirmed')).text(),/could n
 assert.equal((await req('/api/progress',{headers:{cookie:second.session}})).status,401);
 assert.deepEqual(await (await old('/api/progress',{headers:{cookie:A}})).json(),{account:'local-a',revision:7,data:progress});
 console.log('PASS Corvus-only custom host, old fallback, provisioning, auth, progress and terminal logout');
+
+// New profiles: only explicit member entitlement + live broker verification, no legacy inference.
+const countUsers=()=>sqlite.prepare('SELECT count(*) n FROM users').get().n;
+const countMaps=()=>sqlite.prepare('SELECT count(*) n FROM corvus_identity_map').get().n;
+const usersBefore=countUsers(),mapsBefore=countMaps();
+assert.equal((await callback(await start(),'portal-only-member','member',['portal'])).r.status,403);
+assert.equal((await callback(await start(),'another-owner','owner')).r.status,403);
+assert.equal(countUsers(),usersBefore);assert.equal(countMaps(),mapsBefore);
+const simultaneous=await Promise.all([start(),start(),start()].map(async f=>callback(await f,'fresh-member-a','member')));
+assert(simultaneous.every(x=>x.r.status===303&&x.session));
+const memberA=await (await api('/api/me',simultaneous[0].session)).json();
+assert.equal(memberA.role,'member');assert.notEqual(memberA.id,'local-a');assert.notEqual(memberA.id,'local-b');
+assert.equal(countUsers(),usersBefore+1);assert.equal(countMaps(),mapsBefore+1);
+for(const s of simultaneous)assert.equal((await (await api('/api/me',s.session)).json()).id,memberA.id);
+const freshB=await callback(await start(),'fresh-member-b','member');
+assert.equal(freshB.r.status,303);const memberB=await (await api('/api/me',freshB.session)).json();
+assert.notEqual(memberA.id,memberB.id);
+assert.deepEqual(await read(simultaneous[0].session),{account:memberA.id,revision:0,data:{}});
+assert.deepEqual(await read(freshB.session),{account:memberB.id,revision:0,data:{}});
+const aData={hk_completed:['synthetic-a-book']};
+const bData={hk_completed:['synthetic-b-book']};
+assert.equal((await api('/api/progress',simultaneous[0].session,'PUT',{account:memberB.id,revision:0,data:aData})).status,409);
+assert.equal((await api('/api/progress',simultaneous[0].session,'PUT',{account:memberA.id,revision:0,data:aData})).status,200);
+assert.equal((await api('/api/progress',freshB.session,'PUT',{account:memberB.id,revision:0,data:bData})).status,200);
+assert.deepEqual(await read(simultaneous[1].session),{account:memberA.id,revision:1,data:aData});
+assert.deepEqual(await read(freshB.session),{account:memberB.id,revision:1,data:bData});
+assert.equal((await api('/api/members',freshB.session)).status,403);
+assert.equal((await req('/books/private.json',{headers:{cookie:simultaneous[0].session}})).status,200);
+const oldOrigin='https://gamebook-platform.adam-berczi.workers.dev';
+const login=await old('/api/login',{method:'POST',headers:{origin:oldOrigin,'content-type':'application/json'},body:JSON.stringify({username:memberA.username,password:'!corvus-sso-only:v1'})});
+assert.equal(login.status,401);
+const fabricated=rand(); // Even a manually injected legacy session cannot authorize SSO-only profile.
+const legacyMember=randomBytes(32).toString('hex');sqlite.prepare('INSERT INTO sessions VALUES(?,?,?)').run(sha(legacyMember),memberA.id,Math.floor(Date.now()/1000)+3600);
+assert.equal((await old('/api/progress',{headers:{cookie:L(legacyMember)}})).status,401);
+assert.deepEqual(await (await old('/api/progress',{headers:{cookie:A}})).json(),{account:'local-a',revision:7,data:progress});
+assert.equal((await old('/api/progress',{headers:{cookie:B}})).status,200);
+const beforeFailure=countUsers(),beforeFailureMaps=countMaps();
+sqlite.exec("CREATE TRIGGER synthetic_failure BEFORE INSERT ON corvus_identity_map WHEN NEW.corvus_user_id='rollback-member' BEGIN SELECT RAISE(ABORT,'synthetic mapping failure'); END;");
+assert.equal((await callback(await start(),'rollback-member','member')).r.status,403);
+assert.equal(countUsers(),beforeFailure,'failed mapping leaves no orphan profile');assert.equal(countMaps(),beforeFailureMaps);
+sqlite.exec('DROP TRIGGER synthetic_failure');
+sqlite.prepare('UPDATE users SET disabled=1 WHERE id=?').run(memberA.id);
+assert.equal((await callback(await start(),'fresh-member-a','member')).r.status,403);
+assert.equal(countUsers(),beforeFailure,'disabled map does not re-provision');
+assert.equal((await api('/api/progress',simultaneous[0].session)).status,401);
+assert.equal((await req('/books/private.json',{headers:{cookie:simultaneous[0].session}})).status,401);
+for(const [ref,r] of sessions){if(r.user_id==='fresh-member-b')sessions.delete(ref);}
+assert.equal((await api('/api/progress',freshB.session)).status,401);
+assert.equal((await req('/books/private.json',{headers:{cookie:freshB.session}})).status,401);
+assert.equal((await callback(await start(),'central-a','member')).r.status,403,'role mismatch never replaces owner map');
+assert.equal(countUsers(),beforeFailure);
+console.log('PASS entitled fresh members, concurrent callbacks, transaction rollback, isolation, legacy password rejection and revocation');

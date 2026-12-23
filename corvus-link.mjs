@@ -1,4 +1,5 @@
-// Corvus OAuth for the dedicated Gamebook host. Existing identity mappings are read-only here.
+// Corvus OAuth for the dedicated Gamebook host. Existing identity mappings are never reassigned.
+export const CORVUS_ONLY_PASSWORD='!corvus-sso-only:v1';
 const enc=new TextEncoder(),now=()=>Math.floor(Date.now()/1000);
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const random=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
@@ -43,6 +44,21 @@ export const hasCorvusCookie=(req,env)=>enabled(env)&&has(req,SESSION);
 async function broker(env,path,b){const r=await env.AUTH.fetch('https://corvus-auth.internal/internal/'+path,{method:'POST',headers:{authorization:'Bearer '+env.AUTH_APP_SECRET,'content-type':'application/json'},body:JSON.stringify({app:'gamebook',...b})});if(r.status===401||r.status===403)return null;if(!r.ok)throw Error('broker');return r.json();}
 function valid(r){return r&&typeof r.user_id==='string'&&r.user_id.length>0&&r.user_id.length<=128&&['owner','member'].includes(r.role)&&opaque(r.session)&&Number.isSafeInteger(r.expires_at)&&r.expires_at>now()&&Array.isArray(r.entitlements)&&r.entitlements.includes('gamebook');}
 async function mapped(db,r){if(!valid(r))return null;return db.prepare('SELECT u.id,u.username,u.role FROM corvus_identity_map m JOIN users u ON u.id=m.user_id WHERE m.corvus_user_id=? AND u.disabled=0 AND u.role=?').bind(r.user_id,r.role).first();}
+// D1 batch is atomic: the first fresh member insert and mapping succeed together or roll back.
+// Never look up users by email, username or client input. Existing mappings, including
+// disabled or role-mismatched ones, must not create replacement accounts.
+async function provisionFreshMember(db,r){
+ if(!valid(r)||r.role!=='member')return null;
+ const id=crypto.randomUUID(),username='corvus-'+id.replace(/-/g,'').slice(0,24),created=now();
+ try{
+  await db.batch([
+   db.prepare("INSERT INTO users(id,username,salt,password_hash,role,created_at) SELECT ?,?,?,?,'member',? WHERE NOT EXISTS(SELECT 1 FROM corvus_identity_map WHERE corvus_user_id=?)").bind(id,username,random(),CORVUS_ONLY_PASSWORD,created,r.user_id),
+   db.prepare("INSERT INTO corvus_identity_map(corvus_user_id,user_id,linked_at) SELECT ?,id,? FROM users WHERE id=? AND password_hash=? AND role='member' AND disabled=0 AND NOT EXISTS(SELECT 1 FROM corvus_identity_map WHERE corvus_user_id=?)").bind(r.user_id,created,id,CORVUS_ONLY_PASSWORD,r.user_id)
+  ]);
+ }catch{ // A constraint collision or failed batch rolls back; a concurrent winner may exist.
+ }
+ return mapped(db,r);
+}
 async function live(env,ref,expectedId){const r=await broker(env,'introspect',{session:ref});return valid(r)&&r.session===ref&&r.user_id===expectedId?r:null;}
 async function mint(req,env,r,u){const ttl=Math.min(86400,r.expires_at-now());if(ttl<=0)return error(403,'expired');
  const token=random(),old=get(req,SESSION);if(opaque(old))await env.FAMILY_DB.prepare('DELETE FROM corvus_sso_sessions WHERE token_hash=?').bind(await hash(old)).run();
@@ -91,7 +107,13 @@ export async function routeCorvus(req,env){
   // or replayed authenticated flow cannot reach broker exchange.
   if(!flow)return html('<h1>Sign-in request expired or invalid</h1><p>Start a new Corvus sign-in.</p><a href="/login">Return to sign-in</a>',403);
   const r=await broker(env,'exchange',{code,redirect_uri:env.CORVUS_APP_ORIGIN+'/auth/corvus/callback',code_verifier:flow.verifier});if(!valid(r))return html('<h1>Corvus sign-in was not completed</h1><a href="/login">Return to sign-in</a>',403,[cookie(FLOW,'',0)]);
-  {const u=await mapped(db,r);if(!u)return html('<h1>Gamebook access is not provisioned</h1><p>Your Corvus sign-in succeeded, but this account has not been provisioned for Gamebook.</p><a href="https://corvuslabs.hu/signed-out">Return to Corvus</a>',403,[cookie(FLOW,'',0)]);return mint(req,env,r,u);}
+  {let u=await mapped(db,r);
+   if(!u&&r.role==='member'){
+    // Confirm explicit entitlement and member role again immediately before provisioning.
+    const current=await live(env,r.session,r.user_id);
+    if(current?.role==='member')u=await provisionFreshMember(db,current);
+   }
+   if(!u)return html('<h1>Gamebook access is not provisioned</h1><p>Your Corvus sign-in succeeded, but this account has not been provisioned for Gamebook.</p><a href="https://corvuslabs.hu/signed-out">Return to Corvus</a>',403,[cookie(FLOW,'',0)]);return mint(req,env,r,u);}
  }
  return error(404,'not_found');
 }
