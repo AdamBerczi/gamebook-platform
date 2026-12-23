@@ -58,6 +58,17 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
  await page.goto(base+'/login');await page.locator('[name=username]').fill('owner');await page.locator('[name=password]').fill('long-test-password');await page.locator('#submit').click();await page.waitForURL('**/game.html');await page.waitForSelector('#book-grid [data-book-id]');assert.equal(await page.locator('#family-status').textContent(),'Felhő csatlakoztatva');assert.equal(await page.locator('[data-book-id="a-demon-szeme"] [data-continue]').isVisible(),true);assert.equal(await page.locator('[data-book-id="a-demon-szeme"] .book-card-done').isVisible(),true);
  await page.getByRole('button',{name:'Kijelentkezés'}).click();await page.waitForURL('**/login');await page.locator('[name=username]').fill('family');await page.locator('[name=password]').fill('family-test-password');await page.locator('#submit').click();await page.waitForURL('**/game.html');await page.waitForSelector('#book-grid [data-book-id]');assert.equal(await page.locator('[data-book-id="a-demon-szeme"] [data-continue]').isVisible(),false);assert.equal(await page.locator('[data-book-id="megmergezve"] .book-card-done').isVisible(),true);assert.deepEqual(errors,[]);
  console.log('Mobile browser: real login, owner save visible, shared-device switch, separate member completion PASS');
+ // Simulate server-confirmed local sign-out while the upstream broker remains unreachable.
+ const sibling=await context.newPage();await sibling.goto(base+'/game.html');await sibling.waitForSelector('#book-grid [data-book-id]');
+ await page.route('**/api/logout',async route=>{
+   const local=await route.fetch();assert.equal(local.status(),200);
+   await route.fulfill({response:local,json:{ok:true,local_logout:true,global_logout:'unconfirmed'}});
+ });
+ await page.getByRole('button',{name:'Kijelentkezés'}).click();
+ await Promise.all([page.waitForURL('**/login?logout=global-unconfirmed'),sibling.waitForURL('**/login?logout=global-unconfirmed')]);
+ for(const tab of [page,sibling]){assert.match(await tab.locator('#msg').textContent(),/globális kijelentkezése nem igazolt/);assert.equal(await tab.locator('#book-grid').count(),0);}
+ const logoutCheck=await context.request.get(base+'/api/progress');assert.equal(logoutCheck.status(),401);
+ console.log('Browser partial broker logout: local session cleared, warning on both tabs, no game remains PASS');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exit(1)});
 
