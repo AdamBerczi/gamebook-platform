@@ -68,7 +68,7 @@
    button("Kijelentkezés",async()=>{
      if(pending&&!blocked)await flush();
      if(pending&&!confirm("A mentés még nincs a felhőben. A helyi tartalék megmarad. Kijelentkezel?"))return;
-     try{const r=await call("/api/logout","POST",{account:me.id});if(!r.ok&&r.status!==401)throw Error();const j=r.ok?await r.json():{};const globalUnconfirmed=j.local_logout===true&&j.global_logout==="unconfirmed";channel?.postMessage({kind:"logout",account:me.id,globalUnconfirmed});location.replace(globalUnconfirmed?"/login?logout=global-unconfirmed":"/login");}catch{notice("A kijelentkezés nem sikerült.",true);}
+     try{const r=await call("/api/logout","POST",{account:me.id});if(!r.ok&&r.status!==401)throw Error();const j=r.ok?await r.json():{};const globalUnconfirmed=location.origin==="https://gamebook.corvuslabs.hu"&&j.global_logout!=="confirmed";channel?.postMessage({kind:"logout",account:me.id,globalUnconfirmed});location.replace(signOutDestination(globalUnconfirmed));}catch{notice("A kijelentkezés nem sikerült.",true);}
    });
    header.after(bar);
    const toast=document.createElement("div");toast.id="family-sync-toast";toast.hidden=true;toast.style.cssText="position:fixed;z-index:500;top:8px;right:8px;max-width:min(280px,80vw);padding:10px;background:#1a110e;border:1px solid #9a603d;color:#e9cfb3;font-size:13px;pointer-events:none";document.body.append(toast);
@@ -83,7 +83,7 @@
      if(result.account!==me.id)throw Error("account");revision=result.revision;data=result.data;ready=true;
      const remaining=journals();
      if(remaining.length) notice("Korábbi helyi tartalék elérhető.");
-     channel?.addEventListener("message",e=>{if(e.data?.kind==="logout"&&e.data.account===me.id){if(pending)persist();blocked=true;pending=false;location.replace(e.data.globalUnconfirmed===true?"/login?logout=global-unconfirmed":"/login");}});
+     channel?.addEventListener("message",e=>{if(e.data?.kind==="logout"&&e.data.account===me.id){if(pending)persist();blocked=true;pending=false;location.replace(signOutDestination(e.data.globalUnconfirmed===true));}});
      panel();if(blocked)notice("Ütköző helyi mentés. Exportáld; a felhőben tárolt változat nem módosult.",true);else if(pending)void flush();else notice(remaining.length?"Felhő csatlakoztatva · helyi tartalék elérhető":"Felhő csatlakoztatva");
      addEventListener("online",()=>{if(pending&&!blocked)void flush();});
      addEventListener("beforeunload",e=>{if(pending){e.preventDefault();e.returnValue="";}});
@@ -92,3 +92,8 @@
  };
 })();
 
+
+function signOutDestination(unconfirmed){
+  if(location.origin!=="https://gamebook.corvuslabs.hu")return "/login";
+  return unconfirmed ? "/signed-out?global=unconfirmed" : "https://corvuslabs.hu/signed-out";
+}

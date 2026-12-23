@@ -66,19 +66,33 @@ async function ownerAccess(req,env){
   }catch{return false;}
 }
 
-async function activeUser(req,env){return hasCorvusCookie(req,env)?resolveCorvus(req,env):user(req,env.FAMILY_DB);}
+const corvusOnly=url=>url.origin==="https://gamebook.corvuslabs.hu";
+async function activeUser(req,env){return corvusOnly(new URL(req.url))?resolveCorvus(req,env):user(req,env.FAMILY_DB);}
 async function route(req,env){
  const url=new URL(req.url),p=url.pathname,db=env.FAMILY_DB;
  if(!db||typeof env.FAMILY_PEPPER!=="string"||env.FAMILY_PEPPER.length<32)return fail("unavailable",503);
+ const central=corvusOnly(url);
+ if(central&&!enabled(env))return fail("unavailable",503);
+ if(central&&["/signed-out","/signed-out/"].includes(p)&&["GET","HEAD"].includes(req.method)){
+   if(url.searchParams.get("global")==="unconfirmed")return secured(new Response(req.method==="HEAD"?null:"<!doctype html><meta charset=utf-8><title>Gamebook signed out</title><p>You signed out of Gamebook, but Corvus sign-out could not be confirmed. Other Corvus apps may still be signed in.</p><a href=\"https://corvuslabs.hu/signed-out\">Continue to Corvus</a>",{headers:{"content-type":"text/html; charset=utf-8","content-security-policy":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"}}));
+   return new Response(null,{status:303,headers:{location:"https://corvuslabs.hu/signed-out","cache-control":"no-store"}});
+ }
  if(p.startsWith("/auth/corvus/"))return routeCorvus(req,env);
+ if(central&&["/","/login","/login/","/family-login","/family-login.html","/game","/game.html","/index.html"].includes(p)&&["GET","HEAD"].includes(req.method)){
+   const u=await activeUser(req,env);
+   if(!u)return new Response(null,{status:303,headers:{location:"/auth/corvus/start","cache-control":"no-store"}});
+   if(["/login","/login/","/family-login","/family-login.html"].includes(p))return new Response(null,{status:303,headers:{location:"/","cache-control":"no-store"}});
+   return secured(await env.ASSETS.fetch(req));
+ }
  if(p==="/login"&&["GET","HEAD"].includes(req.method)){
    const r=await env.ASSETS.fetch(new Request(new URL("/family-login.html",url),req));return secured(r);
  }
  if(p.startsWith("/api/")){
    if(!["GET","POST","PUT"].includes(req.method))return fail("method",405);
    if(req.method!=="GET"&&req.headers.get("origin")!==url.origin)return fail("origin",403);
-   if(hasCorvusCookie(req,env)&&["/api/owner-setup","/api/login","/api/enroll"].includes(p))return fail("logout_required",409);
-   if(hasCorvusCookie(req,env)&&p==="/api/logout"&&req.method==="POST"){let b;try{b=await body(req,4096);}catch{return fail("invalid");}return corvusLogout(req,env,b);}
+   if(central&&["/api/owner-setup","/api/login","/api/enroll","/api/invites"].includes(p))return fail("not_found",404);
+   if(central&&p==="/api/logout"&&req.method==="POST"){
+     if(!hasCorvusCookie(req,env))return fail("auth",401);let b;try{b=await body(req,4096);}catch{return fail("invalid");}return corvusLogout(req,env,b);}
    if(p==="/api/owner-setup"){
      if(await db.prepare("SELECT 1 FROM users WHERE role='owner'").bind().first())return fail("not_found",404);
      if(!await ownerAccess(req,env))return fail("forbidden",403);
