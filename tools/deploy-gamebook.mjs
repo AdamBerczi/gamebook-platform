@@ -52,7 +52,8 @@ function validateSchema(rows){
 function verifySchema(){
   const names=[...expectedSchema().keys()].map(n=>"'"+n+"'").join(',');
   const q="SELECT name,type,sql FROM sqlite_master WHERE name IN ("+names+")";
-  const result=JSON.parse(wrangler(['d1','execute','gamebook-family-auth','--remote','--command',q,'--json']));
+  const queryArg=process.platform==='win32'?'"'+q+'"':q; // fixed reviewed SQL must remain one argument through cmd.exe
+  const result=JSON.parse(wrangler(['d1','execute','gamebook-family-auth','--remote','--command',queryArg,'--json']));
   if(!Array.isArray(result)||result.length!==1||result[0].success!==true)throw Error('Refusing deployment: Corvus schema read failed');
   validateSchema(result[0].results);
 }
