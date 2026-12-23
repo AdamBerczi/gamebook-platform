@@ -18,3 +18,10 @@ database_id = "939f10b0-798f-4ae1-be7c-273ebc62ccc8"
 
 [secrets]
 required = ["ACCESS_AUD", "ACCESS_TEAM", "FAMILY_PEPPER", "OWNER_EMAIL"]
+
+# Corvus linking disabled until authenticated migration and security cutover approval.
+[vars]
+CORVUS_ENABLED = "0"
+CORVUS_APP_ORIGIN = "https://gamebook.corvuslabs.hu"
+CORVUS_AUTH_ORIGIN = "https://auth.corvuslabs.hu"
+# Do not configure production AUTH service or AUTH_APP_SECRET before approval.

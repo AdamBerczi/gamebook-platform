@@ -1,4 +1,5 @@
 // Private family library. All requests pass through here before ASSETS.
+import {enabled,hasCorvusCookie,resolveCorvus,routeCorvus,corvusLogout} from './corvus-link.mjs';
 const enc = new TextEncoder();
 const out = (data, status=200, extra={}) => new Response(JSON.stringify(data), {status, headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff",...extra}});
 const fail = (code,status=400) => out({error:code},status);
@@ -65,15 +66,19 @@ async function ownerAccess(req,env){
   }catch{return false;}
 }
 
+async function activeUser(req,env){return hasCorvusCookie(req,env)?resolveCorvus(req,env):user(req,env.FAMILY_DB);}
 async function route(req,env){
  const url=new URL(req.url),p=url.pathname,db=env.FAMILY_DB;
  if(!db||typeof env.FAMILY_PEPPER!=="string"||env.FAMILY_PEPPER.length<32)return fail("unavailable",503);
+ if(p.startsWith("/auth/corvus/"))return routeCorvus(req,env);
  if(p==="/login"&&["GET","HEAD"].includes(req.method)){
    const r=await env.ASSETS.fetch(new Request(new URL("/family-login.html",url),req));return secured(r);
  }
  if(p.startsWith("/api/")){
    if(!["GET","POST","PUT"].includes(req.method))return fail("method",405);
    if(req.method!=="GET"&&req.headers.get("origin")!==url.origin)return fail("origin",403);
+   if(hasCorvusCookie(req,env)&&["/api/owner-setup","/api/login","/api/enroll"].includes(p))return fail("logout_required",409);
+   if(hasCorvusCookie(req,env)&&p==="/api/logout"&&req.method==="POST"){let b;try{b=await body(req,4096);}catch{return fail("invalid");}return corvusLogout(req,env,b);}
    if(p==="/api/owner-setup"){
      if(await db.prepare("SELECT 1 FROM users WHERE role='owner'").bind().first())return fail("not_found",404);
      if(!await ownerAccess(req,env))return fail("forbidden",403);
@@ -112,7 +117,7 @@ async function route(req,env){
      }catch{return fail("invite",403);}
      return session(db,{id,username,role:invite.role});
    }
-   const u=await user(req,db);if(!u)return fail("auth",401);
+   const u=await activeUser(req,env);if(!u)return fail("auth",401);
    if(p==="/api/me"&&req.method==="GET")return out(u);
    if(p==="/api/logout"&&req.method==="POST"){
       let b;try{b=await body(req,4096);}catch{return fail("invalid");}if(b.account!==u.id)return fail("account_changed",409);
@@ -139,10 +144,12 @@ async function route(req,env){
      if(u.role!=="owner")return fail("forbidden",403);
      let b;try{b=await body(req,4096);}catch{return fail("invalid");}
      if(b.account!==u.id||typeof b.id!=="string"||typeof b.disabled!=="boolean")return fail("invalid");
-     const result=await db.batch([
+     const updates=[
        db.prepare("UPDATE users SET disabled=? WHERE id=? AND role='member'").bind(b.disabled?1:0,b.id),
        db.prepare("DELETE FROM sessions WHERE user_id=? AND EXISTS(SELECT 1 FROM users WHERE id=? AND role='member' AND disabled=1)").bind(b.id,b.id)
-     ]);if(result[0].meta.changes!==1)return fail("not_found",404);return out({ok:true});
+     ];
+     if(enabled(env)&&b.disabled)updates.push(db.prepare("DELETE FROM corvus_sso_sessions WHERE corvus_user_id IN (SELECT m.corvus_user_id FROM corvus_identity_map m JOIN users u ON u.id=m.user_id WHERE u.id=? AND u.role='member' AND u.disabled=1)").bind(b.id));
+     const result=await db.batch(updates);if(result[0].meta.changes!==1)return fail("not_found",404);return out({ok:true});
    }
    if(p==="/api/invites"&&req.method==="POST"){
      if(u.role!=="owner")return fail("forbidden",403);
@@ -157,7 +164,7 @@ async function route(req,env){
    return fail("not_found",404);
  }
  if(!["GET","HEAD"].includes(req.method))return fail("method",405);
- const u=await user(req,db);
+ const u=await activeUser(req,env);
  if(!u){if(p==="/"||p==="/game"||p==="/game.html"||p==="/index.html")return new Response(null,{status:302,headers:{location:"/login","cache-control":"no-store"}});return fail("auth",401);}
  return secured(await env.ASSETS.fetch(req));
 }
@@ -165,5 +172,3 @@ function secured(r){
  const h=new Headers(r.headers);h.set("cache-control","private, no-store");h.set("x-content-type-options","nosniff");h.set("referrer-policy","no-referrer");return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h});
 }
 export default {async fetch(req,env){try{return await route(req,env);}catch{return fail("unavailable",503);}}};
-
-
